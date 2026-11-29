@@ -43,7 +43,7 @@ GraphItem = JsonObject
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="sync_map.py", add_help=True)
-    parser.add_argument("--docs-dir", type=str, default=None)
+    parser.add_argument("--docs-dir", help="Scan an explicit directory instead of Graph's committed documents")
     parser.add_argument("--map-file", type=str, default=None)
     parser.add_argument(
         "--mode",
@@ -227,6 +227,25 @@ def upsert_document_node(existing: GraphItem | None, doc_rel_path: str) -> Graph
     return updated
 
 
+def committed_doc_rel_paths(docs_dir: Path) -> list[str]:
+    # Use the selected Graph checkout's HEAD so local drafts and staged additions
+    # cannot become references in the public document map.
+    tree = subprocess.check_output(
+        ["git", "-C", str(docs_dir), "ls-tree", "-rz", "HEAD", "--", "."],
+    ).decode("utf-8")
+    paths = []
+    for entry in tree.split("\0"):
+        if not entry:
+            continue
+        metadata, path = entry.split("\t", 1)
+        mode = metadata.split(" ", 1)[0]
+        if mode in ("100644", "100755") and path.endswith((".md", ".json")):
+            paths.append(path)
+    if not paths:
+        raise RuntimeError(f"no committed Graph documents found in {docs_dir}")
+    return sorted(paths)
+
+
 def iter_doc_rel_paths(docs_dir: Path) -> list[str]:
     if not docs_dir.is_dir():
         raise FileNotFoundError(f"docs dir not found: {docs_dir}")
@@ -348,14 +367,16 @@ def main(argv: list[str]) -> int:
 
     script_path = Path(__file__).resolve()
     agenticrag_dir = script_path.parent
-    github_root = find_github_root(agenticrag_dir)
-
-    docs_dir = Path(args.docs_dir) if args.docs_dir else resolve_default_docs_dir(github_root)
+    if args.docs_dir:
+        docs_dir = Path(args.docs_dir)
+        docs_filenames = iter_doc_rel_paths(docs_dir)
+    else:
+        docs_dir = resolve_default_docs_dir(find_github_root(agenticrag_dir))
+        docs_filenames = committed_doc_rel_paths(docs_dir)
     map_file = Path(args.map_file) if args.map_file else (agenticrag_dir / "agentic-graph-documents-map.graph.jsonld")
 
     original_text = map_file.read_text(encoding="utf-8")
     map_obj = json.loads(original_text)
-    docs_filenames = iter_doc_rel_paths(docs_dir)
 
     updated_obj, report = sync_map(map_obj, docs_filenames)
     updated_text = dump_json(updated_obj)

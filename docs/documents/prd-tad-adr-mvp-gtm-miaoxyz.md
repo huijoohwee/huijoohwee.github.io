@@ -7,7 +7,8 @@ date: "2026-10-28"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product Owner"
-continuity_id: "miaoxyz-bouquet-commerce"
+continuity_id: "miaoxyz-bouquet-discovery"
+successor: "miaoxyz-bouquet-commerce@0.4.0"
 prd_revision: "0.1.0"
 tad_revision: "0.1.0"
 adr_revision: "0.1.0"
@@ -24,7 +25,9 @@ lifecycle_status: "proposed"
 
 # MiaoXYZ Bouquet Commerce
 
-**Join:** `miaoxyz-bouquet-commerce@0.1.0` · **As of:** 2026-10-28 · **Accountable document owner:** Product Owner
+This document owns the initial discovery brief. The [implementation plan](https://github.com/huijoohwee/agentic-graph/blob/f04c28baf8453237d30b963fb1d3d26783082a50/docs/documents/prd-tad-adr-mvp-gtm-miaoxyz.md) carries the subsequent product and delivery record.
+
+**Join:** `miaoxyz-bouquet-discovery@0.1.0` · **As of:** 2026-10-28 · **Accountable document owner:** Product Owner
 **Grounding state:** Product implementation repository, florist operations, customer research, and market evidence have not been identified. This is a proposed product specification, not a claim about an existing system or validated demand.
 
 **Governing baseline:** [PRD, TAD & ADR Guidelines](../../guidelines/prd-tad-adr-mvp-gtm-guidelines.md), version 3.4.0, source revision `b10771228c625fa2167a663d63d09af9f1f2f2b9`. The PRD, TAD, ADR, MVP and GTM sections below share this exact continuity revision.
@@ -355,7 +358,7 @@ Before baseline, identify the product codebase and record exact source, revision
 
 ### Scope and Dependencies
 
-**Projects:** PRD-01–PRD-04 · TAD buyer surface, catalog/pricing domain, request service, operator queue and relational store · ADR-001 at `miaoxyz-bouquet-commerce@0.1.0`.
+**Projects:** PRD-01–PRD-04 · TAD buyer surface, catalog/pricing domain, request service, operator queue and relational store · ADR-001 at `miaoxyz-bouquet-discovery@0.1.0`.
 
 The MVP is a request-only pilot for one florist in one approved service area. The florist provides the initial designs, recipe constraints, prices, substitutions, assets and availability. Buyers may choose a complete design or build within those constraints, review the exact estimated total, then submit a request. Staff must accept or decline before the buyer proceeds to manual payment. No charge or stock reservation occurs in the app.
 
@@ -466,7 +469,7 @@ Do not publish a financial forecast from these assumptions. Before capital or ex
 
 ### Coverage Record C01–C16
 
-**Join:** `miaoxyz-bouquet-commerce@0.1.0` · **As of:** 2026-10-28 · **Owner:** Product Owner
+**Join:** `miaoxyz-bouquet-discovery@0.1.0` · **As of:** 2026-10-28 · **Owner:** Product Owner
 **Disposition rule:** `covered` means the domain has a decision or explicit gap in this specification; it does not mean validated, implemented, funded, released, or ready. `deferred` names its dependency and revisit trigger.
 
 | Domain | Decision | Source section@revision | Evidence / gap | Owner | Next check / trigger |

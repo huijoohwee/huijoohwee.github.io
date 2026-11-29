@@ -11,6 +11,11 @@ lane: "authoring"
 universal_scope: false
 continuity_id: "AGENTIC-BASE-PRD-001"
 lifecycle_status: "proposed"
+prd_revision: "0.1.0"
+tad_revision: "0.1.0"
+adr_revision: "0.1.0"
+mvp_revision: "0.1.0"
+gtm_revision: "0.1.0"
 ---
 
 # Agentic Base Joined Product Plan

@@ -15,6 +15,8 @@ jobs:
   guideline-contract-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      GRAPH_DOCS_REVISION: 040af66ae507325ab940b654f61a931715828856
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,6 +69,32 @@ jobs:
           --mode=check --repo=. --source-repo=.
           --document=docs/document-maintenance.md
           --to=a9ab28adedf0d96b74670f459315560fa854b3b5
+      - name: Verify the Graph documentation pin is on protected main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$GRAPH_DOCS_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          protected_tip=$(gh api repos/huijoohwee/agentic-graph/branches/main --jq 'select(.protected).commit.sha')
+          [[ "$protected_tip" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$GRAPH_DOCS_REVISION" != "$protected_tip" ]]; then
+            merge_base=$(gh api "repos/huijoohwee/agentic-graph/compare/$GRAPH_DOCS_REVISION...${protected_tip}?per_page=1" --jq '.merge_base_commit.sha')
+            if [[ "$merge_base" != "$GRAPH_DOCS_REVISION" ]]; then
+              echo "::error::Graph documentation pin is outside protected main"
+              exit 1
+            fi
+          fi
+      - name: Checkout pinned Graph documentation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: huijoohwee/agentic-graph
+          ref: ${{ env.GRAPH_DOCS_REVISION }}
+          path: .graph-doc-source
+          sparse-checkout: docs/documents
+          persist-credentials: false
+      - name: Check the Graph documentation map
+        run: |
+          test "$(git -C .graph-doc-source rev-parse HEAD)" = "$GRAPH_DOCS_REVISION"
+          python3 schema/agentic-rag/sync_map.py --mode check --docs-dir .graph-doc-source/docs/documents
 
   adlc-policy-contract:
     if: ${{ always() }}

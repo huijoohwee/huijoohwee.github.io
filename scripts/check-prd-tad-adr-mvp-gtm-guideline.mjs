@@ -18,6 +18,7 @@ import { readMaturityRubric, validateMaturityAssessment } from "./lib/maturity-r
 
 import { validateDesignConsistency } from "./lib/design-consistency.mjs";
 import { validateRecordSchemas } from "./lib/venture-record-joins.mjs";
+import { inspectPlanningArtifacts } from "./lib/planning-artifact-conformance.mjs";
 
 const dir = "guidelines";
 const read = (name) => readFileSync(join(dir, name), "utf8");
@@ -254,10 +255,18 @@ const repoIds = ["agentic-os", "huijoohwee.github.io", "agentic-commerce-os", "a
   "huijoohwee", "agentic-graph", "GameXR"];
 assert.deepEqual(grounding.repositories.map(row => row.id).sort(), [...repoIds].sort());
 const args = process.argv.slice(2);
-assert.ok(args.length <= 1 && (!args.length || args[0].startsWith("--codebase-root=")),
-  "only --codebase-root=/absolute/workspace is supported");
-const codebaseRoot = args.length ? args[0].slice("--codebase-root=".length) : null;
+assert.ok(args.length <= 2 && args.every(arg => arg.startsWith("--codebase-root=") || arg.startsWith("--artifact-root=")),
+  "expected --codebase-root=/absolute/workspace and/or --artifact-root=/absolute/repository");
+assert.equal(new Set(args.map(arg => arg.split("=")[0])).size, args.length, "duplicate check option");
+const codebaseArg = args.find(arg => arg.startsWith("--codebase-root="));
+const artifactArg = args.find(arg => arg.startsWith("--artifact-root="));
+const codebaseRoot = codebaseArg ? codebaseArg.slice("--codebase-root=".length) : null;
 if (codebaseRoot !== null) assert.ok(isAbsolute(codebaseRoot), "codebase root must be absolute");
+if (artifactArg) {
+  const report = inspectPlanningArtifacts(artifactArg.slice("--artifact-root=".length));
+  console.log(JSON.stringify({ schema: "planning-artifact-conformance/v1", ...report }));
+  assert.equal(report.findings.length, 0, "planning artifacts contain invalid readiness values");
+}
 let artifacts = 0;
 for (const row of grounding.repositories) {
   assert.equal(row.repository, "github.com/huijoohwee/" + row.id);

@@ -80,7 +80,7 @@ test("the legacy 11-column schema closes after the adoption date while committed
 test("release accepts one new record and rejects shared legacy mutation", () => {
   const fixture = createFixture({ initializeGit: true });
   const baseRef = git(fixture, ["rev-parse", "HEAD"]);
-  writeRecord(fixture, "release-task", "2026-08-12");
+  writeRecordV3(fixture, "release-task", "2026-08-12", { kind: "planning" });
   git(fixture, ["add", "."]);
   git(fixture, ["commit", "-m", "add record"]);
   assert.equal(validatePlanningContextRecordRelease({
@@ -106,6 +106,40 @@ test("release rejects mutation of the shared planning index", () => {
   }).failures.join("\n"), /planning index is not an ordinary task write target/u);
 });
 
+test("publication distinguishes historical records, new plans and exact review handoffs", () => {
+  const fixture = createFixture({ initializeGit: true });
+  writeRecordV3(fixture, "history", "2026-08-20");
+  git(fixture, ["add", "."]);
+  git(fixture, ["commit", "-m", "existing record"]);
+  const publicationBase = git(fixture, ["rev-parse", "HEAD"]);
+  writeRecordV3(fixture, "review", "2026-08-20");
+  const verify = () => validatePlanningContextRecordContract({ repository: fixture, publicationBase }).failures;
+  assert.match(verify().join("\n"), /review.md: declare record_kind/u);
+  writeRecordV3(fixture, "review", "2026-08-20", { kind: "review-handoff" });
+  const file = path.join(fixture, "todo/2026-08/review.md");
+  const original = readFileSync(file, "utf8");
+  assert.match(verify().join("\n"), /requires one evidence block/u);
+  const base = "a".repeat(40), head = "b".repeat(40);
+  const review = { schema: "agentic-os/review-preview/v2", state: "ready", authority: false,
+    kind: "source", repository: "git.example/team/docs", base, head,
+    diff: ["git", "diff", "--no-ext-diff", "--no-textconv", base, head] };
+  const entry = { review, checks: [{ name: "lint", result: "passed", evidence: "reports/lint.txt" }], risk: "none" };
+  const put = (...entries) => writeFileSync(file, original + entries.map(item =>
+    "\n~~~~review-handoff\n" + JSON.stringify(item) + "\n~~~~\n").join(""));
+  put(entry);
+  assert.deepEqual(verify(), []);
+  put(entry, entry);
+  assert.match(verify().join("\n"), /duplicate reviewed repository/u);
+  put({ ...entry, review: { ...review, head: base } });
+  assert.match(verify().join("\n"), /diff must agree/u);
+  put({ ...entry, checks: [{ name: "lint" }] });
+  assert.match(verify().join("\n"), /observed result and evidence locator/u);
+  put({ ...entry, review: { ...review, kind: "dev" } });
+  assert.match(verify().join("\n"), /device-local preview URL/u);
+  put({ ...entry, review: { ...review, kind: "dev", url: "http://127.0.0.1:4180/" } });
+  assert.deepEqual(verify(), []);
+});
+
 function createFixture({ legacyContext = null, initializeGit = false } = {}) {
   const fixture = mkdtempSync(path.join(os.tmpdir(), "planning-context-record-"));
   mkdirSync(path.join(fixture, "docs"), { recursive: true });
@@ -127,6 +161,7 @@ function indexText() {
 }
 
 function writeRecordV3(fixture, context, date, {
+  kind,
   header = "| PRD-TAD-ADR-MVP-GTM | CID | RAO | Updated Date |",
   reference = "`PRD-TAD-ADR-EXAMPLE-001@1.0.0` [artifact](../../docs/example.md)",
   cid = "C: fixture at base r1 · I: one joined planning record · D: Author one v3 record joined to the artifact.",
@@ -134,7 +169,7 @@ function writeRecordV3(fixture, context, date, {
 } = {}) {
   const directory = path.join(fixture, "todo", "2026-08");
   mkdirSync(directory, { recursive: true });
-  writeFileSync(path.join(directory, `${context}.md`), `---\nschema: "todo-context-record/v3"\nperiod: "2026-08"\ncontext: "${context}"\nscope: "cross-repository"\nstatus: "immutable"\nrecord_policy: "immutable"\nsource_contract: "../../docs/TODO.md"\nupdated_date: "${date}"\n---\n\n# ${context}\n\n## ${date}\n\n${header}\n|---|---|---|---|\n| ${reference} | ${cid} | ${rao} | ${date} |\n`);
+  writeFileSync(path.join(directory, `${context}.md`), `---\nschema: "todo-context-record/v3"\n${kind ? "record_kind: " + kind + "\n" : ""}period: "2026-08"\ncontext: "${context}"\nscope: "cross-repository"\nstatus: "immutable"\nrecord_policy: "immutable"\nsource_contract: "../../docs/TODO.md"\nupdated_date: "${date}"\n---\n\n# ${context}\n\n## ${date}\n\n${header}\n|---|---|---|---|\n| ${reference} | ${cid} | ${rao} | ${date} |\n`);
 }
 
 function legacyText(context) {

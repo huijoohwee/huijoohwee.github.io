@@ -33,7 +33,7 @@ const PERIOD = /^\d{4}-(?:0[1-9]|1[0-2])$/u;
 const DATE = /^(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))$/u;
 const CONTEXT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
-export function validatePlanningContextRecordContract({ repository = process.cwd() } = {}) {
+export function validatePlanningContextRecordContract({ repository = process.cwd(), publicationBase } = {}) {
   const root = path.resolve(repository);
   const failures = [];
   const indexPath = path.join(root, "docs", "TODO.md");
@@ -48,6 +48,11 @@ export function validatePlanningContextRecordContract({ repository = process.cwd
 
   const legacyPaths = listLegacyPaths(root);
   const recordPaths = listRecordPaths(root);
+  if (publicationBase !== undefined && !/^[a-f0-9]{40}$/u.test(publicationBase))
+    throw new Error("publicationBase must be a full Git commit SHA");
+  // The publication base comes from the protected event. Author-supplied dates cannot exempt new records.
+  const publishedPaths = publicationBase === undefined ? null : new Set(git(root,
+    ["ls-tree", "-rz", "--full-tree", "--name-only", publicationBase + ":./todo"]).split("\0").map(file => "todo/" + file));
   const contexts = new Map();
   const legacyRows = [];
   const records = [];
@@ -73,6 +78,7 @@ export function validatePlanningContextRecordContract({ repository = process.cwd
     const relative = relativePath(root, file);
     const document = readDocument(file, RECORD_KEYS, failures, relative);
     if (!document) continue;
+    validateHandoff(document, relative, publishedPaths !== null && !publishedPaths.has(relative), failures);
     const record = validateRecord({ file, relative, document, limits, failures });
     if (!record) continue;
     registerContext(contexts, record.context, relative, failures);
@@ -116,7 +122,7 @@ export function validatePlanningContextRecordRelease({
   if (gitOptional(root, ["cat-file", "-e", `${baseRef}:${record}`])) {
     failures.push("release: context record already exists at the recorded base");
   }
-  const structural = validatePlanningContextRecordContract({ repository: root });
+  const structural = validatePlanningContextRecordContract({ repository: root, publicationBase: baseRef });
   failures.push(...structural.failures);
   const selected = structural.projection.filter(item => item.source === record);
   if (selected.length !== 1 || selected[0].context !== context) {
@@ -141,6 +147,50 @@ function validateIndex(frontmatter, failures) {
   if (!isRealDate(frontmatter.record_schema_adoption_date || "")) failures.push("docs/TODO.md: record_schema_adoption_date must be YYYY-MM-DD");
   if (!Number.isInteger(Number(frontmatter.size_limit_bytes)) || Number(frontmatter.size_limit_bytes) <= 0) failures.push("docs/TODO.md: size_limit_bytes must be positive");
   if (!Number.isInteger(Number(frontmatter.line_limit)) || Number(frontmatter.line_limit) <= 0) failures.push("docs/TODO.md: line_limit must be positive");
+}
+
+function validateHandoff({ frontmatter, body }, relative, isNew, failures) {
+  const kind = frontmatter.record_kind;
+  const blocks = [...body.matchAll(/^~~~~review-handoff\r?\n([\s\S]*?)^~~~~[ \t]*\r?$/gmu)];
+  const starts = [...body.matchAll(/^~~~~review-handoff[ \t]*\r?$/gmu)].length;
+  if (kind === undefined && !isNew && !starts) return;
+  const fail = issue => failures.push(relative + ": " + issue);
+  if (starts !== blocks.length) fail("unclosed review-handoff evidence block");
+  if (kind !== "review-handoff") {
+    if (kind !== "planning" || blocks.length) fail("declare record_kind as planning or review-handoff");
+    return;
+  }
+  if (!blocks.length) fail("review-handoff requires one evidence block per reviewed repository");
+  const repositories = new Set();
+  const meaningful = value => typeof value === "string" && value.trim().length > 0 && value.trim() !== "-";
+  const rao = parseTableRows(body).find(row => row.cells.length === 4 && RAO_CELL.test(row.cells[2]));
+  if (!rao || !RAO_CELL.exec(rao.cells[2]).slice(1).every(meaningful))
+    fail("handoff needs an owner, next action, outcome and completion check");
+  for (const [, json] of blocks) {
+    let entry;
+    try { entry = JSON.parse(json); } catch { fail("invalid review-handoff JSON"); continue; }
+    const review = entry?.review;
+    if (!meaningful(review?.repository) || repositories.has(review.repository)) {
+      fail("missing or duplicate reviewed repository"); continue;
+    }
+    repositories.add(review.repository);
+    const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/u.test(value);
+    if (review.schema !== "agentic-os/review-preview/v2" || review.authority !== false || review.state !== "ready"
+      || !sha(review.base) || !sha(review.head) || !["source", "dev"].includes(review.kind)
+      || JSON.stringify(review.diff) !== JSON.stringify(["git", "diff", "--no-ext-diff", "--no-textconv", review.base, review.head]))
+      fail("exact review receipt and diff must agree on both revisions");
+    if (review.kind === "dev") {
+      let url;
+      try { url = new URL(review.url); } catch { /* report below */ }
+      if (url?.protocol !== "http:" || url.hostname !== "127.0.0.1" || !url.port
+        || url.username || url.password) fail("Dev review requires the verified device-local preview URL");
+    }
+    if (!Array.isArray(entry.checks) || !entry.checks.length || !entry.checks.every(check =>
+      meaningful(check?.name) && ["passed", "failed", "blocked", "skipped"].includes(check.result)
+      && meaningful(check.evidence) && /^(?:https?:\/\/[^\s/]+(?:\/[^\s]*)?|[^\s:]+\/[^\s]+|git:[a-f0-9]{40}(?::\S+)?)$/u.test(check.evidence)))
+      fail("each check requires a name, observed result and evidence locator");
+    if (!meaningful(entry.risk)) fail("record the open risk or explicitly state none");
+  }
 }
 
 function validateLegacy({ file, relative, period, document, limits, failures }) {

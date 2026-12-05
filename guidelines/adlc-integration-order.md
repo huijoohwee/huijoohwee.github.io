@@ -1,8 +1,8 @@
 ---
 title: "ADLC Dependency-Ordered Integration Module"
 doc_type: "Guidelines Module"
-version: "1.1.1"
-date: "2026-09-05"
+version: "1.1.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Integration orchestrator function"
@@ -10,6 +10,7 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
+provider_neutral: true
 lifecycle_status: "proposed"
 runtime_readiness_policy: "fail-closed"
 ---
@@ -159,13 +160,13 @@ An integration-plan evaluator records:
 
 ## Findings
 
-| Condition | Finding |
-|---|---|
-| Dependency graph contains a cycle | `integration-order-cycle` |
-| Consumer advances before a dependency | `integration-before-dependency` |
-| Frontier advances from task-head proof without exact-canonical proof | `canonical-frontier-unverified` |
-| Equivalent or superseded behavior is merged again | `duplicate-change-reintegrated` |
-| Candidate binds a frontier older than the final terminal plan | `stale-candidate-frontier` |
+| Finding Type | Severity | Condition |
+|---|---|---|
+| `integration-order-cycle` | `blocker` | Dependency graph contains a cycle |
+| `integration-before-dependency` | `blocker` | Consumer advances before a dependency |
+| `canonical-frontier-unverified` | `blocker` | Frontier advances from task-head proof without exact-canonical proof |
+| `duplicate-change-reintegrated` | `major` | Equivalent or superseded behavior is merged again |
+| `stale-candidate-frontier` | `blocker` | Candidate binds a frontier older than the final terminal plan |
 
 ## Verification Checklist
 

@@ -68,3 +68,39 @@ test("linked symlinks cannot read a file outside the repository", async (t) => {
   await writeFile(path.join(root, "guidelines/owner.md"), "[External](./external.md)\n");
   await assert.rejects(validateGuidelinesMap(map, root), /symlink escapes repository/);
 });
+
+test("schema markdown links, relative JSON-LD guideline authorities, and heading anchors resolve while ignoring code examples", async (t) => {
+  const { root, map } = await fixture(t);
+  await mkdir(path.join(root, "schema/agentic-rag"), { recursive: true });
+  await writeFile(
+    path.join(root, "guidelines/owner.md"),
+    "# Owner Contract\n\n## Shared Field Contract\n\nInline `[literal](./nonexistent.md)` and fenced examples do not execute:\n\n```markdown\n[Example](./nonexistent-fenced.md)\n```\n\n[Schema](../schema/contract.json)\n",
+  );
+  await writeFile(
+    path.join(root, "schema/agentic-rag/README.md"),
+    "# Schema README\n\nSee [Owner](../../guidelines/owner.md#shared-field-contract).\n",
+  );
+  await writeFile(
+    path.join(root, "schema/agentic-rag/surface.jsonld"),
+    JSON.stringify({ semanticAuthority: "../../guidelines/owner.md#shared-field-contract" }),
+  );
+  const valid = await validateGuidelinesMap(map, root);
+  assert.equal(valid.files, 1);
+  assert.equal(valid.references, 4);
+
+  await writeFile(
+    path.join(root, "schema/agentic-rag/surface.jsonld"),
+    JSON.stringify({ semanticAuthority: "../../guidelines/owner.md#missing-anchor" }),
+  );
+  await assert.rejects(validateGuidelinesMap(map, root), /missing anchor #missing-anchor/);
+
+  await writeFile(
+    path.join(root, "schema/agentic-rag/surface.jsonld"),
+    JSON.stringify({ semanticAuthority: "../../guidelines/owner.md#shared-field-contract" }),
+  );
+  await writeFile(
+    path.join(root, "schema/agentic-rag/README.md"),
+    "# Schema README\n\nSee [Missing](../../guidelines/missing.md).\n",
+  );
+  await assert.rejects(validateGuidelinesMap(map, root), /missing local file: guidelines\/missing.md/);
+});

@@ -26,10 +26,16 @@
     }
   ],
 
-  "schemaVersion": "3.2.0",
+  "schemaVersion": "3.2.1",
   "extends": "rag:RoleActionOutcome/v1",
   "semanticAuthority": "../../guidelines/cid-guidelines.md#shared-field-contract",
   "continuityAuthority": "../../guidelines/adlc-artifact-continuity.md#reference-implementation-projection",
+  "documentation_paths": [
+    "guidelines/cid-guidelines.md",
+    "guidelines/adlc-artifact-continuity.md",
+    "guidelines/adlc-guidelines.md",
+    "guidelines/prd-tad-adr-mvp-gtm-planning-record.md"
+  ],
   "projectionContract": {
     "kind": "reference-serialization",
     "loadPolicy": "on-demand",
@@ -73,7 +79,7 @@
           "@language": "en-us"
         },
         {
-          "@value": "表示 SVO 模式中主语的可读角色名称。必须原子化并遵循 SRP（一个角色、一项职责）。示例：DataLoader、FeatureEngineer、ModelTrainer、Evaluator、SchemaValidator。",
+          "@value": "来自共享 CID 契约的问责职能。以下命名约束仅适用于该参考序列化投影，不构成通用角色语义约束。",
           "@language": "zh-cn"
         }
       ],
@@ -118,11 +124,11 @@
       ],
       "rdfs:comment": [
         {
-          "@value": "Single-sentence observable result, distinct from the scoped SVO target. Must be concrete, measurable, and directly produced by the actions. Examples: 'pandas DataFrame (11,430×15)', 'correlation matrix', 'trained XGBoost model'.",
+          "@value": "Single-sentence observable result, distinct from the scoped SVO target. Must be concrete, measurable, and directly produced by the actions. Examples: 'validated dataset (11,430×15)', 'correlation matrix', 'verified stage receipt'.",
           "@language": "en-us"
         },
         {
-          "@value": "动作产生的可观察结果，与 SVO 的操作目标分别记录。必须具体、可测量、由动作直接产生。示例：'pandas DataFrame (11,430×15)'、'相关性矩阵'、'训练好的 XGBoost 模型'。",
+          "@value": "动作产生的可观察结果，与 SVO 的操作目标分别记录。必须具体、可测量、由动作直接产生。示例：'已校验数据集 (11,430×15)'、'相关性矩阵'、'已验证的阶段回执'。",
           "@language": "zh-cn"
         }
       ],
@@ -177,7 +183,7 @@
         "tools": {
           "@type": "xsd:string",
           "@container": "@list",
-          "description": "Specific tools/libraries used (e.g., 'pandas.read_sql()', 'sklearn.StandardScaler')"
+          "description": "Specific functional adapters or callable operations used (e.g., 'data.read_table()', 'schema.validate()')"
         }
       }
     },
@@ -229,11 +235,11 @@
       ],
       "rdfs:comment": [
         {
-          "@value": "High-level pipeline phase where this role is Responsible or Accountable. Extended to include ML pipeline phases: EDA, Ingestion, Feature Engineering, Preprocessing, Training, Evaluation, Deployment. Lifecycle values Discover, Specify, Build & Evidence, Project and Learn name rows of the end-to-end lifecycle map in guidelines/prd-tad-adr-mvp-gtm-process-flows.md.",
+          "@value": "High-level pipeline or lifecycle phase where this role is Responsible or Accountable. Authoring values Discover, Specify, Build & Evidence, Project, and Learn map to guidelines/prd-tad-adr-mvp-gtm-process-flows.md; execution and delivery values Start, Admit, Execute, Verify, Integrate, Release, and Deploy map to guidelines/adlc-guidelines.md and guidelines/adlc-conformance-runtime.md; data/ML pipeline values remain supported.",
           "@language": "en-us"
         },
         {
-          "@value": "该角色承担责任或问责的高层流水线阶段。扩展包括 ML 流水线阶段：EDA、Ingestion、Feature Engineering、Preprocessing、Training、Evaluation、Deployment。",
+          "@value": "该角色承担责任或问责的高层流水线或生命周期阶段。编写阶段值 Discover、Specify、Build & Evidence、Project、Learn 对应 guidelines/prd-tad-adr-mvp-gtm-process-flows.md；执行与发布阶段值 Start、Admit、Execute、Verify、Integrate、Release、Deploy 对应 guidelines/adlc-guidelines.md 与 guidelines/adlc-conformance-runtime.md；同时保留数据/ML 流水线阶段值。",
           "@language": "zh-cn"
         }
       ],
@@ -260,7 +266,14 @@
         "Specify",
         "Build & Evidence",
         "Project",
-        "Learn"
+        "Learn",
+        "Start",
+        "Admit",
+        "Execute",
+        "Verify",
+        "Integrate",
+        "Release",
+        "Deploy"
       ]
     },
 
@@ -293,11 +306,11 @@
       ],
       "rdfs:comment": [
         {
-          "@value": "List of concrete artifacts produced (files, objects, metrics). Examples: 'models/xgboost.pkl', 'results/baseline_metrics.json', 'DataFrame'.",
+          "@value": "List of concrete artifacts produced (files, objects, metrics). Examples: 'artifacts/model.bin', 'results/baseline_metrics.json', 'IntegrationReceipt'.",
           "@language": "en-us"
         },
         {
-          "@value": "产生的具体制品列表（文件、对象、指标）。示例：'models/xgboost.pkl'、'results/baseline_metrics.json'、'DataFrame'。",
+          "@value": "产生的具体制品列表（文件、对象、指标）。示例：'artifacts/model.bin'、'results/baseline_metrics.json'、'IntegrationReceipt'。",
           "@language": "zh-cn"
         }
       ],
@@ -442,22 +455,6 @@
 
   "changeLog": [
     {
-      "version": "3.1.0",
-      "date": "2026-09-10",
-      "changes": [
-        "Name the PRD-TAD-ADR-MVP-GTM planning record RAO cell as the tabular serialization of this projection"
-      ]
-    },
-    {
-      "version": "3.0.0",
-      "date": "2026-09-09",
-      "changes": [
-        "Bind the existing serialization to shared CID and continuity authorities",
-        "Correct SVO object from outcome to scoped target; require explicit re-grounding for prior records",
-        "Keep UI/profile metadata optional and distinguish declarations from runtime evidence"
-      ]
-    },
-    {
       "version": "2.0.0",
       "date": "2025-01-01",
       "changes": [
@@ -477,11 +474,35 @@
       ]
     },
     {
+      "version": "3.0.0",
+      "date": "2026-09-09",
+      "changes": [
+        "Bind the existing serialization to shared CID and continuity authorities",
+        "Correct SVO object from outcome to scoped target; require explicit re-grounding for prior records",
+        "Keep UI/profile metadata optional and distinguish declarations from runtime evidence"
+      ]
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-09-10",
+      "changes": [
+        "Name the PRD-TAD-ADR-MVP-GTM planning record RAO cell as the tabular serialization of this projection"
+      ]
+    },
+    {
       "version": "3.2.0",
       "date": "2026-09-30",
       "changes": [
         "Added projectionContract.roleMapping bound to the artifact-continuity Role-Action-Outcome Contract",
         "Added lifecycle pipeline_phase values from the end-to-end lifecycle map; ML values unchanged"
+      ]
+    },
+    {
+      "version": "3.2.1",
+      "date": "2026-12-06",
+      "changes": [
+        "Added ADLC execution/release pipeline_phase values (Start, Admit, Execute, Verify, Integrate, Release, Deploy) joined to adlc-guidelines.md and adlc-conformance-runtime.md",
+        "Aligned en-us and zh-cn comments, removed library-specific outcome/tool examples, added documentation_paths, and ordered changeLog chronologically"
       ]
     }
   ]

@@ -42,6 +42,9 @@ schema/agentic-rag/
 ├── example-venture-evidence.jsonld           # Synthetic, source-linked one-customer journey
 ├── README.md                                 # This file
 ├── README.pipeline-and-renderer-guidelines.md # Continuation: pipeline and renderer guidelines
+├── README.pipeline-and-renderer-guidelines.companion.md # Companion continuation: resources and contributing
+├── prd-tad-adr-mvp-gtm-grounding.json        # Bounded cross-repository source grounding snapshot
+├── sync_map.py                               # Deterministic Agentic Graph docs/documents sync script
 ├── node-schema.jsonld                        # Node structural contract (@id + labels required)
 ├── edge-schema.jsonld                        # Edge structural contract (@id + source/target/label required)
 ├── graph-schema.jsonld                       # Graph container contract (@context/@graph + metadata)
@@ -88,7 +91,7 @@ projection. It distinguishes observed, forecast, and inferred records; customer 
 accepted order, collected cash, delivery, operating cost, repeat use, and a decision; and source,
 cohort, segment, period, denominator, value, unit, and currency where they apply. It carries evidence
 only. The [Lean Startup guidelines](../../guidelines/lean-startup-guidelines.md) own experiment and
-learning semantics; the [Venture Record](../../guidelines/prd-tad-adr-mvp-gtm-venture.md) owns
+learning semantics; the [Venture Record](../../guidelines/pd-bp-fm-guidelines.md) owns
 financial definitions and accounting basis.
 
 The [example](./example-venture-evidence.jsonld) uses synthetic records and keeps an offer, accepted
@@ -116,9 +119,9 @@ This folder stays in sync with Agentic Graph documentation via a deterministic s
 - Nested document families such as `docs/documents/agentic-graph-api-reference/**`, `docs/documents/agentic-graph-mcp/**`, and future sharded companion folders must be represented in the sync map by their relative document paths, not dropped because they are not top-level files.
 - XR invocation and native physics remain source-owned by `agentic-graph/docs/documents/{agentic-graph-xr-invocation-runtime-api,agentic-graph-native-physics-engines-prd-tad}.md`. AgenticRAG mirrors workflow, panel, Canvas, and Source Files boundaries only; it must not register duplicate `/`, `@`, or `#` tokens, reimplement runtime behavior, or admit Rapier code, packages, schemas, fixtures, compatibility claims, services, or runtime dependencies.
 
-### Git Rebase / Conflict Resolution (Cross‑Repo)
+### Protected Integration / Sync Discipline (Cross‑Repo)
 
-- Prefer rebasing when syncing Agentic Graph↔Schema changes to keep one linear history for contract updates.
+- Integrate Agentic Graph↔Schema updates through each repository's declared protected candidate path (squash or merge per repository profile) without rebasing the canonical frontier.
 - Integrations pipeline docs must follow one-row-one-directive (max 50 words per directive) and keep runtime/doc behavior tied to one shared TS SSOT source.
 - Cross-repo integration directives are indexed at `agentic-graph/docs/documents/agentic-graph-integrations-ssot-sync-directives.md`.
 - Multi-app publish topology keeps `agentic-graph` and `singabldr` as separate Dev SSOT repos, syncs only generated app surfaces into `huijoohwee`, and keeps `airvio.co/agentic-graph` and `airvio.co/singabldr` route ownership isolated.

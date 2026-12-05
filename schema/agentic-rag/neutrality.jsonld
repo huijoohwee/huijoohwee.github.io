@@ -2,7 +2,7 @@
   "@context": "https://huijoohwee.github.io/schema/agentic-rag/v1/context.jsonld",
   "@id": "rag:NeutralityConstraints",
   "@type": "rag:Directive",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.0.1",
   "rdfs:label": [
     { "@value": "Neutrality and generality constraints", "@language": "en-us" },
     { "@value": "中立性与通用性约束", "@language": "zh-cn" }
@@ -32,6 +32,8 @@
     "auto_suggest_friendly": true
   },
   "documentation_paths": [
+    "guidelines/adlc-guidelines.md",
+    "guidelines/prd-tad-adr-mvp-gtm-guidelines.md",
     "guidelines/codebase-neutrality-guidelines.md",
     "guidelines/codebase-maintainability-guidelines.md",
     "guidelines/schema-guidelines.md",

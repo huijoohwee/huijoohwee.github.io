@@ -1,13 +1,14 @@
 ---
 title: "ADLC Upstream Dependency Admission"
 doc_type: "Guideline Module"
-version: "1.0.1"
-date: "2026-09-05"
+version: "1.0.2"
+date: "2026-12-06"
 lang: "en-US"
 schema: "agentic-upstream-dependency-admission/v1"
 status: "spec-complete"
 authority: "provider-neutral upstream dependency admission"
 universal_scope: true
+provider_neutral: true
 runtime_readiness_policy: "fail-closed"
 mutation_policy: "no source adoption or projection before protected admission"
 frontmatter_contract: "required"

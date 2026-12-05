@@ -13,7 +13,7 @@
 ## 🤝 Contributing
 
 ### **Adding Language Support**
-1. Fork schema files
+1. Open a scoped lane in the owning repository
 2. Add `@language` entries to `rdfs:label` and `rdfs:comment`
 3. Update `@context` default language if needed
 4. Test with multilingual data
@@ -21,7 +21,7 @@
 ### **Extending Schema (Backward Compatible)**
 1. Add new optional fields to context.jsonld
 2. Increment minor version (1.0.0 → 1.1.0)
-3. Document in CHANGELOG.md
+3. Document in schema `changeLog` metadata and `README.md`
 4. Never make new fields required
 
 ---
@@ -38,4 +38,4 @@ MIT License - Use freely in commercial and open-source projects
 - **Discussions:** For agentic GraphRAG patterns
 - **Email:** Schema maintainer contact
 
-**Status:** Production Ready ✅
+**Status:** Declarative schema specification (source checks only; runtime and deployment readiness require separate stage receipts)

@@ -1,15 +1,18 @@
 ---
 title: "Markdown Slide Text & Structure Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
-universal_scope: "true"
+universal_scope: true
+provider_neutral: true
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 parent: "Markdown Slide Styling Guidelines"
 parent_version: "1.0.0"
 ---
@@ -24,7 +27,7 @@ This module is loaded on demand from [Markdown Slide Styling Guidelines](./markd
 
 ---
 
-## Frontmatter Configuration (fully supported in Agentic Graph viewer)
+## Frontmatter Configuration (reference implementation — slide viewer)
 
 ```yaml
 ---
@@ -61,8 +64,6 @@ mermaid: |
 
 ---
 
----
-
 ## Text Styling (fully supported)
 
 **Bold:** `**text**` → **text**  
@@ -79,8 +80,6 @@ mermaid: |
 ```html
 <span class="custom-class">styled text</span>
 ```
-
----
 
 ---
 
@@ -107,8 +106,6 @@ mermaid: |
 
 ---
 
----
-
 ## Footnotes (fully supported)
 
 ```markdown
@@ -121,20 +118,17 @@ Here is a footnote reference[^1].
 
 ---
 
----
-
 ## Headings and IDs (fully supported)
 
 ```markdown
 # Heading Level 1 {#custom-id}
 ## Heading Level 2
+[Link Text](#headings-and-ids-fully-supported)
 ```
 
 **Auto-generated IDs**: Headings automatically get IDs derived from their text (kebab-case).
-**Custom IDs**: You can specify a custom ID using the `{#id}` syntax.
-**Linking**: Link to headings using `[Link Text](#custom-id)`.
-
----
+**Custom IDs**: Specify an explicit heading anchor with `{#[id]}` syntax where the renderer supports it.
+**Linking**: Reference a heading anchor with standard `#anchor` link syntax as shown above.
 
 ---
 
@@ -158,8 +152,6 @@ Here is a footnote reference[^1].
 
 ---
 
----
-
 ## Blockquotes (fully supported)
 
 ```markdown
@@ -173,8 +165,6 @@ Here is a footnote reference[^1].
 ```
 
 **Purpose**: Highlights citations, callouts, or emphasized content blocks
-
----
 
 ---
 
@@ -194,8 +184,6 @@ ___
 
 ---
 
----
-
 ## Links (fully supported)
 
 ```markdown
@@ -207,8 +195,6 @@ ___
 ```markdown
 <https://example.com>
 ```
-
----
 
 ---
 

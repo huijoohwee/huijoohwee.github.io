@@ -1,7 +1,7 @@
 {
   "schema": "prd-tad-adr-codebase-grounding/v1",
   "owner": "huijoohwee.github.io",
-  "observed_on": "2026-09-12",
+  "observed_on": "2026-12-06",
   "load_policy": "on-demand",
   "scope": "Repository ownership and specification-to-runtime seams; not exhaustive feature or production certification.",
   "semantic_owner": "../../guidelines/cid-guidelines.md#shared-field-contract",
@@ -12,12 +12,12 @@
     {
       "id": "agentic-os",
       "repository": "github.com/huijoohwee/agentic-os",
-      "revision": "08afe0e775b3a65bf7c9e6f21c0b19d9c2a6b2d3",
+      "revision": "25e3752804c0d003b989956bfaf124d66abd512f",
       "owns": "Repository lifecycle, bounded ranking, cross-repository source observation",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "98b06425d311bdfbc94b7888d3b6274e5e7bf92bd9aa6523fa321f6c0c31ce20"
+          "sha256": "1ed879daa64d67c80f94df5c0e75716d51797f64e74edde805b3c6fabf401b71"
         },
         {
           "path": "src/rank.mjs",
@@ -25,19 +25,19 @@
         },
         {
           "path": "bin/agentic-os.mjs",
-          "sha256": "85b0774f48828089962599ccf079061e0a3436f29aa47af5827168f98073fa51"
+          "sha256": "e32a40b56a9b2f481b688347c83dd8395fb1a14c5052d8de928d1fc2f05be213"
         },
         {
           "path": "catalog/composition-source-lock.json",
-          "sha256": "815a1d27e973c0f0d5da669ea99a52baba97b2af4213a79508b6305bd9deafd0"
+          "sha256": "32f5a791e411ebee07f47a78fd678bc494697340719b564e1afb97f6ac1542bd"
         },
         {
           "path": "guides/TECH-STACK.md",
-          "sha256": "8e28b20f1161c9f106c6158977d075098573310e8c60a5cee4b09c9f828751f1"
+          "sha256": "7d7d400e8a0c2448c9779921724f41382152012c8d5c5747d1176ea2bc9477cd"
         },
         {
           "path": "guides/LIFECYCLE-FLIGHT.md",
-          "sha256": "eb1c54f261d018d5b43af299c31e29b9da80000d96db4a068fc4171aa8c63c62"
+          "sha256": "b015806f4e7f526e007170c6f92fa89e0741eb0a18bb973afa88207bd280d433"
         }
       ],
       "checks": [
@@ -49,24 +49,28 @@
     {
       "id": "huijoohwee.github.io",
       "repository": "github.com/huijoohwee/huijoohwee.github.io",
-      "revision": "c83b43bd7fd018e0ac41629787e0e713db9a1e13",
-      "owns": "Shared authoring semantics and reference schema projections",
+      "revision": "f3af4de6b0af6e0d3b4856b4b9af897948f90145",
+      "owns": "Shared authoring and ADLC execution semantics plus reference schema projections",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "329710a07b1e5875dae1f7a2490c7aa75d9eb52accf35e623d0b903a2c6ae3d3"
+          "sha256": "ea9fbdaaa63ab32e802f76e67eebf3521cdef95f3c866f9c22b6592d43729ff9"
         },
         {
           "path": "guidelines/cid-guidelines.md",
           "sha256": "5b05f80eac327ec8bff25e62c4b5cfb7b89bf3337d25eae9f1cce3dd96684303"
         },
         {
+          "path": "guidelines/adlc-guidelines.md",
+          "sha256": "d749efb6e786dea81e86370e6988c886a099984362e859c3b1f787c0ff96728a"
+        },
+        {
           "path": "guidelines/prd-tad-adr-mvp-gtm-guidelines.md",
-          "sha256": "6bd94d4877627c09753cb96873b4de7ec53d0a1dd6722649ab42dcbc11895e3f"
+          "sha256": "2bfe506681780ffe609eec676e61fe7ee5e5080edd3f26802c50217ee248bb88"
         },
         {
           "path": "schema/agentic-rag/roles-actions-outcomes-schema.jsonld",
-          "sha256": "781e6bb833ed6b57b1992200542c8042adef3bcbdbd378ea004bde9a120a66c1"
+          "sha256": "a36bc51eaaf47bddc7d8c0e968938546f324eb2c29b45f7e55a6833eef47ec04"
         }
       ],
       "checks": [
@@ -78,12 +82,12 @@
     {
       "id": "agentic-commerce-os",
       "repository": "github.com/huijoohwee/agentic-commerce-os",
-      "revision": "37d1e2a2e3a0efa4f9c5f44c457efa3234d86ad9",
+      "revision": "1818934e9e9fdbd62b8cad845953cb0c4c63927c",
       "owns": "Commerce checkout, admission consumption and paid-loop runner",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "80c39fb456b2c347b754a8a6ad21ce8ebf190b646751a3225f5d5f3b1fe21805"
+          "sha256": "c21dad4b3bcf40228bd1da578330a704df1b9951ddf511968a705c2c54124713"
         },
         {
           "path": "src/core/checkout-finalization.ts",
@@ -91,7 +95,7 @@
         },
         {
           "path": "src/local-first/checkout.ts",
-          "sha256": "fe8b803398ad3f9e7d73576f176d4fe5cfca4af4d9ef99a105fa52313c0c1458"
+          "sha256": "e27dc350585c84aa943a90b19c663643c533f7da7607aeb4b2bba4655402bf0c"
         },
         {
           "path": "scripts/demand-evidence-verifier.mjs",
@@ -111,7 +115,7 @@
         },
         {
           "path": "docs/prd-tad-adr-mvp-gtm-handoff.md",
-          "sha256": "5332de87c97c5e9ffda33f8857fa3effa1149dfb454d6e93aef67f2a93bebc68"
+          "sha256": "638670fc4d21a2e284ed4c5148fc7acfb99f980026c4cdc0319de1c059eb1cd4"
         }
       ],
       "checks": [
@@ -124,28 +128,28 @@
     {
       "id": "agentic-canvas-os",
       "repository": "github.com/huijoohwee/agentic-canvas-os",
-      "revision": "821415e48c59de96f7184a2b32d1597727698558",
+      "revision": "f721ba33a60d82d00a6cb3967f3421b685a4952b",
       "owns": "Application agent runtime, admission provider and deferred tool discovery",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "f6da945e7e4dd260a2c23ac4943df23400ef5f8ae73d12a06306046d1838b2cd"
+          "sha256": "11951cbd39c50d06a7e1ac8d550bb6d847f3993100b45ed13e8926533bbddc54"
         },
         {
           "path": "agent-api/src/commerce-admission-contract.js",
-          "sha256": "42877e87ebae218e9521eb805d7a86d85a664b532576be8751ccd547b9b1b856"
+          "sha256": "564b9800a4ea032c79f8e68beadc0de5958be442669163c05c7a8eba8cec9867"
         },
         {
           "path": "agent-api/src/tool-search.js",
-          "sha256": "d2db14bc67a299105f23ecc508338f5fe7dc89d918007f1c0f18d84d4910cefb"
+          "sha256": "67949ea1fe729c24e457c5c35afe3300feaf5f4567cb674a725781778e6be68c"
         },
         {
           "path": "docs/PRD-TAD-ADR-MVP-GTM.md",
-          "sha256": "8b702fe001f2775159dde22512619c5995ecc16939884b78c9b28cf0da9e41e2"
+          "sha256": "7362378ee208597194a0c009f332c2fcbb416aa88b386dba35b68c1b614371e7"
         },
         {
           "path": "__tests__/tool-search.test.mjs",
-          "sha256": "0341b31c926534d5b725e133d1660537e792c0962abe1a581d87e5279f6aecaf"
+          "sha256": "17b787c1f663a83299c07629213159c471f72303e3375ca277616ed5edff6627"
         }
       ],
       "checks": [
@@ -157,16 +161,16 @@
     {
       "id": "huijoohwee",
       "repository": "github.com/huijoohwee/huijoohwee",
-      "revision": "6f1d5d0ef0d6345a3b066bb7029e08dcf6b68077",
+      "revision": "bf8c0d00cba0a4fcff8591ae8547d04793770e6a",
       "owns": "Generated production artifacts and projection validation",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "c031ea71fac3b438dd91b04ca2f84d0a03d825f13ae3be6ca36f1fd0c71b9654"
+          "sha256": "9ab5948c33236e92ced72f23e1a140fffba98051bfbcbe72c2ffdb968370f1f6"
         },
         {
           "path": "scripts/check-runtime-readiness.mjs",
-          "sha256": "e54de7f5b263075ae510101c2fddd3d3f3f3ed181b7b86b1eadb70e54e77f882"
+          "sha256": "82c30bbd58f0ef590e20af76a3e1364d161b6f2e305c0353ea8ee74a71dea381"
         },
         {
           "path": "scripts/check-gamexr-public.mjs",
@@ -181,12 +185,12 @@
     {
       "id": "agentic-graph",
       "repository": "github.com/huijoohwee/agentic-graph",
-      "revision": "ddfb165472ce20a2fe4ebca9b799d32c86cb052d",
+      "revision": "c85c7841289a5e572aa5bddd2e574a8082bcf2cd",
       "owns": "Canvas/browser authoring runtime and Graph production release",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "a0fc154788202c8a79118f83cdeb98d50e7c0bc96abd6f8e76b5056e16269ee7"
+          "sha256": "4f93a2c71eee2b1060ad0f758d7b9373be1726589cd2c35dfc153e0e251ad20b"
         },
         {
           "path": "canvas/src/lib/markdown/invocationTokens.ts",
@@ -194,11 +198,11 @@
         },
         {
           "path": ".github/workflows/release.yml",
-          "sha256": "9b1323525dc011b6537000166f6a81985a4cf902a00475a85cc19325319f70af"
+          "sha256": "5056d76dc352e4d851698ff34c29748fc55391e1b2c8f7649d68347d6e790714"
         },
         {
           "path": "docs/runtime-readiness-contract.md",
-          "sha256": "414ef5a3a8ba9c95603b231b98f358efd9afd663aef533e7b7de7949b84e1ccc"
+          "sha256": "9da727d4ab59ee1ab08e086ad2e1ce1bbb0ecb59dfe6b8ef8ee837ffa8f429ef"
         },
         {
           "path": "scripts/check-agentic-graph-payments-readiness.mjs",
@@ -219,24 +223,24 @@
     {
       "id": "GameXR",
       "repository": "github.com/huijoohwee/GameXR",
-      "revision": "8334355dc2c1f9bdf463ba102a63b5a3ac579d89",
+      "revision": "a753d615658a493c41d3d711a031ec64fb8c8ca5",
       "owns": "Spatial runtime consuming shared archives with its own release checks",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "623b50589891e41a9c88593fe2c63d3067fb89caaf4892df339fd84d4a946dae"
+          "sha256": "64838495cc5ca4d145acc91aa5e8b3c50f8afee52cf5f08c8032a8f6f8530a9f"
         },
         {
           "path": "src/runtime/GameRuntime.ts",
-          "sha256": "8a4e7d2762e6041d3ebc2a83faf0ad7c484692655144639d52cdf7412bfa2ccd"
+          "sha256": "efed70a70873ed3f7901fa6a9fa21b574c6f99b05e8f1cb5b677988c25bf192f"
         },
         {
           "path": "tests/vendor-archives.test.ts",
-          "sha256": "b1a88cd5c556f5734bef386e5a5e3ba5875eb30564b272a0e4f71b30290000de"
+          "sha256": "7c4d6242512129092b2ab863454752383ca22ceb8ea25405a76be854d9050d40"
         },
         {
           "path": "scripts/check-release.mjs",
-          "sha256": "a3c492615a11e46372ff0c46a5e9354712383c1c69c55a490496bf722614ba4d"
+          "sha256": "3cb9937eec4a7609ff7e3c9362e12915e2fa939e162cc20961f1a0907aaab90f"
         }
       ],
       "checks": [

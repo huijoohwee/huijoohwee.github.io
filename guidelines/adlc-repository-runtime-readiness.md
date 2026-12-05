@@ -1,8 +1,8 @@
 ---
 title: "ADLC Repository Runtime Readiness"
 doc_type: "Guideline Module"
-version: "1.0.1"
-date: "2026-09-05"
+version: "1.0.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Evaluator function"
@@ -10,6 +10,7 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
+provider_neutral: true
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---

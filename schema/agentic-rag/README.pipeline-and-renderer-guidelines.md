@@ -1,6 +1,23 @@
+---
+title: "Knowledge Graph JSON-LD Schema v1.0.0 - Pipeline and Renderer Guidelines Companion"
+doc_type: "Schema Index Companion"
+version: "1.0.1"
+date: "2026-12-06"
+lang: "en-US"
+frontmatter_contract: "required"
+owner: "Schema maintainers"
+local_rung: "spec-complete"
+delivered_rung: "undocumented"
+lane: "authoring"
+universal_scope: false
+load_policy: "on-demand"
+lifecycle_status: "proposed"
+semantic_owner: "../../guidelines/cid-guidelines.md#shared-field-contract"
+---
+
 # Knowledge Graph JSON-LD Schema v1.0.0 - Pipeline and Renderer Guidelines Companion
 
-> Continuation from `README.md`.
+> Continuation from [`README.md`](./README.md).
 
 ### Canvas Zoom/Fit SSOT (Agentic Graph)
 
@@ -159,7 +176,7 @@
 ## Agentic GraphRAG/Knowledge Graph Pipeline Guidelines
 
 ## COMPLY
-`/GitHub/{huijoohwee.github.io/guidelines/{codebase-neutrality-guidelines.md,codebase-maintainability-guidelines.md},agentic-canvas-os/docs/{AGENTS.md,TODO.md}}`
+Comply with [`codebase-neutrality-guidelines.md`](../../guidelines/codebase-neutrality-guidelines.md), [`codebase-maintainability-guidelines.md`](../../guidelines/codebase-maintainability-guidelines.md), [`adlc-guidelines.md`](../../guidelines/adlc-guidelines.md), and the centralized [Workspace TODO Contract](https://github.com/huijoohwee/.workspace/blob/main/.todo/docs/TODO.md).
 
 ### Title and title-like inline editing
 - Titles and title-like labels (Markdown headings, workspace property names) render truncated with ellipsis at rest, reuse the same typography in in-place html editors or rename inputs, reveal full text on focus via horizontal scroll, and forbid alternate WYSIWYG title stacks or layout/spacing drift on edit-open.
@@ -189,12 +206,12 @@
 - Prevent interference across layers/modes.
 - Treat Document Structure Mode as the baseline; semantic-mode switches must restore per-mode view/schema snapshots and clear incompatible selection/collapse state (no cross-mode bleed).
 - Remove legacy/conflicting/stale code.
-- Repo hygiene: never commit `.agentic-graph-workspace/**`, `node_modules/**`, or `backups/**` (store workspace artifacts under `sandbox/.agentic-graph-workspace/` via symlink); if large artifacts were committed previously, purge history via `git-filter-repo` and force-push rewritten `main`.
+- Repo hygiene: never commit `.agentic-graph-workspace/**`, `node_modules/**`, or `backups/**` (store workspace artifacts under `sandbox/.agentic-graph-workspace/` via symlink); never force-push or rewrite the protected canonical frontier — remediate accidental tracked artifacts through a forward scoped-lane commit and explicit operator-authorized repository governance.
 
 ## Pipeline Discipline
-- Scope: `/GitHub/{agentic-graph,gympgrph,singabldr}` → import → render.
-- Support all `/GitHub/sandbox/` test data; no hardcoding.
-- FORBID absolute local sandbox paths (e.g. `/Users/.../GitHub/sandbox/...`) in code/tests; use sandbox-root helpers + basenames or repo-local fixtures.
+- Scope: `$GITHUB_ROOT/{agentic-graph,gympgrph,singabldr}` → import → render.
+- Support `$GITHUB_ROOT/sandbox/` test data through configurable root helpers; no hardcoding.
+- FORBID absolute machine-local sandbox paths (e.g. `<user-home>/.../sandbox/...`) in code/tests; use sandbox-root helpers + basenames or repo-local fixtures.
 - Use semantic HTML for surface boundaries; use `div` for layout-only wrappers.
 - Centralize configs (labels, boxes, collisions, timing, knobs).
 - Resolve cross‑repo conflicts.
@@ -217,28 +234,20 @@
 - Combine simulation + constraints for hybrid layout.
 
 ### Run (write)
-
 ```bash
 python3 schema/agentic-rag/sync_map.py --mode write
 ```
-
 ### Run (check / CI)
-
 ```bash
 python3 schema/agentic-rag/sync_map.py --mode check
 ```
-
 ### Integrations SSOT Sync Directives (Agentic Graph)
-
 - Text/Image/Video widget pipelines must consume shared TS SSOT rows in runtime panels and generate static references from the same source scripts only.
 - MainPanel Integrations, Workflow Manager, and FloatingPanel Props Panel widget fields must stay schema-synchronized through shared field builders.
-- Record new planning directives once in immutable `agentic-canvas-os/todo/YYYY-MM/<context>.md` records under `agentic-canvas-os/docs/TODO.md` (max 50 words per directive cell); monthly shards remain immutable history. Keep integration specifications in `agentic-graph/docs/documents/agentic-graph-integrations-ssot-sync-directives.md` aligned to the source-owned contract.
+- Record new planning directives once in immutable `.workspace/.todo/todo/YYYY-MM/<context>.md` records under the centralized [Workspace TODO Contract](https://github.com/huijoohwee/.workspace/blob/main/.todo/docs/TODO.md) (max 50 words per directive cell); monthly shards remain immutable history. Keep integration specifications in `agentic-graph/docs/documents/agentic-graph-integrations-ssot-sync-directives.md` aligned to the source-owned contract.
 - Oversized markdown docs must be sharded into companion files with continuation links; canonical originals stay under 600 lines.
-
 ## 🚀 Quick Start
-
 ### 1. **Reference Context in Your Data**
-
 ```json
 {
   "@context": "https://huijoohwee.github.io/schema/agentic-rag/v1/context.jsonld",
@@ -260,7 +269,6 @@ python3 schema/agentic-rag/sync_map.py --mode check
 ```
 
 ### 2. **Validate Your Graph**
-
 ```javascript
 // Validator checks (structural only, no domain semantics)
 ✅ All node @id values are unique
@@ -268,9 +276,7 @@ python3 schema/agentic-rag/sync_map.py --mode check
 ✅ Required fields present: @id, labels (nodes), label (edges)
 ❌ NO validation of property content or label semantics
 ```
-
 ### 3. **Export to DuckDB**
-
 ```sql
 -- Ingest JSON-LD
 CREATE TABLE nodes AS 
@@ -403,7 +409,6 @@ AND array_contains(n.labels, 'Company');
 ---
 
 ## 🌐 Multilingual Usage
-
 ### **English Context**
 ```json
 {
@@ -413,7 +418,6 @@ AND array_contains(n.labels, 'Company');
   }
 }
 ```
-
 ### **Chinese Context**
 ```json
 {
@@ -423,7 +427,6 @@ AND array_contains(n.labels, 'Company');
   }
 }
 ```
-
 **Labels automatically localized:**
 ```json
 "rdfs:label": [
@@ -431,11 +434,8 @@ AND array_contains(n.labels, 'Company');
   {"@value": "文本块", "@language": "zh-cn"}
 ]
 ```
-
 ---
-
 ## 📊 Metadata Best Practices
-
 ### **Synonym Clustering Pattern**
 ```json
 {
@@ -580,4 +580,4 @@ MERGE (a)-[r:FOUNDED_BY]->(b);
 
 ## Continuation
 
-See `README.pipeline-and-renderer-guidelines.companion.md` for resources, contributing, license, support, and status.
+See [`README.pipeline-and-renderer-guidelines.companion.md`](./README.pipeline-and-renderer-guidelines.companion.md) for resources, contributing, license, support, and status.

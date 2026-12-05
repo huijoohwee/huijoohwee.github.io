@@ -113,6 +113,9 @@ export async function validateGuidelinesMap(map, root) {
   for (const file of files) {
     await validateMarkdownLinks(file, path.basename(file).startsWith("adlc-"));
   }
+  if ((await stat(path.join(root, "README.md")).catch(() => null))?.isFile()) {
+    await validateMarkdownLinks("README.md", true);
+  }
   // Schema documents already carry their own guideline source references. Validate those
   // references directly, without adding a second generated copy of the guideline inventory.
   async function inspect(directory) {

@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Process & Flow Patterns Module"
 doc_type: "Guidelines Module"
-version: "1.5.1"
-date: "2026-11-17"
+version: "1.5.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -365,7 +365,3 @@ Distinct from Orchestration/Harness Flow (execution sequence) and Data Flow (dat
 - Map every Topology node to a Component Specification in the TAD; forbid topology nodes without a corresponding TAD entry
 - Version-stamp every topology update; archive prior versions; forbid in-place overwrites without a version note
 - Render Topology with `flowchart TB` using subgraphs per boundary; forbid mixing topology with data flow or sequence diagrams
-
----
-
----

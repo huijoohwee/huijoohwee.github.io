@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Guidelines"
 doc_type: "Guidelines"
-version: "3.5.1"
-date: "2026-11-17"
+version: "3.5.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -40,7 +40,7 @@ Load by phase. Every file stays under 600 lines.
 
 **Foundations** — `scope--neutrality-contract` · `rule-identity--classification` · `markdown-yaml-frontmatter-enforcement` · `overview` · `directive-grammar-cid` → [CID Guidelines](./cid-guidelines.md#shared-field-contract) · `artifact-continuity-authoring-seam` → [Artifact Continuity](./adlc-artifact-continuity.md); [Codebase Grounding — reference implementation](./prd-tad-adr-mvp-gtm-codebase-grounding.md) · `concurrent-collaboration--work-tree-integrity` → [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md), [Scoped Lane Admission](./adlc-scoped-lane-admission.md)
 
-**From 0 to 1** — `core-default-on-demand-routing` · `solo-dev-ai-native-orientation` · `time-to-value` → [Economics & Time-to-Value](./prd-tad-adr-mvp-gtm-economics.md) · `from-0-to-1-prd--tad-creation-process` · `flow-patterns` → [Process & Flow Patterns](./prd-tad-adr-mvp-gtm-process-flows.md) · `pain-point-to-feature-mapping` · `demo-skeleton` · `ecosystem` · `shared-utilities-and-invocation-reuse` · `roadmap` · `monetization` — product-contract owners; business-facing venture operating index and validated-learning loop → [Lean Startup Guidelines](./lean-startup-guidelines.md) · `domain-object-rubric-assessment` → [Agent Experience Maturity](./prd-tad-adr-mvp-gtm-maturity.md)
+**From 0 to 1** — `core-default-and-on-demand-routing` · `solo-dev-ai-native-orientation` · `time-to-value` → [Economics & Time-to-Value](./prd-tad-adr-mvp-gtm-economics.md) · `from-0-to-1-prd--tad-creation-process` · `flow-patterns` → [Process & Flow Patterns](./prd-tad-adr-mvp-gtm-process-flows.md) · `pain-point-to-feature-mapping` · `demo-skeleton` · `ecosystem` · `shared-utilities-and-invocation-reuse` · `roadmap` · `monetization` — product owners; venture operating index and learning loop → [Lean Startup Guidelines](./lean-startup-guidelines.md) · `domain-object-rubric-assessment` → [Agent Experience Maturity](./prd-tad-adr-mvp-gtm-maturity.md)
 
 **Roles and projections** — `core-templates` → [Core Templates](./prd-tad-adr-mvp-gtm-templates.md) · `prd-tad-adr-mvp-gtm-planning-record` → [MVP→GTM Planning Record](./prd-tad-adr-mvp-gtm-planning-record.md) · `platform-specific-selection-criteria--multi-agent-reasoning-pipeline` → [Selection Criteria](./prd-tad-adr-mvp-gtm-selection.md) · `venture-record-pitch-deck-business-plan--financial-model` → [PD-BP-FM](./pd-bp-fm-guidelines.md); [Pitch Deck Guidelines](./pitch-deck-guidelines.md), [Business Plan Guidelines](./business-plan-guidelines.md), [Financial Model Guidelines](./financial-model-guidelines.md) · `prd--tad-integration` · `division-of-work` · `roleactionoutcome`
 
@@ -64,9 +64,9 @@ This document owns product and technical authoring contracts; [Lean Startup](./l
 Frontmatter is the SSOT for identity, status, version, renderer activation, and reusable metadata.
 
 - Canonical planning artifacts use `prd-tad-adr-mvp-gtm` locators through the [document naming profile](./conventions-and-syntax-guidelines.md#document-locators-and-format) and declare `doc_type: "PRD-TAD-ADR-MVP-GTM"`; PRD, TAD, ADR, MVP, GTM remain distinct section roles; Pitch Deck, Business Plan, and Financial Model are projections joined by `continuity_id@revision`
-- Use plain YAML; quote scalars containing `:`; a `{key, type, value}` wrapper belongs only in a parse-fidelity fixture
+- Use plain YAML; quote scalars containing `:`; a `{key, type, value}` wrapper belongs only in a parse-fidelity fixture — `malformed-document`
 - For reviewed non-executable Markdown template updates, record the exact commit-and-path in existing `source_docs` and follow the [frontmatter maintenance contract](./runtime-frontmatter-guidelines.md#reviewed-markdown-template-maintenance); keep local content outside the managed region
-- **Baseline keys**: `title`, `doc_type`, `version` (semantic), `date`, `lang`. **Conformance keys**:
+- **Baseline keys**: `title`, `doc_type`, `version` (semantic), `date`, `lang` (missing required baseline or conformance key → `missing-frontmatter-key`). **Conformance keys**:
 
 | Key | Domain | Read by |
 |---|---|---|
@@ -338,7 +338,7 @@ Owned here; extend C05, C09–C12 and C16 without adding a second coverage schem
 - Ground each capability in an exact native source revision, inspected symbol/contract and named check; distinguish implemented, proposed and deferred scope from evidence-derived readiness. Inspiration is conceptual input, never native implementation proof — `unproven-claim`.
 - Assign one owner per capability and identify the smallest reuse/extension; describe runtime interactions separately from an acyclic build/release dependency order — `duplicate-capability-owner`, `unjustified-storage-duplication`.
 - Specify the developer path from discovery and local rehearsal through authenticated invocation, events, reconciliation, support and version retirement. Reuse native API/tool/schema owners; add SDKs, portals or registries only for evidenced integration pain — `component-origin-unstated`.
-- Join browser, headless API, MCP/WebMCP and applicable `/`, `#`, `@` surfaces through the existing Invocation Register. State unsupported routes, effect authority, offline limits, device reach and accessibility; tool discovery grants no mutation authority — `orphan-route`, `unproven-claim`.
+- Join browser, headless API, tool-protocol surfaces (reference implementation: MCP/WebMCP) and applicable `/`, `#`, `@` surfaces through the existing Invocation Register. State unsupported routes, effect authority, offline limits, device reach and accessibility; tool discovery grants no mutation authority — `orphan-route`, `unproven-claim`.
 - For value-moving flows, distinguish intent, authorization, submission, uncertain outcome, verified settlement, fulfillment and reversal. Bind actor, recipient, asset, network, amount precision, fees, expiry and idempotency to confirmation; specify races, replay, reconciliation and immutable evidence — `unimplemented-guideline`.
 - Model programmatic assurance as versioned policy inputs, provenance/freshness, decisions, reason codes and auditable evidence. Distinguish authentication, business permission and jurisdiction-specific obligations; missing evidence blocks the dependent effect. A policy fixture or screening result proves no general legal compliance — `unproven-claim`.
 - Record cost, license, quota, privacy/retention and exit conditions for each external seam. Under a zero-spend scope, unknown fees, sponsorship, paid infrastructure or proprietary dependencies cannot silently enter the MVP; use an isolated local rehearsal and label its limits — `constraint-gate-skipped`.
@@ -358,7 +358,7 @@ Owned here; TAD records reuse inside its existing component inventory and Invoca
 - PRD names the user/integrator pain, consumers and measurable outcome for consolidation; count duplicated behavior or drift from inspected code and label unknown savings. Tie the change to an existing VCC — `component-origin-unstated`, `unproven-claim`.
 - TAD records each candidate's exact source/export/revision, current consumers and pins, runtime constraints, contract differences, decision (`reuse`, `extend-owner`, `retain-local`, `defer`), smallest delta and named check. Existing owner before new package; a generic extraction needs two concrete consumers and an ADR — `duplicate-capability-owner`, `unresolvable-reference`.
 - Separate pure grammar, encoding and validation from domain rules, storage and transport. Dependencies flow from portable contracts to domain owners to adapters to views; share by declared export or versioned protocol, never sibling source imports. Keep secrets, provider SDKs, filesystem access and effect authority out of browser-safe utilities — `component-origin-unstated`, `unimplemented-guideline`.
-- Join browser, HTTP, MCP, WebMCP, `/` commands, `@` bindings, `#` semantics, skills and command entrypoints to one capability identity and owning schema/handler. Record supported, read-only, prepare-only and unsupported modes individually; skills orchestrate existing commands and never create a second registry or grant authority — `orphan-route`, `ambiguous-route`, `duplicate-owner`.
+- Join browser, HTTP, tool-protocol adapters (reference implementation: MCP, WebMCP), `/` commands, `@` bindings, `#` semantics, skills and command entrypoints to one capability identity and owning schema/handler. Record supported, read-only, prepare-only and unsupported modes individually; skills orchestrate existing commands and never create a second registry or grant authority — `orphan-route`, `ambiguous-route`, `duplicate-owner`.
 - ADR compares direct reuse, a contract-only adapter, retaining local semantics and extraction. Before replacing code, prove accepted/rejected inputs, canonical bytes/digests, errors, limits, cancellation and effect/idempotency behavior; preserve intentional differences through explicit policy parameters or versioned negotiation — `constraint-gate-skipped`, `unproven-claim`.
 - MVP orders owner contract/checks → compatible export → exact consumer pin/lock → adapter/projection → affected conformance. Remove the superseded implementation with its verified replacement; retain a shim only with callers, retirement trigger and check. Capture rollback pins, persisted-data compatibility and independent effect gates — `roadmap-reuse-unstated`, `unimplemented-guideline`.
 - GTM measures integration time, failed/repeated actions and support cost for the same buyer journey before/after reuse. Utility counts, shared imports and passing discovery checks prove neither payment, demand nor revenue — `missing-economics-metric`, `unproven-claim`.
@@ -435,7 +435,7 @@ The [Readiness & Lane Topology module](./prd-tad-adr-mvp-gtm-readiness.md) owns 
 - Name which dimensions are in scope
 - Keep every discovery and read route at zero token cost — `paid-read-path`
 - Declare every `/`, `#`, `@`, and tool-identity route in exactly one Invocation Register — `orphan-route`, `ambiguous-route`
-- Federate agent routes through an MCP- or WebMCP-conformant gateway where available — `unfederated-tool`
+- Federate agent routes through a standard tool-federation gateway where available (reference implementation: MCP/WebMCP) — `unfederated-tool`
 
 ## Lane Topology & Deploy Boundary
 
@@ -452,9 +452,9 @@ The [ADLC Guidelines](./adlc-guidelines.md) own execution: task model, per-task 
 
 | Verb | Artifact hands over | Execution returns | Next blocked without it |
 |---|---|---|---|
-| **START** | baselined `continuity_id@revision`, write-scope paths, VCCs as bounded RAO Steps | lane identity, worktree path, base SHA | RELEASE |
-| **RELEASE** | exact lane head, review body, named checks | Integration Receipt, protected `main` SHA | DEPLOY; costs still accrue for failed/unmerged work |
-| **DEPLOY** | exact protected SHA, consumer controller, operator instruction | deployment receipt, live identity, rollback predecessor | `production-verified` rung, GTM runtime evidence |
+| **START** | baselined `continuity_id@revision`, write-scope paths, VCCs as bounded RAO Steps | lane identity, worktree path, base revision | RELEASE |
+| **RELEASE** | exact lane head, review body, named checks | Integration Receipt, protected canonical revision | DEPLOY; costs still accrue for failed/unmerged work |
+| **DEPLOY** | exact protected revision, consumer controller, operator instruction | deployment receipt, live identity, rollback predecessor | `production-verified` rung, GTM runtime evidence |
 
 **Directives**:
 - Hand execution a baselined artifact with zero open `blocker` findings, current Codebase Grounding Records, and VCCs decomposable into bounded task nodes — `cid-decomposition-missing`
@@ -462,12 +462,9 @@ The [ADLC Guidelines](./adlc-guidelines.md) own execution: task model, per-task 
 - State per-feature token, iteration, and wall-clock ceilings that per-task budgets may narrow but never exceed — `unbounded-loop` at `blocker`
 - Read readiness, cost, and integration facts back only from Evidence References and receipts; the Financial Model's ADLC Cost Ledger consumes those receipts by exact reference — `unproven-claim`, `adlc-cost-unledgered`
 - Keep the operator path externally simple — start one lane, release one exact candidate, deploy one exact protected revision — `gate-order-drift`
-- Size source control to measured load: default to Git, protected PR, and affected pre-merge checks. Reuse current provider metadata for ref/PR/check questions without a checkout; hydrate exact shallow/path bytes only for required local byte/tree evidence. Post-merge checks supplement required pre-merge checks. Consider a custom VCS, cache, sparse/virtual checkout, or other topology only when repeatable checkout-count, hydrated-byte, stage-time, or runner-cost measurements exceed the declared budget and an ADR approves it ([scale reference](https://www.anthropic.com/research/redesigning-source-control)) — `unproven-claim`
-- Batch updates to the joined artifact at a planned handoff or when a material requirement, design, decision, acceptance, or outcome changes; do not require an edit for each turn. Include partial, blocked, failed, and rolled-back work in that update — `unimplemented-guideline`.
-  Reconcile affected requirements, design and decisions; record implemented versus remaining criteria, exact source/PR/receipt locators, named checks and observed results, limitations, blockers, and measured or explicitly unknown resources/costs.
-  State the next bounded action, owner, prerequisites, recheck trigger and completion check; preserve one continuity ID and coherent five-role revisions. Keep Development, Production Release and Runtime evidence distinct.
-  Update the existing editable owner through its admitted lane; published immutable versions require an authorized successor. Link private evidence without copying it. A chat summary or task status alone does not satisfy this obligation.
-  If the artifact cannot be updated safely, retain the exact blocker and recovery locator in existing handover evidence, report the obligation as unresolved, and resume it at the next authorized opportunity; never claim the checkpoint complete.
+- Size source control to measured load: default to the repository's canonical version-control, protected review/integration, and affected pre-merge checks (reference implementation: Git with protected PR checks; [scale reference](https://www.anthropic.com/research/redesigning-source-control)). Reuse current provider metadata without a checkout; hydrate exact shallow/path bytes only for required local byte/tree evidence; consider custom VCS, cache, or sparse/virtual topologies only when repeatable checkout-count, hydrated-byte, stage-time, or runner-cost measurements exceed budget under an approved ADR — `unproven-claim`
+- Batch joined-artifact updates at planned handoffs or material requirement, design, decision, acceptance, or outcome changes (including partial, blocked, failed, and rolled-back work), reconciling criteria, exact source/review/receipt locators, named checks/results, blockers, resource/cost observations, and the next bounded action/owner/trigger while keeping Development, Production Release, and Runtime evidence distinct — `unimplemented-guideline`.
+  Edit admitted authoring lanes in place and published immutable versions only via an authorized successor (linking private evidence without copying); if a safe update is blocked, retain the exact blocker and recovery locator in handover evidence and keep the checkpoint open.
 
 ## Autonomous Implementation Verification
 
@@ -544,19 +541,3 @@ Each entry is the document-scope `role`/`action`/`outcome` envelope. A role may 
 ## Mantra Application
 
 **"CID frames · Grounding binds claims to code · Applicable flows anchor stories · Pain points ground every feature · Time-to-value gates the shortest path · Demo skeletons prove the story in one sitting · Rubrics name the breakthrough honestly · Roadmaps sequence reuse before invention · Monetization tests a real payer before a mechanism · Projections consume, never originate · The lifecycle has a ledger line · START then RELEASE then DEPLOY · One owner per capability · Evidence earns the rung · Findings make the rules checkable · Boundaries stay closed until an operator opens them"**
-
-- **CID frames**: one grammar for every role, projection, and dispatch
-- **Grounding binds**: a confirmed gap is planned work, never existing capability
-- **Flows anchor**: each relevant boundary is modelled once; unused flow types carry a reason
-- **Pain points ground**: every `Must` traces to one pain point labelled by evidence status
-- **Demo skeletons prove**: the Reveal is the VCC holding
-- **Rubrics name**: the real domain object first; highest contiguous pass, blockers named
-- **Roadmaps sequence**: reuse-adjusted cost; deferred ideas marked, never dropped
-- **Monetization tests**: mechanism, WTP, and collected revenue stay separate
-- **Venture records project**: every slide, section, and row cites its source; recognized revenue and collected cash reconcile separately
-- **Ledger line**: active minutes, token spend, CI minutes, provider fees, and avoidable-block cost enter the model from receipts
-- **START then RELEASE then DEPLOY**: one lane, one exact candidate, one exact protected revision
-- **One owner**: consumers call, never re-implement
-- **Evidence earns**: rungs are computed, never asserted
-- **Findings make checkable**: type and severity on every prohibition
-- **Boundaries stay closed**: named gate, evidence, rollback, operator instruction

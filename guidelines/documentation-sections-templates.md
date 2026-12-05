@@ -1,17 +1,19 @@
 ---
 title: "Documentation Sections & Templates Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
-universal_scope: "true"
+universal_scope: true
 parent: "Documentation Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.2.3"
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 ---
 
 # Documentation Sections & Templates Module
@@ -74,8 +76,6 @@ Every canonical documentation artifact must contain the following sections. Sect
 
 ---
 
----
-
 ## Component Documentation Template
 
 **Writers structure component documentation using transformation statements.**
@@ -107,8 +107,6 @@ Forbid compound actions. Maintain single responsibility per directive.
 - Specify input features and output structures
 - Avoid referencing specific entity types or domain labels
 - Document time/space complexity and scalability characteristics
-
----
 
 ---
 
@@ -225,5 +223,3 @@ Every topology documentation block must name every connection type, state data r
 **Runtime diagram**: Mermaid `flowchart TB` — nodes grouped by boundary using subgraphs
 **Version notes**: [What changed from prior topology version]
 ```
-
----

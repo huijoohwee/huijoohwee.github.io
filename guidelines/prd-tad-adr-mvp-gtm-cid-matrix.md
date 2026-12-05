@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR CID Directive Matrix Module"
 doc_type: "Guidelines Module"
-version: "1.4.0"
-date: "2026-09-30"
+version: "1.4.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -36,7 +36,7 @@ Each row is a universal, neutral, project-agnostic mantra in `Context | Intent |
 | Accountability  | Assign clear ownership               | - [ ] Name responsible parties; assign ownership; forbid unassigned features                  |
 | Adaptability    | Enable configuration-driven design   | - [ ] Design configurably; enable adaptation; forbid hardcoded solutions                      |
 | Agent readiness | Enable external agent onboarding   | - [ ] Document discovery chain, surface matrix by trust boundary, and zero-token discovery paths; forbid HTML-scrape-only onboarding |
-| Agentic OS      | Unify harness visibility read-only   | - [ ] Spec OS Status Surface views with $0 token budget, read-time aggregation, and partial-failure fields; forbid OS-level write paths or new persistent OS datastore |
+| Agent status    | Unify harness visibility read-only   | - [ ] Spec OS Status Surface views with $0 token budget, read-time aggregation, and partial-failure fields; forbid OS-level write paths or new persistent OS datastore |
 | Alignment       | Synchronize team understanding       | - [ ] Review with stakeholders; synchronize understanding; forbid siloed development          |
 | Alternatives    | Document rejected options            | - [ ] Record considered options; document alternatives; forbid undocumented decisions         |
 | Ambiguity       | Ensure specification clarity         | - [ ] Write precisely; ensure clarity; forbid vague requirements                              |
@@ -144,8 +144,6 @@ Each row is a universal, neutral, project-agnostic mantra in `Context | Intent |
 
 ---
 
----
-
 ## Anti-Pattern Guards
 
 ❌ Missing or malformed YAML frontmatter in canonical PRD/TAD/ADR docs; unquoted scalars containing reserved punctuation; typed `{key, type, value}` wrappers used in authored docs instead of validation fixtures  
@@ -199,10 +197,10 @@ Each row is a universal, neutral, project-agnostic mantra in `Context | Intent |
 ❌ Multi-component systems with no topology diagram; connection types left implicit; storage nodes with no data residency stated; topology overwritten in place with no version note  
 → ✅ Topology documented for every system with ≥3 components; every connection labelled (sync/async/stream); every storage node carries data residency; topology version-stamped on every change
 
-❌ Vague “agent-ready” claims without naming Agentic OS, AI Agent discovery, or Gateway federation dimensions; OS Status Surface that mutates harness state or performs model calls  
+❌ Vague “agent-ready” claims without naming OS Status Surface, Agent Discovery Surface, or Gateway Federation dimensions; OS Status Surface that mutates harness state or performs model calls  
 → ✅ Each readiness dimension scoped, tiered, and backed by VCCs; OS Status Surface read-only at $0 token cost; partial failures surfaced explicitly
 
-❌ Monolithic MCP/API proxy duplicating existing dispatch layers; discovery paths that invoke paid models; Follow-on live orchestration before spend-safety track exits  
+❌ Monolithic tool/API proxy duplicating existing dispatch layers; discovery paths that invoke paid models; Follow-on live orchestration before spend-safety track exits  
 → ✅ Discovery-first gateway federation over existing transports (ADR compares unified-proxy alternative); execution order enforced: Must visibility/discovery → federation → spend safety → live proof → operator UI
 
 ❌ A readiness status authored by hand with no satisfying evidence; a status value outside the Readiness Ladder; one status field blending local and delivered readiness  
@@ -244,7 +242,3 @@ Each row is a universal, neutral, project-agnostic mantra in `Context | Intent |
 → ✅ Riskiest hypothesis first with the cheapest sufficient method; metric, threshold and sample registered before the first observation; each method claims only its strongest evidence, and only collected payment proves a first dollar
 ❌ An agent sending a deck, contacting prospects, or publishing a plan or model from inside an execution task; deck, plan and model shown to one audience at different revisions  
 → ✅ Sends and publication at the release seam as Boundary-crossing, contacts and charges as Irreversible, each under a recorded operator decision; deck, plan and model reconciled at one revision through the Headline Register
-
----
-
----

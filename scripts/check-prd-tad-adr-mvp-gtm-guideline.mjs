@@ -7,7 +7,7 @@
 // a module never silently breaks an inbound reference.
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isAbsolute, resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -166,30 +166,61 @@ const pitchText = read("pitch-deck-guidelines.md");
 assert.ok(pitchText.includes("./pd-bp-fm-guidelines.md#slide-register"), "pitch deck module must consume the Slide Register");
 assert.ok(ventureText.includes("./pitch-deck-guidelines.md"), "venture module must route deck delivery to the pitch deck module");
 const enumerated = new Set([...verificationText.matchAll(/^\| [^|\n]+ \| `([a-z-]+)` \| `(?:blocker|major|minor)` \|$/gm)].map(m => m[1]));
-const pitchFindings = pitchText.split("\n## Conformance Findings\n")[1]?.split("\n---\n")[0];
-assert.ok(pitchFindings, "pitch deck module must publish its conformance findings");
-for (const [, type] of pitchFindings.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g))
-  assert.ok(enumerated.has(type), `pitch deck module raises unenumerated finding ${type}`);
-// Lean startup, business plan and financial model modules consume their Venture Record owners,
-// are routed from them, and raise only enumerated finding types.
+// Venture and projection modules consume their owners, are routed from them, and keep their
+// Conformance Findings section in lockstep with enumerated types actually raised in their body.
 for (const [name, consumed, routedFrom] of [
+  ["pd-bp-fm-guidelines.md", null, indexText],
+  ["pitch-deck-guidelines.md", "./pd-bp-fm-guidelines.md#slide-register", ventureText],
   ["lean-startup-guidelines.md", "./pd-bp-fm-guidelines.md#assumption-register", indexText],
   ["business-plan-guidelines.md", "./pd-bp-fm-guidelines.md#section-contract", ventureText],
   ["financial-model-guidelines.md", "./pd-bp-fm-guidelines.md#financial-model", ventureText],
 ]) {
   const text = read(name);
-  assert.ok(text.includes(consumed), `${name} must consume ${consumed}`);
+  if (consumed) assert.ok(text.includes(consumed), `${name} must consume ${consumed}`);
   assert.ok(routedFrom.includes(`./${name}`), `${name} must be routed from its owner`);
-  const findings = text.split("\n## Conformance Findings\n")[1]?.split("\n---\n")[0];
+  const [bodyBeforeFindings, afterHeading] = text.split("\n## Conformance Findings\n");
+  const findings = afterHeading?.split("\n---\n")[0];
   assert.ok(findings, `${name} must publish its conformance findings`);
-  for (const [, type] of findings.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g))
+  for (const [, type] of findings.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) {
     assert.ok(enumerated.has(type), `${name} raises unenumerated finding ${type}`);
+    assert.ok(bodyBeforeFindings.includes(`\`${type}\``), `${name} declares unraised finding ${type}`);
+  }
 }
-// Every module that names the index as parent pins its current version, and the shared
-// learning and venture record shapes stay aligned across the modules that publish them.
+// Every module in the set pins its declared parent's current version, every non-fenced local
+// Markdown link and #anchor in the set resolves, and shared venture record shapes stay aligned.
 const indexVersion = /^version: "([^"]+)"$/m.exec(indexText)[1];
-for (const name of ["pitch-deck-guidelines.md", "lean-startup-guidelines.md", "business-plan-guidelines.md", "financial-model-guidelines.md"])
-  assert.match(read(name), new RegExp(`^parent_version: "${indexVersion.replace(/\./g, "\\.")}"$`, "m"), `${name}: parent_version must match the index`);
+const diagramVersion = /^version: "([^"]+)"$/m.exec(read("prd-tad-adr-mvp-gtm-diagram-guidelines.companion.md"))[1];
+const parentVersions = new Map([
+  ["PRD, TAD & ADR Guidelines", indexVersion],
+  ["PRD, TAD & ADR Diagram Guidelines (Companion)", diagramVersion],
+]);
+const stripFencedCode = (s) => s.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, "");
+const anchorCache = new Map();
+const anchorsFor = (filePath) => {
+  if (!anchorCache.has(filePath)) {
+    const targetText = stripFencedCode(readFileSync(filePath, "utf8"));
+    anchorCache.set(filePath, new Set([...targetText.matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1]))));
+  }
+  return anchorCache.get(filePath);
+};
+for (const name of files) {
+  const text = read(name);
+  const fmData = readFrontmatter(text).data;
+  if (fmData.parent && parentVersions.has(fmData.parent)) {
+    assert.equal(fmData.parent_version, parentVersions.get(fmData.parent),
+      `${name}: parent_version must match ${fmData.parent}`);
+  }
+  const prose = stripFencedCode(text).replace(/(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, "");
+  for (const [, rawTarget] of prose.matchAll(/(?<!!)\[[^\]]+\]\(([^)\s]+)\)/g)) {
+    if (/^(?:https?:|mailto:)/iu.test(rawTarget)) continue;
+    const [relPath, fragment] = rawTarget.split("#");
+    const targetPath = relPath ? resolve(dir, relPath) : resolve(dir, name);
+    assert.ok(existsSync(targetPath), `${name}: unresolved local link ${rawTarget}`);
+    if (fragment && targetPath.endsWith(".md")) {
+      assert.ok(anchorsFor(targetPath).has(fragment), `${name}: unresolved anchor ${rawTarget}`);
+    }
+  }
+}
 assert.deepEqual(validateRecordSchemas(read), [], "learning and venture record schemas drifted");
 // Coverage decisions and model semantics are authored by their existing modules. These checks
 // protect their navigable structural contract; they do not grade an instantiated business plan.
@@ -213,8 +244,7 @@ for (const name of ["pitchdeck-prd-tad-adr-mvp-gtm-template.md", "pitchdeck-prd-
     assert.ok(template.includes(`## ${heading}\n`), `${name}: missing ${heading} section`);
   // Resolve the newly introduced cross-owner joins instead of checking link text alone.
   for (const match of template.matchAll(/\]\(\.\.\/guidelines\/(prd-tad-adr-mvp-gtm-[a-z-]+\.md)#([a-z0-9-]+)\)/g)) {
-    const anchors = [...read(match[1]).matchAll(/^#{2,3} (.+)$/gm)].map(row => slug(row[1]));
-    assert.ok(anchors.includes(match[2]), `${name}: unresolved source join ${match[1]}#${match[2]}`);
+    assert.ok(anchorsFor(resolve(dir, match[1])).has(match[2]), `${name}: unresolved source join ${match[1]}#${match[2]}`);
   }
 }
 console.log("Venture coverage: 16 domain IDs, financial contract sections and full/lite source joins checked; semantic venture evidence not evaluated");

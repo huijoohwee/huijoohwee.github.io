@@ -13,7 +13,8 @@ tad_revision: "1.0.1"
 adr_revision: "1.0.1"
 mvp_revision: "1.0.1"
 gtm_revision: "1.0.1"
-status: "implementation"
+local_rung: "dev-proven"
+delivered_rung: "undocumented"
 ---
 
 # Website validation adoption

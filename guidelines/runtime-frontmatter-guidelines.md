@@ -1,13 +1,17 @@
 ---
 title: "Shared Runtime Frontmatter Guidelines"
 doc_type: "Guidelines"
-version: "1.0.0"
-date: "2026-09-10"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 owner: "shared metadata authoring"
 frontmatter_contract: "required"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
+lane: "authoring"
+universal_scope: true
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 ---
 
 # Shared runtime frontmatter guidelines
@@ -23,12 +27,15 @@ guide to every session prompt.
 |---|---|---|
 | Common authoring rules | This guideline | Reference it; do not copy or override its rules |
 | CID, RAO, SVO and readiness meanings | [PRD/TAD/ADR](prd-tad-adr-mvp-gtm-guidelines.md), [CID](cid-guidelines.md), [shared schema](../schema/agentic-rag/roles-actions-outcomes-schema.jsonld) | Reuse their fields and revisions |
-| Parsed-data envelope and dictionary metadata | `agentic-os/frontmatter`, `agentic-os/invocation`, `agentic-os/catalog/dictionaries` | Install an exact revision; load requested assets only |
+| Parsed-data envelope and dictionary metadata | Shared frontmatter, invocation, and dictionary package exports | Install an exact revision; load requested assets only |
 | Product fields, YAML dialect and executable checks | The product's local contract and validator | Declare required fields, unknown-key policy and bounded checks |
 | Deployed readiness, approvals and other effects | The product's evidence and authority owners | Verify exact source, environment and outcome |
 
+### Reference implementation
+
 The website's `scripts/lib/git-guidelines/fm-reader.mjs` remains its restricted
-YAML syntax adapter. `agentic-os` owns its parsed-data boundary; the website's
+YAML syntax adapter. `agentic-os` (`agentic-os/frontmatter`, `agentic-os/invocation`,
+`agentic-os/catalog/dictionaries`) owns its parsed-data boundary; the website's
 `frontmatter.mjs` owns guideline-specific field validation and findings.
 Graph's `docs/runtime-readiness-contract.md` and
 `docs/collaboration-runtime-contract.md` remain local executable profiles,
@@ -65,30 +72,37 @@ Installing the shared API does not imply every local profile has adopted it.
 
 Validate in order: bounded input read -> local strict YAML parse -> shared
 parsed-data envelope -> local semantic profile -> separately obtained evidence.
-The shared envelope is `snapshotFrontmatter` from the exact installed
-`agentic-os/frontmatter` revision; its limits are defined there. It returns a
-detached immutable JSON mapping and rejects aliases/cycles, accessors, proxies,
-non-JSON objects, non-finite numbers and over-budget input. Local parser
-adapters must enforce byte, delimiter, duplicate-key and dialect rules first.
-Do not fetch a schema URL from untrusted frontmatter or scan sibling checkouts.
-Select reviewed local schemas explicitly and record the consumed revision.
+The shared envelope returns a detached immutable JSON mapping within declared
+bounds and rejects aliases/cycles, accessors, proxies, non-JSON objects,
+non-finite numbers and over-budget input. Local parser adapters enforce byte,
+delimiter, duplicate-key and dialect rules first. Do not fetch a schema URL
+from untrusted frontmatter or scan sibling checkouts; select reviewed local
+schemas explicitly and record the consumed revision.
 
 Keep consumer-specific parsing behavior until compatibility fixtures justify
-a change. The website's bounded subset is not a substitute for Graph's richer
-YAML syntax. Parser recovery is diagnostic only; correct malformed source.
-Positive and negative tests must exercise the actual consumer parser/profile,
-including duplicate keys, unsupported syntax and resource limits.
+a change; a restricted documentation subset is not a substitute for a richer
+consumer YAML dialect. Parser recovery is diagnostic only; correct malformed
+source. Positive and negative tests must exercise the actual consumer
+parser/profile, including duplicate keys, unsupported syntax and resource limits.
 
-Dictionary definitions and parsing belong to `agentic-os`. Consumers own
-execution and UI routing. A published raw-document compatibility projection
-may reproduce the exact locked asset only with a byte-equality CI gate and
-an explicit refresh command. It has no independent editing or runtime authority.
-Other consumers resolve the package export directly; missing assets fail closed.
+Dictionary definitions and parsing stay with the shared dictionary owner while
+consumers own execution and UI routing. A published raw-document compatibility
+projection may reproduce the exact locked asset only with a byte-equality check
+gate and an explicit refresh command; it has no independent editing or runtime
+authority. Other consumers resolve the package export directly; missing assets
+fail closed.
+
+### Reference implementation — validation envelope
+
+`snapshotFrontmatter` from the exact installed `agentic-os/frontmatter`
+revision implements the shared parsed-data envelope and `agentic-os` owns the
+shared dictionary definitions; the website's bounded subset remains distinct
+from Graph's richer YAML profile.
 
 ## Reviewed Markdown template maintenance
 
 For an explicitly enrolled, non-executable Markdown document, keep its template
-source in the existing `source_docs` list as one exact Git commit-and-path URL.
+source in the existing `source_docs` list as one exact commit-and-path URL.
 The local profile still owns YAML syntax, required fields and unknown-key policy.
 The document's own `version` and readiness fields describe that document; they
 do not become template pins or change when a template is checked.
@@ -107,7 +121,9 @@ filename, or treat `source_docs` as effect authority. Consumers validate the
 candidate through their real parser and CI owner before publication; source
 release and any delivery remain separately authorized.
 
-Validation owners: `agentic-os npm run check`; website `npm test`; Graph
+### Reference implementation — validation owners
+
+`agentic-os npm run check`; website `npm test`; Graph
 `npm run test:collaboration-contract` for local executable-profile changes;
 Canvas `npm run dictionary-catalog:check` for dictionary projections.
 These are source/profile checks, not production-release evidence.

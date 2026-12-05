@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck Guidelines"
 doc_type: "Guidelines Module"
-version: "1.3.0"
-date: "2026-11-12"
+version: "1.3.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Pitch deck authoring and delivery contract"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -83,7 +83,7 @@ Slide Register @revision + coverage record → Variant Register → Narrative Sp
 
 **Artifact-bearing directives**:
 - Run the steps in order per variant; a later step recorded while an earlier one is missing is `gate-sequence-violation`
-- Start from a Slide Register at a baselined revision that passed the [Phase 5 gate](./prd-tad-adr-mvp-gtm-process-flows.md#phase-5--gtm-and-venture-projections); a deck built from an unbaselined or superseded revision is `stale-evidence` for every audience action depending on it
+- Start from a Slide Register at a baselined revision that passed the [Phase 5 gate](./prd-tad-adr-mvp-gtm-process-flows.md#phase-5--gtm-and-on-demand-projections); a deck built from an unbaselined or superseded revision is `stale-evidence` for every audience action depending on it
 - Re-enter at Manifest when the joined revision changes; re-enter at Variant when the audience or decision changes
 - Keep the deck source in the joined artifact's repository or its declared companion location, joined by `continuity_id@revision` in frontmatter; the variant, stage and confidentiality class live in the Variant Register row, not in new frontmatter keys — `artifact-naming-noncompliant`
 
@@ -392,18 +392,17 @@ deck-specific path.
 | **DEPLOY** | publication of an export on a public or shared surface | deployment receipt, live identity, rollback predecessor |
 
 **Artifact-bearing directives**:
-- Author deck source in an authoring lane and integrate it by exact candidate; editing a published export in place is `deploy-boundary-breach`
-- Declare each variant's deliverables as execution-integrity VCCs in the GTM role — the Claim Manifest resolves every row at the revision, rehearsal is timed, reconciliation passes — so agent tasks derive from them under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves the deck is built correctly, never that the audience will decide — `unimplemented-guideline`
-- Publish an export to a mirror or delivery surface only across a named Deploy Boundary with Evidence Reference, operator instruction and rollback statement; an unrecorded publication is `ungated-promotion`
-- Carry `worktree_id` and `agent_id` when variants are drafted in more than one work tree; one Deck Author per variant — `worktree-provenance-missing`, `duplicate-capability-owner`
-- Retain draft/render task detail in its execution receipt; update joined GTM/planning records at a material claim/variant change, delivery, audience outcome, or handoff. Record each external delivery and its outcome before any dependent audience action; a chat summary alone does not discharge this checkpoint — `unimplemented-guideline`
+- Author deck source in an authoring lane and publish exports across a named Deploy Boundary per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) — `deploy-boundary-breach`, `ungated-promotion`
+- Declare each variant's deliverables as execution-integrity VCCs in the GTM role (resolved Claim Manifest, timed rehearsal, passing reconciliation) under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves deck integrity, not audience decision — `unimplemented-guideline`
+- Carry `worktree_id` and `agent_id` when variants are drafted across multiple work trees; one Deck Author per variant — `worktree-provenance-missing`, `duplicate-capability-owner`
+- Retain task detail in execution receipts and join GTM/planning records at material claim/variant changes, deliveries, outcomes, or handoffs before dependent audience actions — `unimplemented-guideline`
 
 ---
 
 ## Distribution and Confidentiality
 
 **Artifact-bearing directives**:
-- Run every external send, upload, presentation or publication of a deck variant, authorized by the Variant Register's named role, at the release seam as a Boundary-crossing action, and any contact, recruitment or charge to real people as an Irreversible external commitment, each under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius); neither runs inside an execution task and an agent never starts one on its own discretion — `human-gate-unstated`, `deploy-boundary-breach`
+- Authorize every external send, upload, presentation, or publication (Boundary-crossing) and real-person contact, recruitment, or charge (Irreversible) at the release seam per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) and [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`
 - Classify content per variant; link private evidence (customer data, contracts, capitalization detail) from a private appendix or data room instead of copying it into a shared export — `unimplemented-guideline`
 - Cite the Business Plan's legal, IP and regulatory row for the offering, solicitation, disclosure and forward-looking-statement duties of the variant's audience and jurisdiction; unknown applicability blocks the dependent audience action — `unimplemented-guideline`. This module gives no legal advice
 - State a regulatory or licensing claim on a slide only as the Business Plan row records it, with jurisdiction and date; a slide asserting compliance the row does not evidence is `unproven-claim`
@@ -455,7 +454,7 @@ rewriting the deck.
 
 ## Role—Action—Outcome
 
-Each role may be one person, one agent or several. Roles map onto the ADLC execution roles per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract): authors and modelers act as Implementer, reviewers and presenters act under Operator authority, and the Evaluator is always a mechanism.
+Each role may be one person, one agent, or several, mapped per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract).
 
 - **Deck Author** → variant, spine, manifest, render, change row → a variant whose every claim resolves at one revision
 - **Financial Modeler** → confirms displayed numbers against the model revision → zero deck–model mismatches
@@ -522,14 +521,3 @@ deck rendering bound to the Slide Register. No vendor, funder, tool or platform 
 ## Mantra Application
 
 **"One audience, one decision, one revision · Order on the demo's beats · Every headline is a sourced claim · Labels live on the slide · Numbers match the model · Built, planned and simulated stay distinct · The Reveal shows only what the VCC proves · Show the gap, never pad it · An agent drafts, an Evaluator checks, an operator sends · Outcomes feed the next revision"**
-
-- **One audience, one decision, one revision**: a variant is a view of one Slide Register at one `continuity_id@revision`
-- **Order on the demo's beats**: Hook, Probe, Reveal, `[domain action]`, Close carry the twelve roles
-- **Every headline is a sourced claim**: the Claim Manifest resolves it before rendering
-- **Labels live on the slide**: evidence status sits beside the claim it qualifies
-- **Numbers match the model**: same value, rounding and period as the Financial Model
-- **Built, planned and simulated stay distinct**: grounding records decide what is implemented
-- **The Reveal shows only what the VCC proves**: fallback ready, edits disclosed
-- **Show the gap, never pad it**: deferred coverage and missing evidence appear as rows
-- **An agent drafts, an Evaluator checks, an operator sends**: no self-graded manifest, no ungated send
-- **Outcomes feed the next revision**: successor Context, never a backward edit

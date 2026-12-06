@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR MVP→GTM Planning Record Module"
 doc_type: "Guidelines Module"
-version: "1.1.4"
-date: "2026-11-12"
+version: "1.1.5"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Planning record contract"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -86,7 +86,7 @@ exactly one dated heading and one row under the canonical four-column header:
 
 | Cell | Grammar | Resolves to |
 |---|---|---|
-| `PRD-TAD-ADR-MVP-GTM` | `` `[continuity_id]@[revision]` `` optionally followed by one locator link `[text](path)` | The `continuity_id` declared in the artifact's frontmatter at that exact `prd`/`tad`/`adr` revision or immutable digest |
+| `PRD-TAD-ADR-MVP-GTM` | `` `[continuity_id]@[revision]` `` optionally followed by one locator link `` `[text]([path])` `` | The `continuity_id` declared in the artifact's frontmatter at that exact `prd`/`tad`/`adr` revision or immutable digest |
 | `CID` | `C: … · I: … · D: …`, three non-empty segments in that order; `D` at fifty words or fewer | `context`, `intent`, `directive` of the shared field contract |
 | `RAO` | `R: … · A: … · O: … · check: …`, four non-empty segments in that order; `A` is one subject-verb-object statement | `role`, `action`, `outcome` of the shared field contract; `check` is the outcome's named acceptance check |
 | `Updated Date` | `YYYY-MM-DD` equal to the dated heading and the record's `updated_date` | Immutable record date |
@@ -165,7 +165,7 @@ A board or index may derive rows from planning records; it invents nothing:
 
 ## Conformance Findings
 
-This module introduces no new finding type. It records against the parent's enumeration:
+This module introduces no new finding type. It records against the parent's and [Artifact Continuity](./adlc-artifact-continuity.md#conformance-findings) enumerations:
 `artifact-naming-noncompliant`, `unjoined-directive`, `cid-schema-noncompliant`, `cid-context-uncited`,
 `cid-composition-divergence`, `cid-decomposition-missing`, `duplicate-owner`, `unproven-claim`,
 `monetization-demand-unvalidated`, `roadmap-order-unexplained`, `status-conflict`, and

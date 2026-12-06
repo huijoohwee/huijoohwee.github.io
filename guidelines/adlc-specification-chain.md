@@ -1,8 +1,8 @@
 ---
 title: "ADLC Specification Chain Module"
 doc_type: "Guidelines Module"
-version: "1.1.0"
-date: "2026-09-05"
+version: "1.1.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -10,6 +10,7 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
+provider_neutral: true
 lifecycle_status: "proposed"
 runtime_readiness_policy: "fail-closed"
 ---

@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Economics & Time-to-Value Module"
 doc_type: "Guidelines Module"
-version: "1.2.1"
-date: "2026-11-17"
+version: "1.2.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -119,7 +119,7 @@ When selecting any dependency, library, or infrastructure component:
 
 ### Agentic OS Runtime — Reference Implementation
 
-For work governed by the [Agentic OS ADLC runtime policy](https://github.com/huijoohwee/agentic-os/blob/22b46ed7dd5fc7f8cd4d0a0529256a7856a422c5/docs/adlc-guidelines.md), apply its stricter boundary: FOSS/free paths only; require a provider-observed hard `$0` cap or denial at quota exhaustion; and exclude paid plans, add-ons, overages, and upgrades. The generic proprietary-option comparison does not authorize paid execution through Agentic OS.
+For work governed by the [Agentic OS ADLC runtime policy](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md), apply its stricter boundary: FOSS/free paths only; require either a provider-enforced hard `$0` cap or a race-safe pre-effect quota reservation accounting for all shared-account consumers and denying at exhaustion; and exclude paid plans, add-ons, overages, and upgrades. The generic proprietary-option comparison does not authorize paid execution through Agentic OS.
 
 ### Included Quota and Billable Boundary
 
@@ -130,10 +130,7 @@ included allocation. A separately subscribed service must not be mistaken for fr
 **Directives**:
 - Before a provider effect, record the current entitlement, billing window, relevant usage meters,
   included limits, observed usage, remaining headroom, and the planned effect's projected usage.
-- Admit only usage covered by the included allocation. Require a provider-enforced fail-closed limit
-  at that allocation, or stop before the effect when headroom cannot be bounded. A budget alert alone
-  is not a hard limit. Do not require a synthetic `$0` billing cap when the included quota itself is
-  a verified hard boundary.
+- Admit only usage covered by the included allocation. Require either a provider-enforced fail-closed hard limit (`$0` cap or verified hard quota ceiling) or a race-safe pre-effect quota reservation accounting for every consumer sharing the account's included allocation; stop before the effect when aggregate headroom or cost cannot be bounded. Usage snapshots and budget alerts are not hard limits.
 - Include retention duration and accumulated data in storage forecasts; include operation classes,
   retrieval and egress meters when the provider prices them separately.
 - After an effect, re-read the same billing window and record total and billable usage. Stop further
@@ -157,8 +154,6 @@ A single infrastructure candidate (a vendor, a FOSS stack, or a hosting category
 - State the ops-burden delta explicitly (e.g. "near-zero" vs "manual patching, backup, and failover"), not only the cost delta; a cheaper provisioned variant with unaccounted ops burden is not a valid FOSS-first justification
 - When a Provisioned/Self-Managed total is computed by summing per-service costs independently, add a Hybrid/Consolidated estimate showing the realistic total once workloads share the same provisioned runtime; forbid presenting only the unconsolidated sum when consolidation is operationally realistic
 - Apply this comparison symmetrically: a zero-egress managed candidate must still be compared against the self-managed variant of every alternative under consideration, not only against that alternative's managed variant
-
----
 
 ---
 
@@ -192,7 +187,3 @@ TTV steps = count of distinct manual actions between T₀ and T✓
 - Include TTV as a named row in PRD success metrics; forbid success metric tables without a TTV entry for any user-facing feature
 - Validate TTV on a clean environment before Phase 3 sign-off; forbid TTV estimates that have never been walked through
 - Reduce TTV by shortening the Orchestration/Harness Flow (fewer required inputs before first output) and the Topology (fewer required services before first run); forbid TTV reductions that compromise security or data integrity
-
----
-
----

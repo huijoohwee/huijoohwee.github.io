@@ -1,8 +1,8 @@
 ---
 title: "ADLC Rapid MVP Sprint Profile"
 doc_type: "Guideline Module"
-version: "1.3.1"
-date: "2026-11-12"
+version: "1.3.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -80,10 +80,13 @@ record joined to the existing PRD/TAD/ADR revisions and shared CID/RAO/SVO field
 | Economics | Collected revenue and fees/refunds, usage cost, elapsed time and buyer acceptance tied to that transaction |
 
 Offline operation may preserve a draft or show a labelled cached receipt; it must
-not claim a new settlement. MCP, WebMCP and browser routes call the same capability
-owner through their versioned contracts. Credentials and payment authority stay
-at the effect boundary. Follow the [economics measurement contract](./token-performance-economics-guidelines.md)
-for budgets and comparisons instead of inventing per-phase performance claims.
+not claim a new settlement. Tool-protocol adapters (reference implementation: MCP,
+WebMCP) and browser routes call the same capability owner through their versioned
+contracts. Credentials and payment authority stay at the effect boundary. Follow the
+[economics measurement contract](./token-performance-economics-guidelines.md) for
+budgets and comparisons instead of inventing per-phase performance claims.
+
+### Reference implementation — commerce role-separation grounding
 
 The [commerce-agents reference](https://github.com/anthropics/commerce-agents)
 illustrates separate shopping and merchant roles over shared contracts. Its demo

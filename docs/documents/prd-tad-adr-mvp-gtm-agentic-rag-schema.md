@@ -50,7 +50,7 @@ that transaction; it does not establish repeat demand, profitability, or viabili
 |---|---|---|
 | Hypotheses, experiments, learning metrics, pivot-or-persevere | [Lean Startup Guidelines](../../guidelines/lean-startup-guidelines.md) | References its evidence; defines no experiment process |
 | PRD, TAD, ADR and continuity semantics | [PRD/TAD/ADR Guidelines](../../guidelines/prd-tad-adr-mvp-gtm-guidelines.md) and [CID contract](../../guidelines/cid-guidelines.md) | Reuses their IDs and joins |
-| Bookings, billings, collected cash, recognized revenue, projections and accounting basis | [Venture Record](../../guidelines/prd-tad-adr-mvp-gtm-venture.md) | Carries source-linked evidence; defines no accounting policy |
+| Bookings, billings, collected cash, recognized revenue, projections and accounting basis | [Venture Record](../../guidelines/pd-bp-fm-guidelines.md) | Carries source-linked evidence; defines no accounting policy |
 | Agentic Graph execution, persistence and runtime behavior | Agentic Graph | Remains upstream; this profile is a passive consumer projection |
 | JSON-LD projection and Pages artifact route | This PRD | Owns the optional module and static publication seam |
 

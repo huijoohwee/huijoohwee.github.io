@@ -1,8 +1,8 @@
 ---
 title: "Lean Startup Guidelines"
 doc_type: "Guidelines Module"
-version: "1.2.1"
-date: "2026-11-17"
+version: "1.2.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Venture operating and validated-learning index"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -154,9 +154,9 @@ section fixes how they are designed.
 - Register the metric, threshold and sample before the first observation; a threshold set or moved after seeing data turns the result into `unproven-claim`
 - Define every metric with its denominator, window and cohort; a ratio without a denominator or a window chosen after the fact is `pitch-claim-unsourced` wherever it is projected
 - State the minimum sample or the uncertainty a small sample leaves; a pass on a sample below its stated minimum stays inconclusive, never `demand-validated` — `monetization-demand-unvalidated`
-- Keep spend within the declared bounds and the [free-core classification](./pd-bp-fm-guidelines.md#free-core-and-cost-classification); under a $0 scope, paid capacity is outside scope: reduce the test or use a conforming local/offline method — `constraint-gate-skipped`
+- Keep spend within declared bounds and [free-core classification](./pd-bp-fm-guidelines.md#free-core-and-cost-classification): under a `$0` scope, require a provider-enforced hard `$0` cap or race-safe pre-effect quota reservation across all shared-account consumers (snapshots/alerts fail; unknown cost or headroom blocks; reduce the test or use a local/offline method) — `constraint-gate-skipped`
 - Record consent, data class and retention for any contact with real people; people's data stays with its existing owner, linked not copied — `unimplemented-guideline`
-- Run any publication of an offer or artifact to real people at the release seam as a Boundary-crossing action, and any contact, recruitment or charge to real people as an Irreversible external commitment, each under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius); neither runs inside an execution task and an agent never starts one on its own discretion — `human-gate-unstated`, `deploy-boundary-breach`
+- Classify external offer/artifact publication at the release seam as Boundary-crossing and real-person contact, recruitment, or charge as an Irreversible external commitment under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius); neither runs inside an execution task — `human-gate-unstated`, `deploy-boundary-breach`
 - Keep negative, inconclusive and stopped results with the same prominence as passes; dropping them is `roadmap-scope-silently-dropped`
 
 ---
@@ -283,7 +283,7 @@ An agent may draft hypotheses, design experiments, analyse results and propose d
 
 ## Role—Action—Outcome
 
-Each role may be one person, one agent or several. Roles map onto the ADLC execution roles per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract): authors and modelers act as Implementer, reviewers and presenters act under Operator authority, and the Evaluator is always a mechanism.
+Each role may be one person, one agent, or several, mapped per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract).
 
 - **Solo Founder / AI Orchestrator** → ranks hypotheses, chooses the cheapest sufficient method, decides pivot or persevere → the riskiest question answered first within bounds
 - **Product Manager** → writes falsifiable hypotheses from pain rows, defines metrics → experiments whose results change a PRD decision
@@ -349,13 +349,3 @@ actual customer result and is not a required template.
 ## Mantra Application
 
 **"Riskiest assumption first · Falsifiable or it is not a hypothesis · Threshold before data · Cheapest method that can answer · Claim only what the method can prove · Only payment proves a first dollar · Progress is a moving driver · Every milestone ends in a decision · Pivots are successors, never rewrites"**
-
-- **Riskiest assumption first**: rank by impact times uncertainty, then cost to test
-- **Falsifiable or it is not a hypothesis**: segment, behaviour, threshold, window
-- **Threshold before data**: a moved threshold voids the result
-- **Cheapest method that can answer**: do not build what an interview or an offer test can answer
-- **Claim only what the method can prove**: intent is not demand; a prototype is not a product
-- **Only payment proves a first dollar**: collected payment, not sign-ups or letters of intent
-- **Progress is a moving driver**: baseline, tune, decide against the model
-- **Every milestone ends in a decision**: persevere, pivot or stop, recorded with evidence
-- **Pivots are successors, never rewrites**: new revisions, revisited coverage, regenerated projections

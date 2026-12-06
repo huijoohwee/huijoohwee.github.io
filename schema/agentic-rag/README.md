@@ -1,10 +1,17 @@
 ---
 title: "Knowledge Graph JSON-LD Schema v1.0.0"
 doc_type: "Schema Index"
-status: "active"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
+owner: "Schema maintainers"
+local_rung: "spec-complete"
+delivered_rung: "undocumented"
+lane: "authoring"
+universal_scope: false
 load_policy: "on-demand"
+lifecycle_status: "proposed"
 semantic_owner: "../../guidelines/cid-guidelines.md#shared-field-contract"
 grounding_record: "prd-tad-adr-mvp-gtm-grounding.json"
 ---
@@ -42,6 +49,9 @@ schema/agentic-rag/
 ├── example-venture-evidence.jsonld           # Synthetic, source-linked one-customer journey
 ├── README.md                                 # This file
 ├── README.pipeline-and-renderer-guidelines.md # Continuation: pipeline and renderer guidelines
+├── README.pipeline-and-renderer-guidelines.companion.md # Companion continuation: resources and contributing
+├── prd-tad-adr-mvp-gtm-grounding.json        # Bounded cross-repository source grounding snapshot
+├── sync_map.py                               # Deterministic Agentic Graph docs/documents sync script
 ├── node-schema.jsonld                        # Node structural contract (@id + labels required)
 ├── edge-schema.jsonld                        # Edge structural contract (@id + source/target/label required)
 ├── graph-schema.jsonld                       # Graph container contract (@context/@graph + metadata)
@@ -88,7 +98,7 @@ projection. It distinguishes observed, forecast, and inferred records; customer 
 accepted order, collected cash, delivery, operating cost, repeat use, and a decision; and source,
 cohort, segment, period, denominator, value, unit, and currency where they apply. It carries evidence
 only. The [Lean Startup guidelines](../../guidelines/lean-startup-guidelines.md) own experiment and
-learning semantics; the [Venture Record](../../guidelines/prd-tad-adr-mvp-gtm-venture.md) owns
+learning semantics; the [Venture Record](../../guidelines/pd-bp-fm-guidelines.md) owns
 financial definitions and accounting basis.
 
 The [example](./example-venture-evidence.jsonld) uses synthetic records and keeps an offer, accepted
@@ -116,15 +126,15 @@ This folder stays in sync with Agentic Graph documentation via a deterministic s
 - Nested document families such as `docs/documents/agentic-graph-api-reference/**`, `docs/documents/agentic-graph-mcp/**`, and future sharded companion folders must be represented in the sync map by their relative document paths, not dropped because they are not top-level files.
 - XR invocation and native physics remain source-owned by `agentic-graph/docs/documents/{agentic-graph-xr-invocation-runtime-api,agentic-graph-native-physics-engines-prd-tad}.md`. AgenticRAG mirrors workflow, panel, Canvas, and Source Files boundaries only; it must not register duplicate `/`, `@`, or `#` tokens, reimplement runtime behavior, or admit Rapier code, packages, schemas, fixtures, compatibility claims, services, or runtime dependencies.
 
-### Git Rebase / Conflict Resolution (Cross‑Repo)
+### Protected Integration / Sync Discipline (Cross‑Repo)
 
-- Prefer rebasing when syncing Agentic Graph↔Schema changes to keep one linear history for contract updates.
+- Integrate Agentic Graph↔Schema updates through each repository's declared protected candidate path (squash or merge per repository profile) without rebasing the canonical frontier.
 - Integrations pipeline docs must follow one-row-one-directive (max 50 words per directive) and keep runtime/doc behavior tied to one shared TS SSOT source.
 - Cross-repo integration directives are indexed at `agentic-graph/docs/documents/agentic-graph-integrations-ssot-sync-directives.md`.
 - Multi-app publish topology keeps `agentic-graph` and `singabldr` as separate Dev SSOT repos, syncs only generated app surfaces into `huijoohwee`, and keeps `airvio.co/agentic-graph` and `airvio.co/singabldr` route ownership isolated.
 - Agentic Graph goal-driven refactors use `$GITHUB_ROOT/agentic-graph` as Dev SSOT, `$GITHUB_ROOT/huijoohwee/content/agentic-graph` as generated Prod artifact mirror, and `airvio.co/agentic-graph` as the public Cloudflare route; schema notes mirror upstream docs only after source validation.
 - Agentic Graph workspace seeds are authored only under `agentic-graph/docs/workspace-seeds`. `agentic-canvas-os/docs/workspace-seeds` may retain a byte-identical, release-pinned default-storage projection, while publish repositories must not retain an editable `docs/workspace-seeds` copy; duplicate, stale, fallback, renamed, legacy, and conflicting variants are rejected rather than aliased or hidden.
-- New release-evidence references belong in immutable `agentic-canvas-os/todo/YYYY-MM/<context>.md` records under the `agentic-canvas-os/docs/TODO.md` contract; planning records confer no release authority. Monthly shards remain immutable history. The migrated 2026-06-29 Dev->Prod->Cloudflare release record is in `agentic-canvas-os/todo/2026-06.md`, anchored by Dev `530462d6`, publish `ec4dfa47`, preview `https://0d3c18ba.joohwee.pages.dev`, live `https://airvio.co/` plus `https://airvio.co/agentic-graph/`, and D1 docs seed `applied=41 conflict=0 rejected=0`.
+- New release-evidence references belong in immutable `.workspace/.todo/todo/YYYY-MM/<context>.md` records under the centralized [Workspace TODO Contract](https://github.com/huijoohwee/.workspace/blob/main/.todo/docs/TODO.md); planning records confer no release authority. Pre-cutover monthly shards remain immutable history (such as the migrated 2026-06-29 Dev->Prod->Cloudflare release record in `agentic-canvas-os/todo/2026-06.md`, anchored by Dev `530462d6`, publish `ec4dfa47`, preview `https://0d3c18ba.joohwee.pages.dev`, live `https://airvio.co/` plus `https://airvio.co/agentic-graph/`, and D1 docs seed `applied=41 conflict=0 rejected=0`).
 - Settings-flow provenance remains code-derived and source-owned in `agentic-graph`; generated outputs such as `canvas/public/settings-flow.json` and the publish mirror `huijoohwee/agentic-graph/settings-flow.json` are release artifacts, not downstream hand-edit surfaces.
 - Agentic Graph super-agent harness responsive proof is source-owned by `agentic-graph_parser/superagent_responsive.py`, emitted into graph/workspace metadata plus `artifacts/responsive/responsive-proof.json`, and must cover `320x640`, `390x844`, `768x1024`, `1366x768`, and `1920x1080` classes before Cloudflare route parity claims.
 - The canonical mobile-first execution queue lives in `agentic-graph/docs/documents/agentic-graph-mobile-first-enhancement-plan.md`; schema notes should mirror only the validated upstream plan and must not create a second mobile checklist.
@@ -208,4 +218,4 @@ This folder stays in sync with Agentic Graph documentation via a deterministic s
 
 ### Continuation
 
-See continuation in `README.pipeline-and-renderer-guidelines.md` for Canvas Zoom/Fit SSOT, Graph Data Table, markdown/webpage, and pipeline guidelines.
+See continuation in [`README.pipeline-and-renderer-guidelines.md`](./README.pipeline-and-renderer-guidelines.md) and [`README.pipeline-and-renderer-guidelines.companion.md`](./README.pipeline-and-renderer-guidelines.companion.md) for Canvas Zoom/Fit SSOT, Graph Data Table, markdown/webpage, pipeline guidelines, and contributing conventions.

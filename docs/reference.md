@@ -1,9 +1,16 @@
 ---
 title: "Reference"
 doc_type: "Reference Index"
-status: "active"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
+owner: "Website documentation maintainers"
+local_rung: "undocumented"
+delivered_rung: "undocumented"
+lane: "authoring"
+universal_scope: false
+lifecycle_status: "proposed"
 ---
 
 # Reference
@@ -81,7 +88,7 @@ frontmatter_contract: "required"
 | [ADLC Guidelines](../guidelines/adlc-guidelines.md) | Website execution-domain anchor for task, verification, and release-control references |
 | [PRD, TAD & ADR Guidelines](../guidelines/prd-tad-adr-mvp-gtm-guidelines.md) | Website authoring-domain anchor for PRD/TAD/ADR scope, readiness, and conformance vocabulary |
 | [Lean ADLC Economy](./documents/prd-tad-adr-mvp-gtm-adlc-economy.md) | Joined `PRD-TAD-ADR-MVP-GTM` study (`ADLC-ECON-01`) scoping measurable ADLC time/resource/cost comparison and leanness reductions independent of the outcome |
-| [Agentic OS ADLC Guidelines](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md) | Upstream execution SSOT consumed by the website anchor and repo workflow |
+| [ADLC Runtime Rules](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md) | Agentic OS repo-local runtime profile enforcing core START → LAND → END mechanics; consumes universal ADLC Guidelines |
 
 ---
 
@@ -170,4 +177,4 @@ https://github.com/valuemunch/demo
 | [IMDA/TechSkills Accelerator (TeSA)](https://www.imda.gov.sg/how-we-can-help/techskills-accelerator-tesa) |
 | Budget 2026: 6 months’ free access to premium AI tools for S’poreans who take up selected training courses | The Straits Times](https://www.straitstimes.com/singapore/budget-2026-workers-to-get-help-building-practical-ai-capabilities-starting-with-accountancy-and-law)
 
-Current task state: [Workspace Kanban](kanban.md). Fleet allocation: [agentic-os/FLEET.md](https://github.com/huijoohwee/agentic-os/blob/main/FLEET.md).
+Current task state: [Workspace Kanban](https://github.com/huijoohwee/.workspace/blob/main/.todo/docs/kanban.md) (local [kanban.md](./kanban.md) retains historical pre-migration entries only). Fleet allocation: [agentic-os/FLEET.md](https://github.com/huijoohwee/agentic-os/blob/main/FLEET.md).

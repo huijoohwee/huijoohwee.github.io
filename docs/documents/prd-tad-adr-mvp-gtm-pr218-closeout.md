@@ -13,7 +13,8 @@ tad_revision: "0.1.0"
 adr_revision: "0.1.0"
 mvp_revision: "0.1.0"
 gtm_revision: "0.1.0"
-status: "implementation"
+local_rung: "spec-complete"
+delivered_rung: "undocumented"
 ---
 
 # PR #218 historical closeout and retained recovery

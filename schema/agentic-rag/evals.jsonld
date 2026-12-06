@@ -2,7 +2,7 @@
   "@context": "https://huijoohwee.github.io/schema/agentic-rag/v1/context.jsonld",
   "@id": "https://huijoohwee.github.io/schema/agentic-rag/evals.jsonld",
   "@type": "rdfs:Resource",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.0.1",
   "status": "reference-only",
   "rdfs:label": [
     {
@@ -16,15 +16,23 @@
   ],
   "rdfs:comment": [
     {
-      "@value": "Reference entry for existing verification guidance and optional stage metrics. This resource defines no executable harness, acceptance threshold, production proof, or second metrics schema. Select checks in the implementing repository from the scoped acceptance criteria.",
+      "@value": "Reference entry for existing verification guidance, ADLC stage-gate runtime conformance, and optional stage metrics. This resource defines no executable harness, acceptance threshold, production proof, or second metrics schema. Select checks in the implementing repository from the scoped acceptance criteria.",
       "@language": "en-us"
+    },
+    {
+      "@value": "现有验证指南、ADLC 阶段门禁运行时合规与可选阶段指标的参考入口。该资源不定义可执行测试框架、验收阈值、生产证明或第二套指标模式；应在实现仓库中根据范围明确的验收标准选择检查项。",
+      "@language": "zh-cn"
     }
   ],
   "rdfs:seeAlso": [
     "https://huijoohwee.github.io/schema/agentic-rag/stage-metrics.jsonld",
-    "https://huijoohwee.github.io/guidelines/testing-guidelines.md"
+    "https://huijoohwee.github.io/guidelines/testing-guidelines.md",
+    "https://huijoohwee.github.io/guidelines/adlc-conformance-runtime.md",
+    "https://huijoohwee.github.io/guidelines/prd-tad-adr-mvp-gtm-verification.md"
   ],
   "documentation_paths": [
-    "guidelines/testing-guidelines.md"
+    "guidelines/testing-guidelines.md",
+    "guidelines/adlc-conformance-runtime.md",
+    "guidelines/prd-tad-adr-mvp-gtm-verification.md"
   ]
 }

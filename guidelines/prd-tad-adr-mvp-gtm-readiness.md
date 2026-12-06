@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Readiness & Lane Topology Module"
 doc_type: "Guidelines Module"
-version: "1.1.0"
-date: "2026-09-30"
+version: "1.1.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -61,19 +61,17 @@ undocumented  <  spec-complete  <  dev-proven  <  runtime-ready  <  production-v
 
 ---
 
----
-
 ## Agent-Platform Readiness
 
-**Maps how a product documents and delivers three complementary readiness dimensions for AI-native systems: unified operator visibility (Agentic OS), external agent onboarding (AI Agent), and tool-surface federation (MCP Gateway).** This section is vendor-, protocol-, and repository-neutral. Placeholders (`[...]`) stand in for product-specific identifiers; concrete stacks appear only as non-binding reference patterns.
+**Maps how a product documents and delivers three complementary readiness dimensions for AI-native systems: unified operator visibility (OS Status Surface; reference implementation: Agentic OS), external agent onboarding (Agent Discovery Surface), and tool-surface federation (Gateway Federation Contract; reference implementation: MCP Gateway).** This section is vendor-, protocol-, and repository-neutral. Placeholders (`[...]`) stand in for product-specific identifiers; concrete stacks appear only as non-binding reference implementations.
 
 ### Readiness Dimensions
 
 | Dimension | Function (neutral name) | Primary consumer | Default token cost | Spend boundary |
 |---|---|---|---|---|
-| **Agentic OS-ready** | **OS Status Surface** — read-only aggregation over existing harness run state, capability catalogs, cost ledgers, approval-gate catalogs, and circuit-breaker bounds | Operator, maintainer | **$0** — zero model calls on every view | Read-only; must not issue, verify, or consume approval tokens |
-| **AI Agent-ready** | **Agent Discovery Surface** — machine-discoverable metadata, typed harness contracts, and callable tool surfaces segmented by trust boundary | External agent, MCP host, browser agent | **$0** on discovery; harness-dependent on execution | Discovery paths must not invoke paid models; execution routes through existing spend gates |
-| **MCP Gateway-ready** | **Gateway Federation Contract** — coordinated routing across multiple existing tool transports without a new monolithic proxy tier | External agent resolver | **$0** on federation/discovery | Orchestration/spend routes to the control-plane surface; read-only routes to discovery surfaces |
+| **OS Status Surface** *(reference implementation: Agentic OS-ready)* | **OS Status Surface** — read-only aggregation over existing harness run state, capability catalogs, cost ledgers, approval-gate catalogs, and circuit-breaker bounds | Operator, maintainer | **$0** — zero model calls on every view | Read-only; must not issue, verify, or consume approval tokens |
+| **Agent Discovery Surface** *(AI Agent-ready)* | **Agent Discovery Surface** — machine-discoverable metadata, typed harness contracts, and callable tool surfaces segmented by trust boundary | External agent, tool host, browser agent | **$0** on discovery; harness-dependent on execution | Discovery paths must not invoke paid models; execution routes through existing spend gates |
+| **Gateway Federation Contract** *(reference implementation: MCP Gateway-ready)* | **Gateway Federation Contract** — coordinated routing across multiple existing tool transports without a new monolithic proxy tier | External agent resolver | **$0** on federation/discovery | Orchestration/spend routes to the control-plane surface; read-only routes to discovery surfaces |
 
 **Directives**:
 - Name all three dimensions in PRD scope or explicit exclusions; forbid ambiguous “agent-ready” claims that do not state which dimension(s) are in scope
@@ -89,13 +87,13 @@ undocumented  <  spec-complete  <  dev-proven  <  runtime-ready  <  production-v
 | **Follow-on** | Closes spend-safety, live orchestration, or operator-UI gaps left open by Must-tier | Separate follow-on PRD/TAD linked from parent | VCC proof per track with a recorded Evidence Reference; no Must-tier rung regression | `runtime-ready` per track |
 | **Won't (this increment)** | Explicit deferrals: monolithic proxy gateway, unbounded remote tool parity, auto-approval | Parent PRD Out of Scope | — | `undocumented` (declared, not implied) |
 
-### Agentic OS-Ready
+### OS Status Surface (Reference Implementation: Agentic OS-Ready)
 
 The **OS Status Surface** exposes one or more read views (e.g. process list, capability union, cost summary, gate catalog, circuit breakers) over state that **already exists** in harness runtimes — computed at read time, not copied into a new OS-level database.
 
-**Agentic OS Template**:
+**OS Status Template** *(reference implementation: Agentic OS)*:
 ```markdown
-## Agentic OS: [Product / Feature Name]
+## OS Status: [Product / Feature Name]
 
 **Tool surface**: `[...]` (single combined tool with `view` argument **or** separate per-view tools — document choice in ADR)
 **Read views**: `[process_list | capabilities | cost_summary | gate_catalog | circuit_breakers | ...]`
@@ -139,9 +137,9 @@ Resolver → [Pre-HTTP discovery metadata] → [Service entry + link headers] �
 - Every public discovery path must spend **zero LLM tokens** before optional chat/orchestration
 - Agent Discovery Surface metadata must stay aligned with the canonical tool contract owner; forbid duplicate schema registries
 
-### MCP Gateway-Ready
+### Gateway Federation Contract (Reference Implementation: MCP Gateway-Ready)
 
-**MCP Gateway-ready** does not require a fifth monolithic proxy. The **Gateway Federation Contract** coordinates **existing** transports under shared tool/cost/approval schemas.
+**Gateway Federation** *(reference implementation: MCP Gateway-ready)* does not require a fifth monolithic proxy. The **Gateway Federation Contract** coordinates **existing** transports under shared tool/cost/approval schemas.
 
 **Anti-pattern**: single unified proxy that re-implements dispatch already owned by local and control-plane servers — duplicates schema maintenance, adds latency, and splits token accounting.
 
@@ -215,11 +213,11 @@ Readiness work follows a **dependency-ordered sequence**. Must-tier dimensions s
 ```
 Phase 0 — Problem + ROI + TTV ceiling (all dimensions)
     ↓
-Must-tier A — Agentic OS (OS Status Surface, read-only, $0)
+Must-tier A — OS Status Surface (reference implementation: Agentic OS; read-only, $0)
     ↓
 Must-tier B — AI Agent discovery (metadata + read transport + tool card)
     ↓
-Must-tier C — MCP Gateway federation (surface matrix + capabilities union; no new proxy)
+Must-tier C — Gateway federation (reference implementation: MCP Gateway; surface matrix + capabilities union; no new proxy)
     ↓
 Follow-on Track 1 — Spend safety (durable approval-token store on control plane; single-use; TTL)
     ↓
@@ -230,7 +228,7 @@ Follow-on Track 3 — Operator UI projection (dashboard document → existing UI
 
 | Track | Depends on | Blocks | Min-viable exit (VCC pattern) |
 |---|---|---|---|
-| Must: Agentic OS | Harness state exists | Gateway capabilities union | OS views return typed JSON; $0 cost log; no state mutation |
+| Must: OS Status Surface | Harness state exists | Gateway capabilities union | OS views return typed JSON; $0 cost log; no state mutation |
 | Must: AI Agent discovery | Discovery metadata owners | External agent onboarding | Discovery checks exit 0; zero token spend on discovery |
 | Must: Gateway federation | Must A + B | Follow-on 2 routing clarity | Capabilities union deduplicates; unreachable catalogs listed, not fatal |
 | Follow-on 1: Spend safety | Must C + control plane | Follow-on 2 live spend | Token survives restart within TTL; reuse fails closed |
@@ -303,8 +301,6 @@ When Must-tier readiness ships with open spend or UI gaps, add a **follow-on com
 
 ---
 
----
-
 ## Lane Topology & Deploy Boundary
 
 **Maps the ordered environment lanes a change traverses from authoring to public delivery, and the gate between each pair.** Distinct from Topology (structural component snapshot within one lane): this section governs *movement between* lanes. Lanes are named by function; forbid naming a lane after a vendor, a host, a repository, or a path.
@@ -341,7 +337,3 @@ Every boundary between adjacent lanes is a **named** gate carrying four required
 - State data residency per lane, not only per node; a component that changes residency across a boundary must say so in the topology version note
 - Record every promotion with its boundary name, its Evidence Reference, and its operator instruction reference; an unrecorded promotion is an `ungated-promotion`
 - Keep the rollback statement current: a rollback path that no longer resolves is `stale-evidence`
-
----
-
----

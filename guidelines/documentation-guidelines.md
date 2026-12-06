@@ -1,10 +1,17 @@
 ---
 title: "Documentation Guidelines"
 doc_type: "Guidelines"
-version: "2.2.2"
-date: "2026-09-23"
+version: "2.2.3"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
+owner: "Documentation governance function"
+local_rung: "spec-complete"
+delivered_rung: "undocumented"
+lane: "authoring"
+universal_scope: true
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 ---
 
 # Documentation Guidelines
@@ -33,7 +40,7 @@ frontmatter_contract: "required"
 - `cid-directive-matrix` — alphabetical, project-agnostic documentation directives
 - `anti-pattern-guards` — prohibited patterns and their corrections
 - `documentation-validation-checklist` — pre-commit, review, and post-documentation gates
-- `role-action-outcome` — role-to-deliverable mapping
+- `roleactionoutcome` — role-to-deliverable mapping
 - `mantra-application` — the framing mantra
 
 ---
@@ -84,9 +91,11 @@ path, revision, digest, and successor. A published copy must identify the same
 source and revision, remain read-only, and pass the applicable publication
 gate; its directory name does not establish live deployment or readiness.
 
-Reference implementation: the [workspace document owners][workspace-document-owners]
-page routes seven repositories to their existing concern owners. Its repository
-choices are an example, not a requirement of this universal guideline.
+### Reference implementation
+
+The [workspace document owners][workspace-document-owners] page routes seven
+repositories to their existing concern owners. Its repository choices are an
+example, not a requirement of this universal guideline.
 
 [workspace-document-owners]: https://github.com/huijoohwee/agentic-os/blob/main/DOCUMENTS.md
 
@@ -196,49 +205,17 @@ Owned by [Documentation CID Matrix & Guards Module](./documentation-cid-matrix.m
 
 ## Role—Action—Outcome
 
-**Role: Technical Writer**
-→ Action: captures architecture flows; documents component specifications using SVO directives; creates configuration schemas; provides algorithm patterns without domain coupling
-→ Outcome: produces domain-agnostic documentation enabling cross-domain pipeline adaptation
-
-**Role: Component Documenter**
-→ Action: writes intent-directive patterns; lists atomic SVO operations; defines typed input/output schemas; specifies configuration parameters with impact descriptions
-→ Outcome: delivers focused component documentation maintaining single-responsibility clarity
-
-**Role: Provenance Documenter**
-→ Action: specifies bidirectional linking mechanisms; documents confidence propagation methods; labels extraction methods; explains metadata preservation
-→ Outcome: enables traceability through comprehensive provenance documentation
-
-**Role: Metrics Definer**
-→ Action: defines extraction, unification, query, and pipeline metrics; documents computation methods; specifies quality thresholds; explains feedback triggers; documents token budgets
-→ Outcome: establishes measurable quality standards enabling systematic improvement
-
-**Role: Anti-Pattern Guardian**
-→ Action: lists forbidden patterns with corrections; provides domain-blindness tests; requires corpus diversity validation; audits for hardcoding violations
-→ Outcome: prevents hardcoding violations and ensures configuration-driven adaptability
-
-**Role: Schema Documenter**
-→ Action: specifies data contracts; documents required and optional fields; explains vocabulary mapping; provides structural validation rules
-→ Outcome: establishes clear data contracts enabling integration and validation
-
-**Role: API Documenter**
-→ Action: explains query interfaces; documents intent classifications; specifies traversal strategies; provides result structures with provenance fields
-→ Outcome: enables effective system usage through comprehensive API documentation
-
-**Role: Format Documenter**
-→ Action: documents export transformations; specifies field mappings; explains metadata preservation across formats; provides format selection criteria
-→ Outcome: facilitates downstream integration through multi-format export documentation
-
-**Role: Maintenance Documenter**
-→ Action: documents feedback loops; explains monitoring procedures; specifies rollback strategies; logs tuning iterations
-→ Outcome: enables reliable system operation and reproducible performance optimization
-
-**Role: Schema Steward**
-→ Action: manages semantic versioning; maintains backward compatibility rules; provides migration scripts; tracks schema evolution with version notes
-→ Outcome: ensures stable schema transitions without breaking downstream integrations
-
-**Role: Audit Engineer**
-→ Action: specifies logging requirements; defines retention policies; addresses privacy considerations; enables reproducibility from logs
-→ Outcome: maintains comprehensive audit trails supporting compliance and debugging
+- **Technical Writer** → architecture flows, SVO component specifications, configuration schemas, domain-neutral patterns → cross-domain documentation
+- **Component Documenter** → intent-directive patterns, atomic SVO operations, typed I/O schemas, configuration impacts → single-responsibility component specs
+- **Provenance Documenter** → bidirectional linking, confidence propagation, extraction labels, metadata preservation → traceable provenance records
+- **Metrics Definer** → extraction, unification, query, pipeline, and token-budget metrics with thresholds and triggers → measurable quality standards
+- **Anti-Pattern Guardian** → forbidden patterns with corrections, domain-blindness tests, hardcoding audits → configuration-driven adaptability
+- **Schema Documenter** → data contracts, required/optional fields, vocabulary mappings, validation rules → verifiable data contracts
+- **API Documenter** → query interfaces, intent classifications, traversal strategies, provenance-bearing responses → actionable API contracts
+- **Format Documenter** → export transformations, field mappings, metadata preservation, format selection → multi-format integration specs
+- **Maintenance Documenter** → feedback loops, monitoring, rollback strategies, tuning logs → reproducible operational runbooks
+- **Schema Steward** → semantic versioning, compatibility rules, migration scripts, version notes → non-breaking schema evolution
+- **Audit Engineer** → logging, retention, privacy controls, log reproducibility → auditable compliance trails
 
 ---
 

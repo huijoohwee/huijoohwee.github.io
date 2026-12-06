@@ -1,13 +1,14 @@
 ---
 title: "ADLC Cloud-Authoritative Collaboration"
 doc_type: "Guideline Module"
-version: "1.2.1"
-date: "2026-09-05"
+version: "1.2.2"
+date: "2026-12-06"
 lang: "en-US"
 schema: "agentic-cloud-collaboration/v1"
 status: "spec-complete"
 authority: "provider-neutral protected remote collaboration ledger"
 universal_scope: true
+provider_neutral: true
 runtime_readiness_policy: "fail-closed"
 mutation_policy: "remote claim before shared mutation"
 frontmatter_contract: "required"
@@ -314,7 +315,7 @@ scope, ledger, or projection state fails closed.
 | `parallel-scope-collision` | `blocker` |
 | `stale-collaboration-fence` | `blocker` |
 | `delivery-authority-unjoined` | `blocker` |
-| `evidence-without-run` | `major` |
+| `evidence-without-run` | `blocker` |
 | `runtime-readiness-unproven` | `blocker` |
 
 Every finding names the repository, work item, scope, lease epoch, expected and

@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck, Business Plan & Financial Model Module"
 doc_type: "Guidelines Module"
-version: "2.2.1"
-date: "2026-11-17"
+version: "2.2.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Projection and ADLC cost ledger contract"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -53,16 +53,11 @@ reads them, it does not redefine them.
 - Label every forward-looking statement with the owners' vocabulary; an unlabelled projection of an unvalidated pain or stream is `pitch-claim-unsourced`
 - Regenerate when the joined revision changes — `stale-evidence` blocks only the audience action that depends on it
 - Keep each projection separately loadable under the parent's file budget — `cid-density-violation`
+- Author projection source in an authoring lane and integrate by exact candidate; editing a published export in place is `deploy-boundary-breach`, and publishing to a mirror or delivery surface without crossing a named [Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary) is `ungated-promotion`
+- Run every external send, upload, presentation, or publication at the release seam as Boundary-crossing and any real-person contact, recruitment, or charge as an Irreversible external commitment under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`
+- Bound agent projection generation inside the [AI-native harness pattern](./prd-tad-adr-mvp-gtm-economics.md#ai-native-harness-pattern) with iteration, token, and wall-clock circuit-breakers, independent Evaluator checks, and harness cost logs — `unbounded-loop`, `adlc-cost-unledgered`
 
-Inputs and material assumptions live in GTM/TAD at the joined revision before projection. A model
-may calculate derived values, but its formula and assumption IDs must resolve to that source.
-Coverage is recorded through the parent's [C01–C16 contract](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to-1-coverage-contract).
-Each projection occupies the *5 Project* row of the [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map);
-its sends and publication follow the audience-action classes of the [ADLC Tool Permission](./adlc-guidelines.md#tool-permission--blast-radius) rules.
-
-Load only the sections and lifecycle of the projection needed for a named decision. A first payment
-triggers review of delivery, contribution and cash; it creates no requirement for a full plan, deck or
-model. Decision-critical evidence and applicable obligations remain due before the dependent action.
+Inputs and material assumptions live in GTM/TAD at the joined revision before projection; derived formulas and assumption IDs resolve to that source. Coverage records through the [C01–C16 contract](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to-1-coverage-contract), and each projection occupies the *5 Project* row of the [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map). Load only sections needed for a named decision; a first payment triggers delivery, contribution, and cash review without requiring a full plan, deck, or model.
 
 ---
 
@@ -350,11 +345,8 @@ for instantiated models; this guideline's structural checker does not validate a
 
 ### Free-core and cost classification
 
-Zero-spend delivery uses FOSS and eligible free quotas with recorded limits, headroom, reset conditions
-and a stop/local/offline fallback. No scenario authorizes a paid plan, addon or overage. A forecast
-exceeding free capacity is an unmet constraint with reduced volume or a redesign, not permission to pay.
-Separate cash paid, quota consumption, estimated economic cost and operator opportunity cost. Free
-hosting is not itself a FOSS license. Financing forecasts likewise grant no spending authority.
+- Deliver zero-spend scopes on FOSS and eligible free paths with recorded limits, reset conditions, a stop/local/offline fallback, and either a provider-enforced hard `$0` cap or a race-safe pre-effect quota reservation accounting for all shared-account consumers (usage snapshots or billing alerts do not enforce headroom; unknown cost or aggregate headroom blocks; no scenario, forecast, or financing ask authorizes paid plans, addons, or overages) — `constraint-gate-skipped`
+- Separate cash paid, quota consumption, estimated economic cost, and operator opportunity cost; free hosting is not itself a FOSS license.
 
 ---
 
@@ -386,7 +378,8 @@ the parent's existing types where an existing type already names the violation:
 `artifact-naming-noncompliant`, `stale-evidence`, `missing-demo-beat`, `vendor-coupling`,
 `constraint-gate-skipped`, `roadmap-scope-silently-dropped`, `unproven-claim`, `gate-order-drift`,
 `missing-economics-metric`, `blended-deployment-tco`, `duplicate-owner`, `status-conflict`,
-`cid-density-violation`.
+`cid-density-violation`, `deploy-boundary-breach`, `ungated-promotion`, `human-gate-unstated`,
+`unbounded-loop`.
 
 `scenario-set-incomplete` covers a missing Base/Downside/Upside pair, a missing runway or break-even,
 a missing income statement, a missing cash-flow statement, and a balance sheet omitted without reason.

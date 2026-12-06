@@ -1,8 +1,8 @@
 ---
 title: "ADLC Guidelines"
 doc_type: "Guidelines"
-version: "2.3.2"
-date: "2026-11-12"
+version: "2.4.0"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -10,6 +10,7 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
+provider_neutral: true
 runtime_readiness_policy: "fail-closed"
 upstream_blocking_policy: "prevent-not-bypass"
 lifecycle_status: "proposed"
@@ -41,11 +42,11 @@ lifecycle_status: "proposed"
 - [Autonomous Continuation & Interaction Economy](./adlc-autonomous-continuation.md) — bounded autonomous progress, decision-versus-transport separation, and minimum necessary Operator interruption
 - `human-in-the-loop-gates` — which decisions an agent must not make alone
 - `global-release-control-rule` — universal control boundary for every enrolled repository and deployment target
-- `dependency-ordered-integration` — canonical-frontier planning, no-op detection, dependency waves, and exact integration closure
+- [Dependency-Ordered Integration](./adlc-integration-order.md) — canonical-frontier planning, no-op detection, dependency waves, and exact integration closure
 - `atomic-lane-convergence` — one externally simple controller for integration, preservation, recovery, retirement, and minimal active-lane closure through modular adapters
 - [Proportionate Closeout](./adlc-proportionate-closeout.md) — least-powerful outcome selection, disjoint progress, exact evidence reuse, and retained cleanup
 - [End-to-End Production Release Lifecycle](./adlc-production-release-lifecycle.md) — provider-neutral release frontiers, adapter ports, joined receipts, exact authorization, state reconciliation, transport-separated verification, rollback, publication, and cleanup
-- `runtime-readiness-enforcement` — fail-closed derivation of layer-specific runtime claims from joined evidence, with the repository audit profile in the companion module
+- `runtime-readiness-enforcement` — fail-closed derivation of layer-specific runtime claims from joined evidence, consuming [Behavioral Conformance Runtime](./adlc-conformance-runtime.md) and [Repository Runtime Readiness](./adlc-repository-runtime-readiness.md)
 - [Upstream Dependency Admission](./adlc-upstream-dependency-admission.md) — early admission, bounded deferral, and disjoint-work continuation
 - `execution-conformance-findings` — the execution-domain finding vocabulary and severities
 - `execution-load-budget` — phase-scoped loading of this set
@@ -83,7 +84,7 @@ The two sets meet at a single seam: **a baselined document pair with derived VCC
 - Name the companion set wherever a rule crosses the seam; forbid an execution rule that silently assumes an authoring rule the reader has not been pointed at
 - Apply the Artifact Continuity companion and shared [CID/RAO/SVO grammar](./cid-guidelines.md) to each authoring-to-execution handoff; forbid parallel schemas or dispatch from an unjoined or stale lineage
 - Close execution with a verified Integration Receipt before invoking a release controller; forbid an Implementer task from preparing, authorizing, or deploying a release
-- Keep the operator path externally simple as `START -> RELEASE -> DEPLOY`: start one scoped lane, release one exact candidate into protected `main`, then deploy one exact protected `main` revision; if Dev and Prod are distinct, keep both inside one deploy workflow and name their separate receipts there
+- Keep the operator path externally simple as `START -> RELEASE -> DEPLOY`: start one scoped lane, release one exact candidate into the protected canonical frontier, then deploy one exact protected canonical revision; if Dev and Prod are distinct, keep both inside one deploy workflow and name their separate receipts there
 ## Agent Roles & Independence
 Four execution roles. Roles are **functions**, not people and not necessarily separate processes — except where the independence rule says otherwise.
 | Role | Owns | Must not |
@@ -155,7 +156,7 @@ Actor ID + Device ID + Session ID + Worktree ID + Branch ID + Scope ID + Lease E
 #### Reference implementation inspiration — independent no-copy boundary
 - [yjs/yjs](https://github.com/yjs/yjs) is conceptual inspiration only for observing concurrent state and deterministic convergence; these rules are independently authored and provider-neutral
 - Forbid copying or adapting its code, prose, schemas, tests, examples, algorithms, or naming; forbid dependencies, imports, network/runtime reliance, and external conformance authority
-### Canonical Branch-State Glossary
+### Canonical Branch-State Glossary — reference implementation
 - `origin/main` is the authoritative published canonical frontier and remote SSOT; that authority is independent of topology, so a linear revision, squash result, or canonical merge commit may represent it only when the repository adapter's declared integration method permits that shape; local `main` is the local mirror of that frontier and may be ahead, behind, or diverged during rescue or sync, but its target state is exact parity with `origin/main`
 - a temporary task branch such as `agent/...` or `task/...` is the normal non-canonical authoring lane for private progress, verification, and review preparation
 - publication or integration updates `origin/main` through the repository's protected path; a private local commit does not publish shared authority
@@ -183,13 +184,11 @@ A well-sized task follows the universal minimum-time-and-resource / maximum-core
 - Record one compact tie-break trail: failed constraints, pairwise relations, contested evidence, and the independent verdict. Reuse unchanged evidence; avoid duplicate worksheets or agents for a decided comparison. Missing rationale is `ranking-rationale-absent`; inconclusive reasoning stops at its bound while disjoint work continues
 Repository profiles declare their own tie-breaker criteria; the non-binding zero-infra example lives in [Selection](./prd-tad-adr-mvp-gtm-selection.md).
 ### Dependency Graph
-
 - Express dependencies as a directed acyclic graph over Task IDs; a cycle is a `task-cycle` finding at `blocker` severity
 - Derive readiness from the graph: a task is ready when every dependency is in a terminal success state
 - Group ready tasks into waves for concurrent dispatch; forbid two tasks in one wave writing the same artifact, which is a `concurrent-write-conflict`
 - Revalidate declared write scopes and fence revisions before dispatch, handoff, integration, and cleanup; post-baseline authored state remains owned by its originating lane
 - State the graph explicitly; forbid inferring order from list position alone, which silently couples ordering to formatting
-
 ### Orchestration-Reasoned Completion-Time Estimation
 - Before dispatch, the Orchestrator derives a dependency-closed outcome work breakdown structure (WBS) from the selected VCCs and mandatory obligations: every leaf states a measurable verified outcome, includes every transitive predecessor needed to achieve it, and records a duration range with its evidence or explicit assumption
 - Compute the end-to-end completion range from the WBS critical path; admit concurrency only where dependency and write-scope disjointness plus recorded resource, evaluator, and coordination capacity support it, and otherwise serialize
@@ -219,7 +218,6 @@ not-started → queued → ready → in-progress → {verified | failed | blocke
 ## Execution Contract
 What an Implementer receives, and what it must return.
 ### Dispatch Payload
-
 | Field | Content |
 |---|---|
 | Task ID and text | The task and its sub-tasks verbatim |
@@ -259,22 +257,16 @@ Capability is granted per task, not per session, and scales to reversibility.
 - Forbid boundary-crossing capability in any task; promotion is the Deploy Boundary's job, and a task that reaches a delivered surface is a `deploy-boundary-breach` under the authoring set's enumeration
 - Forbid transmitting project content, credentials, or user data to an external endpoint during execution unless the Operator requested that specific transmission; classify an audience send or publication as Boundary-crossing and a contact, recruitment or charge to real people as Irreversible, so each runs at the release seam under its own recorded decision
 - State the declared write scope before dispatch; a write outside it is an `out-of-scope-write` finding
-- Permit included free quota only with current limits and a race-safe pre-effect reservation that denies at the owner's allocation.
-  Allocate every shared-account consumer; snapshots and alerts observe usage but do not enforce it.
-  Unknown aggregate headroom blocks. Report quota compliance separately from a provider hard-$0 cap.
+- Permit included free quota only with current limits and a race-safe pre-effect reservation that denies at the owner's allocation. Allocate every shared-account consumer; snapshots and alerts observe usage but do not enforce it. Unknown aggregate headroom blocks. Report quota compliance separately from a provider hard-$0 cap.
 ## Per-Task Budgets
-
 Every task carries four bounds and a circuit-breaker. An unbounded task is the execution-domain equivalent of an unbounded loop.
-
 | Bound | Purpose | Exhaustion behaviour |
 |---|---|---|
 | **Token bound** | Caps model spend for the task | Transition to `failed`, record consumption, do not silently continue |
 | **Iteration bound** | Caps retry attempts within the task | Transition to `failed` after the final attempt |
 | **Wall-clock bound** | Caps elapsed time, catching hangs the other bounds miss | Transition to `failed`, record partial state |
 | **Context bound** | Caps working context, forcing checkpointing before compaction | Checkpoint and resume, never restart from zero |
-
 **Circuit-breaker**: no progress on the task's named check across two consecutive iterations. On tripping, stop retrying and transition to `failed` with the last recorded result.
-
 **Directives**:
 - State all four bounds before dispatch; a task dispatched with any bound unstated is an `unbounded-task` finding at `blocker` severity
 - Forbid raising a bound to rescue a failing task within the same run; re-decompose instead, because a bound raised under pressure is a bound that no longer bounds
@@ -282,33 +274,26 @@ Every task carries four bounds and a circuit-breaker. An unbounded task is the e
 - Aggregate per-task consumption into a per-run total and compare it to the estimate in the specification's token budget; a run exceeding its specification's budget is an economics finding, not a surprise
 - Keep retries idempotent: a retried task must not double-apply its own prior partial work
 ## Verification Strategy
-
 Execution produces the Evidence References the Readiness Ladder consumes. Weak verification therefore caps the achievable rung no matter how much code is written.
 ### Obligations Per Task
-
 - Every task states its **named check** before dispatch, phrased as it is invocable
 - Every behavior-changing task supplies a meaningful automated check; extend tests only where existing coverage cannot falsify the changed behavior. Prose, naming, or reversible refactoring may use existing focused conformance checks
 - Every bug fix records a reproducible behavioral witness and its corrected result, using an existing or new check as appropriate; a code defect without that witness is `fix-without-witness`. Do not add tests that merely restate a prose edit or implementation detail
 - Run the repository's required verification lane and checks for affected risks; reuse valid evidence for unchanged immutable inputs. Broaden testing only for a concrete remaining risk or required gate
 ### Property-Based Obligations
-
 Example-based tests confirm the cases an author imagined. Properties confirm the ones they did not.
-
 - Derive a property from every correctness property stated in the specification; a stated property with no executable test is an `unproven-property` finding
 - Where the specification claims parser or serialiser round-trip fidelity, prove that property over its declared input domain; a lossy transform must state its different invariant
 - Pair every ordering, dedup, or aggregation rule with an invariant or metamorphic property
 - State each property's class explicitly — round trip, invariant, metamorphic, idempotence, confluence, error condition — so coverage gaps are visible by class rather than by count
 - Set a minimum iteration count per property and keep shrinking enabled; a property run once is an example test wearing a costume
 ### Evidence Emission
-
 - Emit one Evidence Reference per satisfied VCC, carrying the named check, the recorded result, and the surface (always `authoring` during execution)
 - Emit evidence only for an observed check result; reuse it by exact input, policy, and revision reference when still valid, never by unverified recollection
 - Forbid an Evidence Reference whose recorded result is an assertion that a result exists
 - For a task that adds or changes a diagram, run the projection check named by the authoring set's canvas-render contract and surface its node, edge, and cluster counts plus zero cost fields; a visual confirmation is not a recorded result, and a non-projecting class records zero rather than omitting the counts
 ## Checkpoint & Recovery
-
 Long runs outlive working context. A run that cannot resume is a run that must restart, and restarting re-spends every token already spent.
-
 **Directives**:
 - Persist run state — task states, transitions with reasons, Evidence References, findings, budget consumption — outside working context after every terminal transition
 - Checkpoint before approaching the context bound; forbid discovering a compaction boundary by losing work at it
@@ -316,15 +301,10 @@ Long runs outlive working context. A run that cannot resume is a run that must r
 - Treat a partially applied task as `failed` with recorded partial state, not as `in-progress`, so recovery decides explicitly whether to resume or re-derive
 - Forbid a recovery path that re-dispatches a `verified` task; re-verification is a re-derivation and resets the task explicitly
 - Record enough in each transition that a reader who followed none of the run can reconstruct what happened and why
-
 ## Autonomous Continuation & Interaction Economy
-
 The canonical [Autonomous Continuation & Interaction Economy](./adlc-autonomous-continuation.md) module owns bounded autonomous progress, decision-versus-transport separation, adapter behavior, findings, and verification. Execution consumes it by reference; this seam does not duplicate its rules.
-
 ## Human-in-the-Loop Gates
-
 Some decisions an agent must not make alone, regardless of confidence.
-
 | Gate | Trigger | Agent obligation |
 |---|---|---|
 | **Scope change** | A task requires behaviour absent from the specification | Return `blocked`; return the gap to the authoring loop |
@@ -334,7 +314,6 @@ Some decisions an agent must not make alone, regardless of confidence.
 | **Specification defect** | A VCC is unsatisfiable or contradictory | Block the affected transition; repair and re-ground in the authorized authoring loop, or surface the exact unresolved product/scope decision |
 | **Budget re-authorisation** | A bound is exhausted and work remains | Record consumption; split or replan within unchanged run bounds autonomously. Raised bounds, new scope, or an uncovered effect require an Operator decision |
 | **Repeated failure** | The same approach failed twice | Diagnose, state the root cause, and switch approach; escalate on the third distinct failure rather than continuing to vary details |
-
 **Directives**:
 - Forbid inferring, defaulting, scheduling, or simulating an Operator decision; an absent decision is a `blocked` state, never an assumed yes
 - Present a gate with the decision, the options, and the consequence of each; forbid escalating with a question the Operator cannot answer from what was surfaced
@@ -342,11 +321,8 @@ Some decisions an agent must not make alone, regardless of confidence.
 - Forbid bundling an unrelated change into a gated task while waiting; a blocked task stays blocked
 - Record the Operator decision reference on the transition it authorises, so the authorisation is auditable later
 ## Global Release-Control Rule
-
 Every repository and deployment target governed by this set is subject to one global release-control rule: **only a target-scoped, policy-selected protected integration controller may advance a canonical release frontier or initiate delivery from it.** This is a functional rule, not a Git-, branch-, CI-, cloud-, or vendor-specific mechanism.
-
 **Directives**:
-
 - Apply the rule to every enrolled repository, mirror, package, generated projection, and deployment target; a profile may exclude a target only through an explicit, versioned, auditable policy record that names its alternate control boundary and evaluator
 - Map the functional identities `canonical remote frontier`, `canonical local mirror`, `candidate`, `protected integration controller`, and `delivery controller` through replaceable repository adapters; names such as `main`, `origin/main`, pull request, or a particular provider are examples only, never global authority
 - Forbid direct canonical writes, force updates, history rewrites, raw refspec publication, and deployment triggered solely by a merge, label, branch name, or local checkout state; each is a `canonical-control-bypass` finding at `blocker` severity
@@ -355,28 +331,22 @@ Every repository and deployment target governed by this set is subject to one gl
 - Treat a canonical remote advance as invalidating every unconsumed candidate and authorization bound to an earlier frontier; retire or reseal the affected run rather than retargeting it
 - Bind a release candidate to the source target's exact canonical frontier plus the exact **declared dependency pins** — each an exact fetched, protected-check-verified ancestor of its dependency's canonical remote frontier, with the binding mode recorded — never to a dependency's live canonical tip; a dependency advance does not invalidate a candidate whose pins are unchanged (only a source-frontier advance or pin change does), concurrent devices coordinate through the target-and-candidate idempotency key and one fenced controller by advancing or consuming pins through protected integration, and coupling a candidate to a moving dependency tip is a `dependency-tip-candidate-coupling` finding
 - Require a deterministic global evaluator to report enrolled-target coverage, control adapter identity, policy revision, and a zero/non-zero result; missing enrollment, an unresolved exception, or a nonconforming target blocks release for that target without granting authority over unrelated targets
-
 This rule is adaptive only in its adapter and evidence scale. It does not require a shared repository host, branch convention, deployment provider, or release cadence, and it never lets a smaller change bypass the control boundary.
 ## Dependency-Ordered Integration
-
 The separately loadable [Dependency-Ordered Integration Module](./adlc-integration-order.md) owns the complete reusable protocol — Integration Unit and Frontier identity, unit states, the acyclic dependency graph and deterministic disjoint waves, source-owner-before-consumer order, delta-only materialization, runtime convergence, and release-frontier sealing with `integration-order-cycle`, `integration-before-dependency`, and `stale-candidate-frontier`. This section owns only the execution-seam directives below.
-
 **Directives**:
 - Require the publication and protected-integration boundary to preserve one current revision authority per path; if two independent units can publish different bytes for the same path, the boundary is invalid until ownership is serialized or one unit is retired
-- Let each repository profile close its declared history-shaping choice. The Agentic Canvas OS reference adapter is squash-only: it may merge the current protected `origin/main` into the owned task branch to refresh the candidate without rewriting shared history, but it rejects rebasing the canonical frontier, merge-commit integration, and every protected integration method other than squash so `origin/main` remains linear. A canonical merge commit is valid only when the repository adapter explicitly declares and supports the `merge-commit` integration method; require that adapter's Integration Receipt to bind the source head and tree, exact protected base, declared integration method, resulting canonical SHA and tree, named checks, authorization evidence, and canonical attribution block, with topology conforming to the declared method so squash produces its declared one-parent result while a canonical merge commit requires the adapter support above
+- Let each repository profile close its declared history-shaping choice before review. A squash-only repository profile may merge the current protected canonical remote frontier into the owned task lane to refresh a candidate without rewriting shared history, while rejecting canonical-frontier rebases, merge-commit integration, and every non-squash integration method so the canonical frontier stays linear. A canonical merge commit is valid only when the repository adapter explicitly declares and supports the `merge-commit` integration method; require that adapter's Integration Receipt to bind the source head and tree, exact protected base, declared integration method, resulting canonical revision and tree, named checks, authorization evidence, and canonical attribution block, with topology conforming to the declared method so squash produces its declared one-parent result while a canonical merge commit requires the adapter support above
 - Require every review-request or equivalent protected-integration record to be rendered from the repository-owned template, to bind the current canonical base revision at creation or update time, and to declare a scope token exactly equal to the admitted semantic scope; when a branch-segment projection exists, that scope token must equal the projected branch-scope segment as well; require the protected integration adapter to emit exactly one canonical attribution trailer block for the resulting integration commit, and forbid concatenating authored trailer blocks during squash or merge-message projection
 - When a commit push succeeds but the review-ready boundary fails closed because a cloud verifier momentarily resolves a different protected-review head, solve that drift only in the authority-owning source module by revalidating the unchanged claim, review-request, and intended reviewed head, then rerunning the same bounded verifier-and-transition path; downstream fence rewrites, projection patches, synthetic rebases, or alternate transition selection are forbidden
 - Resolve protected-integration authorization from the target's explicit current policy: require eligible independent approval when the policy requires it, or authenticated integration authorization from a policy-permitted authority when the required approval count is zero. Bind the authorization mode, authority identity, immutable review-record locator, exact candidate revision, policy revision, named-check results, decision time, and resulting canonical revision in the Integration Receipt; never represent integration authorization as approval, and return `review-required` when no eligible policy path is available. Advance the frontier only after the resulting protected revision passes its exact-canonical checks; a green task head alone is `canonical-frontier-unverified`. When a declared history-shaping method maps that reviewed candidate to a distinct canonical revision, a topology-bound exact-canonical Integration Receipt may substitute only for an absent or still nonterminal duplicate post-integration canonical-source run. Bind the repository adapter and policy revision; immutable closed review record; reviewed or protected-refreshed candidate revision and tree; protected base revision and tree; resulting canonical revision and tree; declared integration method and exact parent list; integration controller; deferred automatic-integration requester, method, title, and body; actual merger identity and merge time; collaboration claim, review transition, integration receipt, terminal retirement, ledger revision and digest, and operation identity; newest terminal source run, suite, and check chain for the exact candidate plus any declared protected-refresh rollup and remote collaboration-check identity and projection; and a fresh exact read of required-check context, evaluator application, and strictness policy. For every method, require the canonical tree to equal the adapter-declared deterministic transformation of the exact protected base tree plus the admitted reviewed delta; for squash, additionally require parents exactly `[protected base]` and the candidate tree to equal the canonical tree. Associate evidence only through the provider-neutral functional event class `review-record-closed` or `operation-dispatch`; isolate every concrete wire-event mapping in a replaceable reference adapter outside this universal contract, and never infer association from inferred or non-authoritative review association metadata. The newest terminal failure for the same canonical source invalidates the receipt and requires source repair. Keep provider observation read-only and non-mutating and forbid this proof path from synthesizing, updating, rolling up, cancelling, or otherwise mutating checks
 - Materialize the declared locked dependency closure inside each isolated lane; retry only the same fenced operation after an environment-only bootstrap
 ## Atomic Lane Convergence
-
 One atomic top-level convergence controller owns a logical work unit from observed inventory to terminal closure. Its externally stable contract remains provider-, repository-, branch-, workspace-, and deployment-agnostic, with replaceable internal phase adapters that never become separately authorized top-level controllers. The separately loadable [Proportionate Closeout Module](./adlc-proportionate-closeout.md) owns requested-outcome selection, the source-integrated fast path, immutable evidence reuse, and `integrated-retained`; this section retains convergence, preservation, authority, and no-discard invariants.
-
 ```
 Convergence = stable plan identity + bounded effect authorization + atomic authority continuation + minimal active set + terminal receipt
 Stable Plan Identity = intended effect class + exact subject set + immutable value/policy identities; observational noise excluded
 ```
-
 **Directives**:
 - Isolation is a safety boundary, not a retention policy: observe every claim, value-bearing revision, workspace, ref, review record, recovery object, and canonical frontier once per phase, then classify each logical unit as `keep`, `port`, `drop`, or `ambiguous`; derive the minimal active set from evidence, never from a preset count, and permit at most one mutation-capable projection, including at most one mutation-capable workspace projection, per current authority
 - Keep Stable Plan Identity unchanged across harmless observation-time, remaining-lease, unrelated-ledger-head, provider-ordering, and retry-counter movement; reseal only when the intended effect class, exact subject set, immutable value, policy, authority, or safety proof changes
@@ -389,9 +359,7 @@ Stable Plan Identity = intended effect class + exact subject set + immutable val
 - Forbid unrecoverable discard. Treat worktree-registration pruning, remote-tracking-ref pruning, local or remote branch deletion, and unreachable-object pruning as four separate effects with separate evidence and authority; ordinary cleanup may remove only an eligible projection without force, prune only stale worktree-registration and remote-tracking metadata, and may not infer branch-deletion or object-pruning authority. If recovery produces another projection-only blocker for the same intended effect, stop, preserve value, and report `unresumable-run`, while another top-level recovery controller reports `duplicate-release-controller`
 - Emit one terminal receipt binding plan and authorization identities, canonical remote/local revisions, zero file delta, final minimal inventory, removed and retained projections, recovery locators, untouched out-of-scope work, and every adapter effect; closure requires the canonical local ref equals the canonical remote ref and no requested effect remains pending
 ## End-to-End Release Lifecycle Protocol
-
 The separately loadable [End-to-End Production Release Lifecycle Module](./adlc-production-release-lifecycle.md) owns the complete reusable protocol only when sealed intent includes delivery or publication; source integration alone neither loads nor invokes it. This section owns its mandatory execution seam.
-
 **Directives**:
 - Treat protected integration as Integration Receipt authority only; it never creates forward-deployment authority
 - Seal one immutable candidate from the exact final Release Frontier, including source, transitive dependencies, policy, schema, catalog, generated projections, state contract, target, review, artifact, manifest, and rollback identities
@@ -401,9 +369,7 @@ The separately loadable [End-to-End Production Release Lifecycle Module](./adlc-
 - Verify immutable deployment identity, authoritative state readback, public transports, browser behavior, and client-cache convergence as separate claims where the target profile requires them
 - Publish mirrors only after the Live Verification Receipt exists; remove only clean, integrated, completion-proven task lanes, preserve unrelated work, and require the repository-owned deterministic evaluator to exit zero only for a joined terminal receipt chain
 ## Runtime Readiness Enforcement
-
 Runtime readiness is a derived claim over one immutable execution input and its joined evidence; never infer it from document status, source existence, review labels, or delivery state. The separately loadable [Behavioral Conformance Runtime Module](./adlc-conformance-runtime.md) owns the stage-gate evidence and receipt contract; the [Repository Runtime Readiness Module](./adlc-repository-runtime-readiness.md) owns the bounded local-first repository audit profile.
-
 - Require typed inputs and outputs, bounded orchestration, independent evaluation, named checks with recorded results, cost and fallback evidence, and closed mutation and deployment gates before deriving `runtime-ready`
 - Bind one immutable source revision and its complete dependency closure; drift invalidates the claim and returns the affected unit to `blocked`
 - Keep source validation, canonical runtime, protected integration, and deployed proof as separate claims; forbid one green layer from promoting another
@@ -411,9 +377,7 @@ Runtime readiness is a derived claim over one immutable execution input and its 
 - Emit `runtime-readiness-unproven` at `blocker` severity when a required receipt, join, budget, check, evaluator, dependency, or boundary proof is absent or stale
 - Require repository-owned stage gates to consume operation-derived evidence and emit digest-bound receipts for admission, review, integration, runtime, candidate, authorization, deployment, and publication; expose a deterministic evaluator command that exits zero only when every required proof joins, and forbid `npx`, `latest`, or dynamic resolution from creating policy identity, gate authority, or runtime-readiness proof
 ## Execution Conformance Findings
-
 The **execution-domain** half of the conformance vocabulary. The recording contract, severity assignment, deduplication key, ordering, and determinism requirements are the authoring set's and are reused unchanged; only the type enumeration is extended here.
-
 | Rule family | Finding Type | Severity |
 |---|---|---|
 | Role independence | `self-graded-verdict` | `blocker` |
@@ -456,6 +420,8 @@ The **execution-domain** half of the conformance vocabulary. The recording contr
 | Recovery | `unresumable-run` | `major` |
 | Human gates | `assumed-operator-decision` | `blocker` |
 | Human gates | `avoidable-operator-interruption` | `major` |
+| Autonomous continuation | `autonomous-continuation-stalled` | `major` |
+| Autonomous continuation | `decision-drift-unreported` | `blocker` |
 | Release lifecycle | `unreviewed-release-candidate` | `blocker` |
 | Release lifecycle | `dependency-closure-drift` | `blocker` |
 | Release lifecycle | `authorization-evidence-unjoined` | `blocker` |
@@ -482,28 +448,38 @@ The **execution-domain** half of the conformance vocabulary. The recording contr
 | Specification chain | `stale-downstream-artifact` | `major` |
 | Specification chain | `phase-advanced-without-approval` | `blocker` |
 | Specification chain | `seam-elided` | `blocker` |
-
+| Artifact continuity | `unjoined-directive` | `major` |
+| Artifact continuity | `ungrounded-rao-step` | `major` |
+| Artifact continuity | `non-atomic-action` | `major` |
+| Artifact continuity | `unevidenced-outcome` | `blocker` |
+| Artifact continuity | `stale-continuity-join` | `major` |
+| Artifact continuity | `history-rewritten` | `blocker` |
+| Upstream admission | `upstream-source-unadmitted` | `blocker` |
+| Upstream admission | `upstream-owner-ambiguous` | `blocker` |
+| Upstream admission | `upstream-wait-unbounded` | `blocker` |
+| Upstream admission | `upstream-projection-premature` | `blocker` |
+| Upstream admission | `upstream-evidence-stale` | `blocker` |
+| Upstream admission | `upstream-fallback-invalid` | `major` |
+| Upstream admission | `upstream-plan-overblocked` | `major` |
 **Directives**:
 - Treat this enumeration as the single source of truth for execution-domain finding names; forbid redefining any authoring-domain type here
 - Anchor every finding to the Rule ID of the violated rule in this set, per the authoring set's Rule Identity & Classification, and report counts per the [verification companion](./prd-tad-adr-mvp-gtm-verification.md)'s zero-count rule
 - Forbid a type in this enumeration with no rule in this set that can raise it
 ## Execution Load Budget
-
 | Stage | Sections to load |
 |---|---|
-| Run start | `boundary-with-the-authoring-set`, `agent-roles--independence`, `specification-chain-phases`, `specification-to-task-bridge` |
-| Chain seam check | `specification-chain-phases`, [Specification Chain](./adlc-specification-chain.md) |
-| Task derivation | `specification-to-task-bridge`, `task-model` |
+| Run start | `boundary-with-the-authoring-set`, `agent-roles--independence`, `specification-chain-phases`, `specification-to-task-bridge`, [Artifact Continuity](./adlc-artifact-continuity.md) |
+| Chain seam check | `specification-chain-phases`, [Specification Chain](./adlc-specification-chain.md), [Artifact Continuity](./adlc-artifact-continuity.md) |
+| Task derivation | `specification-to-task-bridge`, `task-model`, [Upstream Dependency Admission](./adlc-upstream-dependency-admission.md) |
 | Lane admission | `task-model`, [Scoped Concurrent Lane Admission](./adlc-scoped-lane-admission.md), [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md) |
-| Dispatch | `task-model`, `execution-contract`, `tool-permission--blast-radius`, `per-task-budgets`, `autonomous-continuation--interaction-economy` |
-| Implementation | `execution-contract`, `verification-strategy`, `tool-permission--blast-radius`, `autonomous-continuation--interaction-economy` |
-| Verification | `verification-strategy`, `execution-conformance-findings` |
-| Recovery | `checkpoint--recovery`, `autonomous-continuation--interaction-economy` |
-| Escalation | `autonomous-continuation--interaction-economy`, `human-in-the-loop-gates` |
-| Protected source integration | [Proportionate Closeout](./adlc-proportionate-closeout.md), `dependency-ordered-integration`, `atomic-lane-convergence`, `autonomous-continuation--interaction-economy`, `human-in-the-loop-gates` |
-| Production or publication handoff | [Proportionate Closeout](./adlc-proportionate-closeout.md), `dependency-ordered-integration`, `atomic-lane-convergence`, [End-to-End Production Release Lifecycle](./adlc-production-release-lifecycle.md), `autonomous-continuation--interaction-economy`, `human-in-the-loop-gates` |
+| Dispatch | `task-model`, `execution-contract`, `tool-permission--blast-radius`, `per-task-budgets`, [Autonomous Continuation](./adlc-autonomous-continuation.md), [Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md) |
+| Implementation | `execution-contract`, `verification-strategy`, `tool-permission--blast-radius`, [Autonomous Continuation](./adlc-autonomous-continuation.md) |
+| Verification | `verification-strategy`, `runtime-readiness-enforcement`, [Behavioral Conformance Runtime](./adlc-conformance-runtime.md), [Repository Runtime Readiness](./adlc-repository-runtime-readiness.md), `execution-conformance-findings` |
+| Recovery | `checkpoint--recovery`, [Autonomous Continuation](./adlc-autonomous-continuation.md) |
+| Escalation | [Autonomous Continuation](./adlc-autonomous-continuation.md), `human-in-the-loop-gates` |
+| Protected source integration | `global-release-control-rule`, [Proportionate Closeout](./adlc-proportionate-closeout.md), [Dependency-Ordered Integration](./adlc-integration-order.md), `atomic-lane-convergence`, [Autonomous Continuation](./adlc-autonomous-continuation.md), `human-in-the-loop-gates` |
+| Production or publication handoff | `global-release-control-rule`, [Proportionate Closeout](./adlc-proportionate-closeout.md), [Dependency-Ordered Integration](./adlc-integration-order.md), `atomic-lane-convergence`, [End-to-End Production Release Lifecycle](./adlc-production-release-lifecycle.md), `runtime-readiness-enforcement`, [Behavioral Conformance Runtime](./adlc-conformance-runtime.md), [Autonomous Continuation](./adlc-autonomous-continuation.md), `human-in-the-loop-gates` |
 | Any stage | `scope--neutrality-contract`, `module-index` |
-
 **Directives**:
 - Load by section anchor for the current stage; forbid loading the whole set as a precondition for a single-stage action
 - Record this set's load cost in the per-run token total alongside the authoring set's; the cost of governing the work is part of the cost of the work
@@ -570,13 +546,9 @@ The optional [Rapid MVP Sprint Profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.
 - [ ] **Minimal active set converged**: every non-canonical work unit and projection is classified as `keep`, `port`, `drop`, or `ambiguous`; each retained item has current evidenced purpose, every eligible terminal item has bounded cleanup evidence, and coordination-only state creates no avoidable content revision
 - [ ] **Turn ends at canonical or parked state**: completed lane payload is absorbed into the protected canonical frontier and the canonical owner is cleanly parked there, or incomplete work is explicitly parked in its owned lane with canonical remaining clean
 ## Anti-Pattern Guards
-
 The canonical [Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md) module owns the compact prohibited-pattern → required-correction map. This seam keeps the finding vocabulary in this execution owner while avoiding duplicate rule prose.
-
 ## Mantra Application
-
 **"Specification grounds every task · Bounds make every task finite · Independence makes every verdict trustworthy · Grants make every capability deliberate · Evidence earns every rung · Persistence makes every run resumable · Autonomy carries every safe next step · Gates keep every irreversible choice human"**
-
 - **Specification grounds**: a task with no VCC behind it is work no rung will credit, so the bridge is a derivation and never a fresh authoring act
 - **Bounds make finite**: four bounds and a circuit-breaker per task, because an unbounded task is an unbounded loop wearing a checkbox
 - **Independence makes trustworthy**: the Evaluator is a mechanism the Implementer does not adjudicate; every other role may collapse, this one may not

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { contractSlice } from "./adlc-contract-input.mjs";
 
 export function checkAuthoringContract({
-  source, authoringGuideline, selectionCriteria, productionReleaseLifecycle, conformanceRuntime, integrationOrder, specificationChain, artifactContinuity, upstreamAdmission, cloudCollaboration, scopedLaneAdmission, repositoryRuntimeReadiness, antiPatternGuards, autonomousContinuation, rapidMvpSprint, lines, guidelineLogicalLineCount, productionReleaseLifecycleLines, conformanceRuntimeLines, integrationOrderLines, specificationChainLines, artifactContinuityLines, upstreamAdmissionLines, cloudCollaborationLines, scopedLaneAdmissionLines, repositoryRuntimeReadinessLines
+  source, authoringGuideline, selectionCriteria, productionReleaseLifecycle, conformanceRuntime, integrationOrder, specificationChain, artifactContinuity, upstreamAdmission, cloudCollaboration, scopedLaneAdmission, repositoryRuntimeReadiness, antiPatternGuards, autonomousContinuation, rapidMvpSprint, proportionateCloseout, lines, guidelineLogicalLineCount, productionReleaseLifecycleLines, conformanceRuntimeLines, integrationOrderLines, specificationChainLines, artifactContinuityLines, upstreamAdmissionLines, cloudCollaborationLines, scopedLaneAdmissionLines, repositoryRuntimeReadinessLines
 }) {
   assert.ok(source.startsWith("---\n"), "guideline frontmatter must be present");
   assert.match(source, /minimum-time-and-resource \/ maximum-core-value chain/);
@@ -244,4 +244,22 @@ export function checkAuthoringContract({
   assert.match(autonomousContinuation, /spawn only for independent useful work within declared capacity/);
   assert.match(rapidMvpSprint, /count first revenue only with actual payment evidence/);
   assert.match(rapidMvpSprint, /test-mode transactions never prove revenue or production settlement/);
+  for (const [moduleName, moduleSource] of [
+    ["adlc-guidelines.md", source],
+    ["adlc-production-release-lifecycle.md", productionReleaseLifecycle],
+    ["adlc-conformance-runtime.md", conformanceRuntime],
+    ["adlc-integration-order.md", integrationOrder],
+    ["adlc-specification-chain.md", specificationChain],
+    ["adlc-artifact-continuity.md", artifactContinuity],
+    ["adlc-upstream-dependency-admission.md", upstreamAdmission],
+    ["adlc-cloud-collaboration.md", cloudCollaboration],
+    ["adlc-scoped-lane-admission.md", scopedLaneAdmission],
+    ["adlc-repository-runtime-readiness.md", repositoryRuntimeReadiness],
+    ["adlc-anti-pattern-guards.md", antiPatternGuards],
+    ["adlc-autonomous-continuation.md", autonomousContinuation],
+    ["adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md", rapidMvpSprint],
+    ["adlc-proportionate-closeout.md", proportionateCloseout],
+  ]) {
+    assert.match(moduleSource, /\nprovider_neutral: true\n/, `${moduleName} must declare provider_neutral: true`);
+  }
 }

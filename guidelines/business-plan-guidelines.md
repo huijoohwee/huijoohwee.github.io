@@ -1,8 +1,8 @@
 ---
 title: "Business Plan Guidelines"
 doc_type: "Guidelines Module"
-version: "1.2.1"
-date: "2026-11-17"
+version: "1.2.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Business plan authoring and delivery contract"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -81,7 +81,7 @@ Section Contract @revision + coverage record → Variant Register → Outline �
 
 **Artifact-bearing directives**:
 - Run the steps in order per variant; a later step recorded while an earlier one is missing is `gate-sequence-violation`
-- Draft a decision-specific view from the current joined discovery or operating record. Before a dependent audience action, satisfy the [projection gate](./prd-tad-adr-mvp-gtm-process-flows.md#phase-5--gtm-and-venture-projections) for the claims used; an unreviewed or superseded claim is `stale-evidence` for that action
+- Draft a decision-specific view from the current joined discovery or operating record. Before a dependent audience action, satisfy the [projection gate](./prd-tad-adr-mvp-gtm-process-flows.md#phase-5--gtm-and-on-demand-projections) for the claims used; an unreviewed or superseded claim is `stale-evidence` for that action
 - Keep plan source beside the joined artifact, joined by `continuity_id@revision` in frontmatter; variant, depth and confidentiality live in the Variant Register, not in new frontmatter keys — `artifact-naming-noncompliant`
 - Re-enter at Claim Record when the joined revision changes and at Variant when the audience or decision changes
 
@@ -225,10 +225,9 @@ Deck, plan and model shown to the same audience are one claim set at one revisio
 - Resolve colour, type and identity from the native design contract and meet its [accessibility and reach](./design-theme-contract.md#accessibility-and-reach) obligations on every export — `duplicate-owner`, `incomplete-delivery-reach`
 - Render charts and numbers under the deck's [number rules](./pitch-deck-guidelines.md#numbers-and-charts) — the same findings apply
 - Stamp cover and footer with `continuity_id@revision`, variant, date and confidentiality class — `artifact-naming-noncompliant`
-- Run every external send, upload or publication of a plan variant, authorized by the named role, at the release seam as a Boundary-crossing action, and any contact, recruitment or charge to real people as an Irreversible external commitment, each under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius); neither runs inside an execution task and an agent never starts one on its own discretion; publication on a reachable surface crosses a named Deploy Boundary — `human-gate-unstated`, `ungated-promotion`
+- Author plan source in an authoring lane, publish exports across a named Deploy Boundary, and authorize external sends/uploads (Boundary-crossing) and real-person contacts/charges (Irreversible) at the release seam per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) and [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`, `ungated-promotion`
 - Link private evidence from a private appendix or data room instead of copying it into a shared export; record audiences by organization or role reference — `unimplemented-guideline`
-- Author plan source in an authoring lane and integrate it by exact candidate; editing a published export in place is `deploy-boundary-breach`
-- Declare each variant's deliverables as execution-integrity VCCs in the GTM role — the Section Claim Record resolves, reconciliation with deck and model passes, domain reviews are recorded — so agent tasks derive from them under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves the plan is built correctly, never its approval — `unimplemented-guideline`
+- Declare each variant's deliverables as execution-integrity VCCs in the GTM role (resolved Section Claim Record, passing reconciliation, recorded domain reviews) under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves plan integrity, never approval — `unimplemented-guideline`
 
 ---
 
@@ -282,7 +281,7 @@ An agent may draft, reconcile and check a plan inside the
 
 ## Role—Action—Outcome
 
-Roles map onto the ADLC execution roles per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract): authors and modelers act as Implementer, reviewers and presenters act under Operator authority, and the Evaluator is always a mechanism.
+Roles map onto ADLC execution roles per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract).
 
 - **Plan Author** → variant, outline, claim record, draft, change row → a plan whose every claim resolves at one revision
 - **Financial Modeler** → supplies headline IDs and confirms displayed numbers → zero plan–model mismatches
@@ -340,12 +339,3 @@ tool or platform is named here.
 ## Mantra Application
 
 **"One segment, one revision, one claim set · Write the summary last · Every section opens with a sourced claim · Depth follows the decision · Deck, plan and model agree · Risks show what could fail, including what we have not tested · Reviewers sign, the Evaluator checks, the operator sends · The plan runs the business between revisions"**
-
-- **One segment, one revision, one claim set**: a variant is a view of the joined artifact
-- **Write the summary last**: it cites; it never adds
-- **Every section opens with a sourced claim**: the Section Claim Record resolves it
-- **Depth follows the decision**: one page at discovery, a full plan when an audience action needs it
-- **Deck, plan and model agree**: same numbers, labels, stage and ask
-- **Risks show what could fail**: business risks, open hypotheses and open `blocker` findings
-- **Reviewers sign, the Evaluator checks, the operator sends**: no self-graded plan, no ungated send
-- **The plan runs the business**: operating reviews feed the next revision

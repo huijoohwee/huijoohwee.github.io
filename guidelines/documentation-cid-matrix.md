@@ -1,17 +1,19 @@
 ---
 title: "Documentation CID Matrix & Guards Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
-universal_scope: "true"
+universal_scope: true
 parent: "Documentation Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.2.3"
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 ---
 
 # Documentation CID Matrix & Guards Module
@@ -114,8 +116,6 @@ Each row is a universal, neutral, project-agnostic directive in `Context | Inten
 
 ---
 
----
-
 ## Anti-Pattern Guards
 
 **Documentation Content**:
@@ -170,5 +170,3 @@ Each row is a universal, neutral, project-agnostic directive in `Context | Inten
 
 ❌ Status coverage matrices using domain-specific symbols or individual names
 → ✅ Neutral indicators (`[x]` / `[ ]`); role-based stewardship columns
-
----

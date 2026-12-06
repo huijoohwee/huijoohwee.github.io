@@ -1,17 +1,19 @@
 ---
 title: "Documentation Provenance & Quality Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "1.0.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
-universal_scope: "true"
+universal_scope: true
 parent: "Documentation Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.2.3"
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 ---
 
 # Documentation Provenance & Quality Module
@@ -73,8 +75,6 @@ Forbid documentation that leaves acceptance criteria without a traceable VCC exp
 
 ---
 
----
-
 ## Quality Metrics Documentation
 
 ### Extraction Metrics
@@ -115,8 +115,6 @@ Forbid documentation that leaves acceptance criteria without a traceable VCC exp
 
 ---
 
----
-
 ## Schema and API Documentation
 
 ### Schema Contract Documentation
@@ -146,8 +144,6 @@ Forbid documentation that leaves acceptance criteria without a traceable VCC exp
 - Explain metadata preservation across format conversions
 - Provide format selection criteria based on downstream use cases
 - Forbid undocumented format transformations or implicit field mapping
-
----
 
 ---
 
@@ -197,5 +193,3 @@ Forbid documentation that leaves acceptance criteria without a traceable VCC exp
 - Express coverage using neutral indicators (`[x]` / `[ ]`); forbid domain-specific coverage symbols
 - Add a stewardship column that names roles, not individuals
 - Keep matrices configuration-driven; forbid special-case logic embedded in coverage tables
-
----

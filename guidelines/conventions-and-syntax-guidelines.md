@@ -1,12 +1,17 @@
 ---
 title: "Conventions and Syntax Guidelines"
 doc_type: "Guidelines"
-version: "1.0.1"
-date: "2026-09-12"
+version: "1.0.2"
+date: "2026-12-06"
 lang: "en-US"
 owner: "shared authoring conventions"
 frontmatter_contract: "required"
+local_rung: "spec-complete"
+delivered_rung: "undocumented"
+lane: "authoring"
 universal_scope: true
+runtime_readiness_policy: "fail-closed"
+lifecycle_status: "proposed"
 load_policy: "on-demand"
 ---
 
@@ -58,8 +63,8 @@ adding both `CONVENTIONS.md` and `SYNTAX.md` is useful only when their responsib
 | PRD, TAD and ADR joins and revision conventions | [Specification guidelines](prd-tad-adr-mvp-gtm-guidelines.md) |
 | Source structure, names and reusable boundaries | [Maintainability](codebase-maintainability-guidelines.md), [neutrality](codebase-neutrality-guidelines.md) |
 | Extraction, parse diagnostics and provenance | [Parser guidelines](parser-guidelines.md) |
-| MCP capability/schema boundaries | [MCP contracts](mcp-contracts.md) |
-| Renderer-specific Markdown | [Graph Markdown profile reference](markdown-syntax-guidelines.md) |
+| Tool-protocol capability/schema boundaries | [Tool-protocol contracts — reference implementation](mcp-contracts.md) |
+| Renderer-specific Markdown | [Renderer Markdown profile — reference implementation](markdown-syntax-guidelines.md) |
 
 Common frontmatter rules do not impose a renderer's output format on ordinary documentation.
 Renderer variables, color annotations, table persistence and retry rules apply only to the selected
@@ -121,22 +126,6 @@ Repository naming guards and terminology registers validate their own scopes. Do
 product's forbidden-name list into a universal rule or rename persisted keys through text replacement.
 The production mirror consumes source-owned output; conventions change at its upstream source.
 
-## Change and verification
-
-Use the existing PRD/TAD/ADR or contract to record a breaking syntax, casing or serialization change.
-Bind consumers to the reviewed source revision, preserve required compatibility explicitly, and
-remove replaced definitions when their consumers migrate. A general guideline update alone does
-not migrate a parser, registry, persisted value, package pin or deployed environment.
-
-For guidance edits, run the owning guideline and link checks. For behavior changes, also run the
-selected producer/consumer parser and schema tests with valid, invalid and boundary inputs;
-verify round-trip behavior only where the contract promises it. Keep local checks, CI and runtime
-evidence separate. Reuse existing validators rather than creating another cross-repository runner.
-
-Links to `main` support discovery. Evidence and offline use select an explicit repository/path
-and exact revision or locked package asset. Missing sources stay unavailable; do not scan sibling
-checkouts or fetch arbitrary schemas from authored input. This guide adds no always-loaded rules.
-
 [documents]: https://github.com/huijoohwee/agentic-os/blob/main/DOCUMENTS.md
 [invocation]: https://github.com/huijoohwee/agentic-os/blob/main/guides/INVOCATION-CORE.md
 [cli-syntax]: https://github.com/huijoohwee/agentic-os/blob/main/docs/INVOCATION.md
@@ -158,3 +147,19 @@ checkouts or fetch arbitrary schemas from authored input. This guide adds no alw
 [game-scene]: https://github.com/huijoohwee/GameXR/blob/main/shared/default-scene.json
 [game-contract]: https://github.com/huijoohwee/GameXR/blob/main/docs/AGENTIC-GRAPH-HARMONIZATION.md
 [game-check]: https://github.com/huijoohwee/GameXR/blob/main/package.json
+
+## Change and verification
+
+Use the existing PRD/TAD/ADR or contract to record a breaking syntax, casing or serialization change.
+Bind consumers to the reviewed source revision, preserve required compatibility explicitly, and
+remove replaced definitions when their consumers migrate. A general guideline update alone does
+not migrate a parser, registry, persisted value, package pin or deployed environment.
+
+For guidance edits, run the owning guideline and link checks. For behavior changes, also run the
+selected producer/consumer parser and schema tests with valid, invalid and boundary inputs;
+verify round-trip behavior only where the contract promises it. Keep local checks, CI and runtime
+evidence separate. Reuse existing validators rather than creating another cross-repository runner.
+
+Links to a mutable default branch support discovery. Evidence and offline use select an explicit repository/path
+and exact revision or locked package asset. Missing sources stay unavailable; do not scan sibling
+checkouts or fetch arbitrary schemas from authored input. This guide adds no always-loaded rules.

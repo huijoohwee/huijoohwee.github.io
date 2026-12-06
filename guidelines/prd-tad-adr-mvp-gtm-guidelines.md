@@ -16,7 +16,7 @@ lifecycle_status: "proposed"
 
 # PRD, TAD & ADR Guidelines — From 0 to 1, 360°
 
-One joined venture artifact follows a business from unvalidated pain through paid delivery and ongoing operation. Five **section roles** specify the offer and product — **PRD, TAD, ADR, MVP, GTM**. Three **projections** present it when a decision needs them — **Pitch Deck, Business Plan, Financial Model**. One **execution set** builds and ships accepted changes — the **ADLC** operator path `START → RELEASE → DEPLOY`. This is the product-contract index; the Lean Startup Guidelines are the business-facing venture operating index and route to each specialized owner.
+One joined venture artifact follows a business from unvalidated pain through paid delivery and ongoing operation. Five **section roles** specify the offer and product — **PRD, TAD, ADR, MVP, GTM**. Three **projections** present it when a decision needs them — **Pitch Deck, Business Plan, Financial Model**. One **execution set** builds and ships accepted changes — the **ADLC** operator path `START → RELEASE → DEPLOY`, followed by owner-controlled rollback when recovery is required. This is the product-contract index; the Lean Startup Guidelines are the business-facing venture operating index and route to each specialized owner.
 
 ## Scope & Neutrality Contract
 
@@ -455,6 +455,7 @@ The [ADLC Guidelines](./adlc-guidelines.md) own execution: task model, per-task 
 | **START** | baselined `continuity_id@revision`, write-scope paths, VCCs as bounded RAO Steps | lane identity, worktree path, base revision | RELEASE |
 | **RELEASE** | exact lane head, review body, named checks | Integration Receipt, protected canonical revision | DEPLOY; costs still accrue for failed/unmerged work |
 | **DEPLOY** | exact protected revision, consumer controller, operator instruction | deployment receipt, live identity, rollback predecessor | `production-verified` rung, GTM runtime evidence |
+| **ROLLBACK** | observed regression, exact retained predecessor or owner-approved forward-recovery target, current authority | rollback receipt and fresh post-rollback runtime identity | further promotion or runtime claim |
 
 **Directives**:
 - Hand execution a baselined artifact with zero open `blocker` findings, current Codebase Grounding Records, and VCCs decomposable into bounded task nodes — `cid-decomposition-missing`
@@ -462,6 +463,7 @@ The [ADLC Guidelines](./adlc-guidelines.md) own execution: task model, per-task 
 - State per-feature token, iteration, and wall-clock ceilings that per-task budgets may narrow but never exceed — `unbounded-loop` at `blocker`
 - Read readiness, cost, and integration facts back only from Evidence References and receipts; the Financial Model's ADLC Cost Ledger consumes those receipts by exact reference — `unproven-claim`, `adlc-cost-unledgered`
 - Keep the operator path externally simple — start one lane, release one exact candidate, deploy one exact protected revision — `gate-order-drift`
+- Treat rollback as a separate product-owner effect against an exact recovery target; a Git revert, branch cleanup, or failed deployment is not rollback proof — `deploy-boundary-breach`
 - Size source control to measured load: default to the repository's canonical version-control, protected review/integration, and affected pre-merge checks (reference implementation: Git with protected PR checks; [scale reference](https://www.anthropic.com/research/redesigning-source-control)). Reuse current provider metadata without a checkout; hydrate exact shallow/path bytes only for required local byte/tree evidence; consider custom VCS, cache, or sparse/virtual topologies only when repeatable checkout-count, hydrated-byte, stage-time, or runner-cost measurements exceed budget under an approved ADR — `unproven-claim`
 - Batch joined-artifact updates at planned handoffs or material requirement, design, decision, acceptance, or outcome changes (including partial, blocked, failed, and rolled-back work), reconciling criteria, exact source/review/receipt locators, named checks/results, blockers, resource/cost observations, and the next bounded action/owner/trigger while keeping Development, Production Release, and Runtime evidence distinct — `unimplemented-guideline`.
   Edit admitted authoring lanes in place and published immutable versions only via an authorized successor (linking private evidence without copying); if a safe update is blocked, retain the exact blocker and recovery locator in handover evidence and keep the checkpoint open.

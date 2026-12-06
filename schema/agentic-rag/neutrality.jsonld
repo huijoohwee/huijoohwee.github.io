@@ -4,16 +4,22 @@
   "@type": "rag:Directive",
   "schemaVersion": "1.0.1",
   "rdfs:label": [
-    { "@value": "Neutrality and generality constraints", "@language": "en-us" },
-    { "@value": "中立性与通用性约束", "@language": "zh-cn" }
-  ],
-  "rdfs:comment": [
     {
-      "@value": "Directive describing neutrality constraints for AgenticRAG configurations, tooltips, and algorithms: keep descriptions neutral, context-aware, schema-aware, semantic-aware, domain-agnostic, project-agnostic, metadata-driven, dataset-agnostic, and avoid hard-coded file paths or presets. All math and similarity scoring must be generic and independent of any specific dataset or repository.",
+      "@value": "Neutrality and generality constraints",
       "@language": "en-us"
     },
     {
-      "@value": "用于描述 AgenticRAG 配置、工具提示与算法的中立性约束：保持描述中立、上下文感知、schema 感知、语义感知、领域无关、项目无关、元数据驱动、数据集无关，并避免硬编码文件路径或预设。所有数学与相似度计算必须保持通用，不依赖任何特定数据集或仓库。",
+      "@value": "中立性与通用性约束",
+      "@language": "zh-cn"
+    }
+  ],
+  "rdfs:comment": [
+    {
+      "@value": "Declares reusable structural boundaries. Core contracts stay domain-, project-, dataset-, provider-, and renderer-agnostic. Domain vocabulary, product workflows, UI preferences, deployment settings, and provider details belong in optional, versioned consumer profiles and must not change core meaning. A profile or schema may describe evidence but cannot grant execution, release, deployment, payment, or rollback authority.",
+      "@language": "en-us"
+    },
+    {
+      "@value": "声明可复用的结构边界。核心契约保持领域、项目、数据集、供应方与渲染器无关。领域词汇、产品工作流、界面偏好、部署设置与供应方细节应放在可选且带版本的消费者配置中，不得改变核心含义。配置或模式可以描述证据，但不能授予执行、发布、部署、付款或回滚权限。",
       "@language": "zh-cn"
     }
   ],

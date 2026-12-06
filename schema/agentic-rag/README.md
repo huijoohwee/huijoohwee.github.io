@@ -38,6 +38,19 @@ source identity only, never runtime readiness or deployed-route equivalence.
 
 ---
 
+## Lifecycle and authority boundary
+
+| Owner | Owns | This schema does |
+|---|---|---|
+| [Lean Startup](../../guidelines/lean-startup-guidelines.md) | Problem, offer, experiment and learning evidence | Carries optional evidence as source-linked data |
+| [PRD/TAD/ADR/MVP/GTM](../../guidelines/prd-tad-adr-mvp-gtm-guidelines.md) | Requirements, architecture, decisions and acceptance | Represents structure without creating requirements |
+| [PD-BP-FM](../../guidelines/pd-bp-fm-guidelines.md) | Business and financial projections | Carries referenced values without becoming their source |
+| [ADLC](../../guidelines/adlc-guidelines.md) | Execution, verification and source-release contract | Does not grant execution, deploy, payment or rollback authority |
+
+Agentic RAG is an optional, on-demand projection. A valid graph or schema check proves structure and provenance only; it does not prove buyer demand, runtime readiness, delivery, payment, or rollback. Renderer and provider choices belong in versioned consumer profiles, not the structural contract.
+
+---
+
 ## 📁 Schema Files
 
 <!-- SCHEMA_FILES_START -->

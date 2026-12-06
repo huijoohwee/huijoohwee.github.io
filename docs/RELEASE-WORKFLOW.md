@@ -14,8 +14,8 @@ This repository's lean source-release path is one closed chain from lane complet
 3. `npm run land -- --message="<message>"`
 4. Wait for the required protected check: `adlc-policy-contract`.
 5. Merge the PR by squash.
-6. From canonical `main`, fetch and fast-forward to `origin/main`.
-7. Run `./node_modules/.bin/agentic-os finish --ref=<lane>` (or `./node_modules/.bin/agentic-os complete-adlc --apply --ref=<lane> --stopped` when closing out an eligible integrated lane in one step) to record exact integration without `npx`.
+6. From canonical `main`, create and review an exact sync plan with `npm run sync:canonical -- plan`; apply only with that plan's authorization and exclusive authorization. See the [canonical sync owner contract](https://github.com/huijoohwee/agentic-os/blob/main/guides/CANONICAL-MANIFEST.md).
+7. Run `npm run release:common -- complete-adlc --apply --ref=<lane> --stopped` (or `npm run release:common -- finish --ref=<lane>`) to record exact integration without `npx`.
 8. Run `./node_modules/.bin/agentic-os completion status --ref=<lane>` or `npm run reap -- --ref=<lane>` for read-only closeout status.
 9. Continue with [`DEPLOY-WORKFLOW.md`](./DEPLOY-WORKFLOW.md) only after canonical `main` is current and clean.
 

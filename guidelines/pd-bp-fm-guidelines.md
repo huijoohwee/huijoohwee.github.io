@@ -361,10 +361,12 @@ The financial model reads execution facts; it does not create them.
 | Bound CI observation | Runtime Readiness Enforcement | Provider CI minutes, wait vs execution |
 | Lane admission and cleanup receipts | Scoped Lane Admission, Proportionate Closeout | Retained-lane carrying cost (optional) |
 | START / RELEASE / DEPLOY receipts | Production Release Lifecycle | Period attribution for the ledger |
+| Rollback and post-rollback readback receipts | Product owner and Production Release Lifecycle | Recovery effort and runtime outcome, recorded as separate effects |
 
 **Directives**:
 - Read execution cost from the ADLC set's receipts by exact reference — `duplicate-owner`
 - Attribute cost per change set where receipts allow it, so the Pitch Deck economics slide and the Business Plan operations section cite the same ledger period — `status-conflict`
+- Record rollback cost and post-rollback observation against their exact receipts; a source reset or cleanup event is not runtime rollback evidence — `adlc-cost-unledgered`
 
 ---
 

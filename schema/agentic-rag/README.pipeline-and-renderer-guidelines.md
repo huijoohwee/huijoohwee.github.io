@@ -19,6 +19,8 @@ semantic_owner: "../../guidelines/cid-guidelines.md#shared-field-contract"
 
 > Continuation from [`README.md`](./README.md).
 
+This on-demand companion documents the Agentic Graph reference implementation. The portable contract is the structural schema indexed by [`README.md`](./README.md); renderer, storage, import and interaction details below are optional consumer behavior. They do not redefine shared semantics or grant execution, release, deploy, or rollback authority.
+
 ### Canvas Zoom/Fit SSOT (Agentic Graph)
 
 - **Preset SSOT:** `agentic-graph/grph-shared/src/zoom/presets.ts` (capped 16:9 frame + default fill ratio)

@@ -46,7 +46,7 @@ labels that evidence earns stay with their owners in the
 | Experiment record fields | [Business Plan — market, acquisition and operating detail](./pd-bp-fm-guidelines.md#market-acquisition-and-operating-detail) | consumes the fields; owns their order, design and decision |
 | Assumption values and dispositions | [Assumption Register](./pd-bp-fm-guidelines.md#assumption-register) | proposes successor values from results; never edits the accepted row |
 | Readiness rungs | [Readiness Ladder](./prd-tad-adr-mvp-gtm-guidelines.md#readiness-ladder) | never raises a rung; learning is not delivery |
-| Build execution | [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) | routes any built experiment through `START → RELEASE → DEPLOY` |
+| Build execution | [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) | routes a decision-relevant build through exact source integration and owner-controlled delivery; observed delivery, cost and repeat-use outcomes return to the next learning decision |
 | Finding names and severities | [Finding Enumeration](./prd-tad-adr-mvp-gtm-verification.md#finding-enumeration) | raises existing types only |
 
 It inherits the parent's [Scope & Neutrality Contract](./prd-tad-adr-mvp-gtm-guidelines.md#scope--neutrality-contract),

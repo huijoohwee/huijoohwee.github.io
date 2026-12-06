@@ -1,11 +1,8 @@
 {
-  "@context": {
-    "@vocab": "https://huijoohwee.github.io/schema/agentic-rag/v1/",
-    "core": "https://huijoohwee.github.io/schema/core.jsonld"
-  },
+  "@context": "https://huijoohwee.github.io/schema/agentic-rag/v1/context.jsonld",
   "@id": "rag:DocumentationGuide",
-  "@type": "core:Directive",
-  "schemaVersion": "1.0.2",
+  "@type": "rag:Directive",
+  "schemaVersion": "1.0.3",
   "rdfs:label": [
     { "@value": "Documentation guide patterns", "@language": "en-us" },
     { "@value": "文档风格模式", "@language": "zh-cn" }
@@ -23,14 +20,14 @@
   "role_action_outcome": {
     "pattern": "Role → Actions → Outcome",
     "maxWords": 50,
-    "example": "Orchestrator → execute AgenticRAG traversal presets and edit GraphRAG paths → adjust traversal delay and view mode via bottom panel and Settings → Orchestrator → deliver controlled, customizable graph navigation for consistent analysis and sharing.",
+    "example": "Orchestrator → dispatches bounded GraphRAG traversal stages with configured depth limits → produces reproducible subgraph paths with provenance.",
     "examples": [
       {
-        "@value": "Orchestrator → execute AgenticRAG traversal presets and edit GraphRAG paths → adjust traversal delay and view mode via bottom panel and Settings → Orchestrator → deliver controlled, customizable graph navigation for consistent analysis and sharing.",
+        "@value": "Orchestrator → dispatches bounded GraphRAG traversal stages with configured depth limits → produces reproducible subgraph paths with provenance.",
         "@language": "en-us"
       },
       {
-        "@value": "调度器 → 执行 AgenticRAG 遍历预设并编辑 GraphRAG 路径 → 通过底部面板和 Settings → Orchestrator 调整步进延迟和查看模式 → 保持可控、易分享的图形导航。",
+        "@value": "调度器 → 按配置的深度上限分派有界 GraphRAG 遍历阶段 → 生成带溯源信息的可复现子图路径。",
         "@language": "zh-cn"
       }
     ]
@@ -129,7 +126,7 @@
   "repo_hygiene": {
     "principles": [
       {
-        "@value": "Before optimization or refactor work, clean unrelated pending changes, keep only scoped code/test diffs, and treat generated deploy artifacts (such as content/agentic-graph) as outputs mirrored from build pipelines rather than hand-edited configuration.",
+        "@value": "Work inside one admitted scoped lane while preserving pre-existing unrelated lanes untouched, keep only declared-scope code/test diffs, and treat generated publish mirrors as build-pipeline outputs rather than hand-edited configuration.",
         "@language": "en-us"
       },
       {
@@ -141,7 +138,7 @@
         "@language": "en-us"
       },
       {
-        "@value": "在进行优化或重构前，应清理与变更无关的暂存修改，只保留范围明确的代码/测试 diff，并将生成的部署工件（如 content/agentic-graph）视为来自构建流水线的输出，而非手工编辑的配置。",
+        "@value": "在已准入的独立工作分支中进行修改并完整保留既有的无关分支，只保留声明范围内的代码/测试 diff，并将生成的发布镜像工件视为来自构建流水线的输出，而非手工编辑的配置。",
         "@language": "zh-cn"
       },
       {
@@ -153,5 +150,10 @@
         "@language": "zh-cn"
       }
     ]
-  }
+  },
+  "documentation_paths": [
+    "guidelines/documentation-guidelines.md",
+    "guidelines/runtime-frontmatter-guidelines.md",
+    "guidelines/adlc-guidelines.md"
+  ]
 }

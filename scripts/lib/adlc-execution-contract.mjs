@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { assertOrderedPhrases, contractSlice } from "./adlc-contract-input.mjs";
 
 export function checkExecutionContract({
-  source, productionReleaseLifecycle, conformanceRuntime, integrationOrder, antiPatternGuards, normalizedProductionReleaseLifecycle
+  source, productionReleaseLifecycle, conformanceRuntime, integrationOrder, antiPatternGuards, proportionateCloseout, artifactContinuity, autonomousContinuation, cloudCollaboration, scopedLaneAdmission, specificationChain, upstreamAdmission, normalizedProductionReleaseLifecycle
 }) {
   const requiredSections = [
     "## Scope & Neutrality Contract",
@@ -509,5 +509,45 @@ export function checkExecutionContract({
       { name: "AssertionError" },
       `exact-canonical checker must reject weakened clause: ${from}`,
     );
+  }
+
+  if (typeof proportionateCloseout === "string") {
+    const refIndex = proportionateCloseout.indexOf("### Reference implementation");
+    const normativeCloseout = refIndex >= 0 ? proportionateCloseout.slice(0, refIndex) : proportionateCloseout;
+    for (const term of [
+      "GitHub", "Cloudflare", "Agentic Graph", "Agentic Canvas OS", "huijoohwee", "airvio.co", "origin/main", "localhost", "agentic-os", "npx",
+    ]) {
+      assert.doesNotMatch(
+        normativeCloseout,
+        new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+        `normative proportionate-closeout prose must not contain adapter term ${term}`,
+      );
+    }
+  }
+
+  const findingsSection = contractSlice(source, "## Execution Conformance Findings", "## Execution Load Budget", "execution conformance findings");
+  const mainFindingSeverity = new Map();
+  for (const match of findingsSection.matchAll(/^\|\s*[^|]+?\s*\|\s*`([a-z0-9-]+)`\s*\|\s*`(blocker|major|minor)`\s*\|$/gm)) {
+    assert.ok(!mainFindingSeverity.has(match[1]), `duplicate execution finding row: ${match[1]}`);
+    mainFindingSeverity.set(match[1], match[2]);
+  }
+  for (const [moduleName, moduleSource] of [
+    ["adlc-artifact-continuity.md", artifactContinuity],
+    ["adlc-autonomous-continuation.md", autonomousContinuation],
+    ["adlc-cloud-collaboration.md", cloudCollaboration],
+    ["adlc-integration-order.md", integrationOrder],
+    ["adlc-production-release-lifecycle.md", productionReleaseLifecycle],
+    ["adlc-scoped-lane-admission.md", scopedLaneAdmission],
+    ["adlc-specification-chain.md", specificationChain],
+    ["adlc-upstream-dependency-admission.md", upstreamAdmission],
+  ]) {
+    if (typeof moduleSource !== "string") continue;
+    for (const match of moduleSource.matchAll(/^\|\s*`([a-z0-9-]+)`\s*\|\s*`?(blocker|major|minor)`?\s*\|/gm)) {
+      assert.equal(
+        mainFindingSeverity.get(match[1]),
+        match[2],
+        `${moduleName} finding ${match[1]} (${match[2]}) must match adlc-guidelines.md#execution-conformance-findings`,
+      );
+    }
   }
 }

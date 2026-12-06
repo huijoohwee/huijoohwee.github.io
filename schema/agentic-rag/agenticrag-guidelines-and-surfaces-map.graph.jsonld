@@ -22,7 +22,7 @@
     }
   ],
   "metadata": {
-    "schemaVersion": "1.1.0",
+    "schemaVersion": "1.2.0",
     "source": "system:sync",
     "inputs": [
       {
@@ -90,6 +90,21 @@
       "chunk_text": "Active authored guidelines. Resolve the local inventory at validation time; load only the concern owner needed for the task. Archive nodes remain historical references."
     },
     {
+      "@id": "node:schema:agenticrag:readme",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "AgenticRAG README"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/README.md",
+        "surface": "README"
+      }
+    },
+    {
       "@id": "node:schema:agenticrag:action-verbs",
       "@type": "kg:Node",
       "labels": [
@@ -102,21 +117,6 @@
         "repo": "huijoohwee.github.io",
         "relPath": "schema/agentic-rag/action-verbs.jsonld",
         "surface": "action-verbs"
-      }
-    },
-    {
-      "@id": "node:schema:agenticrag:ast-traversal",
-      "@type": "kg:Node",
-      "labels": [
-        "SchemaSurface"
-      ],
-      "name": [
-        "ast-traversal.jsonld"
-      ],
-      "properties": {
-        "repo": "huijoohwee.github.io",
-        "relPath": "schema/agentic-rag/ast-traversal.jsonld",
-        "surface": "ast-traversal"
       }
     },
     {
@@ -135,18 +135,108 @@
       }
     },
     {
-      "@id": "node:schema:agenticrag:settings-flow",
+      "@id": "node:schema:agenticrag:ast-traversal",
       "@type": "kg:Node",
       "labels": [
         "SchemaSurface"
       ],
       "name": [
-        "settings-flow.jsonld"
+        "ast-traversal.jsonld"
       ],
       "properties": {
         "repo": "huijoohwee.github.io",
-        "relPath": "schema/agentic-rag/settings-flow.jsonld",
-        "surface": "settings-flow"
+        "relPath": "schema/agentic-rag/ast-traversal.jsonld",
+        "surface": "ast-traversal"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:canvas",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "canvas.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/canvas.jsonld",
+        "surface": "canvas"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:colors",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "colors.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/colors.jsonld",
+        "surface": "colors"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:curation",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "curation.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/curation.jsonld",
+        "surface": "curation"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:documentation",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "documentation.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/documentation.jsonld",
+        "surface": "documentation"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:edge-schema",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "edge-schema.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/edge-schema.jsonld",
+        "surface": "edge"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:evals",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "evals.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/evals.jsonld",
+        "surface": "evals"
       }
     },
     {
@@ -180,25 +270,507 @@
       }
     },
     {
-      "@id": "edge:guidelines:verb-cheatsheet->action-verbs",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:verb-cheatsheet",
-      "target": "node:schema:agenticrag:action-verbs",
-      "label": "informs"
+      "@id": "node:schema:agenticrag:example-venture-evidence",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "Example venture evidence"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/example-venture-evidence.jsonld",
+        "surface": "synthetic-business-evidence-example"
+      }
     },
     {
-      "@id": "edge:guidelines:schema-guidelines->ast-traversal",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:schema-guidelines",
-      "target": "node:schema:agenticrag:ast-traversal",
-      "label": "informs"
+      "@id": "node:schema:agenticrag:flow-widget-bundle",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "flow-widget-bundle.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/flow-widget-bundle.jsonld",
+        "surface": "flow-widget-bundle"
+      }
     },
     {
-      "@id": "edge:guidelines:project-rules->settings-flow",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:project-rules",
-      "target": "node:schema:agenticrag:settings-flow",
-      "label": "informs"
+      "@id": "node:schema:agenticrag:geospatial",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "geospatial.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/geospatial.jsonld",
+        "surface": "geospatial"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:graph-schema",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "graph-schema.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/graph-schema.jsonld",
+        "surface": "graph"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:graphrag-pipeline",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "graphrag-pipeline.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/graphrag-pipeline.jsonld",
+        "surface": "graphrag-pipeline"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:keyword-mode",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "keyword-mode.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/keyword-mode.jsonld",
+        "surface": "keyword-mode"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:markdown",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "markdown.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/markdown.jsonld",
+        "surface": "markdown"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:metadata",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "metadata.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/metadata.jsonld",
+        "surface": "metadata"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:neutrality",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "neutrality.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/neutrality.jsonld",
+        "surface": "neutrality"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:node-schema",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "node-schema.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/node-schema.jsonld",
+        "surface": "node"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:orchestrator",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "orchestrator.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/orchestrator.jsonld",
+        "surface": "orchestrator"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:panels",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "panels.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/panels.jsonld",
+        "surface": "panels"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:parser",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "parser.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/parser.jsonld",
+        "surface": "parser"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:pipeline",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "pipeline.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/pipeline.jsonld",
+        "surface": "pipeline"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-grounding.json"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/prd-tad-adr-mvp-gtm-grounding.json",
+        "surface": "codebase-grounding"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:prompt-shaping",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "prompt-shaping-heuristics-framework.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/prompt-shaping-heuristics-framework.jsonld",
+        "surface": "prompt-shaping"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:roles-actions-outcomes",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "roles-actions-outcomes-schema.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/roles-actions-outcomes-schema.jsonld",
+        "surface": "roles-actions-outcomes"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:semantic-mode",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "semantic-mode.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/semantic-mode.jsonld",
+        "surface": "semantic-mode"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:settings-flow",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "settings-flow.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/settings-flow.jsonld",
+        "surface": "settings-flow"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:settings",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "settings.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/settings.jsonld",
+        "surface": "settings"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:stage-metrics",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "stage-metrics.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/stage-metrics.jsonld",
+        "surface": "stage-metrics"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:system-design-pattern",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "system-design-pattern.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/system-design-pattern.jsonld",
+        "surface": "system-design-pattern"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:context",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "AgenticRAG context.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/v1/context.jsonld",
+        "surface": "context"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:venture-evidence",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "Venture evidence profile"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/venture-evidence.jsonld",
+        "surface": "optional-business-evidence"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:video-generation-widget",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "video-generation-widget.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/video-generation-widget.jsonld",
+        "surface": "video-generation-widget"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:workflow",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "workflow.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/workflow.jsonld",
+        "surface": "workflow"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:youtube",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "youtube.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/youtube.jsonld",
+        "surface": "youtube"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-artifact-continuity",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-artifact-continuity.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-artifact-continuity.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-cloud-collaboration",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-cloud-collaboration.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-cloud-collaboration.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-conformance-runtime",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-conformance-runtime.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-conformance-runtime.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-production-release-lifecycle",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-production-release-lifecycle.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-production-release-lifecycle.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-proportionate-closeout",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-proportionate-closeout.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-proportionate-closeout.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:adlc-scoped-lane-admission",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "adlc-scoped-lane-admission.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/adlc-scoped-lane-admission.md"
+      }
     },
     {
       "@id": "node:site:guidelines:shared-contract",
@@ -215,74 +787,46 @@
       }
     },
     {
-      "@id": "edge:site:guidelines:index->shared-contract",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:index",
-      "target": "node:site:guidelines:shared-contract",
-      "label": "indexes"
-    },
-    {
-      "@id": "node:site:guidelines:verb-cheatsheet",
+      "@id": "node:site:guidelines:codebase-maintainability-guidelines",
       "@type": "kg:Node",
       "labels": [
         "GuidelineOwner"
       ],
       "name": [
-        "verb-selection-cheat-sheet.md"
+        "codebase-maintainability-guidelines.md"
       ],
       "properties": {
         "repo": "huijoohwee.github.io",
-        "relPath": "guidelines/verb-selection-cheat-sheet.md"
+        "relPath": "guidelines/codebase-maintainability-guidelines.md"
       }
     },
     {
-      "@id": "edge:site:guidelines:index->verb-cheatsheet",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:index",
-      "target": "node:site:guidelines:verb-cheatsheet",
-      "label": "indexes"
-    },
-    {
-      "@id": "node:site:guidelines:schema-guidelines",
+      "@id": "node:site:guidelines:codebase-neutrality-guidelines",
       "@type": "kg:Node",
       "labels": [
         "GuidelineOwner"
       ],
       "name": [
-        "schema-guidelines.md"
+        "codebase-neutrality-guidelines.md"
       ],
       "properties": {
         "repo": "huijoohwee.github.io",
-        "relPath": "guidelines/schema-guidelines.md"
+        "relPath": "guidelines/codebase-neutrality-guidelines.md"
       }
     },
     {
-      "@id": "edge:site:guidelines:index->schema-guidelines",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:index",
-      "target": "node:site:guidelines:schema-guidelines",
-      "label": "indexes"
-    },
-    {
-      "@id": "node:site:guidelines:project-rules",
+      "@id": "node:site:guidelines:documentation-guidelines",
       "@type": "kg:Node",
       "labels": [
         "GuidelineOwner"
       ],
       "name": [
-        "project-rules.md"
+        "documentation-guidelines.md"
       ],
       "properties": {
         "repo": "huijoohwee.github.io",
-        "relPath": "guidelines/project-rules.md"
+        "relPath": "guidelines/documentation-guidelines.md"
       }
-    },
-    {
-      "@id": "edge:site:guidelines:index->project-rules",
-      "@type": "kg:Edge",
-      "source": "node:site:guidelines:index",
-      "target": "node:site:guidelines:project-rules",
-      "label": "indexes"
     },
     {
       "@id": "node:site:guidelines:lean-startup",
@@ -299,11 +843,277 @@
       }
     },
     {
-      "@id": "edge:guidelines:lean-startup->example-lean-startup-layer-modes",
+      "@id": "node:site:guidelines:orchestrator-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "orchestrator-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/orchestrator-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:parser-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "parser-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/parser-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:pd-bp-fm-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "pd-bp-fm-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/pd-bp-fm-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:prd-tad-adr-mvp-gtm-codebase-grounding",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-codebase-grounding.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/prd-tad-adr-mvp-gtm-codebase-grounding.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:prd-tad-adr-mvp-gtm-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:prd-tad-adr-mvp-gtm-maturity",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-maturity.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/prd-tad-adr-mvp-gtm-maturity.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:prd-tad-adr-mvp-gtm-planning-record",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-planning-record.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/prd-tad-adr-mvp-gtm-planning-record.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:prd-tad-adr-mvp-gtm-process-flows",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-process-flows.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/prd-tad-adr-mvp-gtm-process-flows.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:prd-tad-adr-mvp-gtm-verification",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-verification.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/prd-tad-adr-mvp-gtm-verification.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:project-rules",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "project-rules.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/project-rules.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:runtime-frontmatter-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "runtime-frontmatter-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/runtime-frontmatter-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:schema-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "schema-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/schema-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:testing-guidelines",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "testing-guidelines.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/testing-guidelines.md"
+      }
+    },
+    {
+      "@id": "node:site:guidelines:verb-cheatsheet",
+      "@type": "kg:Node",
+      "labels": [
+        "GuidelineOwner"
+      ],
+      "name": [
+        "verb-selection-cheat-sheet.md"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "guidelines/verb-selection-cheat-sheet.md"
+      }
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-artifact-continuity",
       "@type": "kg:Edge",
-      "source": "node:site:guidelines:lean-startup",
-      "target": "node:schema:agenticrag:example-lean-startup-layer-modes",
-      "label": "informs"
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-artifact-continuity",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-cloud-collaboration",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-cloud-collaboration",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-conformance-runtime",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-conformance-runtime",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-production-release-lifecycle",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-production-release-lifecycle",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-proportionate-closeout",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-proportionate-closeout",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->adlc-scoped-lane-admission",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:adlc-scoped-lane-admission",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->shared-contract",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:shared-contract",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->codebase-maintainability-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:codebase-maintainability-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->codebase-neutrality-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:codebase-neutrality-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->documentation-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:documentation-guidelines",
+      "label": "indexes"
     },
     {
       "@id": "edge:site:guidelines:index->lean-startup",
@@ -311,6 +1121,454 @@
       "source": "node:site:guidelines:index",
       "target": "node:site:guidelines:lean-startup",
       "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->orchestrator-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:orchestrator-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->parser-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:parser-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->pd-bp-fm-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:pd-bp-fm-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->prd-tad-adr-mvp-gtm-codebase-grounding",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:prd-tad-adr-mvp-gtm-codebase-grounding",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->prd-tad-adr-mvp-gtm-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:prd-tad-adr-mvp-gtm-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->prd-tad-adr-mvp-gtm-maturity",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:prd-tad-adr-mvp-gtm-maturity",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->prd-tad-adr-mvp-gtm-planning-record",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:prd-tad-adr-mvp-gtm-planning-record",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->prd-tad-adr-mvp-gtm-process-flows",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:prd-tad-adr-mvp-gtm-process-flows",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->prd-tad-adr-mvp-gtm-verification",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:prd-tad-adr-mvp-gtm-verification",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->project-rules",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:project-rules",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->runtime-frontmatter-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:runtime-frontmatter-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->schema-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:schema-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->testing-guidelines",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:testing-guidelines",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:site:guidelines:index->verb-cheatsheet",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:index",
+      "target": "node:site:guidelines:verb-cheatsheet",
+      "label": "indexes"
+    },
+    {
+      "@id": "edge:guidelines:adlc-artifact-continuity->prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-artifact-continuity",
+      "target": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-artifact-continuity->roles-actions-outcomes",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-artifact-continuity",
+      "target": "node:schema:agenticrag:roles-actions-outcomes",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-cloud-collaboration->workflow",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-cloud-collaboration",
+      "target": "node:schema:agenticrag:workflow",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-conformance-runtime->evals",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-conformance-runtime",
+      "target": "node:schema:agenticrag:evals",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-conformance-runtime->stage-metrics",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-conformance-runtime",
+      "target": "node:schema:agenticrag:stage-metrics",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-guidelines->documentation",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-guidelines",
+      "target": "node:schema:agenticrag:documentation",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-guidelines->neutrality",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-guidelines",
+      "target": "node:schema:agenticrag:neutrality",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-guidelines->orchestrator",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-guidelines",
+      "target": "node:schema:agenticrag:orchestrator",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-guidelines->roles-actions-outcomes",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-guidelines",
+      "target": "node:schema:agenticrag:roles-actions-outcomes",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-guidelines->workflow",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-guidelines",
+      "target": "node:schema:agenticrag:workflow",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-production-release-lifecycle->prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-production-release-lifecycle",
+      "target": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-proportionate-closeout->documentation",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-proportionate-closeout",
+      "target": "node:schema:agenticrag:documentation",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:adlc-scoped-lane-admission->documentation",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:adlc-scoped-lane-admission",
+      "target": "node:schema:agenticrag:documentation",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:shared-contract->readme",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:shared-contract",
+      "target": "node:schema:agenticrag:readme",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:shared-contract->prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:shared-contract",
+      "target": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:shared-contract->roles-actions-outcomes",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:shared-contract",
+      "target": "node:schema:agenticrag:roles-actions-outcomes",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:codebase-maintainability-guidelines->neutrality",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:codebase-maintainability-guidelines",
+      "target": "node:schema:agenticrag:neutrality",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:codebase-neutrality-guidelines->neutrality",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:codebase-neutrality-guidelines",
+      "target": "node:schema:agenticrag:neutrality",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:documentation-guidelines->action-verbs",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:documentation-guidelines",
+      "target": "node:schema:agenticrag:action-verbs",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:documentation-guidelines->documentation",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:documentation-guidelines",
+      "target": "node:schema:agenticrag:documentation",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:lean-startup->colors",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:lean-startup",
+      "target": "node:schema:agenticrag:colors",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:lean-startup->example-lean-startup-layer-modes",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:lean-startup",
+      "target": "node:schema:agenticrag:example-lean-startup-layer-modes",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:lean-startup->example-venture-evidence",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:lean-startup",
+      "target": "node:schema:agenticrag:example-venture-evidence",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:lean-startup->venture-evidence",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:lean-startup",
+      "target": "node:schema:agenticrag:venture-evidence",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:orchestrator-guidelines->orchestrator",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:orchestrator-guidelines",
+      "target": "node:schema:agenticrag:orchestrator",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:parser-guidelines->parser",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:parser-guidelines",
+      "target": "node:schema:agenticrag:parser",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:pd-bp-fm-guidelines->example-venture-evidence",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:pd-bp-fm-guidelines",
+      "target": "node:schema:agenticrag:example-venture-evidence",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:pd-bp-fm-guidelines->venture-evidence",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:pd-bp-fm-guidelines",
+      "target": "node:schema:agenticrag:venture-evidence",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-codebase-grounding->readme",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-codebase-grounding",
+      "target": "node:schema:agenticrag:readme",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-codebase-grounding->prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-codebase-grounding",
+      "target": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-guidelines->neutrality",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-guidelines",
+      "target": "node:schema:agenticrag:neutrality",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-maturity->prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-maturity",
+      "target": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-planning-record->roles-actions-outcomes",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-planning-record",
+      "target": "node:schema:agenticrag:roles-actions-outcomes",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-process-flows->roles-actions-outcomes",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-process-flows",
+      "target": "node:schema:agenticrag:roles-actions-outcomes",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:prd-tad-adr-mvp-gtm-verification->evals",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:prd-tad-adr-mvp-gtm-verification",
+      "target": "node:schema:agenticrag:evals",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:project-rules->neutrality",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:project-rules",
+      "target": "node:schema:agenticrag:neutrality",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:project-rules->settings-flow",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:project-rules",
+      "target": "node:schema:agenticrag:settings-flow",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:runtime-frontmatter-guidelines->documentation",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:runtime-frontmatter-guidelines",
+      "target": "node:schema:agenticrag:documentation",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->aie-snippets",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:aie-snippets",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->ast-traversal",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:ast-traversal",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->edge-schema",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:edge-schema",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->example-graph",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:example-graph",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->graph-schema",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:graph-schema",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->metadata",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:metadata",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->neutrality",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:neutrality",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->node-schema",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:node-schema",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->settings-flow",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:settings-flow",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:schema-guidelines->context",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:schema-guidelines",
+      "target": "node:schema:agenticrag:context",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:testing-guidelines->evals",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:testing-guidelines",
+      "target": "node:schema:agenticrag:evals",
+      "label": "informs"
+    },
+    {
+      "@id": "edge:guidelines:verb-cheatsheet->action-verbs",
+      "@type": "kg:Edge",
+      "source": "node:site:guidelines:verb-cheatsheet",
+      "target": "node:schema:agenticrag:action-verbs",
+      "label": "informs"
     }
   ]
 }

@@ -1,8 +1,8 @@
 ---
 title: "ADLC Artifact Continuity Module"
 doc_type: "Guidelines Module"
-version: "1.3.1"
-date: "2026-11-17"
+version: "1.3.2"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -11,6 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 schema: "agentic-artifact-continuity/v1"
 universal_scope: true
+provider_neutral: true
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---

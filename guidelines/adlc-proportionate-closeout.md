@@ -1,8 +1,8 @@
 ---
 title: "ADLC Proportionate Closeout"
 doc_type: "Guideline Module"
-version: "1.2.0"
-date: "2026-10-27"
+version: "1.3.0"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Convergence controller function"
@@ -39,7 +39,7 @@ Cleanup is an explicit effect attached to a profile, not a reason to select a st
 `source_complete` closes one lane's source obligations; it is not a product-delivery claim. Full END
 ADLC is complete only when these four outcomes join to the same exact lane and candidate:
 
-1. **Source:** the candidate is integrated into current protected `origin/main`, or a policy-approved
+1. **Source:** the candidate is integrated into the current protected canonical remote frontier, or a policy-approved
    successor disposition is recorded. A supersession receipt records supersession, not a merge.
 2. **Development to Production:** when the product has distinct Dev and Prod stages, Dev readback and
    promotion/readback in Prod bind the same candidate digest. A Prod-only deployment or an excluded
@@ -104,54 +104,49 @@ Use existing findings by violated owner: unrelated disjoint delay is `coordinati
 - [ ] Cleanup uses only its exact authorized effects; retained cleanup never replays integration or hides incomplete requested work
 - [ ] Full END ADLC joins source, applicable Dev/Production delivery, product/runtime handover, and requested workspace cleanup for one exact candidate
 
-## Change-Class Fast Path (v1.1.0)
+## Change-Class Fast Path
 
-The source-integration fast path above treats every change class uniformly. The harness now exposes a change-class fast path that relaxes only the authority-chain requirement for low-risk change classes, never the cleanup mechanics or evidence invariants. This is a proportionate closeout selection: the least-powerful authority sufficient for a docs-only change is local consent, not the protected-authority chain.
+The source-integration fast path above treats every change class uniformly. A repository profile may declare a change-class fast path that relaxes only the cleanup authority-chain requirement for declared non-runtime documentation change classes, never cleanup mechanics, quarantine, or evidence invariants. When observed lane diffs prove that a completed source integration touched only declared non-runtime documentation surfaces and triggered zero delivery effects, local operator consent is the least-powerful sufficient authority for lane cleanup.
 
 ```text
-Change-Class Fast Path = sealed docs-only outcome + lane-diff confirmation + local-consent terminal state
-Proportionate = relax only the authority chain for the declared change class; never weaken cleanup, quarantine, or fail-closed
+Change-Class Fast Path = sealed non-runtime documentation outcome + observed lane-diff confirmation + local-consent cleanup authority
+Proportionate = relax only the cleanup authority chain for the verified change class; never weaken quarantine, receipts, or fail-closed gates
 ```
 
 ### Declared change classes
 
-| Declared class | Lane-diff confirmation required | Terminal authority |
+| Declared class | Observed lane-diff confirmation required | Terminal cleanup authority |
 |---|---|---|
-| `docs-only` | Every touched path matches `docs/`, `guides/`, `*.md`, or the repository-root Markdown files | `local-consent` (`providerAuthority:false` is sufficient; no protected-authority chain required) |
-| `mixed` (default) | No relaxation; the full protected-authority chain applies | `protected` (the existing `release-common complete` → `completion:scaffold` → `completion:plan/apply` path) |
+| `docs-only` | Every touched path matches the repository profile's declared non-runtime documentation patterns and triggers zero deployment or publication effects | `local-consent` (local operator consent is sufficient; no remote protected-authority chain required for post-integration lane cleanup) |
+| `mixed` (default) | No relaxation; the full protected-authority chain applies | `protected` (full remote-authority completion chain) |
 
-A declared class that does not match the observed lane diff is refused as `change-class-mismatch`; uncertainty selects the stronger path, never the weaker one. This is the same fail-closed rule that governs outcome-profile selection: uncertainty always selects more proof, never a weaker authority.
+When an observed lane diff diverges from a declared `docs-only` class or carries ambiguous effect reach, the controller refuses the fast path and falls back fail-closed to `protected`; forced bypass of a required authority chain remains `canonical-control-bypass`. Uncertainty always selects stronger proof, never weaker authority.
 
-### Operator surface
+### Bounded stale-projection sweep
 
-The fast path is exposed on three surfaces:
+Lane projections that are (a) proven integrated into the canonical frontier, (b) past a declared staleness window, and (c) unmounted from every active worktree may be batched into one bounded retirement plan under local operator consent. Sweeps project eligible refs to recoverable quarantine rather than deleting unrecovered bytes, preserving the no-discard invariant, and every candidate still requires explicit per-plan digest authorization and stopped-lane proof before application.
 
-- `agentic-os cleanup-user plan --change-class=docs-only` — the plan receipt carries `changeClass: { declared, observed, fastPath }` and `authorityTerminalState: 'local-consent'`
-- `agentic-os cleanup plan --mode=local-consent --change-class=docs-only` — the unified CLI thin wrapper over the three cleanup entry points; `--mode=protected` is reserved for profile-governed repos that still use the full chain
-- `npm run completion:status -- --ref=<lane>` — every finding carries `applicableToChangeClass`; findings marked `applicable: false` are not blockers for low-risk change classes
+### Derived non-authority fields
 
-### Stale-ref sweep
+Deterministic completion-scaffold tooling may pre-fill locally derivable inventory, expiry, and immutable-revision fields while enumerating derived fields alongside remaining authority placeholders. Local derivation never populates or simulates authenticated remote-authority decisions.
 
-A bounded retirement plan for lane refs that are (a) merged into canonical, (b) past a staleness window, and (c) not mounted in any active worktree. This is operator consent (`providerAuthority:false`); it does not delete refs — it projects them to recoverable quarantine, preserving the no-discard invariant.
+### Invariants never relaxed
 
-```sh
-agentic-os cleanup-user sweep --stale-older-than=<days> [--merged] [--no-active-worktree]
-```
+These remain mandatory for every change class, including `docs-only`:
 
-Each candidate still requires explicit `--authorize=<plan-digest>` and `--stopped` to apply, same as individual `cleanup-user plan/apply`. The sweep is a batching convenience, never a relaxation of the per-cleanup receipt requirement.
+- Separate receipts per effect (source, integration, deployment, rollback, cleanup, and sync)
+- Recoverable quarantine over unrecoverable byte deletion
+- Fail-closed behavior on incomplete or stale evidence (retain projections rather than risking wrong prunes)
+- Authenticated human authorization through the configured interaction adapter for production deployment or rollback
+- Protected integration controls, required checks, ownership, fencing, and exact-canonical verification
 
-### Auto-derive placeholders
+A `docs-only` change whose integration triggers an actual deployment or publication effect is production-triggering regardless of label; separate the effects or select `production-released`.
 
-`npm run completion:scaffold -- --ref=<lane> --derive` pre-fills the locally-derivable scaffold fields (`recoveryInventoryDigest`, `recoveryInventoryContentEntries`, `expiresAt`, `integratedResource`, `integratedImmutableRevision`) so the operator only replaces the authoritative fields that require authenticated GitHub Actions dispatch. The derived scaffold lists `derivedFields` and `remainingPlaceholders`; derivation never fills authority fields.
+### Reference implementation — Agentic OS CLI surface
 
-### What this fast path does NOT relax
+In repositories using the Agentic OS reference implementation:
 
-These remain load-bearing for every change class, including `docs-only`:
-
-- Separate receipts per effect (source/integration/deployment/rollback/cleanup/sync)
-- Recoverable quarantine over deletion (the recoverability invariant)
-- Fail-closed on incomplete evidence (prefer retained refs over wrong prunes)
-- Interactive-provider confirmation for production deploy/rollback
-- Branch protection, required checks, ownership, fencing, and exact-canonical verification
-
-A `docs-only` change that triggers an actual deployment or publication effect is production-triggering even if labelled docs-only; separate the effects or select `production-released`. The fast path relaxes only the authority chain for the cleanup of a proven docs-only integration, never the production-release lifecycle.
+- `docs-only` confirms every touched path matches `docs/`, `guides/`, `*.md`, or repository-root Markdown files (`providerAuthority: false`, `authorityTerminalState: 'local-consent'`).
+- Cleanup planning and status run via `./node_modules/.bin/agentic-os cleanup-user plan --change-class=docs-only`, `./node_modules/.bin/agentic-os cleanup plan --mode=local-consent --change-class=docs-only`, and `npm run completion:status -- --ref=<lane>`.
+- Bounded stale sweeps run via `./node_modules/.bin/agentic-os cleanup-user sweep --stale-older-than=<days> [--merged] [--no-active-worktree]` with `--authorize=<plan-digest>` and `--stopped`.
+- Deterministic scaffold derivation runs via `npm run completion:scaffold -- --ref=<lane> --derive`, leaving authenticated GitHub Actions authority fields as explicit placeholders.

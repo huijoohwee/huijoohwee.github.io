@@ -2,7 +2,7 @@
   "@context": "https://huijoohwee.github.io/schema/agentic-rag/v1/context.jsonld",
   "@type": "kg:Graph",
   "metadata": {
-    "schemaVersion": "1.0.2",
+    "schemaVersion": "1.0.3",
     "source": "system:docs-sync",
     "description": "Structural-only mapping between Agentic Graph docs/documents and AgenticRAG schema directive surfaces.",
     "languages": [
@@ -463,6 +463,141 @@
         "repo": "huijoohwee.github.io",
         "relPath": "schema/agentic-rag/prompt-shaping-heuristics-framework.jsonld",
         "surface": "prompt-shaping"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:action-verbs",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "action-verbs.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/action-verbs.jsonld",
+        "surface": "action-verbs"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:aie-snippets",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "aie-book-chapter-snippets.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/aie-book-chapter-snippets.jsonld",
+        "surface": "aie-snippets"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:ast-traversal",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "ast-traversal.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/ast-traversal.jsonld",
+        "surface": "ast-traversal"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:evals",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "evals.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/evals.jsonld",
+        "surface": "evals"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:example-graph",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "example-graph.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/example-graph.jsonld",
+        "surface": "example-graph"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:example-lean-startup-layer-modes",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "example-lean-startup-layer-modes.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/example-lean-startup-layer-modes.jsonld",
+        "surface": "example-lean-startup-layer-modes"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:prd-tad-adr-mvp-gtm-grounding",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-grounding.json"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/prd-tad-adr-mvp-gtm-grounding.json",
+        "surface": "codebase-grounding"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:settings-flow",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "settings-flow.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/settings-flow.jsonld",
+        "surface": "settings-flow"
+      }
+    },
+    {
+      "@id": "node:schema:agenticrag:video-generation-widget",
+      "@type": "kg:Node",
+      "labels": [
+        "SchemaSurface"
+      ],
+      "name": [
+        "video-generation-widget.jsonld"
+      ],
+      "properties": {
+        "repo": "huijoohwee.github.io",
+        "relPath": "schema/agentic-rag/video-generation-widget.jsonld",
+        "surface": "video-generation-widget"
       }
     },
     {
@@ -5359,6 +5494,38 @@
         "relPath": "docs/documents/prd-tad-adr-mvp-gtm-agentic-graph-geo-xr-cinema-aigeddon.md"
       },
       "documentPath": "docs/documents/prd-tad-adr-mvp-gtm-agentic-graph-geo-xr-cinema-aigeddon.md",
+      "language": "en-us"
+    },
+    {
+      "@id": "node:agentic-graph:doc:prd-tad-adr-mvp-gtm-agentic-graph-reverse-engineering-surface",
+      "@type": "kg:Node",
+      "labels": [
+        "Document"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-agentic-graph-reverse-engineering-surface.md"
+      ],
+      "properties": {
+        "repo": "agentic-graph",
+        "relPath": "docs/documents/prd-tad-adr-mvp-gtm-agentic-graph-reverse-engineering-surface.md"
+      },
+      "documentPath": "docs/documents/prd-tad-adr-mvp-gtm-agentic-graph-reverse-engineering-surface.md",
+      "language": "en-us"
+    },
+    {
+      "@id": "node:agentic-graph:doc:prd-tad-adr-mvp-gtm-agentic-graph",
+      "@type": "kg:Node",
+      "labels": [
+        "Document"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-agentic-graph.md"
+      ],
+      "properties": {
+        "repo": "agentic-graph",
+        "relPath": "docs/documents/prd-tad-adr-mvp-gtm-agentic-graph.md"
+      },
+      "documentPath": "docs/documents/prd-tad-adr-mvp-gtm-agentic-graph.md",
       "language": "en-us"
     },
     {

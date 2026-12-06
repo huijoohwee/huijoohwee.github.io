@@ -1,11 +1,8 @@
 {
-  "@context": {
-    "@vocab": "https://huijoohwee.github.io/schema/agentic-rag/v1/",
-    "core": "https://huijoohwee.github.io/schema/core.jsonld"
-  },
+  "@context": "https://huijoohwee.github.io/schema/agentic-rag/v1/context.jsonld",
   "@id": "rag:SettingsFlowProvenance",
-  "@type": "core:Directive",
-  "schemaVersion": "1.0.0",
+  "@type": "rag:Directive",
+  "schemaVersion": "1.0.1",
   "rdfs:label": [
     { "@value": "Settings flow provenance", "@language": "en-us" },
     { "@value": "设置流转溯源信息", "@language": "zh-cn" }
@@ -69,5 +66,9 @@
         "Do not hand-edit publish-mirror copies downstream."
       ]
     }
-  }
+  },
+  "documentation_paths": [
+    "guidelines/project-rules.md",
+    "guidelines/schema-guidelines.md"
+  ]
 }

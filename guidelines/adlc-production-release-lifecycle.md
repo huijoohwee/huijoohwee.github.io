@@ -1,8 +1,8 @@
 ---
 title: "ADLC End-to-End Production Release Lifecycle"
 doc_type: "Guideline Module"
-version: "1.0.2"
-date: "2026-09-23"
+version: "1.0.3"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Lifecycle controller function"
@@ -10,6 +10,7 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "promotion"
 universal_scope: true
+provider_neutral: true
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -286,20 +287,25 @@ exists, joins its predecessor, uses the current policy, and proves the exact
 Release Frontier. Dynamic package execution, mutable dependency selection,
 provider dashboards, prose, or human memory cannot create lifecycle authority.
 
-Required blocker findings include:
+Required findings follow the parent execution vocabulary:
 
-- `release-frontier-drift`
-- `runtime-review-drift`
-- `candidate-rebuilt-after-authorization`
-- `authorization-interaction-unjoined`
-- `authorization-consumed-or-stale`
-- `duplicate-release-controller`
-- `state-reconciliation-unverified`
-- `immutable-origin-unverified`
-- `public-route-unverified`
-- `client-cache-convergence-unverified`
-- `publication-before-live-verification`
-- `cleanup-ownership-unproven`
+| Finding Type | Severity | Condition |
+|---|---|---|
+| `unreviewed-release-candidate` | `blocker` | Controlled runtime-review receipt is absent, expired, or unjoined to the exact integrated closure |
+| `dependency-closure-drift` | `blocker` | Direct or transitive dependency, schema, catalog, generated-projection, or state-contract closure moved after sealing |
+| `authorization-evidence-unjoined` | `blocker` | Human authorization receipt is absent, expired, consumed, or unjoined to the exact candidate and target |
+| `authorization-interaction-unjoined` | `blocker` | Interaction receipt fails to bind the exact candidate-and-target challenge, actor, or configured transport |
+| `duplicate-release-controller` | `blocker` | More than one controller attempts to own the same target fence or competing idempotency key |
+| `production-authorization-drift` | `blocker` | Source, dependency, policy, target, review, or candidate identity changed while awaiting or consuming authorization |
+| `post-authorization-rebuild` | `blocker` | Deployment rebuilds, retargets, or resolves dependencies instead of deploying the already-authorized bytes |
+| `state-reconciliation-unverified` | `blocker` | Authoritative state reconciliation or direct readback is absent, partial, or mismatched |
+| `immutable-origin-unverified` | `blocker` | Immutable deployment origin fails to prove the deployed artifact digest and readiness probes |
+| `public-route-unverified` | `blocker` | Required public target route fails status, route ownership, asset, identity, or behavior verification |
+| `client-cache-convergence-unverified` | `blocker` | Returning-client cache or service-worker convergence is unproven where prior bytes can survive deployment |
+| `publication-before-live-verification` | `blocker` | Mirror, registry, or downstream representation is published before the Live Verification Receipt exists |
+| `cleanup-ownership-unproven` | `blocker` | Cleanup removes or mutates an active, parked, dirty, divergent, ambiguous, or unrelated lane |
+| `stale-candidate-frontier` | `blocker` | Candidate binds an earlier Release Frontier after protected source or runtime-impacting authority advanced |
+| `dependency-tip-candidate-coupling` | `major` | Candidate binds a moving dependency tip rather than an exact pinned ancestor |
 
 ## Completion VCC
 

@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Verification & Conformance Module"
 doc_type: "Guidelines Module"
-version: "1.3.3"
-date: "2026-11-12"
+version: "1.3.4"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -144,8 +144,6 @@ The chain is bidirectional, and a break in **either** direction is a defect rath
 
 ---
 
----
-
 ## Conformance Findings
 
 **Defines the typed vocabulary a conformance check records against this guideline set.** The Anti-Pattern Guards section states *what* is prohibited in prose; this section makes each prohibition addressable, comparable, and regression-trackable. Without it, a violation can be discussed but not counted.
@@ -272,8 +270,6 @@ The regression comparison above is meaningless unless two runs over the same inp
 
 ---
 
----
-
 ## Venture coverage and financial evidence
 
 Consume the parent [C01–C16 coverage contract](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to-1-coverage-contract)
@@ -333,7 +329,7 @@ A signed order alone proves neither earned revenue nor a collected dollar.
 - [ ] PRD-to-TAD traceability established via `PRD-[Epic]-[Story] ↔ TAD-[Component]-[Interface]`
 - [ ] VCCs recorded in TAD component specs and traced to source criteria
 - [ ] No implementation detail in PRD; no business logic in TAD
-- [ ] **Agent-platform readiness** documented when in scope: Agentic OS (OS Status Surface), AI Agent (discovery + surface matrix), MCP Gateway (federation contract); ambiguous “agent-ready” claims forbidden
+- [ ] **Agent-platform readiness** documented when in scope: OS Status Surface (reference implementation: Agentic OS), Agent Discovery Surface (discovery + surface matrix), Gateway Federation Contract (reference implementation: MCP Gateway); ambiguous “agent-ready” claims forbidden
 - [ ] **Readiness tiers** stated (Must vs Follow-on vs Won't) with execution order and linked follow-on PRD/TAD when Follow-on tracks exist
 - [ ] **Gateway federation ADR** compares discovery-first pattern vs unified-proxy alternative when ≥2 tool transports exist
 
@@ -379,8 +375,6 @@ A signed order alone proves neither earned revenue nor a collected dollar.
 - [ ] **Diagram-domain and canvas-domain conformance discharged** against the diagram companion modules; the finding set is reported as the union of all four domain enumerations, and a canvas-renderability claim sourced from this document alone is incomplete
 - [ ] **Zero `blocker` findings** before baseline sign-off; `major` and `minor` findings resolved or formally tracked with an owner
 - [ ] **Finding set compared** against the prior run; any new `blocker` treated as a regression
-
----
 
 ---
 

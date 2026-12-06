@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Core Templates Module"
 doc_type: "Guidelines Module"
-version: "1.6.0"
-date: "2026-11-12"
+version: "1.6.1"
+date: "2026-12-06"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.1"
+parent_version: "3.5.2"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -209,7 +209,7 @@ flowchart TB
 | [applicable user, buyer, operator, developer, agent, provider or assurance role] | [benefit / consideration] | [source path, symbol, revision / reuse or smallest delta] | [contract, trust boundary / effect permission] | [check + result + surface / next check] | [license, quota, retention / recovery] |
 
 **Developer path**: [discovery → local rehearsal → authenticated invocation → events → reconciliation → support → version retirement].
-**Invocation join**: [existing browser/API/MCP/WebMCP and applicable /, #, @ register; unsupported routes and offline/device/accessibility limits].
+**Invocation join**: [existing browser/API/tool-protocol (reference implementation: MCP/WebMCP) and applicable /, #, @ register; unsupported routes and offline/device/accessibility limits].
 **Dependency order**: [acyclic build/release order, distinct from runtime request/reply relationships].
 **External seams**: [cost/license provenance, zero-spend fallback, permitted reference provenance and exit].
 
@@ -224,7 +224,7 @@ flowchart TB
 or versioned protocol, consumer pin/lock changes and cycle check].
 | Invocation Register join / capability ID | Surface and actual name | Input/output contract / dispatch owner | Mode / principal and effect boundary | Conformance evidence / unsupported reason |
 |---|---|---|---|---|
-| [existing register entry] | [browser, HTTP, MCP, WebMCP, / command, @ binding, # semantic, skill, command entrypoint] | [schema/version and handler; skill orchestrates those same handlers] | [supported, read-only, prepare-only or unsupported / server gate] | [check + result at exact revision / next check] |
+| [existing register entry] | [browser, HTTP, tool-protocol adapter (reference implementation: MCP, WebMCP), / command, @ binding, # semantic, skill, command entrypoint] | [schema/version and handler; skill orchestrates those same handlers] | [supported, read-only, prepare-only or unsupported / server gate] | [check + result at exact revision / next check] |
 
 **Compatibility cases**: [valid/invalid inputs, binding arguments, ordering/encoding/newlines, digests,
 error mapping, limits, cancellation, replay/expiry and cross-principal attempts; distinguish domain result
@@ -396,8 +396,3 @@ link canonical evidence and model rows rather than copying their ledgers. Unknow
 ### Pitch Deck / Business Plan / Financial Model
 
 Load the [PD-BP-FM module](./pd-bp-fm-guidelines.md) only when an operating, financial, or audience decision needs a projection. For each requested deliverable, instantiate its owning registers: the Slide Register and deck lifecycle; the plan section contract and plan lifecycle; or the model assumptions, schedules, and model lifecycle. Keep a discovery sketch decision-specific and label it incomplete. Join each projection to the [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map); do not copy unused registers or duplicate their tables here.
-
-
----
-
----

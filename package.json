@@ -47,7 +47,7 @@
   },
   "homepage": "https://github.com/huijoohwee/huijoohwee.github.io#readme",
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/b1c7ec9f31d66d5fe0514c49bdc82a7b179b675e",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/9ac75c6a44f49e1c8987de00ea5838a3f656fcd5",
     "fast-check": "3.23.2",
     "js-yaml": "4.3.1"
   }

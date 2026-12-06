@@ -12,12 +12,16 @@
     {
       "id": "agentic-os",
       "repository": "github.com/huijoohwee/agentic-os",
-      "revision": "25e3752804c0d003b989956bfaf124d66abd512f",
+      "revision": "9ac75c6a44f49e1c8987de00ea5838a3f656fcd5",
       "owns": "Repository lifecycle, bounded ranking, cross-repository source observation",
       "artifacts": [
         {
           "path": "package.json",
           "sha256": "1ed879daa64d67c80f94df5c0e75716d51797f64e74edde805b3c6fabf401b71"
+        },
+        {
+          "path": "docs/adlc-runtime-rules.md",
+          "sha256": "68d7230d0584febf80e3db6212efa75a9fab1d1bbd613c67382895f6381da0f0"
         },
         {
           "path": "src/rank.mjs",
@@ -29,7 +33,7 @@
         },
         {
           "path": "catalog/composition-source-lock.json",
-          "sha256": "32f5a791e411ebee07f47a78fd678bc494697340719b564e1afb97f6ac1542bd"
+          "sha256": "4ca5774de4428ad9c82a9a737067752bfa797a22be93abce26aeab985ec71c4a"
         },
         {
           "path": "guides/TECH-STACK.md",
@@ -49,7 +53,7 @@
     {
       "id": "huijoohwee.github.io",
       "repository": "github.com/huijoohwee/huijoohwee.github.io",
-      "revision": "f3af4de6b0af6e0d3b4856b4b9af897948f90145",
+      "revision": "c8ad212975cb5076cf09a57df977af00c602046f",
       "owns": "Shared authoring and ADLC execution semantics plus reference schema projections",
       "artifacts": [
         {
@@ -57,20 +61,24 @@
           "sha256": "ea9fbdaaa63ab32e802f76e67eebf3521cdef95f3c866f9c22b6592d43729ff9"
         },
         {
+          "path": "README.md",
+          "sha256": "86568c15ad2e5b679b3d77bc7bf3069e99f5eaab4d32e86ecbfd5dbc45fdf18d"
+        },
+        {
           "path": "guidelines/cid-guidelines.md",
           "sha256": "5b05f80eac327ec8bff25e62c4b5cfb7b89bf3337d25eae9f1cce3dd96684303"
         },
         {
           "path": "guidelines/adlc-guidelines.md",
-          "sha256": "d749efb6e786dea81e86370e6988c886a099984362e859c3b1f787c0ff96728a"
+          "sha256": "35fcce4a389ee67c8962e47d1aaa166431e142957f9273910ca12ea78f7a92ca"
         },
         {
           "path": "guidelines/prd-tad-adr-mvp-gtm-guidelines.md",
-          "sha256": "2bfe506681780ffe609eec676e61fe7ee5e5080edd3f26802c50217ee248bb88"
+          "sha256": "3d4940affeaa6b63e412faa601c2ff9e2661ef2c172331c32730b99bc29ae9a5"
         },
         {
           "path": "schema/agentic-rag/roles-actions-outcomes-schema.jsonld",
-          "sha256": "a36bc51eaaf47bddc7d8c0e968938546f324eb2c29b45f7e55a6833eef47ec04"
+          "sha256": "ce225495a46c8a2d2ac7db90d4e9964ecabe3257a0aeea35ab1c111bface2fdc"
         }
       ],
       "checks": [
@@ -82,7 +90,7 @@
     {
       "id": "agentic-commerce-os",
       "repository": "github.com/huijoohwee/agentic-commerce-os",
-      "revision": "1818934e9e9fdbd62b8cad845953cb0c4c63927c",
+      "revision": "f2acab8f82f1b13fa732fab2c87b27ea39984802",
       "owns": "Commerce checkout, admission consumption and paid-loop runner",
       "artifacts": [
         {
@@ -128,7 +136,7 @@
     {
       "id": "agentic-canvas-os",
       "repository": "github.com/huijoohwee/agentic-canvas-os",
-      "revision": "f721ba33a60d82d00a6cb3967f3421b685a4952b",
+      "revision": "039bd5312ba4efa1194873d0adbc6d9d42148b9a",
       "owns": "Application agent runtime, admission provider and deferred tool discovery",
       "artifacts": [
         {
@@ -185,7 +193,7 @@
     {
       "id": "agentic-graph",
       "repository": "github.com/huijoohwee/agentic-graph",
-      "revision": "c85c7841289a5e572aa5bddd2e574a8082bcf2cd",
+      "revision": "a68531c267dae3ef5cc97dba6f94ab096b398338",
       "owns": "Canvas/browser authoring runtime and Graph production release",
       "artifacts": [
         {

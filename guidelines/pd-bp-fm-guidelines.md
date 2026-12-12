@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck, Business Plan & Financial Model Module"
 doc_type: "Guidelines Module"
-version: "2.2.2"
-date: "2026-12-06"
+version: "2.2.3"
+date: "2026-12-12"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Projection and ADLC cost ledger contract"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.2"
+parent_version: "3.5.3"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -20,25 +20,9 @@ lifecycle_status: "proposed"
 
 ## Scope & Ownership
 
-This module owns three **audience projections** of the joined `PRD-TAD-ADR-MVP-GTM` artifact and the
-cost ledger that feeds them:
+Start with the decision and its audience. Use the smallest view that answers it. A first payment calls for a delivery, contribution and cash review. Prepare a full deck, plan or model only when the decision needs one.
 
-1. **Pitch Deck** — a bounded, time-boxed narrative projection for a funder, partner, or first customer.
-2. **Business Plan** — an operating projection: segment, offer, market, competition, acquisition, operations, team, legal, capital, risks, milestones.
-3. **Financial Model** — a quantified projection: assumption register, unit economics, income statement, cash flow, capitalization, use of funds, scenarios, runway, ADLC cost ledger.
-
-Each is a *consumer*. Every claim resolves to one section of the joined artifact at one exact revision,
-or to one Evidence Reference. None originates a requirement, design, decision, or input number; derived outputs cite their formulas. A projection
-is regenerated from the artifact, never edited into a competing source of truth.
-
-This module inherits the parent set's Scope & Neutrality Contract, Rule Identity derivation, finding
-recording contract, and the [five section roles](./prd-tad-adr-mvp-gtm-planning-record.md#unified-artifact-composition).
-Monetization labels, pain labels, readiness rungs, TCO variants, and the selection pipeline stay with
-their owners. Execution cost facts come from the [ADLC Guidelines](./adlc-guidelines.md); this module
-reads them, it does not redefine them.
-
----
-
+The [five section roles](./prd-tad-adr-mvp-gtm-planning-record.md#unified-artifact-composition) own requirements, decisions and inputs. This module owns audience views and the [cost ledger](#adlc-cost-ledger). Use the parent's labels, Rule IDs and findings. [ADLC](./adlc-guidelines.md) owns execution facts.
 ## Projection Contract
 
 | Projection | Consumes | Adds | Never adds |
@@ -47,20 +31,15 @@ reads them, it does not redefine them.
 | Business Plan | All five roles, ADR records, Roadmap, Lane Topology, RAO, open findings | Arrangement of sourced market, acquisition, legal/IP and capital records | A requirement or decision first stated here |
 | Financial Model | GTM streams, TAD budgets and TCO, Roadmap, ADLC receipts, WTP evidence | Computed statements, scenarios, runway and sensitivity from owned assumptions | Unlabelled forecasts or cash receipts presented as recognized revenue |
 
-**Directives**:
-- Join every projection by `continuity_id@revision` in frontmatter — `artifact-naming-noncompliant`
-- Cite, for every claim, the owning section or Evidence Reference — `pitch-claim-unsourced`
-- Label every forward-looking statement with the owners' vocabulary; an unlabelled projection of an unvalidated pain or stream is `pitch-claim-unsourced`
-- Regenerate when the joined revision changes — `stale-evidence` blocks only the audience action that depends on it
-- Keep each projection separately loadable under the parent's file budget — `cid-density-violation`
-- Author projection source in an authoring lane and integrate by exact candidate; editing a published export in place is `deploy-boundary-breach`, and publishing to a mirror or delivery surface without crossing a named [Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary) is `ungated-promotion`
-- Run every external send, upload, presentation, or publication at the release seam as Boundary-crossing and any real-person contact, recruitment, or charge as an Irreversible external commitment under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`
-- Bound agent projection generation inside the [AI-native harness pattern](./prd-tad-adr-mvp-gtm-economics.md#ai-native-harness-pattern) with iteration, token, and wall-clock circuit-breakers, independent Evaluator checks, and harness cost logs — `unbounded-loop`, `adlc-cost-unledgered`
+Use the existing [coverage record](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to-1-coverage-contract) and [lifecycle map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map).
 
-Inputs and material assumptions live in GTM/TAD at the joined revision before projection; derived formulas and assumption IDs resolve to that source. Coverage records through the [C01–C16 contract](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to-1-coverage-contract), and each projection occupies the *5 Project* row of the [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map). Load only sections needed for a named decision; a first payment triggers delivery, contribution, and cash review without requiring a full plan, deck, or model.
+1. Bind each view to `continuity_id@revision` in frontmatter. Cite each claim, input and formula. Label assumptions and forecasts. Correct missing inputs at their owner (`artifact-naming-noncompliant`, `pitch-claim-unsourced`).
+2. When the revision changes, reconcile inputs before use. Regenerate the requested view and recheck changed claims. Keep other views marked stale until reconciled. Only dependent decisions wait (`stale-evidence`).
+3. Keep views separately loadable within the parent's budget (`cid-density-violation`). For agent work use the [existing harness](./prd-tad-adr-mvp-gtm-economics.md#ai-native-harness-pattern), time, token and iteration limits, independent checks and cost receipts (`unbounded-loop`, `adlc-cost-unledgered`).
+4. Review changes in the authoring lane. Integrate the exact candidate. Publish only through a named [Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary). Keep published exports immutable (`deploy-boundary-breach`, `ungated-promotion`).
+5. Record approval for the exact audience and effect. Sending, presenting, uploading or publishing crosses a boundary. Contact, recruitment and charges are irreversible commitments under [ADLC permissions](./adlc-guidelines.md#tool-permission--blast-radius) (`human-gate-unstated`).
 
 ---
-
 ## Pitch Deck
 
 A pitch deck is the Demo Skeleton's beat table extended to an audience with a decision to make.
@@ -282,23 +261,17 @@ model. Pre-revenue status alone does not remove opening cash, founder capital or
 
 ### ADLC Cost Ledger
 
-```markdown
-| Line | Source of record | Period | Value | Attribution |
-|---|---|---|---|---|
-| Active operator minutes | task receipts, per-task budgets | month | [n] | per change set |
-| Token spend | harness cost logs, guideline load budget | month | [currency] | per pipeline call |
-| Provider CI minutes | CI observation records | month | [n] | wait vs execution |
-| Provider and hosting fees | TCO rows per deployment model | month | [currency] | per model, unblended |
-| Avoidable-block cost | blocked-verdict counts × mean recovery minutes | month | [n] | per block class |
-```
+Record each incurred event once, including discovery, failed attempts, abandoned work, maintenance and recovery. Use the receipt or event ID, repository, revision, task, attempt, period, cost class, unit, actual or estimate and allocation. A missing measurement stays unknown. A zero cash charge can still consume time and quota.
 
-Give each ledger entry a unique receipt/event ID, source revision, task/change ID, cost class, unit,
-actual/estimate label and model allocation. Include discovery, failed checks, retries, abandoned work,
-maintenance and incidents when incurred; a merge receipt is not a prerequisite for a cost period.
-Record missing telemetry explicitly. Separate active work, provider execution and waiting; do not add
-recovery minutes a second time when already counted in active minutes. Keep cash and imputed labor
-columns separate, and distinguish development cost from per-customer serving cost.
+| Measure | Source | Counting rule |
+|---|---|---|
+| Active minutes | Operator and task records | Include recovery once. Separate elapsed wait and imputed labor. |
+| Tokens | Harness usage | Include instruction load. Attribute development and customer serving separately. |
+| CI minutes | Run, job and attempt | Count execution once per job attempt. Separate queue and approval waits. |
+| Cash fees | Provider receipts and TCO inputs | Keep deployment models separate. Reconcile bills. |
+| Avoidable delay | Blocked verdict and recovery record | Label estimates. Exclude overlapping recovery from additive totals. |
 
+**Example.** Two consumers cite the same six-minute owner check. Record six execution minutes and link both consumers. A distinct two-minute retry brings execution to eight minutes. A five-minute approval wait adds five wait minutes and zero execution minutes. If cost is shared, allocations must sum to the original amount.
 ### Scenario Set
 
 ```markdown
@@ -345,31 +318,21 @@ for instantiated models; this guideline's structural checker does not validate a
 
 ### Free-core and cost classification
 
-- Deliver zero-spend scopes on FOSS and eligible free paths with recorded limits, reset conditions, a stop/local/offline fallback, and either a provider-enforced hard `$0` cap or a race-safe pre-effect quota reservation accounting for all shared-account consumers (usage snapshots or billing alerts do not enforce headroom; unknown cost or aggregate headroom blocks; no scenario, forecast, or financing ask authorizes paid plans, addons, or overages) — `constraint-gate-skipped`
-- Separate cash paid, quota consumption, estimated economic cost, and operator opportunity cost; free hosting is not itself a FOSS license.
-
----
+For a $0 scope verify the license and a provider-enforced hard cap or denial at exhaustion. Where allowed, reserve quota atomically across all consumers and stop before any paid fallback. Record limits, reset conditions and an offline or local fallback. Unknown cost or shared headroom blocks the effect. Usage snapshots, alerts, forecasts and funding requests grant no spending authority (`constraint-gate-skipped`).
 
 ## ADLC Seam
 
-The financial model reads execution facts; it does not create them.
+Link [execution receipts](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) by exact identity (`duplicate-owner`). Use the same period and allocations in the deck, plan and model (`status-conflict`).
 
-| Execution fact | Owner | Financial Model reads it as |
-|---|---|---|
-| Per-task token, iteration, wall-clock budgets and actuals, with ledger fields | ADLC Guidelines — Per-Task Budgets and Return Obligations | Token spend, active minutes and ledger entry identity |
-| Integration Receipt, block verdicts, recovery | Execution Contract, Atomic Lane Convergence | Avoidable-block cost |
-| Bound CI observation | Runtime Readiness Enforcement | Provider CI minutes, wait vs execution |
-| Lane admission and cleanup receipts | Scoped Lane Admission, Proportionate Closeout | Retained-lane carrying cost (optional) |
-| START / RELEASE / DEPLOY receipts | Production Release Lifecycle | Period attribution for the ledger |
-| Rollback and post-rollback readback receipts | Product owner and Production Release Lifecycle | Recovery effort and runtime outcome, recorded as separate effects |
+| Observed event | Ledger treatment |
+|---|---|
+| START or task outcome | Record actual effort even if work stops before review. |
+| LAND or END | Link check and integration results. Reusing evidence adds no execution charge. |
+| DEPLOY or ROLLBACK | Attribute each authorized attempt and its readback separately. Cleanup or a source revert proves no runtime recovery. |
 
-**Directives**:
-- Read execution cost from the ADLC set's receipts by exact reference — `duplicate-owner`
-- Attribute cost per change set where receipts allow it, so the Pitch Deck economics slide and the Business Plan operations section cite the same ledger period — `status-conflict`
-- Record rollback cost and post-rollback observation against their exact receipts; a source reset or cleanup event is not runtime rollback evidence — `adlc-cost-unledgered`
+Include cleanup, retained workspace and incident costs when incurred. Flag missing attribution as `adlc-cost-unledgered`.
 
 ---
-
 ## Conformance Findings
 
 This module raises the six `Venture Record` types enumerated by the
@@ -383,24 +346,21 @@ the parent's existing types where an existing type already names the violation:
 `cid-density-violation`, `deploy-boundary-breach`, `ungated-promotion`, `human-gate-unstated`,
 `unbounded-loop`.
 
-`scenario-set-incomplete` covers a missing Base/Downside/Upside pair, a missing runway or break-even,
+For full models, `scenario-set-incomplete` covers a missing Base, Downside or Upside scenario, a missing runway or break-even,
 a missing income statement, a missing cash-flow statement, and a balance sheet omitted without reason.
 
 ---
 
 ## Reference Implementation
 
-Non-binding per Scope & Neutrality. A solo operator instantiates this module as: one joined
-`PRD-TAD-ADR-MVP-GTM` per increment; one twelve-slide register whose Reveal replays the increment's
-Demo Skeleton; one business plan whose operations section is the recorded lane topology; and one
-financial model whose ADLC Cost Ledger is filled from test receipts, harness cost logs, and bound
-CI observations. No vendor, funder, or provider is named here.
+For a first payment, join the payment receipt to the offer revision. Reconcile cash, delivery status and serving cost in the model. Update an audience claim only when its source changes and the audience needs the revised view.
 
 ---
-
 ## Validation Checklist
 
-- [ ] Every projection carries `continuity_id@revision` and regenerates when the revision changes
+Apply relevant rows to the requested decision. State what an incomplete sketch leaves open.
+
+- [ ] Every view used for the decision carries the current `continuity_id@revision` and reconciled claims
 - [ ] Every slide, plan section, and model row cites the artifact section or Evidence Reference it projects
 - [ ] Slide Register bounds sum within the stated speaking budget; Reveal anchors to the MVP VCC
 - [ ] Market sized by two cited methods and reconciled
@@ -419,4 +379,4 @@ CI observations. No vendor, funder, or provider is named here.
 
 ## Mantra Application
 
-**"Projections consume, never originate · Every slide cites its section · Cash and recognized revenue differ · Serving tokens are COGS · Statements and runway travel together · The lifecycle has a ledger line"**
+For the same offline daily total, cite the reload check for the product claim and the payment receipt for collected cash. Link shared development costs once. Use the applicable accounting basis for revenue.

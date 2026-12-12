@@ -46,9 +46,9 @@ This repository owns universal, provider-neutral authoring and execution guideli
 
 ## ADLC Operator Loop & Validation (`docs/`)
 
-1. **Start (`START`)**: [`docs/START-WORKFLOW.md`](./docs/START-WORKFLOW.md) — verify `npm run doctor`, then open one isolated scoped lane (`npm run lane -- <scope> --write=<paths>`) from clean canonical `main`.
-2. **Verify (`check`)**: [`docs/REPOSITORY-VALIDATION.md`](./docs/REPOSITORY-VALIDATION.md) — run focused checks while editing (`npm run guideline:check`, `npm run agenticrag:guidelines-map:check`, `npm run check`) and `npm test` / `npm run test:source` before integration.
-3. **Integrate (`LAND` → `END`)**: [`docs/RELEASE-WORKFLOW.md`](./docs/RELEASE-WORKFLOW.md) — publish the scoped candidate (`npm run land -- --message="<message>"`), pass required check `adlc-policy-contract`, squash-merge, fast-forward canonical `main`, and record exact lane completion.
-4. **Deploy (`DEPLOY`)**: [`docs/DEPLOY-WORKFLOW.md`](./docs/DEPLOY-WORKFLOW.md) — `.github/workflows/pages.yml` seals `index.html`, `guidelines/`, and the three published `/schema/agentic-rag/` JSON-LD routes (`v1/context.jsonld`, `venture-evidence.jsonld`, `example-venture-evidence.jsonld`), verifies loopback Development readback, and promotes the identical artifact to Production under explicit candidate-SHA authorization.
+1. [START](./docs/START-WORKFLOW.md) from canonical. Keep the lane ref and edit only reserved paths.
+2. Run [affected checks](./docs/REPOSITORY-VALIDATION.md) once for the selected scope.
+3. [LAND and END](./docs/RELEASE-WORKFLOW.md) publish the candidate, verify the approved head and close the lane from canonical.
+4. [DEPLOY](./docs/DEPLOY-WORKFLOW.md) only with separate authorization for the exact protected revision and target.
 
 Curated references and historical migration notes live in [`docs/reference.md`](./docs/reference.md).

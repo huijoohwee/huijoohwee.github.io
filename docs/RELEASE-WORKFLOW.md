@@ -1,25 +1,31 @@
 # Release workflow
 
-This repository's lean source-release path is one closed chain from lane completion to deploy handoff:
+Keep the ref from [START](./START-WORKFLOW.md). One review covers one scoped candidate.
 
-`START -> focused local checks -> final in-scope integration journey -> land PR -> required CI -> merge PR -> fast-forward canonical main -> finish -> deploy`
+## In the lane
 
-1. Start from [`START-WORKFLOW.md`](./START-WORKFLOW.md).
-2. Run the smallest checks that cover the changed surface. For an in-scope mobile/responsive/offline
-   journey, schedule the complete pass on the stable candidate through its existing owner. If required
-   CI covers the same inputs on the exact PR candidate, wait for that run instead of duplicating the
-   journey locally; otherwise run the owner's local/browser journey once before landing. Relevant
-   later changes reopen affected checks, and required protected CI must still pass for the exact PR
-   candidate.
-3. `npm run land -- --message="<message>"`
-4. Wait for the required protected check: `adlc-policy-contract`.
-5. Merge the PR by squash.
-6. From canonical `main`, create and review an exact sync plan with `npm run sync:canonical -- plan`; apply only with that plan's authorization and exclusive authorization. See the [canonical sync owner contract](https://github.com/huijoohwee/agentic-os/blob/main/guides/CANONICAL-MANIFEST.md).
-7. Run `npm run release:common -- complete-adlc --apply --ref=<lane> --stopped` (or `npm run release:common -- finish --ref=<lane>`) to record exact integration without `npx`.
-8. Run `./node_modules/.bin/agentic-os completion status --ref=<lane>` or `npm run reap -- --ref=<lane>` for read-only closeout status.
-9. Continue with [`DEPLOY-WORKFLOW.md`](./DEPLOY-WORKFLOW.md) only after canonical `main` is current and clean.
+1. Use [affected checks](./REPOSITORY-VALIDATION.md) with `npm test`. Inspect selection with
+   `npm run check:plan` when scope is unclear. The full `test:source` chain overlaps those checks.
+   Run additional checks only for required gates or uncovered risk. Schedule any costly browser
+   journey once on stable inputs, using exact CI coverage where available.
+2. Check the base, scope and existing review. Run `npm run land -- --message="<message>"`.
+   Correct the same open, unqueued PR by fast-forward. Refresh review and checks on head drift.
+3. Review the diff and exact head. Wait for `adlc-policy-contract`. Use a current grant or get
+   owner approval for that exact head after green checks. Earlier approvals cover only their scope.
 
-Notes:
-- Protected integration is the source release boundary.
-- This consumer now aligns with current `agentic-os` cleanup policy by opting worktree projection and registration into quarantine rather than default retain.
-- `completion status` and `reap` are diagnostics. They do not authorize cleanup, deployment, or rollback.
+## From canonical
+
+Stop lane writers, then run the [shared END workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/RELEASE-WORKFLOW.md).
+For explicit approval use the reviewed SHA for both head arguments.
+
+```sh
+npm run end -- --ref=<lane> --stopped --expected-head=<sha> --authority-head=<sha>
+```
+
+Omit `--authority-head` when relying on a valid standing grant. END verifies authorized integration,
+sync, protected push CI, canonical source and recoverable cleanup. This repository quarantines the
+integrated worktree and retains refs. Preserve local edits. On exit `2` read the missing condition,
+wait for the relevant event and resume the same closeout. Checks and receipts confer no authority.
+
+Report the protected revision, checks, remaining risk and next action. [Pages delivery](./DEPLOY-WORKFLOW.md)
+needs separate authorization and verifies its own sealed artifact.

@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Process & Flow Patterns Module"
 doc_type: "Guidelines Module"
-version: "1.5.2"
-date: "2026-12-06"
+version: "1.5.3"
+date: "2026-12-12"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.2"
+parent_version: "3.5.3"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -116,16 +116,13 @@ Do not request a new approval for a reversible seam already covered by the recor
 
 1. Hand the ADLC a baselined `continuity_id@revision` with zero open `blocker`, current grounding records and VCCs through the parent's [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam)
 2. Derive the task list from VCCs through the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); work an agent performs on experiments or projections carries execution-integrity VCCs from the GTM role
-3. **START** one scoped lane per disjoint write set and implement the smallest dependency-closed vertical slice through its real interfaces
-4. **RELEASE** one exact candidate through protected integration and record the Integration Receipt
-5. **DEPLOY** one exact protected revision only across a named Deploy Boundary with a referenced operator instruction; record deployment, runtime and rollback receipts separately
-6. Run the Demo Skeleton against the delivered revision, emit Evidence References and derive local and delivered rungs separately
-7. Emit per-task cost fields in every task outcome for the [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger). Update the joined artifact at material changes and phase/release handoffs; retain blocked or failed task detail in its receipt until a joined revision is due
+3. **START** or resume an isolated lane per scope. Implement the smallest slice through its real interfaces.
+4. **RELEASE** through LAND and END. Review the exact candidate, satisfy required checks and integrate the owner before dependent consumers. Record each protected revision and Integration Receipt.
+5. **DEPLOY** only for an authorized target across a named Deploy Boundary. Keep deployment, runtime and any rollback receipts separate.
+6. Run the Demo Skeleton on the surface claimed. Derive local and delivered rungs independently. Leave delivery open for source-only work.
+7. Record task costs in the [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger). Join material results at the next handoff.
 
-**Gate**: every `Must` VCC is `verified` by an independent Evaluator with an Evidence Reference; rungs derive
-from those references only; source integration, deployment and runtime claims stay separate. A built slice
-proves the build, not the hypothesis it was built to test.
-
+Every `Must` VCC needs independent verification and an Evidence Reference. Test the business hypothesis against its own threshold.
 ### Phase 5 — GTM and On-Demand Projections
 **Prepare the accepted revision for a named operating, financial, or audience decision without originating new claims.**
 
@@ -162,7 +159,7 @@ The canonical join of phases, loops, owners and evidence. Other modules cite a r
 |---|---|---|---|---|---|---|
 | 0 Discovery | hypothesize → experiment → decide | [Pain-Point Mapping](./prd-tad-adr-mvp-gtm-guidelines.md#pain-point-to-feature-mapping), [Time-to-Value](./prd-tad-adr-mvp-gtm-guidelines.md#time-to-value) | [Lean Startup](./lean-startup-guidelines.md#learning-loop) | a lane only for a feasibility build | labelled pain, WTP, measured baselines | discovery minutes, tokens, experiment spend |
 | 1–3 Specify | PRD → TAD → ADR → alignment | [Core Templates](./prd-tad-adr-mvp-gtm-templates.md), [Selection Criteria](./prd-tad-adr-mvp-gtm-selection.md), [Verification](./prd-tad-adr-mvp-gtm-verification.md) | experiment results cited as evidence | none; authoring only | baselined `continuity_id@revision`, zero `blocker` | authoring minutes, tokens |
-| 4 Build & evidence | `START → RELEASE → DEPLOY` | MVP, [Demo Skeleton](./prd-tad-adr-mvp-gtm-guidelines.md#demo-skeleton), [Readiness](./prd-tad-adr-mvp-gtm-readiness.md) | the MVP slice is the experiment artifact when a build is needed | [ADLC Guidelines](./adlc-guidelines.md#specification-to-task-bridge) | Integration, deployment and runtime receipts; derived rungs | per-task receipts, CI minutes, fees |
+| 4 Build & evidence | START → LAND → END, then authorized delivery if requested | MVP, [Demo Skeleton](./prd-tad-adr-mvp-gtm-guidelines.md#demo-skeleton), [Readiness](./prd-tad-adr-mvp-gtm-readiness.md) | the MVP slice is the experiment artifact when a build is needed | [ADLC Guidelines](./adlc-guidelines.md#specification-to-task-bridge) | Integration receipt, plus deployment and runtime receipts where applicable | per-task receipts, CI minutes, fees |
 | 5 Project (when needed) | variant → claim record → reconcile → authorize → deliver | GTM, [Monetization](./prd-tad-adr-mvp-gtm-guidelines.md#monetization), [Roadmap](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap) | [Pitch Deck](./pitch-deck-guidelines.md#deck-lifecycle), [Business Plan](./business-plan-guidelines.md#plan-lifecycle), [Financial Model](./financial-model-guidelines.md#model-lifecycle), on demand | tasks from execution-integrity VCCs; sends and publication at the release seam | requested manifest, headline or delivery log | only incurred generation, rehearsal and review cost |
 | Operate (ongoing, when applicable) | offer → sell → onboard → deliver → invoice/collect → support → retain, renew or refer | GTM and operating obligations | Lean Startup for outcome/learning; PD-BP-FM for operating and financial records | authorized service operation; an accepted product change uses ADLC | customer outcome, fulfillment/support load, cash collected and direct contribution; repeat/retention only where relevant | actual delivery, support, collection and operating costs |
 | Learn | measure → decide → successor | Roadmap thresholds, coverage C16 | [Pivot-or-Persevere Record](./lean-startup-guidelines.md#pivot-or-persevere-record), [variance](./financial-model-guidelines.md#actuals-variance-and-re-forecast) | successor revisions through new lanes | decision record, successor Context | experiment and analysis cost |

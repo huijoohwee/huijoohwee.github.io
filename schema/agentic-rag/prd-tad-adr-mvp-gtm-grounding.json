@@ -1,7 +1,7 @@
 {
   "schema": "prd-tad-adr-codebase-grounding/v1",
   "owner": "huijoohwee.github.io",
-  "observed_on": "2026-12-06",
+  "observed_on": "2026-12-12",
   "load_policy": "on-demand",
   "scope": "Repository ownership and specification-to-runtime seams; not exhaustive feature or production certification.",
   "semantic_owner": "../../guidelines/cid-guidelines.md#shared-field-contract",
@@ -12,16 +12,16 @@
     {
       "id": "agentic-os",
       "repository": "github.com/huijoohwee/agentic-os",
-      "revision": "9ac75c6a44f49e1c8987de00ea5838a3f656fcd5",
+      "revision": "8e3d69bf1d01f88864c3efa9ee4c9cc8d3573b24",
       "owns": "Repository lifecycle, bounded ranking, cross-repository source observation",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "1ed879daa64d67c80f94df5c0e75716d51797f64e74edde805b3c6fabf401b71"
+          "sha256": "1383099f00c2865fab2e4d27b706b6e2c8b7c44d055eb2db7064bb2643a55101"
         },
         {
           "path": "docs/adlc-runtime-rules.md",
-          "sha256": "68d7230d0584febf80e3db6212efa75a9fab1d1bbd613c67382895f6381da0f0"
+          "sha256": "d2a6920d18af848fbd60026dd7d7b4195937c60d47dd3176f96c994730667331"
         },
         {
           "path": "src/rank.mjs",
@@ -29,15 +29,15 @@
         },
         {
           "path": "bin/agentic-os.mjs",
-          "sha256": "e32a40b56a9b2f481b688347c83dd8395fb1a14c5052d8de928d1fc2f05be213"
+          "sha256": "82352c9ab95e161073e7c341b5b67ad19ed85ebb81f1fa9165c3627a3360f98c"
         },
         {
           "path": "catalog/composition-source-lock.json",
-          "sha256": "4ca5774de4428ad9c82a9a737067752bfa797a22be93abce26aeab985ec71c4a"
+          "sha256": "030d28b17d3dece8688299eec12fdfa8814f4f24a541022ce268c035899154ef"
         },
         {
           "path": "guides/TECH-STACK.md",
-          "sha256": "7d7d400e8a0c2448c9779921724f41382152012c8d5c5747d1176ea2bc9477cd"
+          "sha256": "55b4be91f12db217441b4956df5b71c80cab187c903151612da36bda9551a8c6"
         },
         {
           "path": "guides/LIFECYCLE-FLIGHT.md",
@@ -53,12 +53,12 @@
     {
       "id": "huijoohwee.github.io",
       "repository": "github.com/huijoohwee/huijoohwee.github.io",
-      "revision": "c8ad212975cb5076cf09a57df977af00c602046f",
+      "revision": "f924c1f9a6cfb371f9a34fa89bafdd25e8f1bde7",
       "owns": "Shared authoring and ADLC execution semantics plus reference schema projections",
       "artifacts": [
         {
           "path": "package.json",
-          "sha256": "ea9fbdaaa63ab32e802f76e67eebf3521cdef95f3c866f9c22b6592d43729ff9"
+          "sha256": "ced9e36daf4821e1ca20b77f3696632c682b96dac3bb9310de2088bc66833f86"
         },
         {
           "path": "README.md",
@@ -70,15 +70,19 @@
         },
         {
           "path": "guidelines/adlc-guidelines.md",
-          "sha256": "35fcce4a389ee67c8962e47d1aaa166431e142957f9273910ca12ea78f7a92ca"
+          "sha256": "b05fc8467098c30c16299e4afaf304aaca4957ddf51e829af5e5c56bf93d6e40"
         },
         {
           "path": "guidelines/prd-tad-adr-mvp-gtm-guidelines.md",
-          "sha256": "3d4940affeaa6b63e412faa601c2ff9e2661ef2c172331c32730b99bc29ae9a5"
+          "sha256": "0404413d4953b546e12c72ffaf15f10e59afa8afb89ae7968899031d28ecfe1a"
         },
         {
           "path": "schema/agentic-rag/roles-actions-outcomes-schema.jsonld",
           "sha256": "ce225495a46c8a2d2ac7db90d4e9964ecabe3257a0aeea35ab1c111bface2fdc"
+        },
+        {
+          "path": "guidelines/pd-bp-fm-guidelines.md",
+          "sha256": "b097e96405b85f74ff6827628f7a62d3b20fc3e7e05bf47c69205e471addc024"
         }
       ],
       "checks": [

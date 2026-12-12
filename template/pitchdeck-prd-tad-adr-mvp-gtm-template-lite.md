@@ -325,7 +325,7 @@ lane: "authoring"
 universal_scope: false
 worktree_id: "{{template_inputs.worktree_id}}"
 agent_id: "{{template_inputs.agent_id}}"
-guideline_revision: "3.5.2"
+guideline_revision: "3.5.3"
 prd_revision: "{{template_inputs.version}}"
 tad_revision: "{{template_inputs.version}}"
 adr_revision: "{{template_inputs.version}}"

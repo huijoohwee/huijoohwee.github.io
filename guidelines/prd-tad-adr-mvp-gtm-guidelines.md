@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Guidelines"
 doc_type: "Guidelines"
-version: "3.5.2"
-date: "2026-12-06"
+version: "3.5.3"
+date: "2026-12-12"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -16,8 +16,7 @@ lifecycle_status: "proposed"
 
 # PRD, TAD & ADR Guidelines — From 0 to 1, 360°
 
-One joined venture artifact follows a business from unvalidated pain through paid delivery and ongoing operation. Five **section roles** specify the offer and product — **PRD, TAD, ADR, MVP, GTM**. Three **projections** present it when a decision needs them — **Pitch Deck, Business Plan, Financial Model**. One **execution set** builds and ships accepted changes — the **ADLC** operator path `START → RELEASE → DEPLOY`, followed by owner-controlled rollback when recovery is required. This is the product-contract index; the Lean Startup Guidelines are the business-facing venture operating index and route to each specialized owner.
-
+Keep one product record for one buyer outcome. PRD owns product intent, scope, criteria, and VCCs. TAD consumes that revision and maps each criterion to the system. ADR records material decisions, alternatives, consequences, and relevant recovery. MVP demonstrates the slice. GTM tests demand. Route experiments through [Lean Startup](./lean-startup-guidelines.md), source changes through [ADLC](#adlc-execution-seam) and audience decisions through [the venture record](#venture-record-pitch-deck-business-plan--financial-model).
 ## Scope & Neutrality Contract
 
 | Property | Rule | Finding |
@@ -92,7 +91,7 @@ Frontmatter is the SSOT for identity, status, version, renderer activation, and 
 | TAD | 2 | Templates, Division of Work, Diagrams, Lanes | owners, applicable flows, budgets, boundaries | Ownership, Topology, Lane |
 | ADR | 2 | Selection Criteria | decision, alternatives, consequences, recovery | Platform Selection |
 | Alignment | 3 | Conformance, Validation Checklist | zero `blocker` | all |
-| START / RELEASE / DEPLOY | 4 | ADLC Execution Seam | lane, exact candidate, exact deployed revision | execution-domain |
+| START / LAND / END and optional delivery | 4 | ADLC Execution Seam | lane, review, protected revision and any deployment | execution-domain |
 | MVP | 4 | Planning Record, Demo Skeleton, Rubric, Readiness | evidenced `Must` slice | Readiness, Demonstration |
 | GTM | 5 | Monetization, Roadmap, Planning Record | ranked first-dollar path | Monetization, Roadmap |
 | Pitch Deck | 5 | PD-BP-FM, Pitch Deck Guidelines | when needed: bounded Slide Register, Reveal = VCC, Variant Register, Claim Manifest | PD-BP-FM |
@@ -101,38 +100,21 @@ Frontmatter is the SSOT for identity, status, version, renderer activation, and 
 
 ### Core Default and On-Demand Routing
 
-Use one joined `continuity_id@revision`, one accountable owner, one target user/buyer need, and one next
-measurable outcome. Rank the next outcome by buyer pain/WTP evidence, near-built reuse, and distance to
-a credible first dollar where monetization applies. The default loop is `pain/evidence → riskiest uncertainty → cheapest sufficient
-test → threshold-based decision → next bounded outcome`. Record the evidence method, window, threshold,
-stop/revisit condition, and active time, byte, module, token, and spend caps. Default to $0 spend and
-free/FOSS tools; prefer a usable mobile browser, edge, device, local, or offline path when it serves the
-same need. Keep unknown cost or capability explicit.
+Choose one owner and one measurable outcome. Rank buyer pain and willingness to pay, the closest usable implementation and time to the first collected dollar where relevant. Test the riskiest uncertainty by the cheapest sufficient method. Set the evidence window, threshold, stop or revisit condition and caps on active time, bytes, modules, tokens and spend. Default to $0 and FOSS. Prefer a usable mobile browser, edge, device or offline path. State unknown costs and capabilities.
 
-Load applicable sections of the owner needed for the next decision: Lean Startup for the business cycle and learning loop; Core Templates and
-the authoring index for requirements, design, or a material decision; Process & Flow Patterns for
-applicable system boundaries; ADLC when an accepted slice needs source execution; PD-BP-FM for a
-projection needed by an operating, financial, or audience decision; Verification for a conformance
-verdict. Follow the repository's own START → RELEASE → DEPLOY workflow when source or delivery is in
-scope. Existing checks and the ADLC remain the executor; do not add a parallel controller or build a
-custom harness unless a measured, repeated need or a feasibility hypothesis requires it.
+| What changed? | Update at the owner | Carry forward |
+|---|---|---|
+| Buyer evidence or a threshold | [Learning loop](./lean-startup-guidelines.md#learning-loop) and the affected PRD or GTM assumption | Decision, observation window and next test |
+| Requirement, interface or tradeoff | [Joined plan](#artifact-continuity-authoring-seam) and applicable [flows](./prd-tad-adr-mvp-gtm-process-flows.md) | Changed criterion, owner and affected decisions |
+| Accepted work needs code | [ADLC handoff](#adlc-execution-seam) | Exact scope, check and implementation evidence |
+| A decision needs a deck, plan or model | [Projection owner](./pd-bp-fm-guidelines.md#projection-contract) | Claim sources and applicable cost receipts |
+| A claim needs a verdict | [Verification](./prd-tad-adr-mvp-gtm-verification.md) | Independent result for the exact revision |
 
-The C01–C16 coverage contract remains complete: mark each domain covered, deferred, or not applicable,
-with evidence or a reason, owner, and revisit trigger. Detail is on demand; a not-applicable row does
-not erase a relevant obligation. Classify each of the five canonical flow types for every feature;
-write and render the applicable views only, and record a reason for each not-applicable type. Use the
-smallest sufficient experiment, diagram, and projection. Build code only when code is needed to answer
-the question or deliver the accepted slice.
-Per-task results and cost receipts remain due at each task outcome. Update the joined artifact at a
-material assumption/scope/design/decision/outcome change, phase or release handoff, or before a
-dependent audience action; a task receipt, chat turn, or session boundary alone does not trigger an edit.
+Use the existing `continuity_id@revision` and [C01–C16 dispositions](#from-0-to-1-coverage-contract). Classify the five flow types per feature. Render applicable views and explain exclusions. Load only the sections that resolve the next decision. Build code only to answer the question or deliver the accepted slice.
 
-**Artifact-bearing directives**:
-- Record one ranked next outcome, the uncertainty it resolves, the cheapest sufficient method, its threshold/window/stop condition, and bounds; a missing decision record is `unimplemented-guideline`
-- Reuse the C01–C16 coverage record and its one evidence join per disposition; duplicate registers or a missing domain disposition are `duplicate-owner` and `unimplemented-guideline`
-- Emit task results and cost receipts at each task outcome, and join material results at their decision/handoff; missing receipts or a missed material update are `adlc-cost-unledgered` or `unimplemented-guideline`
-- Use the existing ADLC as executor; a second controller without a measured need is `duplicate-owner`
-
+**Artifact-bearing directives**
+- Record the bounded decision and each coverage disposition once. Missing decisions or domains raise `unimplemented-guideline`. A second register or controller raises `duplicate-owner`.
+- Keep task results and costs in their receipts, including failed work (`adlc-cost-unledgered`). Update the joined record at a material change or handoff. A session ending alone creates no revision.
 ### From-0-to-1 coverage contract
 
 “360°” means every domain below has a decision and an exact source join. It does not mean every
@@ -206,18 +188,11 @@ The [shared field contract](./cid-guidelines.md#shared-field-contract) is the so
 
 ## Artifact Continuity Authoring Seam
 
-The [Artifact Continuity Module](./adlc-artifact-continuity.md) owns joins and validation. PRD owns product intent, scope, criteria, and VCCs; TAD consumes that exact revision and owns structure; ADR records material decisions, alternatives, consequences, and relevant recovery; MVP and GTM consume all three; projections consume the whole. Execution consumes the joined projection as bounded RAO Steps under the shared CID contract. The [codebase-grounding reference implementation](./prd-tad-adr-mvp-gtm-codebase-grounding.md) supplies one machine-readable ownership snapshot.
+Keep the five roles in one addressable document by default. The [Artifact Continuity Module](./adlc-artifact-continuity.md) owns identifiers and joins. Splits need a reason and exact references (`cid-density-violation`, `artifact-naming-noncompliant`).
 
-**Directives**:
-- Declare stable continuity IDs and exact revisions across every role and projection — `artifact-naming-noncompliant`
-- Default to one combined document with addressable sections; an unstated split is `cid-density-violation`
-- Before baseline, produce a **Codebase Grounding Record** for every non-native input; an unresolved claim used for baseline, execution, or readiness is `unproven-claim`
-- Close PRD-to-TAD coverage, TAD grounding, and applicable ADR joins before deriving RAO Steps; re-run Directive-to-RAO coverage after any upstream revision
-- Require joined independent evidence before satisfaction or readiness advances
-- Treat the joined artifact at one `continuity_id@revision` as the sole SSOT; a downstream document stating a requirement, design, or decision absent from the artifact is `duplicate-owner`
-
-**Authoring-to-execution gate**: advance only with current grounding records, complete coverage, grounded RAO steps, independent checks, and a recorded decision covering the scope. A confirmed capability gap may become planned work; it never becomes evidence of an existing capability.
-
+1. Give the outcome a stable continuity ID. Bind each criterion to the PRD revision, the TAD element that implements it and any material ADR. Ground non-native inputs before baseline using the [Codebase Grounding Record](./prd-tad-adr-mvp-gtm-codebase-grounding.md). Mark unverified capabilities as gaps (`unproven-claim`).
+2. Derive bounded RAO Steps only after PRD-to-TAD coverage, decision joins and independent checks pass and the scope decision is recorded. MVP and GTM consume the same revision. Route new requirements or decisions back to the owner (`duplicate-owner`).
+3. When an input changes, link the successor to its predecessor, recheck Directive-to-RAO coverage and reopen affected claims. Preserve unaffected evidence by exact reference. Advance readiness only on current independent results.
 ## Concurrent Collaboration & Work-Tree Integrity
 
 [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md) and [Scoped Lane Admission](./adlc-scoped-lane-admission.md) own coordination.
@@ -234,13 +209,9 @@ The [Artifact Continuity Module](./adlc-artifact-continuity.md) owns joins and v
 
 ## From 0 to 1: PRD & TAD Creation Process
 
-The [Process & Flow Patterns module](./prd-tad-adr-mvp-gtm-process-flows.md) owns the phases, steps, and gates. The spine is **Phase 0** pain, WTP, TTV, grounding → **Phase 1** PRD → **Phase 2** TAD and ADRs → **Phase 3** alignment with zero `blocker` → **Phase 4** ADLC `START → RELEASE → DEPLOY` to an evidenced MVP → **Phase 5** GTM and on-demand projections → **Learn** successor Context under [Artifact Continuity](./adlc-artifact-continuity.md#re-derivation-and-successor-feedback). Its [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map) joins applicable phases to their learning, projection and execution owners, evidence and Cost Ledger line; its [Autonomous From-0-to-1 Run](./prd-tad-adr-mvp-gtm-process-flows.md#autonomous-from-0-to-1-run) names the only stop points.
+Use [Process & Flow Patterns](./prd-tad-adr-mvp-gtm-process-flows.md) for phase order, the [lifecycle map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map) for owners and evidence, and [the run instructions](./prd-tad-adr-mvp-gtm-process-flows.md#autonomous-from-0-to-1-run) for stop conditions. Feed observations into the [successor](./adlc-artifact-continuity.md#re-derivation-and-successor-feedback).
 
-**Directives**:
-- Treat the module's phase order as canonical for the selected dependency chain — `gate-order-drift`; a dependent gate passing while its prerequisite fails is `gate-sequence-violation`
-- Pass every applicable gate before its dependent action; Phase 3 exits only with version-stamped documents and zero `blocker` findings
-- Bound the revision cycle: 3 alignment cycles maximum, circuit-breaker on no reduction in open `blocker` findings across two consecutive cycles
-
+Follow dependencies (`gate-order-drift`). Block a dependent action on a failed prerequisite (`gate-sequence-violation`). Phase 3 requires versioned documents and zero blockers. Stop after three alignment cycles or two consecutive cycles without a reduction in blockers.
 ## Flow Patterns
 
 The [Process & Flow Patterns module](./prd-tad-adr-mvp-gtm-process-flows.md) owns user journey, workflow, data flow, orchestration/harness flow, and topology.
@@ -287,17 +258,15 @@ The [Selection Criteria module](./prd-tad-adr-mvp-gtm-selection.md) owns the **C
 
 ## Venture Record: Pitch Deck, Business Plan & Financial Model
 
-The [PD-BP-FM module](./pd-bp-fm-guidelines.md) owns the joined projection registers and ADLC Cost Ledger; its shared record schema remains named Venture Record in existing consumer and finding contracts. The [Pitch Deck Guidelines](./pitch-deck-guidelines.md), [Business Plan Guidelines](./business-plan-guidelines.md), and [Financial Model Guidelines](./financial-model-guidelines.md) own their respective delivery, operating, and model workflows. Load a projection only when an operating, financial, or audience decision needs it; a discovery sketch may be partial and must be labelled incomplete. These projections consume the joined artifact and add no finding type. The [Lean Startup Guidelines](./lean-startup-guidelines.md) own the hypothesis, experiment, innovation-accounting and pivot-or-persevere records that supply their evidence. None adds a finding type.
+[PD-BP-FM](./pd-bp-fm-guidelines.md) owns projection registers and the ADLC Cost Ledger. Use [Lean Startup](./lean-startup-guidelines.md) evidence at the joined revision. Cite the owning input and formula for each derived number. Keep forecasts, recognized revenue and collected cash distinct. A first dollar requires payment evidence.
 
-**Directives**:
-- Treat all three as projections of the joined artifact at one `continuity_id@revision`; an unsourced claim, input number, or decision first appearing in a projection is `pitch-claim-unsourced`; calculated outputs cite owned inputs and formulas; a path-only join is `artifact-naming-noncompliant`
-- Carry every projected claim's evidence status in the owners' vocabulary; forbid an unlabelled forward-looking statement
-- Separate forecast, recognized revenue and collected cash under the PD-BP-FM measurement basis; a first-dollar claim requires payment evidence — `revenue-recognized-unpaid`
-- Register every model input with source, disposition, and date — `financial-assumption-unsourced`; carry serving-token cost as COGS — `missing-economics-metric`; ledger ADLC operating cost from execution receipts — `adlc-cost-unledgered`
-- For a full model deliverable, produce linked income, cash-flow and balance-sheet projections and Base/Downside/Upside scenarios with cash-floor runway; label a decision-specific discovery sketch incomplete — `scenario-set-incomplete`
-- Size a market by two cited independent methods and reconcile them — `market-size-single-method`
-- Anchor the deck's Reveal to the MVP Demo Skeleton VCC; tie the ask to named Roadmap phases, use-of-funds rows, and capitalization when the instrument is equity
+| Deliverable | Decision and required evidence |
+|---|---|
+| [Pitch deck](./pitch-deck-guidelines.md) | Show the MVP Demo Skeleton and its VCC. Tie the ask to Roadmap milestones, uses of funds and capitalization for equity. |
+| [Business plan](./business-plan-guidelines.md) | Test the segment and operating plan. Reconcile two independent market estimates. |
+| [Financial model](./financial-model-guidelines.md) | Register dated assumptions, serving costs and development receipts. A full model links three statements, scenarios and cash-floor runway. Label a partial discovery sketch incomplete. |
 
+Apply the [venture findings](./pd-bp-fm-guidelines.md#conformance-findings) only to the requested scope. Reconcile claims before using a projection.
 ## Pain-Point-to-Feature Mapping
 
 Owned here. Embed the record in the PRD or reference it exactly.
@@ -448,26 +417,21 @@ The [Readiness & Lane Topology module](./prd-tad-adr-mvp-gtm-readiness.md) owns 
 
 ## ADLC Execution Seam
 
-The [ADLC Guidelines](./adlc-guidelines.md) own execution: task model, per-task budgets, agent roles, tool permissions, human-in-the-loop gates, release control, execution findings. The [Rapid MVP Sprint profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) collapses phases without eliding obligations. This section owns only what crosses the seam.
+[ADLC](./adlc-guidelines.md) owns execution. Hand off the accepted criterion and its evidence links in the existing record. The [Rapid MVP Sprint](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) may combine steps while preserving their obligations.
 
-| Verb | Artifact hands over | Execution returns | Next blocked without it |
-|---|---|---|---|
-| **START** | baselined `continuity_id@revision`, write-scope paths, VCCs as bounded RAO Steps | lane identity, worktree path, base revision | RELEASE |
-| **RELEASE** | exact lane head, review body, named checks | Integration Receipt, protected canonical revision | DEPLOY; costs still accrue for failed/unmerged work |
-| **DEPLOY** | exact protected revision, consumer controller, operator instruction | deployment receipt, live identity, rollback predecessor | `production-verified` rung, GTM runtime evidence |
-| **ROLLBACK** | observed regression, exact retained predecessor or owner-approved forward-recovery target, current authority | rollback receipt and fresh post-rollback runtime identity | further promotion or runtime claim |
+| Boundary | Give the next owner | Record the result |
+|---|---|---|
+| START | Baselined `continuity_id@revision`, current grounding, no open blockers, scoped paths and VCCs as bounded RAO Steps | Repository, protected base, lane, writer and next check |
+| LAND for review | Exact candidate, diff, named checks and remaining risk | Review identity, verdict and gaps |
+| END for source release | Reviewed head, green required checks and current merge authority | Integration Receipt, protected revision, canonical sync and cleanup outcome |
+| DEPLOY when requested | Protected revision, product controller, target, explicit authority and recovery target | Deployment receipt and verified live identity |
+| ROLLBACK when required | Observed regression, authorized recovery revision and target | Rollback receipt and fresh runtime readback |
 
-**Directives**:
-- Hand execution a baselined artifact with zero open `blocker` findings, current Codebase Grounding Records, and VCCs decomposable into bounded task nodes — `cid-decomposition-missing`
-- Name in the TAD every human-in-the-loop gate the execution set requires for this scope, with evidence and rollback — `human-gate-unstated`
-- State per-feature token, iteration, and wall-clock ceilings that per-task budgets may narrow but never exceed — `unbounded-loop` at `blocker`
-- Read readiness, cost, and integration facts back only from Evidence References and receipts; the Financial Model's ADLC Cost Ledger consumes those receipts by exact reference — `unproven-claim`, `adlc-cost-unledgered`
-- Keep the operator path externally simple — start one lane, release one exact candidate, deploy one exact protected revision — `gate-order-drift`
-- Treat rollback as a separate product-owner effect against an exact recovery target; a Git revert, branch cleanup, or failed deployment is not rollback proof — `deploy-boundary-breach`
-- Size source control to measured load: default to the repository's canonical version-control, protected review/integration, and affected pre-merge checks (reference implementation: Git with protected PR checks; [scale reference](https://www.anthropic.com/research/redesigning-source-control)). Reuse current provider metadata without a checkout; hydrate exact shallow/path bytes only for required local byte/tree evidence; consider custom VCS, cache, or sparse/virtual topologies only when repeatable checkout-count, hydrated-byte, stage-time, or runner-cost measurements exceed budget under an approved ADR — `unproven-claim`
-- Batch joined-artifact updates at planned handoffs or material requirement, design, decision, acceptance, or outcome changes (including partial, blocked, failed, and rolled-back work), reconciling criteria, exact source/review/receipt locators, named checks/results, blockers, resource/cost observations, and the next bounded action/owner/trigger while keeping Development, Production Release, and Runtime evidence distinct — `unimplemented-guideline`.
-  Edit admitted authoring lanes in place and published immutable versions only via an authorized successor (linking private evidence without copying); if a safe update is blocked, retain the exact blocker and recovery locator in handover evidence and keep the checkpoint open.
+Keep task budgets within the feature's token, iteration and time limits (`unbounded-loop`). Name human gates, required evidence and recovery in TAD (`human-gate-unstated`). Missing decomposition blocks the dependent task (`cid-decomposition-missing`). Only runtime evidence advances a runtime claim (`unproven-claim`). Source integration alone grants no promotion or rollback (`gate-order-drift`, `deploy-boundary-breach`).
 
+For a change spanning repositories, keep one criterion. Link each owner's reviewed revision and each consumer's exact pin, local check and receipt. Hold only dependent work when a join is stale. The [verification strategy](./adlc-guidelines.md#verification-strategy) governs reuse. Change source-control tooling only when repeated measurements exceed a budget and an ADR justifies the cost.
+
+At a material decision or handoff, link the diff, outcomes (including failures), [costs](./pd-bp-fm-guidelines.md#adlc-cost-ledger), open risks and next owner, action and trigger. If a safe update is blocked, preserve the recovery locator privately and keep the checkpoint open. Change immutable publications through an authorized successor.
 ## Autonomous Implementation Verification
 
 The [Verification & Conformance module](./prd-tad-adr-mvp-gtm-verification.md) owns the VCC primitive, criterion-to-condition pipeline, Evaluator independence, Evidence Reference, traceability extension, and closure rules.
@@ -542,4 +506,4 @@ Each entry is the document-scope `role`/`action`/`outcome` envelope. A role may 
 
 ## Mantra Application
 
-**"CID frames · Grounding binds claims to code · Applicable flows anchor stories · Pain points ground every feature · Time-to-value gates the shortest path · Demo skeletons prove the story in one sitting · Rubrics name the breakthrough honestly · Roadmaps sequence reuse before invention · Monetization tests a real payer before a mechanism · Projections consume, never originate · The lifecycle has a ledger line · START then RELEASE then DEPLOY · One owner per capability · Evidence earns the rung · Findings make the rules checkable · Boundaries stay closed until an operator opens them"**
+A seller needs to explain a daily total offline. Define the criterion once. After a reload, the seller can trace the total to confirmed entries. Link the storage decision and demo to that criterion. Test willingness to pay separately.

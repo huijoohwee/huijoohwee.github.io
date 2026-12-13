@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Guidelines"
 doc_type: "Guidelines"
-version: "3.5.3"
-date: "2026-12-12"
+version: "3.5.4"
+date: "2026-12-13"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -38,6 +38,8 @@ Keep one product record for one buyer outcome. PRD owns product intent, scope, c
 Load by phase. Every file stays under 600 lines.
 
 **Foundations** — `scope--neutrality-contract` · `rule-identity--classification` · `markdown-yaml-frontmatter-enforcement` · `overview` · `directive-grammar-cid` → [CID Guidelines](./cid-guidelines.md#shared-field-contract) · `artifact-continuity-authoring-seam` → [Artifact Continuity](./adlc-artifact-continuity.md); [Codebase Grounding — reference implementation](./prd-tad-adr-mvp-gtm-codebase-grounding.md) · `concurrent-collaboration--work-tree-integrity` → [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md), [Scoped Lane Admission](./adlc-scoped-lane-admission.md)
+
+**Capability navigation continuity** — `capability-source-asset-continuity` → [Artifact Continuity Authoring Seam](#capability-and-source-asset-continuity)
 
 **From 0 to 1** — `core-default-and-on-demand-routing` · `solo-dev-ai-native-orientation` · `time-to-value` → [Economics & Time-to-Value](./prd-tad-adr-mvp-gtm-economics.md) · `from-0-to-1-prd--tad-creation-process` · `flow-patterns` → [Process & Flow Patterns](./prd-tad-adr-mvp-gtm-process-flows.md) · `pain-point-to-feature-mapping` · `demo-skeleton` · `ecosystem` · `shared-utilities-and-invocation-reuse` · `roadmap` · `monetization` — product owners; venture operating index and learning loop → [Lean Startup Guidelines](./lean-startup-guidelines.md) · `domain-object-rubric-assessment` → [Agent Experience Maturity](./prd-tad-adr-mvp-gtm-maturity.md)
 
@@ -106,6 +108,7 @@ Choose one owner and one measurable outcome. Rank buyer pain and willingness to 
 |---|---|---|
 | Buyer evidence or a threshold | [Learning loop](./lean-startup-guidelines.md#learning-loop) and the affected PRD or GTM assumption | Decision, observation window and next test |
 | Requirement, interface or tradeoff | [Joined plan](#artifact-continuity-authoring-seam) and applicable [flows](./prd-tad-adr-mvp-gtm-process-flows.md) | Changed criterion, owner and affected decisions |
+| A capability needs a feature entry, prompt preset, or reusable skill | [Capability continuity](#capability-and-source-asset-continuity) and each named source owner | Stable capability join, native asset IDs, exact owner paths and revisions |
 | Accepted work needs code | [ADLC handoff](#adlc-execution-seam) | Exact scope, check and implementation evidence |
 | A decision needs a deck, plan or model | [Projection owner](./pd-bp-fm-guidelines.md#projection-contract) | Claim sources and applicable cost receipts |
 | A claim needs a verdict | [Verification](./prd-tad-adr-mvp-gtm-verification.md) | Independent result for the exact revision |
@@ -193,6 +196,17 @@ Keep the five roles in one addressable document by default. The [Artifact Contin
 1. Give the outcome a stable continuity ID. Bind each criterion to the PRD revision, the TAD element that implements it and any material ADR. Ground non-native inputs before baseline using the [Codebase Grounding Record](./prd-tad-adr-mvp-gtm-codebase-grounding.md). Mark unverified capabilities as gaps (`unproven-claim`).
 2. Derive bounded RAO Steps only after PRD-to-TAD coverage, decision joins and independent checks pass and the scope decision is recorded. MVP and GTM consume the same revision. Route new requirements or decisions back to the owner (`duplicate-owner`).
 3. When an input changes, link the successor to its predecessor, recheck Directive-to-RAO coverage and reopen affected claims. Preserve unaffected evidence by exact reference. Advance readiness only on current independent results.
+
+### Capability and source-asset continuity
+
+Keep `continuity_id@revision` as the planning spine for one outcome across PRD, TAD, ADR, MVP, and GTM. Connect related navigation and instruction assets through their **native identities**; do not force independent feature, preset, or skill IDs to share the planning continuity ID or invent frontmatter fields outside an owner's schema.
+
+- **Feature view:** Link a represented outcome to its native feature ID and owner source through the [AOS Feature Index](https://github.com/huijoohwee/agentic-os/blob/main/guides/FEATURES.md); use the [action-first capability index](https://github.com/huijoohwee/agentic-os/blob/main/guides/prd-tad-adr-mvp-gtm-single-owner-action-first-capability-index.md) when discovery starts from a task phrase. These are derived navigation views; the joined plan and implementation owner retain requirements, evidence, lifecycle, and readiness authority. Do not invent a feature ID when the owner has none.
+- **Prompt preset:** When a preset helps invoke the outcome, reference its native `id` in Gateway's [prompt preset catalog](https://github.com/huijoohwee/agentic-gateway/blob/main/catalog/PROMPT-PRESETS.md), plus the catalog revision and exact runtime-owner path for `runtime_command`. Preserve the distinction between the preset's selection alias (`slash_command`) and executable route (`runtime_command`). A catalog pointer or alias alone does not prove that the runtime route resolves; an unresolved runtime source remains a gap. A prompt or alias is not implementation, execution, approval, or runtime evidence.
+- **Skill:** Reference an applicable skill by its native catalog ID and source path. AOS's [runtime skills](https://github.com/huijoohwee/agentic-os/tree/main/skills) are host-registered instruction assets; the [portable skill catalog](https://github.com/huijoohwee/agentic-skills/blob/main/catalog/skills.json) owns reusable shared skill bodies and their declared digests. Keep host discovery, loading, permissions, and product-specific behavior with their owners. A skill is advisory and grants no execution authority.
+
+Record each relationship in the joined plan's existing traceability or source-reference record: related asset ID, owner repository/path, exact source revision, and digest when the owner's catalog declares one. These are links, not copied inventories. One outcome may have zero or several related assets, and a shared preset or skill may serve several outcomes; each relationship must still be explicit. A resolving link proves only location and identity, not implementation, release, delivery, readiness, or demand. Refresh affected references when an owner revision changes; unresolved or stale links remain gaps (`unresolvable-reference`, `unproven-claim`) until rechecked.
+
 ## Concurrent Collaboration & Work-Tree Integrity
 
 [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md) and [Scoped Lane Admission](./adlc-scoped-lane-admission.md) own coordination.

@@ -214,7 +214,7 @@ pull request, certify independence, merge, deploy, or grant execution access.
 |---|---|---|
 | VCC-01 | Exactly one standalone source owner and one discoverable identity exist for the pilot skill. | Inspect the `agentic-skills` catalog, owner record, and consumer projections; reject duplicate definitions or unregistered paths. |
 | VCC-02 | AOS resolves exact owner bytes by default, and Gateway validates cross-host reuse. | Candidate checks compare the source and AOS projection digests; the Gateway route returned the same 3,817 bytes and SHA-256 offline. Both candidate PRs remain unmerged, so this is conformance evidence, not merged adoption. Reject byte drift, missing files, and unpinned revisions; wider fleet opt-in remains separate. |
-| VCC-03 | Review output is tied to one plan, repository, base, head, and bounded diff. | Execute EV-03 and EV-07 with synthetic inputs; both must refuse before emitting findings. Written cases alone do not prove runtime behavior. |
+| VCC-03 | Review output is tied to one plan, repository, base, head, and bounded diff. | One local synthetic run returned refusal with no findings for EV-03 (stale base) and EV-07 (missing plan). The initial response failed JSON validation; a constrained retry passed. This is narrow contract evidence, not general review-quality evidence. |
 | VCC-04 | Every reported finding has a source location and evidence; feedback is verified before implementation. | Check valid, stale, unsupported, and unresolved examples. No unsupported claim is treated as accepted. |
 | VCC-05 | The skill cannot be represented as the independent release gate. | Inspect instructions and consumer workflow; require the independent evaluator and protected checks separately. |
 | VCC-06 | Skill use works from local bytes at zero external runtime cost. | Disconnect network after package preparation; load the pinned file and references with no fetch, paid service, or new runtime dependency. |
@@ -500,13 +500,13 @@ only. Source PR #2 at `1c80e0be31f422315d9a6bcd6bb204468e308811`, based on
 `test` CI jobs pass, but independent review and exact-head approval remain pending. The case file does
 not change the skill body or catalog digest. AOS main `98a94a27863711e3b7be846c236a3913a2a2318e` does not contain the shared projection.
 Candidate PR #891 at `19cd2feb242e3d802c192b0455d5f9dbfdaf1e2a` packages the projection, on-demand
-loader, generated/read-only `SKILLS.md` index, and symlink-safe output-parent validation; `test` and
-`budgets` pass. Gateway PR #115 at
-`67fdac9d2cabefd9f6aad73caa95b5110d2e8832` adds the exact source pin to its reference catalog;
-`Integration Gate` passes and offline retrieval matched the source digest. Both PRs await independent
-review and exact-head approval. Seven manual behavior cases are written, but none has been run against
-a model; EV-03 and EV-07 also remain unexecuted synthetic refusal checks. No model score, measured time
-saving, or production-delivery claim is made.
+loader, generated/read-only index and symlink-safe path validation; `test` and `budgets` pass. Gateway
+PR #115 at `67fdac9d2cabefd9f6aad73caa95b5110d2e8832` pins the exact source; `Integration Gate`
+passes and offline retrieval matched the digest. Local Qwen3:4b-instruct-16k (Ollama 0.40.21, Q4_K_M; cloud disabled) reviewed 251 AOS loader, invocation, pin and projection-script lines with no findings;
+this is an advisory second opinion, not independent release review, and other PR files were excluded.
+Neither consumer PR has a GitHub review or exact-head approval. One synthetic run refused EV-03/EV-07
+with no findings; its first JSON response failed schema validation, then a constrained retry passed.
+Five manual cases remain unrun; no general model-quality score, measured time saving, or delivery claim.
 
 ## GTM — keep source default, load on demand, validate before fleet expansion
 
@@ -583,7 +583,7 @@ runtime readiness. Each row joins `SHARED-NATIVE-SKILLS-001@0.5.5` and the exact
 | C03 · Offer and alternatives | covered | Free local package is the reuse offer; manual duplication and each host's built-in review are the do-nothing alternatives. Paid setup remains a hypothesis. | Product owner: compare the offer after three observations; keep payment and stated WTP separate. |
 | C04 · Product and experience | covered | The procedure is on-demand, local, and read-only with a manual fallback. Accessibility and device-specific discovery are host-owned gaps. | Consumer owners: inspect mobile/browser/offline and accessibility behavior before adoption. |
 | C05 · Architecture and data | covered | `agentic-skills` is the default portable-content source; AOS PR #891 adds the unmerged local projection and on-demand loader. Gateway PR #115 is the opted-in, unmerged exact-pin validation candidate; its local route returned matching bytes and digest. | AOS and Gateway owners: complete independent review and exact-head promotion; further consumers opt in and pin independently. |
-| C06 · Quality, security, and AI | deferred | Risk and privacy rules are defined; no approved local model, quota proof, or seeded evaluation result exists. | OS and consumer evaluators: verify local model/token cap, security cases, and evaluation before distribution. |
+| C06 · Quality, security, and AI | deferred | Risk and privacy rules are defined; only the narrow synthetic EV-03/EV-07 refusal check ran. No approved product model, quota proof, or broader quality/security evaluation exists. | OS and consumer evaluators: verify local model/token cap, security cases, and evaluation before distribution. |
 | C07 · Decisions and tradeoffs | covered | ADR-01 selects `agentic-skills` as default source for portable content, AOS as the first default consumer, on-demand bodies, host-owned invocation, and no global enrollment; duplicate bodies and an advisory reviewer as a release gate are rejected. | Product owner: revisit only at the stated triggers in ADR-01. |
 | C08 · Smallest validated slice | covered | Public source exists; AOS has an unmerged default-consumer candidate and Gateway an unmerged opted-in validation candidate with exact offline byte proof. Eight VCCs and six readiness gates remain. | AOS and Gateway owners: complete exact-head review/promotion; obtain opt-ins only for later consumers. |
 | C09 · Acquisition and retention | deferred | No channel, sales cycle, activation, conversion, repeat use, or support evidence exists. | GTM owner: revisit after consumer trials and a paid setup request. |

@@ -35,7 +35,6 @@ source_docs:
   - "huijoohwee.github.io@c6fa32f466a3d5dc7fd61465c34d6edbdf3e3e32:docs/RELEASE-WORKFLOW.md"
   - "huijoohwee.github.io@c6fa32f466a3d5dc7fd61465c34d6edbdf3e3e32:docs/DEPLOY-WORKFLOW.md"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:catalog/fleet-ownership.json"
-  - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:catalog/invocation.json"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:guides/INVOCATION-CORE.md"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:guides/INVOCATION-DICTIONARIES.md"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:docs/adlc-runtime-rules.md"
@@ -43,10 +42,8 @@ source_docs:
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:LICENSE"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:runtime/agents/docs/SKILLS.md"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:package.json"
-  - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:skills/customizations/SKILL.md"
   - "agentic-os@255beedb18c14daf297308bfd518363f367b623c:skills/lifecycle/SKILL.md"
   - "agentic-os@19a24817f273deaec874fed4bb9341259a125c23:catalog/fleet-ownership.json"
-  - "agentic-os@19a24817f273deaec874fed4bb9341259a125c23:catalog/invocation.json"
   - "agentic-os@19a24817f273deaec874fed4bb9341259a125c23:guides/INVOCATION-CORE.md"
   - "agentic-os@19a24817f273deaec874fed4bb9341259a125c23:guides/INVOCATION-DICTIONARIES.md"
   - "agentic-os@19a24817f273deaec874fed4bb9341259a125c23:runtime/agents/docs/SKILLS.md"
@@ -54,7 +51,6 @@ source_docs:
   - "agentic-os@19a24817f273deaec874fed4bb9341259a125c23:LICENSE"
   - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:README.md"
   - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:catalog/fleet-ownership.json"
-  - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:catalog/invocation.json"
   - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:guides/INVOCATION-CORE.md"
   - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:guides/INVOCATION-DICTIONARIES.md"
   - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:runtime/agents/docs/SKILLS.md"
@@ -66,6 +62,7 @@ source_docs:
   - "agentic-skills@e7553e213b97c70690502f82ef8d328b88295319:evals/code-review-cases.md"
   - "agentic-gateway@c2bffea76b340d8f5e1df45b95885211331e54c9:plugins/agentic-gateway/plugin.json"
   - "agentic-gateway@c2bffea76b340d8f5e1df45b95885211331e54c9:references/README.md"
+  - "agentic-gateway@c2bffea76b340d8f5e1df45b95885211331e54c9:references/index.json"
   - "agentic-gateway@c2bffea76b340d8f5e1df45b95885211331e54c9:skills/gateway-mcp/SKILL.md"
   - "agentic-gateway@c2bffea76b340d8f5e1df45b95885211331e54c9:skills/open-data-research/SKILL.md"
   - "agentic-gateway@c2bffea76b340d8f5e1df45b95885211331e54c9:skills/open-data-research/references/sg-public-catalog.md"
@@ -94,7 +91,9 @@ bytes and SHA-256 `849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935daf
 with `check` and `test` passing. AOS main is `e43e0242d76f14d941f238e97f77e75e43253042`; its
 packaged skills are on demand, but it does not yet project the shared code-review skill. This revision
 selects that AOS integration as the next increment. Demand, time saved, broader consumer adoption,
-and production delivery remain unproven.
+and production delivery remain unproven. Gateway reference IDs `command-catalog/invocation` and
+`skill/customizations` resolve the AOS catalog and customization bytes; their recorded digests match
+the AOS snapshots grounding this proposal.
 
 ## Joined identity and bounds
 

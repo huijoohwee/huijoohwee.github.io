@@ -13,7 +13,7 @@ universal_scope: true
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.3"
+parent_version: "3.5.4"
 ---
 
 # Agentic Reverse Engineering — PRD-TAD-ADR-MVP-GTM

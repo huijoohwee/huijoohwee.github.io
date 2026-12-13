@@ -1,18 +1,18 @@
 ---
 title: "Local-First AI App Building"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.0"
-revision: "0.1.0"
+version: "0.2.0"
+revision: "0.2.0"
 date: "2026-12-13"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product architecture function"
 continuity_id: "AI-APP-BUILDING-001"
-prd_revision: "0.1.0"
-tad_revision: "0.1.0"
-adr_revision: "0.1.0"
-mvp_revision: "0.1.0"
-gtm_revision: "0.1.0"
+prd_revision: "0.2.0"
+tad_revision: "0.2.0"
+adr_revision: "0.2.0"
+mvp_revision: "0.2.0"
+gtm_revision: "0.2.0"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
@@ -22,7 +22,7 @@ lifecycle_status: "proposed"
 
 # Local-First AI App Building
 
-**Join:** `AI-APP-BUILDING-001@0.1.0` · **As of:** 2026-12-13 · **Owner:** Product architecture function  
+**Join:** `AI-APP-BUILDING-001@0.2.0` · **As of:** 2026-12-13 · **Owner:** Product architecture function
 **Stage:** proposed discovery slice · **Scope:** responsive static PWA from a brief and optional page content; mobile-ready, edge-hostable, local-first and offline-capable, with no cross-device sync. This is a proposal, not an implementation or release grant.
 
 ## PRD — Product intent and evidence
@@ -43,16 +43,16 @@ First value is the first safe, reviewable local preview. The optional URL is sou
 
 | ID / priority | Story | Pain → hook → break → fix → close | Min-time / resource / value note |
 |---|---|---|---|
-| M1 / Must | As a builder, I want to enter a brief and optionally select one source page, so the system can produce an editable app brief with provenance. | Manual synthesis → begin from a prompt or page → context is fragmented → bind each extracted fact to its source and let me edit the brief → I accept or revise the brief. | Reuse the existing importer and local workspace; cap intake at one page and explicit byte limits before considering new parsing. |
-| M2 / Must | As a builder, I want a bounded app draft and data outline, so I can inspect a plausible first slice without a provider call by default. | Blank project setup → request a small app → unbounded generation can spend or produce unsafe code → use the local scaffold and approved host adapter contract → a typed draft is ready for review. | Reuse the application sandbox; zero model tokens unless a current hard `$0` cap is proven; stop at eight generated modules. |
+| M1 / Must | As a builder, I want a brief, optional source page and an editable Canvas flow map, so I can review the app's scope before source is drafted. | Manual synthesis → brief and source → context is fragmented → preserve source refs and reuse FloatingPanel Chat-to-diagram for a user-flow or architecture map → I accept or revise both brief and map. | Reuse `/canvas.project`, its process-map preset and local workspace; one source page, bounded bytes, no parallel diagram engine. |
+| M2 / Must | As a builder, I want a bounded app draft from the accepted brief and diagram, so I can inspect a plausible first slice without a provider call by default. | Blank project setup → request a small app → unbounded generation can spend or produce unsafe code → use the local scaffold and approved host adapter contract → a typed draft is ready for review. | Reuse the application sandbox and a digest-pinned diagram input; zero model tokens unless a current hard `$0` cap is proven; stop at eight generated modules. |
 | M3 / Must | As a builder, I want to review a diff, preview on a phone-sized browser and export source, so I control what becomes my app. | Copying generated output is risky → open the proposed draft → writes or scripts could run without consent → show diff, isolated preview and explicit apply/export controls → I can run the app locally and work offline. | Reuse the shared panel and local data contracts; no deployment, remote persistence or paid service in the MVP. |
 
 ### VCCs and success metrics
 
 | ID | Verifiable condition (VCC) | Check and evidence status |
 |---|---|---|
-| V1 / M1 | A clean local session accepts a brief and, optionally, one bounded page; every imported fact shown in the brief retains a source link; the user can edit or reject it. | Later: importer contract plus browser walkthrough and provenance fixture. Not run. |
-| V2 / M2 | With providers disabled, a deterministic sample brief produces a typed draft of at most eight modules, with no network call and no script execution. | Later: harness trace, network-denial proof and output-byte check. Not run. |
+| V1 / M1 | A clean local session accepts a brief and optional bounded page, retains source refs, and creates an editable app map through the existing Chat diagram path; local `Path` input works provider-off, and refinements preserve existing graph identity. | Later: importer/provenance fixture plus FloatingPanel Chat walkthrough covering `/canvas.project`, local path syntax, refinement, workspace read-back and digest capture. Not run. |
+| V2 / M2 | With providers disabled, a deterministic sample brief and accepted diagram ref produce a typed draft of at most eight modules, with no network call and no script execution; diagram drift blocks drafting. | Later: digest/read-back, harness trace, network-denial proof and output-byte check. Not run. |
 | V3 / M3 | A user can inspect the full diff, preview at 360 CSS px, export source and reopen the exported app offline; no write occurs before an explicit apply action. | Later: mobile browser walkthrough, filesystem effect receipt and offline reload. Not run. |
 | V4 / safety | Unknown provider cost or missing hard `$0` cap blocks the provider before any request; the local path remains available. | Later: quota-gate contract and zero-call trace for missing, exhausted and unknown entitlement. Not run. |
 
@@ -74,7 +74,7 @@ First value is the first safe, reviewable local preview. The optional URL is sou
 - **Won’t this increment:** code execution from imported content; authentication, payment, database hosting, collaboration service, deployment, production mutation, proprietary dependency, paid plan, add-on or overage.
 - **Priority / ROI:** scores are unassigned because pain, WTP and baselines are unvalidated; order by learning value, proximity to existing owners, then measured cost.
 
-**Min-viable scope:** one prompt, optionally one user-selected page, one deterministic static PWA scaffold, reviewable diff, sandboxed preview and source export. **Dependencies:** existing native import, application sandbox, shared panel, local data contracts and host-owned capability gates. No new runtime dependency or external service is proposed. **Ecosystem and reuse outcome:** measure time from brief to preview, failed or repeated actions and support time against the same manual workflow; baseline and savings are unknown. Open questions: which builder segment has the strongest measured pain; what source format is essential; can a useful first app fit the 10-minute TTV; which host can provide auditable `$0` model entitlement; what accessibility and browser support floor do pilot users require?
+**Min-viable scope:** one brief, optional user-selected page, one editable Graph Chat diagram, one deterministic static PWA scaffold, reviewable diff, sandboxed preview and source export. **Dependencies:** existing importer, Graph Chat diagram authoring, application sandbox, shared panel and local data contracts. No new diagram renderer, runtime dependency or external service is proposed. **Ecosystem and reuse outcome:** measure time from brief to preview, failed or repeated actions and support time against the same manual workflow; baseline and savings are unknown. Open questions: which builder segment has the strongest measured pain; what source format is essential; can a useful first app fit the 10-minute TTV; which host can provide auditable `$0` model entitlement; what accessibility and browser support floor do pilot users require?
 
 **Agent experience assessment:** unassessed under the [Agent Experience Maturity Rubric](./prd-tad-adr-mvp-gtm-maturity.md) `1.0.0`. No runnable builder task or model environment was available. Product owns the next assessment after the first clean pilot; record all four ratings and the environment then.
 
@@ -82,11 +82,12 @@ First value is the first safe, reviewable local preview. The optional URL is sou
 
 ### Architecture boundary
 
-The authoring host owns the build journey and brief; existing owners retain their contracts. The coordinator owns no importer, panel shell, provider credentials, database or deployment authority. Dependency order is contracts → domain owners → adapters → views, with no sibling imports. Lazy-load non-shell modules. Generated source remains data until isolated preview; static assets stay edge-hostable while delivery remains closed.
+The authoring host owns the build journey and brief; Graph remains the diagram authoring owner. Reuse its FloatingPanel Chat composer and `/canvas.project` path for maps; the build coordinator consumes only a user-accepted, path-and-digest-bound diagram ref. It owns no importer, graph renderer, panel shell, provider credentials, database or deployment authority. Dependency order is contracts → domain owners → adapters → views, with no sibling imports. Lazy-load non-shell modules. Generated source remains data until isolated preview; static assets stay edge-hostable while delivery remains closed.
 
 | Capability | Owner / disposition | Contract and gap |
 |---|---|---|
-| Build intent, brief, review, draft lifecycle | Canvas/document host / extend owner | New distinct `Build app` action; no end-to-end feature found in inspected sources. Define typed brief, draft, diff and apply contracts before implementation. |
+| Build intent, brief, review, draft lifecycle | Canvas/document host / extend owner | New distinct `Build app` action; no end-to-end feature found. Consume a reviewed Graph diagram ref, then define typed draft, diff and apply contracts. |
+| Chat-to-diagram authoring | `agentic-graph` FloatingPanel Chat / reuse; prompt catalog / enhance | Reuse `/canvas.project`, `@canvas` and `#canvas`, natural-language create/refine routing, structured flow/Mermaid staging and Canvas authoring transaction. Start with the existing process-map preset; add an app-map preset in the same catalog only if repeated use validates it. This path authors diagrams, not app code. |
 | URL import and provenance | Native importer / reuse | Preserve content-import meaning; bound bytes, retain source/digest and show parse errors. No app generation. |
 | Copied-page transfer | Gateway / reuse | User-triggered bounded transfer only; no app generation or execution. |
 | Runtime and effect policy | OS runtime / reuse | Host-owned sandbox and authorization; provider execution is off unless entitlement, budget and race-safe hard limit are proven. Never pass credentials to browser content. |
@@ -96,18 +97,27 @@ The authoring host owns the build journey and brief; existing owners retain thei
 
 ### Invocation register
 
-Every route below is proposed and currently unsupported. Discovery never grants write authority. The reviewed UI action is the only future apply path; MCP/WebMCP entries remain prepare-only until an owner registers and checks them.
+Graph already supports user-submitted Chat-to-diagram authoring; this route edits Canvas diagrams and does not generate app source. Prompt selection and skill discovery are read-only. App generation and app-source apply remain proposed; each route must be registered and checked by its owner before use.
 
-| Surface | Proposed entry | Mode | Owner | State / check |
+| Surface | Entry | Mode | Owner | State / check |
 |---|---|---|---|---|
-| `/` command | `/build` | Prepare-only | Authoring host | Not registered; no runtime proof |
-| `@` binding | `@build.app` | Prepare-only | Build coordinator | Not registered; schema review required |
-| `#` semantic | `#build.spec` | Read-only | Brief contract | Not registered; parser check required |
-| MCP / WebMCP | `app.build.prepare` | Prepare-only | Host capability adapter | Not registered; zero-spend gate and permission review required |
+| Prompt preset selection | `/website-to-chat-prompt-preset` → `/ingest-url` | Select/load only; Send is separate | Gateway catalog / active Chat | Registered for read-only source import; it does not build an app. Preset selection is zero-spend. |
+| Graph Chat diagram | `/canvas-process-prompt-preset` → `/canvas.project`; direct `/canvas.project @canvas #canvas <diagram request>` | Select then explicit Send; Canvas authoring transaction | Gateway catalog / Graph FloatingPanel Chat | Registered. Handles natural-language diagram creation and follow-up refinement; this is the reusable diagram path, not app generation. Model-backed Sends may use the active Chat provider. |
+| Skill discovery | `/skill.discover` | Read-only metadata | OS invocation runtime | Registered; reports the packaged portable skill without loading its body or granting authority. |
+| Skill loading | `/skill.load @skill:trading` | Read-only source load | OS invocation runtime | Registered; source is digest-checked and loaded offline with `authority: false`. Trading is not an app-building skill. |
+| `web-app` skill | `/skill.load @skill:web-app` | Proposed on-demand load | OS invocation runtime | Unsupported today: `skills/web-app/SKILL.md` exists, but the packaged loader accepts only `trading` and returns `skill-unavailable` for other IDs. |
+| Shared skill catalog | `/skill.load @skill:code-review` | Proposed on-demand load | Consumer host | Unsupported in the current OS loader. `agentic-skills` publishes only `code-review`; it has no runtime command or registry, and that skill is read-only review, not app authoring. |
+| App map preset | `/app-building-diagram-prompt-preset` → `/canvas.project` | Proposed selection alias; existing diagram route | Gateway catalog / Graph FloatingPanel Chat | Alias not registered. If repeated use validates it, add a prompt entry to the central catalog that requests an editable app flow/architecture map through the existing route; no new diagram executor. |
+| App generation | `/app.build @build.app #build.spec` | Proposed prepare, then reviewed source apply | Authoring host / build coordinator | Not registered. Accept only a user-selected, digest-verified diagram ref; no code generation or apply is implied by diagram creation. |
+| MCP / WebMCP app build | `agentic-graph.agentic_canvas_os.docs.invoke`, proposed `mcp_token: /app.build` | Metadata lookup / prepare only | Host capability adapter | No app token or handler is registered; metadata lookup does not execute, spend or mutate. Require route registration and separate effect authorization. |
+
+**Recommended target invocation:** reuse `/canvas-process-prompt-preset` or send `/canvas.project @canvas #canvas` with an app-map request. For guaranteed provider-off input, use Graph's deterministic path syntax: `/canvas.project @canvas #canvas Path "App flow": Brief → map → draft → review`. Structured model-backed requests need a separate explicit Send and hard `$0` gate. Add `/app-building-diagram-prompt-preset` as an alias to `/canvas.project` only if pilot use warrants it. After review, a future `/app.build @build.app #build.spec` may prepare from a selected path and digest; its route and bindings remain unregistered. Keep `/ingest-url` as untrusted reference intake. Catalog selection and MCP metadata lookup do not execute or admit spend.
+
+**Skill invocation recommendation:** retain progressive disclosure: discover metadata first, then load only a selected, digest-pinned skill from local bytes. `agentic-os/skills/web-app/SKILL.md` (`sha256:584d50b8ed2c288cbcdcc89dd37d946b67bb02b4e32fa42e9555da7e02f405dd`) is the relevant existing authoring guidance, but it is not yet in the OS portable invocation descriptor. Before `/skill.load @skill:web-app` can be supported, register its stable ID, source and digest in the OS invocation catalog and loader, then prove offline digest validation. For a shared skill, pin an exact `agentic-skills` revision, copy/project only catalog-declared files, verify the declared size and digest offline, and let the consumer host own `/`, `@`, `#`, permissions and execution. Skills remain advisory and confer no tool, write, model, merge or deploy authority.
 
 ### Contracts, data lifecycle and budgets
 
-Inputs: `BuildRequest { brief, optional sourceRefs[], target='static-pwa', budget, providerMode: off|host-local|provider-gated }` (default `off`). Outputs: `AppBrief`, `DraftManifest { files[], digests[], sources[], checks[] }`, `Diff`, `PreviewReceipt` or typed failure. Every request has a stable idempotency key, maximum bytes, deadline, cancellation, and explicit state (`prepared`, `reviewed`, `applied`, `exported`, `failed`). A failed or uncertain write is visible; retry requires exact request and digest.
+Inputs: `BuildRequest { brief, optional sourceRefs[], optional diagramRef:{workspacePath,digest}, target='static-pwa', budget, providerMode: off|host-local|provider-gated }` (default `off`). `diagramRef` must identify a user-selected Graph document and match its read-back digest. Outputs: `AppBrief`, `DraftManifest { files[], digests[], sources[], checks[] }`, `Diff`, `PreviewReceipt` or typed failure. Every request has a stable idempotency key, maximum bytes, deadline, cancellation, and explicit state (`prepared`, `reviewed`, `applied`, `exported`, `failed`). A failed or uncertain write is visible; retry requires exact request and digest.
 
 Imported pages are untrusted. Allow only public HTTP(S) under explicit DNS/IP, redirect, byte and timeout limits; reject private, loopback, link-local and unsupported protocols. Strip active markup; retain URL, retrieval time and digest. Provider transfer requires separate user consent and proven `$0` headroom. Keep drafts local, follow workspace retention, delete temporary bytes on import/cancel and upload no telemetry.
 
@@ -131,6 +141,8 @@ journey
     Enter brief: 5: Builder
     Select optional page: 3: Builder
     Review attributed brief: 4: Builder
+    Map app flow in Chat: 4: Builder
+    Refine and accept Canvas map: 5: Builder
   section Build
     Request bounded draft: 4: Builder
   section Review
@@ -145,6 +157,7 @@ sequenceDiagram
   actor B as Builder
   participant H as Authoring host
   participant I as Existing importer
+  participant G as Graph FloatingPanel Chat
   participant S as Local sandbox
   B->>H: Brief + optional URL
   opt URL supplied
@@ -152,8 +165,11 @@ sequenceDiagram
     I-->>H: Content + source digest or typed error
   end
   H-->>B: Editable attributed brief
-  B->>H: Request draft
-  H->>S: Prepare bounded local scaffold
+  B->>G: Send app-flow diagram request
+  G->>G: Stage and commit via existing Canvas authoring transaction
+  G-->>B: Editable Canvas map
+  B->>H: Accept selected map path + digest; request draft
+  H->>S: Prepare bounded local scaffold from brief + DiagramRef
   S-->>H: Draft manifest + checks
   H-->>B: Diff, preview controls and export choice
   B->>H: Explicit apply or export
@@ -172,10 +188,14 @@ flowchart LR
   I -->|"content plus source digest"| A[Attributed content and digest]
   A -->|"attributed facts"| B[Editable local brief]
   V -->|"accepted request"| B
-  B -->|"approved brief"| G[Deterministic scaffold]
-  G -->|"bounded files"| D[Draft manifest and diff]
-  D -->|"reviewed digest"| R[Local isolated preview]
-  D -->|"explicit export"| X[User-selected export]
+  B -->|"explicit diagram request"| C[Graph FloatingPanel Chat]
+  C -->|"Canvas flow or Mermaid"| D[User-reviewed diagram]
+  D -->|"selected path + digest"| E[BuildRequest DiagramRef]
+  B -->|"accepted brief"| E
+  E -->|"approved, bounded input"| G[Deterministic scaffold]
+  G -->|"bounded files"| F[Draft manifest and diff]
+  F -->|"reviewed digest"| R[Local isolated preview]
+  F -->|"explicit export"| X[User-selected export]
 ```
 
 | Stage | Typed boundary | Persistence | Failure behavior |
@@ -183,12 +203,13 @@ flowchart LR
 | Validate | Request → typed acceptance/error | None | Reject before effects |
 | Import | URL/bytes → `SourceRef { url, fetchedAt, digest, text }` | Temporary memory | Reject invalid/oversized input; no partial save |
 | Brief | Request/refs → editable `AppBrief` | Selected local workspace | Preserve provenance or fail |
-| Draft | Brief → `DraftManifest { files, digests, checks }` | Local after explicit apply | Enforce byte/module caps |
+| Diagram | Explicit Chat request → selected Canvas doc + `DiagramRef { workspacePath, digest }` | Graph workspace; selected path is read back before build | Keep diagram in Graph's owner; digest drift blocks build |
+| Draft | Accepted brief + `DiagramRef` → `DraftManifest { files, digests, checks }` | Local after explicit apply | Enforce byte/module caps; no code execution |
 | Preview/export | Reviewed digest → receipt/archive | Local only | Drift blocks; restore snapshot |
 
 #### Orchestration / harness flow (HF1)
 
-**Trigger:** builder requests a draft. **Pattern:** sequential. **Maximum generation passes:** 1; no autonomous retry. **Current token budget:** 0. Any future host call is limited to the declared ≤1,000 UTF-8 input bytes and requires a per-call cost receipt plus hard `$0` proof.
+**Trigger:** builder requests a draft from an accepted brief and diagram. **Pattern:** sequential. **Maximum generation passes:** 1; no autonomous retry. **Build token budget:** 0. Graph's existing model-backed diagram route is separate and must not run under provider mode `off`; any optional Chat provider call needs its own explicit Send and current hard `$0` proof.
 
 ```mermaid
 sequenceDiagram
@@ -211,7 +232,7 @@ sequenceDiagram
 
 AI executor calls, when ever enabled, need per-call cost receipts. No call is enabled by this proposal; no provider proof is available. Output validation failure stops and returns the error; no unbounded agent loop or silent fallback to paid execution.
 
-#### Topology (TP1) — v0.1.0, 2026-12-13
+#### Topology (TP1) — v0.2.0, 2026-12-13
 
 ```mermaid
 flowchart TB
@@ -232,10 +253,13 @@ flowchart TB
   CO -->|"only after proven $0 admission"| PG
   subgraph Existing["Existing native capability owners"]
     IM[Content importer]
+    GC[Graph FloatingPanel Chat-to-diagram]
     RT[Runtime sandbox and authorization]
     DB[Optional local data contracts]
   end
   CO -->|"user-selected content"| IM
+  CO -->|"explicit brief context"| GC
+  GC -->|"reviewed document path + digest"| CO
   CO -->|"prepare or reviewed apply"| RT
   DS -->|"optional local records"| DB
 ```
@@ -246,8 +270,8 @@ The topology is a proposed logical map, not a deployed topology. There is no pro
 
 | Feature | User journey | Workflow | Data flow | Orchestration / harness | Topology |
 |---|---|---|---|---|---|
-| M1 intake and brief | UF1 · Define | WF1 · Intake branch | DF1 · Validate/import/brief | N/A: no AI executor in intake; zero calls | TP1 · Device + importer |
-| M2 bounded draft | UF1 · Build | WF1 · Draft branch | DF1 · Brief to draft | HF1 · One pass, provider denied unless proven | TP1 · Device + optional host boundary |
+| M1 intake, brief and map | UF1 · Define | WF1 · Intake/diagram branches | DF1 · Validate/import/diagram ref | Existing Graph route; provider separate and gated | TP1 · Device + importer + Graph |
+| M2 bounded draft | UF1 · Build | WF1 · Digest-pinned draft branch | DF1 · Brief + diagram to draft | HF1 · One pass, zero build tokens | TP1 · Device + optional host boundary |
 | M3 review and export | UF1 · Review | WF1 · Explicit apply/export | DF1 · Draft to preview/export | N/A: user-authorized local action, not model orchestration | TP1 · Device + sandbox |
 
 ### Deploy boundary register
@@ -260,7 +284,7 @@ The topology is a proposed logical map, not a deployed topology. There is no pro
 
 ### Security, quality and recovery
 
-Threats: prompt injection, active markup, SSRF, oversized/redirected responses, unsafe output, cross-project reads, unauthorized writes, billing races, stale drafts and mobile overflow. Treat imports as quoted data; validate URL/bytes and preview under isolated origin/CSP without credentials. Bind writes to reviewed digests; keep authority host-owned. Use stable IDs and race-safe device reservations. Drift blocks apply; local snapshots support recovery. Check license/provenance before export. No security or compliance test is claimed.
+Threats: prompt injection in imported pages or diagrams, active markup, SSRF, oversized/redirected responses, unsafe output, cross-project reads, unauthorized writes, billing races, stale drafts and mobile overflow. Treat imported text and diagram labels as untrusted data; never execute them. Gate model-backed diagram Sends separately from the zero-token app build. Validate URL/bytes and preview under isolated origin/CSP without credentials. Bind app drafts to reviewed diagram digests; keep authority host-owned. Use stable IDs and race-safe device reservations. Drift blocks apply; local snapshots support recovery. Check license/provenance before export. No security or compliance test is claimed.
 
 ### Reference implementation — native components
 
@@ -268,22 +292,23 @@ These rows ground reuse decisions in inspected local source at the listed reposi
 
 | Native source owner | Exact inspected revision and source | Supported use / limit |
 |---|---|---|
-| `agentic-os` | `e43e0242d76f14d941f238e97f77e75e43253042`; `skills/web-app/SKILL.md`, `runtime/adapters/sandbox-application-authorizer.js`, `bin/agentic-os.mjs`, `guides/SYSTEM-PROMPT-RUNTIME.md`, `docs/adlc-runtime-rules.md` | Offline PWA skill, sandbox authorization and budget rules; governance/CLI owner, not UI builder. Provider execution unverified. |
-| `agentic-gateway` | `c2bffea76b340d8f5e1df45b95885211331e54c9`; `skills/gateway-mcp/SKILL.md`, `references/transports-and-profiles.md`, `transfer/copied-page.mjs`, `mcp/webmcp.mjs` | Profiled CLI, `/mcp`, read-only WebMCP and bounded copied-page transfer; no app UI authoring. |
-| `agentic-graph` | `e03de98861400335ca5f3ada5e8da356debee1a5`; `docs/documents/agentic-graph-import-url-complete-page-prd-tad-adr-mvp-gtm.md`, `docs/documents/agentic-graph-design-editor-baseline-prd-tad-adr-mvp-gtm.md`, `canvas/src/features/design/DesignFloatingPanelView.tsx`, `canvas/src/lib/toolbar/LaunchDropdownImportUrlItem.tsx` | Shipped URL (32 MB source cap), sitemap (500-page cap), copied-page import; Design FloatingPanel has Overview, layers, style, tokens, DOM, video and Design-only history. Add separate Build app intent. |
+| `agentic-os` | `bf32aa358cd7e41b9337d0c4550a0f1b596c1087`; `catalog/invocation.json`, `bin/agentic-os-invocation.mjs`, `skills/web-app/SKILL.md`, `runtime/adapters/sandbox-application-authorizer.js`, `guides/SYSTEM-PROMPT-RUNTIME.md`, `docs/adlc-runtime-rules.md` | Offline PWA authoring guidance, sandbox authorization, budget rules, `/skill.discover` and digest-checked `/skill.load`; the packaged loader currently registers only `trading`, so `web-app` is not invokable and this remains governance/runtime, not a UI builder. |
+| `agentic-gateway` | `c2bffea76b340d8f5e1df45b95885211331e54c9`; `catalog/PROMPT-PRESETS.md`, `skills/gateway-mcp/SKILL.md`, `references/transports-and-profiles.md`, `transfer/copied-page.mjs`, `mcp/webmcp.mjs` | Prompt aliases remain separate from runtime commands; existing process-map preset resolves `/canvas.project`, Website to Chat resolves `/ingest-url`. No app-specific preset or app UI authoring. |
+| `agentic-graph` | `e03de98861400335ca5f3ada5e8da356debee1a5`; `canvas/src/features/chat/promptPresetInvocation.ts`, `canvas/src/features/chat/chatAgenticOsCanvasApply.ts`, `canvas/src/features/chat/floatingPanelChat/FloatingPanelChatComposer.tsx`, `canvas/src/features/chat/floatingPanelChat/useFloatingPanelChatSubmit.ts`, `canvas/src/features/chat/floatingPanelChat/canvasProjectionSubmit.ts`, `canvas/src/features/chat/floatingPanelChat/canvasDiagramGeneration.ts`, `canvas/src/features/graph-editor/canvasDiagramPatch.ts`, `canvas/src/features/graph-editor/canvasAuthoringTurn.ts`, `canvas/src/__tests__/diagramReadiness/chatDiagramReadiness.test.ts`, `docs/documents/agentic-graph-import-url-complete-page-prd-tad-adr-mvp-gtm.md`, `docs/documents/agentic-graph-design-editor-baseline-prd-tad-adr-mvp-gtm.md`, `canvas/src/features/design/DesignFloatingPanelView.tsx`, `canvas/src/lib/toolbar/LaunchDropdownImportUrlItem.tsx` | Reuse Chat `/canvas.project @canvas #canvas`, natural-language create/refine, local path syntax, structured flow/Mermaid, bounded active-diagram context and stale-source-checked Canvas commits. Patches preserve graph identity. URL/sitemap bounds and Design FloatingPanel history/layout remain with their existing owners. No app source generator, AppBrief binding or selected path/digest build bridge exists. |
 | `agentic-design-system` | `df68a51b26772cbc4ec68b0aef8f22852b0016a7`; `packages/react-panels/src/FloatingPanelShell.tsx`, `FloatingPanelTabs.tsx`, `/react/panels` | Reuse shell/tabs and controls; host retains content, placement and actions. |
 | `agentic-base` | `7a54ded04623886965d23806dfbe004c78456b04`; `docs/PRODUCT.md`, `src/adapters/indexeddb.mjs`, `src/projectors.mjs` | IndexedDB and deterministic table/matrix/kanban/calendar views; optional app data. Unrelated working changes excluded. |
 | `agentic-canvas-os` | `f6c10c7b0fc4ae047685273267742f341f4dc51a`; `README.md`, `config/observability-workspace.json` | Mission Overview/Dashboard observability only; not builder. Mobile check and deployment unproven. |
+| `agentic-skills` | `e7553e213b97c70690502f82ef8d328b88295319`; `catalog/skills.json`, `skills/code-review/SKILL.md` (`sha256:849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`) | Shared offline skill source contract; current catalog contains only read-only `code-review`. No app-authoring skill, runtime package, command handler or hosted registry. |
 
 No outside source, text, asset or service is copied or required; existing native owners are reused.
-OS source note: current head `bf32aa358cd7e41b9337d0c4550a0f1b596c1087` is one commit after the pinned `e43e0242d76f14d941f238e97f77e75e43253042`; the reviewed path-policy and cited runtime files are unchanged between them.
 
 ## ADR — Separate build intent from content import
 
-**Decision:** add a distinct Build app flow in the existing authoring host and compose importer, sandbox, shared panel and optional data views through declared contracts. Start with deterministic local scaffolding. Model execution stays disabled without current hard `$0` and quota-denial proof. Preview/export are separate from deployment; deployment is out of MVP and closed.
+**Decision:** add a distinct Build app flow in the existing authoring host and reuse Graph FloatingPanel Chat-to-diagram for the app map. Do not add a second diagram engine, renderer or store. Compose the importer, selected Graph document, sandbox, shared panel and optional data views through declared contracts; start with deterministic local scaffolding. Model execution stays disabled without current hard `$0` and quota-denial proof. Preview/export remain separate from deployment, which is out of MVP and closed.
 
 | Alternative | Reason not selected | Revisit trigger |
 |---|---|---|
+| Add an app-owned diagram editor or generator | Duplicates Graph Chat, diagram patching and Canvas persistence; increases drift and maintenance | Revisit only if Graph owner confirms a required capability cannot be added at its existing contract |
 | Change Import URL into an app generator | Breaks its established content-import contract and mixes page provenance with app lifecycle | Revisit only if product owners explicitly supersede that contract with migration evidence |
 | Add a new cloud builder or remote runtime dependency | Adds spend, credentials, data transfer and an unverified provider boundary | Reconsider only with user evidence, FOSS/license review, hard `$0` proof and approved architecture |
 | Generate and run arbitrary source directly in the authoring page | Imported or generated code could access host data and effects | Not eligible; keep the sandbox boundary and explicit review |
@@ -295,7 +320,7 @@ Consequences: the first increment tests workflow and preview value, not model qu
 
 | Must | VCC | Evidence to collect before a rung change | Proposed local / delivered rung |
 |---|---|---|---|
-| M1 | V1 | Importer source contract, provenance fixture, clean browser walkthrough | undocumented / undocumented |
+| M1 | V1 | Importer provenance plus Graph Chat local-path, refinement and workspace read-back walkthrough | undocumented / undocumented |
 | M2 | V2, V4 | Zero-call trace, byte/module check, sandbox rejection fixture | undocumented / undocumented |
 | M3 | V3 | Mobile browser walkthrough, digest-bound apply, offline reopen and rollback evidence | undocumented / undocumented |
 
@@ -303,11 +328,11 @@ Consequences: the first increment tests workflow and preview value, not model qu
 
 | Must | Hook | Probe | Reveal = VCC | Domain action | Close | Bound |
 |---|---|---|---|---|---|---:|
-| M1 | Paste brief | Add one page | Attributed editable brief (V1) | Accept or edit a fact | Source link remains visible | 35 s |
+| M1 | Paste brief | Add one page and map the app flow in FloatingPanel Chat | Attributed brief plus editable Canvas map (V1) | Refine and accept diagram | Brief sources and Graph map remain selectable | 45 s |
 | M2 | Request first draft | Keep providers off | Bounded typed scaffold and zero-call evidence (V2/V4) | Inspect modules | No remote call or spend | 35 s |
 | M3 | Review app | Use 360 px preview | Full diff and offline export path (V3) | Export and reopen | User controls apply | 40 s |
 
-**Total:** 110 seconds. Domain-object maturity is unassessed; next evidence is a clean-environment pilot. Implementation cap: 120 active minutes, ≤8 lazy modules, ≤80 KB generated source, zero new runtime dependencies, 0 provider tokens and `$0` spend. Exceeding a cap blocks and triggers re-scope. This specification does not implement the app. Source release needs implementation evidence, review and exact-head approval; deployment is separate and needs its own rollback plan.
+**Total:** 120 seconds. Domain-object maturity is unassessed; next evidence is a clean-environment pilot. Implementation cap: 120 active minutes, ≤8 lazy modules, ≤80 KB generated source, zero new runtime dependencies, 0 provider tokens and `$0` spend. Exceeding a cap blocks and triggers re-scope. This specification does not implement the app. Source release needs implementation evidence, review and exact-head approval; deployment is separate and needs its own rollback plan.
 
 ## GTM — Discovery, not a market claim
 
@@ -324,25 +349,25 @@ Operations: one product owner; support by issue template and consented local dia
 
 ## C01–C16 coverage record
 
-**Join:** `AI-APP-BUILDING-001@0.1.0` · **As of:** 2026-12-13 · **Owner:** Product architecture function.
+**Join:** `AI-APP-BUILDING-001@0.2.0` · **As of:** 2026-12-13 · **Owner:** Product architecture function.
 
 | Domain | Disposition | Source section@revision | Evidence or explicit gap | Owner | Next check / trigger |
 |---|---|---|---|---|---|
-| C01 Purpose, customer and pain | deferred | PRD@0.1.0 | Job/workaround are hypotheses; no interviews | Product | Interview 5 builders before commitment |
-| C02 Market and timing | deferred | GTM@0.1.0 | No segment, geography or sizing evidence | Product | After interviews, use two sizing methods |
-| C03 Offer and alternatives | covered | PRD@0.1.0 / ADR@0.1.0 | Offer/manual alternative stated; differentiation and price unvalidated | Product | Test offer in interviews |
-| C04 Product and experience | covered | PRD@0.1.0 | Journey, mobile/offline, Musts, metrics and VCCs specified | Product | Mobile walkthrough before dev-proven rung |
-| C05 Architecture and data | covered | TAD@0.1.0 | Owners, contracts, flows, lifecycle and boundaries specified | Architecture | Validate interfaces in implementation lane |
-| C06 Quality, security and AI | covered | TAD@0.1.0 | Threats, spend gate, fallback and recovery specified; checks pending | Runtime owner | Run safety and zero-call checks |
-| C07 Decisions and tradeoffs | covered | ADR@0.1.0 | Alternatives, tradeoffs and revisit triggers recorded | Product architecture | Revisit on stated evidence trigger |
-| C08 Smallest validated slice | covered | MVP@0.1.0 | Slice, VCCs, demo beats and budgets; no runtime proof | Product | Run VCCs in implementation increment |
-| C09 Acquisition through retention | deferred | GTM@0.1.0 | Channel/repeat-use experiment proposed; no result | Product | Run 5-builder cohort |
-| C10 Business operations | covered | TAD@0.1.0 / GTM@0.1.0 | Support/cost/incident boundaries proposed; load unknown | Operations | Review after pilot |
-| C11 Organization and obligations | deferred | TAD@0.1.0 | Jurisdiction/IP/data/payment obligations unassessed | Legal reviewer | Review before public release/payment |
-| C12 Financial viability | deferred | TAD@0.1.0 / GTM@0.1.0 | `$0` is policy; serving/support costs unmeasured; no model | Finance owner | Model costs only if hosted/paid path proposed |
-| C13 Capital and milestones | deferred | GTM@0.1.0 | No funding ask; discovery milestone only | Product | Revisit if capital proposed |
-| C14 ADLC execution | covered | MVP@0.1.0 / TAD@0.1.0 | Scope/checks specified; no implementation/release/deploy receipt | ADLC owner | Implement, review exact head; release/deploy separately |
-| C15 Audience projections | not-applicable | GTM@0.1.0 | No pitch deck, business plan or financial model requested; projection audience does not exist in this scope | Product reviewer | Reassess if an audience projection is requested |
-| C16 Learning and next increment | covered | GTM@0.1.0 | Threshold, window, owner and continue/revise/stop path stated | Product | Record result and successor revision |
+| C01 Purpose, customer and pain | deferred | PRD@0.2.0 | Job/workaround are hypotheses; no interviews | Product | Interview 5 builders before commitment |
+| C02 Market and timing | deferred | GTM@0.2.0 | No segment, geography or sizing evidence | Product | After interviews, use two sizing methods |
+| C03 Offer and alternatives | covered | PRD@0.2.0 / ADR@0.2.0 | Offer/manual alternative stated; differentiation and price unvalidated | Product | Test offer in interviews |
+| C04 Product and experience | covered | PRD@0.2.0 | Journey includes editable Graph diagram and offline path; mobile VCC pending | Product | Mobile walkthrough before dev-proven rung |
+| C05 Architecture and data | covered | TAD@0.2.0 | Graph owns diagram authoring; digest bridge and app builder remain proposed | Architecture | Validate interfaces in implementation lane |
+| C06 Quality, security and AI | covered | TAD@0.2.0 | Imports/diagrams are untrusted; provider and apply gates specified, checks pending | Runtime owner | Run safety and zero-call checks |
+| C07 Decisions and tradeoffs | covered | ADR@0.2.0 | Graph diagram reuse, alternatives and revisit triggers recorded | Product architecture | Revisit on stated evidence trigger |
+| C08 Smallest validated slice | covered | MVP@0.2.0 | Chat map, local draft, VCCs, demo beats and budgets; no runtime proof | Product | Run VCCs in implementation increment |
+| C09 Acquisition through retention | deferred | GTM@0.2.0 | Channel/repeat-use experiment proposed; no result | Product | Run 5-builder cohort |
+| C10 Business operations | covered | TAD@0.2.0 / GTM@0.2.0 | Support/cost/incident boundaries proposed; load unknown | Operations | Review after pilot |
+| C11 Organization and obligations | deferred | TAD@0.2.0 | Jurisdiction/IP/data/payment obligations unassessed | Legal reviewer | Review before public release/payment |
+| C12 Financial viability | deferred | TAD@0.2.0 / GTM@0.2.0 | `$0` is policy; serving/support costs unmeasured; no model | Finance owner | Model costs only if hosted/paid path proposed |
+| C13 Capital and milestones | deferred | GTM@0.2.0 | No funding ask; discovery milestone only | Product | Revisit if capital proposed |
+| C14 ADLC execution | covered | MVP@0.2.0 / TAD@0.2.0 | Scope/checks specified; no implementation/release/deploy receipt | ADLC owner | Implement, review exact head; release/deploy separately |
+| C15 Audience projections | not-applicable | GTM@0.2.0 | No pitch deck, business plan or financial model requested; projection audience does not exist in this scope | Product reviewer | Reassess if an audience projection is requested |
+| C16 Learning and next increment | covered | GTM@0.2.0 | Threshold, window, owner and continue/revise/stop path stated | Product | Record result and successor revision |
 
 **Coverage:** 16/16 dispositioned; 9/15 applicable covered; 6 deferred; 1 not applicable. Deferred domains remain explicit gaps, not validated claims. **Readiness:** local `spec-complete`; delivered `undocumented`; neither indicates runtime acceptance. The proposed app workflow is not implemented or deployed; this authoring increment changes no product feature code.

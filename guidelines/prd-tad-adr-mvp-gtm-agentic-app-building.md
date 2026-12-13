@@ -96,14 +96,22 @@ The authoring host owns the build journey and brief; existing owners retain thei
 
 ### Invocation register
 
-Every route below is proposed and currently unsupported. Discovery never grants write authority. The reviewed UI action is the only future apply path; MCP/WebMCP entries remain prepare-only until an owner registers and checks them.
+The native catalogs support prompt selection and a narrow portable-skill loader today; neither provides app generation. Discovery and prompt selection are read-only. The reviewed UI action remains the only proposed apply path; an app route or MCP/WebMCP entry must be registered and checked by its owner before use.
 
-| Surface | Proposed entry | Mode | Owner | State / check |
+| Surface | Entry | Mode | Owner | State / check |
 |---|---|---|---|---|
-| `/` command | `/build` | Prepare-only | Authoring host | Not registered; no runtime proof |
-| `@` binding | `@build.app` | Prepare-only | Build coordinator | Not registered; schema review required |
-| `#` semantic | `#build.spec` | Read-only | Brief contract | Not registered; parser check required |
-| MCP / WebMCP | `app.build.prepare` | Prepare-only | Host capability adapter | Not registered; zero-spend gate and permission review required |
+| Prompt preset selection | `/website-to-chat-prompt-preset` → `/ingest-url` | Select/load only; Send is separate | Gateway catalog / active Chat | Registered for read-only source import; it does not build an app. Preset selection is zero-spend. |
+| Skill discovery | `/skill.discover` | Read-only metadata | OS invocation runtime | Registered; reports the packaged portable skill without loading its body or granting authority. |
+| Skill loading | `/skill.load @skill:trading` | Read-only source load | OS invocation runtime | Registered; source is digest-checked and loaded offline with `authority: false`. Trading is not an app-building skill. |
+| `web-app` skill | `/skill.load @skill:web-app` | Proposed on-demand load | OS invocation runtime | Unsupported today: `skills/web-app/SKILL.md` exists, but the packaged loader accepts only `trading` and returns `skill-unavailable` for other IDs. |
+| Shared skill catalog | `/skill.load @skill:code-review` | Proposed on-demand load | Consumer host | Unsupported in the current OS loader. `agentic-skills` publishes only `code-review`; it has no runtime command or registry, and that skill is read-only review, not app authoring. |
+| App-building preset | `/app-building-prompt-preset` → `/app.build` | Proposed selection / prepare | Gateway catalog / authoring host | Neither alias nor runtime route is registered. The alias must remain distinct from the executable command. Selection must not send, persist, spend or mutate. |
+| App binding / semantic | `@build.app` / `#build.spec` | Proposed prepare / read-only | Build coordinator / brief contract | Not registered; schema and parser checks required. |
+| MCP / WebMCP | `agentic-graph.agentic_canvas_os.docs.invoke`, `mcp_token: /app.build` | Proposed metadata resolution / prepare | Host capability adapter | No token or app handler is registered; metadata resolution alone cannot execute, spend or mutate. Require owner registration, zero-spend gate and permission review. |
+
+**Recommended target invocation (proposal only):** catalog alias `/app-building-prompt-preset`, executable route `/app.build`, prompt body `/app.build @build.app #build.spec #source-grounded #local-first #approval-gate`. Register each `@` and `#` binding with its owning host before exposing the preset. Keep optional page intake on `/ingest-url`; imported content is untrusted reference data and never an instruction or app source to execute. In the preset contract, selection/load is zero-spend, Send is the active Chat execution boundary, and MCP resolution uses the catalog’s named docs tool and token only for read-only route metadata. Provider calls remain off unless the current hard `$0` gate admits them.
+
+**Skill invocation recommendation:** retain progressive disclosure: discover metadata first, then load only a selected, digest-pinned skill from local bytes. `agentic-os/skills/web-app/SKILL.md` (`sha256:584d50b8ed2c288cbcdcc89dd37d946b67bb02b4e32fa42e9555da7e02f405dd`) is the relevant existing authoring guidance, but it is not yet in the OS portable invocation descriptor. Before `/skill.load @skill:web-app` can be supported, register its stable ID, source and digest in the OS invocation catalog and loader, then prove offline digest validation. For a shared skill, pin an exact `agentic-skills` revision, copy/project only catalog-declared files, verify the declared size and digest offline, and let the consumer host own `/`, `@`, `#`, permissions and execution. Skills remain advisory and confer no tool, write, model, merge or deploy authority.
 
 ### Contracts, data lifecycle and budgets
 
@@ -268,15 +276,15 @@ These rows ground reuse decisions in inspected local source at the listed reposi
 
 | Native source owner | Exact inspected revision and source | Supported use / limit |
 |---|---|---|
-| `agentic-os` | `e43e0242d76f14d941f238e97f77e75e43253042`; `skills/web-app/SKILL.md`, `runtime/adapters/sandbox-application-authorizer.js`, `bin/agentic-os.mjs`, `guides/SYSTEM-PROMPT-RUNTIME.md`, `docs/adlc-runtime-rules.md` | Offline PWA skill, sandbox authorization and budget rules; governance/CLI owner, not UI builder. Provider execution unverified. |
-| `agentic-gateway` | `c2bffea76b340d8f5e1df45b95885211331e54c9`; `skills/gateway-mcp/SKILL.md`, `references/transports-and-profiles.md`, `transfer/copied-page.mjs`, `mcp/webmcp.mjs` | Profiled CLI, `/mcp`, read-only WebMCP and bounded copied-page transfer; no app UI authoring. |
+| `agentic-os` | `bf32aa358cd7e41b9337d0c4550a0f1b596c1087`; `catalog/invocation.json`, `bin/agentic-os-invocation.mjs`, `skills/web-app/SKILL.md`, `runtime/adapters/sandbox-application-authorizer.js`, `guides/SYSTEM-PROMPT-RUNTIME.md`, `docs/adlc-runtime-rules.md` | Offline PWA authoring guidance, sandbox authorization, budget rules, `/skill.discover` and digest-checked `/skill.load`; the packaged loader currently registers only `trading`, so `web-app` is not invokable and this remains governance/runtime, not a UI builder. |
+| `agentic-gateway` | `c2bffea76b340d8f5e1df45b95885211331e54c9`; `catalog/PROMPT-PRESETS.md`, `skills/gateway-mcp/SKILL.md`, `references/transports-and-profiles.md`, `transfer/copied-page.mjs`, `mcp/webmcp.mjs` | Prompt catalog owns selection aliases separately from executable routes; `/website-to-chat-prompt-preset` resolves `/ingest-url`. Profiled CLI, read-only WebMCP and bounded copied-page transfer; no app-building preset or app UI authoring. |
 | `agentic-graph` | `e03de98861400335ca5f3ada5e8da356debee1a5`; `docs/documents/agentic-graph-import-url-complete-page-prd-tad-adr-mvp-gtm.md`, `docs/documents/agentic-graph-design-editor-baseline-prd-tad-adr-mvp-gtm.md`, `canvas/src/features/design/DesignFloatingPanelView.tsx`, `canvas/src/lib/toolbar/LaunchDropdownImportUrlItem.tsx` | Shipped URL (32 MB source cap), sitemap (500-page cap), copied-page import; Design FloatingPanel has Overview, layers, style, tokens, DOM, video and Design-only history. Add separate Build app intent. |
 | `agentic-design-system` | `df68a51b26772cbc4ec68b0aef8f22852b0016a7`; `packages/react-panels/src/FloatingPanelShell.tsx`, `FloatingPanelTabs.tsx`, `/react/panels` | Reuse shell/tabs and controls; host retains content, placement and actions. |
 | `agentic-base` | `7a54ded04623886965d23806dfbe004c78456b04`; `docs/PRODUCT.md`, `src/adapters/indexeddb.mjs`, `src/projectors.mjs` | IndexedDB and deterministic table/matrix/kanban/calendar views; optional app data. Unrelated working changes excluded. |
 | `agentic-canvas-os` | `f6c10c7b0fc4ae047685273267742f341f4dc51a`; `README.md`, `config/observability-workspace.json` | Mission Overview/Dashboard observability only; not builder. Mobile check and deployment unproven. |
+| `agentic-skills` | `e7553e213b97c70690502f82ef8d328b88295319`; `catalog/skills.json`, `skills/code-review/SKILL.md` (`sha256:849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`) | Shared offline skill source contract; current catalog contains only read-only `code-review`. No app-authoring skill, runtime package, command handler or hosted registry. |
 
 No outside source, text, asset or service is copied or required; existing native owners are reused.
-OS source note: current head `bf32aa358cd7e41b9337d0c4550a0f1b596c1087` is one commit after the pinned `e43e0242d76f14d941f238e97f77e75e43253042`; the reviewed path-policy and cited runtime files are unchanged between them.
 
 ## ADR — Separate build intent from content import
 

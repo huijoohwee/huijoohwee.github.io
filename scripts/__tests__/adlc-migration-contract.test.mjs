@@ -76,6 +76,26 @@ test("canonical ADLC graph and native CI context remain usable", () => {
   assert.doesNotThrow(() => checkAdlcMigration(files));
 });
 
+test("PRD records stay with their owning contract instead of the guideline module validator", () => {
+  const candidate = new Map(files);
+  candidate.set("guidelines/prd-tad-adr-mvp-gtm-skills.md", [
+    "---",
+    'title: "Shared Native Agent Skills — PRD-TAD-ADR-MVP-GTM"',
+    'doc_type: "PRD-TAD-ADR-MVP-GTM"',
+    'version: "0.5.0"',
+    'continuity_id: "SHARED-NATIVE-SKILLS-001"',
+    'worktree_id: "device-0232231d4a19--prd-tad-adr-mvp-gtm-skills"',
+    'agent_id: "codex"',
+    'load_policy: "on-demand"',
+    "source_docs:",
+    '  - "agentic-skills@e7553e213b97c70690502f82ef8d328b88295319:README.md"',
+    "---",
+    "# Shared Native Agent Skills",
+    "",
+  ].join("\n"));
+  assert.doesNotThrow(() => checkAdlcMigration(candidate));
+});
+
 test("an absent module fails before a dangling link can be accepted", () => {
   const candidate = new Map(files);
   candidate.delete("guidelines/adlc-upstream-dependency-admission.md");

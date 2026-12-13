@@ -118,7 +118,9 @@ export function checkAdlcMigration(files) {
   }
   const companionPaths = [...files.keys()].filter(path => /^guidelines\/prd-tad-adr-mvp-gtm-.+\.md$/.test(path));
   for (const path of new Set(["guidelines/cid-guidelines.md", "guidelines/prd-tad-adr-mvp-gtm-guidelines.md", ...companionPaths])) {
-    metadataByName.set(path.slice("guidelines/".length), checkGuidelineFrontmatter(required(files, path), path));
+    const source = required(files, path), { data } = readFrontmatter(source);
+    if (data.doc_type === "PRD-TAD-ADR-MVP-GTM") continue;
+    metadataByName.set(path.slice("guidelines/".length), checkGuidelineFrontmatter(source, path));
   }
   const metadataByTitle = new Map([...metadataByName.values()].map(data => [data.title, data]));
   for (const [name, data] of metadataByName) {

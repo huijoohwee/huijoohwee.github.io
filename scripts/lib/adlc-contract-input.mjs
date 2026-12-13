@@ -32,6 +32,7 @@ const METADATA_KEYS = new Set([
   "lane", "universal_scope", "provider_neutral", "runtime_readiness_policy", "upstream_blocking_policy", "lifecycle_status",
   "schema", "collaboration_schema", "status", "authority", "mutation_policy", "parent", "parent_version",
 ]);
+const PRD_RECORD_KEYS = new Set([...METADATA_KEYS, "revision", "continuity_id", "prd_revision", "tad_revision", "adr_revision", "mvp_revision", "gtm_revision"]);
 const logicalLines = source => source === "" ? 0 : source.split("\n").length - Number(source.endsWith("\n"));
 
 export function readAdlcFiles(root = DEFAULT_ROOT) {
@@ -56,6 +57,25 @@ export function checkGuidelineFrontmatter(source, name) {
   let data;
   try { data = readFrontmatter(source).data; }
   catch (error) { throw new Error(`${name}: ${error.message}`, { cause: error }); }
+  if (data.doc_type === "PRD-TAD-ADR-MVP-GTM") {
+    for (const key of Object.keys(data)) assert.ok(PRD_RECORD_KEYS.has(key), `${name}: undeclared PRD frontmatter key ${key}`);
+    assert.ok(isBoundedString(data.title, 120), `${name}: title must be a non-empty bounded string`);
+    assert.ok(typeof data.version === "string" && VERSION.test(data.version), `${name}: version must be semantic`);
+    assert.equal(data.revision, data.version, `${name}: revision must equal version`);
+    assert.ok(isCalendarDate(data.date), `${name}: date must be a valid YYYY-MM-DD string`);
+    assert.ok(typeof data.lang === "string" && /^(?:[A-Za-z]{2,5}|[A-Za-z]{2}-[A-Za-z]{2})$/u.test(data.lang), `${name}: lang must be a language tag`);
+    assert.equal(data.frontmatter_contract, "required", `${name}: frontmatter_contract must be required`);
+    assert.ok(isBoundedString(data.owner, 80) && !/[;,|]/.test(data.owner), `${name}: owner must name one accountable function`);
+    assert.ok(typeof data.continuity_id === "string" && /^[A-Z0-9][A-Z0-9._-]{1,63}$/u.test(data.continuity_id), `${name}: continuity_id must be stable and bounded`);
+    for (const key of ["prd_revision", "tad_revision", "adr_revision", "mvp_revision", "gtm_revision"])
+      assert.equal(data[key], data.revision, `${name}: ${key} must join the current revision`);
+    assert.ok(isReadinessRung(data.local_rung), `${name}: local_rung must be a declared readiness rung`);
+    assert.equal(data.delivered_rung, "undocumented", `${name}: unsupported delivered readiness claim`);
+    assert.ok(["authoring", "promotion"].includes(data.lane), `${name}: lane must name its declared lifecycle boundary`);
+    assert.equal(data.universal_scope, true, `${name}: universal_scope must be a YAML boolean true`);
+    assert.equal(data.lifecycle_status, "proposed", `${name}: unsupported lifecycle status without delivery evidence`);
+    return data;
+  }
   for (const key of Object.keys(data)) assert.ok(METADATA_KEYS.has(key), `${name}: undeclared frontmatter key ${key}`);
   assert.ok(isBoundedString(data.title, 120), `${name}: title must be a non-empty bounded string`);
   assert.ok(["Guidelines", "Guideline Module", "Guidelines Module", "Guidelines Companion"].includes(data.doc_type), `${name}: doc_type must name a guideline role`);
@@ -98,7 +118,9 @@ export function checkAdlcMigration(files) {
   }
   const companionPaths = [...files.keys()].filter(path => /^guidelines\/prd-tad-adr-mvp-gtm-.+\.md$/.test(path));
   for (const path of new Set(["guidelines/cid-guidelines.md", "guidelines/prd-tad-adr-mvp-gtm-guidelines.md", ...companionPaths])) {
-    metadataByName.set(path.slice("guidelines/".length), checkGuidelineFrontmatter(required(files, path), path));
+    const source = required(files, path), { data } = readFrontmatter(source);
+    if (data.doc_type === "PRD-TAD-ADR-MVP-GTM") continue;
+    metadataByName.set(path.slice("guidelines/".length), checkGuidelineFrontmatter(source, path));
   }
   const metadataByTitle = new Map([...metadataByName.values()].map(data => [data.title, data]));
   for (const [name, data] of metadataByName) {

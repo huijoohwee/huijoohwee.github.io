@@ -24,6 +24,7 @@ const dir = "guidelines";
 const read = (name) => readFileSync(join(dir, name), "utf8");
 
 const INDEX = "prd-tad-adr-mvp-gtm-guidelines.md";
+const RECORDS = ["prd-tad-adr-mvp-gtm-agentic-app-building.md"];
 
 const MODULES = [
   "prd-tad-adr-mvp-gtm-maturity.md",
@@ -97,7 +98,7 @@ const slug = (s) =>
     .replace(/[^a-z0-9 \-]/g, "")
     .replace(/ /g, "-");
 
-const files = [INDEX, ...MODULES];
+const files = [INDEX, ...MODULES, ...RECORDS];
 const report = [];
 
 for (const name of files) {
@@ -115,6 +116,20 @@ for (const name of files) {
   const count = lines[lines.length - 1] === "" ? lines.length - 1 : lines.length;
   assert.ok(count < 600, `${name}: must remain below 600 lines (found ${count})`);
   report.push(`${name} ${count} lines`);
+}
+
+for (const name of RECORDS) {
+  const text = read(name);
+  const { data } = readFrontmatter(text);
+  assert.equal(data.doc_type, "PRD-TAD-ADR-MVP-GTM", `${name}: must be a joined product record`);
+  assert.match(data.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$/u,
+    `${name}: version must be semantic`);
+  assert.equal(data.revision, data.version, `${name}: revision must equal version`);
+  assert.match(data.continuity_id, /^[A-Z0-9][A-Z0-9._-]{1,63}$/u, `${name}: continuity_id must be stable and bounded`);
+  for (const key of ["prd_revision", "tad_revision", "adr_revision", "mvp_revision", "gtm_revision"])
+    assert.equal(data[key], data.revision, `${name}: ${key} must join the current revision`);
+  for (const role of ["PRD", "TAD", "ADR", "MVP", "GTM"])
+    assert.match(text, new RegExp(`^## ${role}(?:\\s|$)`, "m"), `${name}: missing ${role} section`);
 }
 
 // Every published anchor still resolves as a `##` heading in the index.

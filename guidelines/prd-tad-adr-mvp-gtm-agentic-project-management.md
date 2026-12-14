@@ -87,7 +87,7 @@ The impact and frequency of this pain are not measured. This hypothesis is not c
 | Operator / maintainer | Triage incoming work, set priority and owner, choose the next sprint outcome, and see blockers. | Intended user from the request; frequency and impact unmeasured. |
 | Contributor | Find the acceptance condition, source documents, owner and next action without reconstructing context. | Intended user from the request; task completion time unmeasured. |
 | Agent or worker process | Receive one bounded task with context, acceptance and write boundary, then return evidence or a blocker. | Native board contract describes these fields; end-to-end handoff is unverified. |
-| Buyer / payer | Not yet established. The initial product is free and FOSS under current constraints. | No WTP, payer, sales-cycle or payment evidence. |
+| Buyer / payer | Not yet established. The initial offer is $0; public FOSS distribution is conditional on resolving the Graph and Canvas OS license gap. | No WTP, payer, sales-cycle or payment evidence. |
 
 ### User Journey
 
@@ -205,7 +205,7 @@ Compatibility: read the current schema without mutation. A migration creates a n
 
 The command dictionary is a description, not proof of an executable handler. Before build baseline, the owner must identify the actual entrypoint and register its exact check. A local command adapter and an optional MCP/WebMCP protocol adapter may expose the same typed contract; neither protocol owns state or authority.
 
-**Task port**: read(project_id, expected_source_revision) returns {records, source_revision, schema_version}; mutate(operation, record_id, expected_row_revision, patch, actor) returns {record, new_revision} or typed conflict/denial. The host authenticates the operator. The owner validates business permission. Every mutation carries an idempotency key and preserves the previous evidence on conflict.
+**Task port**: read(project_id, expected_source_revision) returns {records, source_revision, schema_version}; mutate(operation, record_id, expected_source_revision, expected_row_revision, patch, actor, idempotency_key) returns {record, source_revision, row_revision} or a typed conflict/denial with the current revisions. The owner compares both expected revisions within one guarded source update, validates actor permission, and returns the prior result for a repeated idempotency key. A mismatch or denied write changes no bytes and preserves both evidence inputs for explicit resolution.
 
 ### Data Lifecycle and Security
 
@@ -226,7 +226,7 @@ The command dictionary is a description, not proof of an executable handler. Bef
 | Concurrent task update | Return current revision and conflict; preserve both evidence inputs for explicit resolution. | Two-writer race fixture has no lost update. |
 | Invalid status or cycle dates | Reject before write and return a typed validation error. | Schema boundary fixtures cover invalid values. |
 | URL import exceeds limit or fails to parse | Surface the importer error; save no partial document and create no task. | Synthetic content/budget fixtures. |
-| Browser goes offline | Show cached revision and age; block mutations unless an authorized local owner confirms the exact revision. | Offline/network-denial check. |
+| Browser goes offline or the owner source is unavailable | Show cached revision and age; block every mutation until the source is available and its current revisions are read again. | Offline/network-denial check proves there is no write or hidden retry from the cached snapshot. |
 | Optional adapter unavailable | Keep native task management usable; no fallback provider or silent retry. | Adapter-disabled check. |
 | Migration fails | Preserve original source revision and emit no partial schema migration. | Snapshot/rollback fixture. |
 

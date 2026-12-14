@@ -1,18 +1,18 @@
 ---
 title: "Local-First AI App Building"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.0"
-revision: "0.3.0"
+version: "0.4.0"
+revision: "0.4.0"
 date: "2026-12-14"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product architecture function"
 continuity_id: "AI-APP-BUILDING-001"
-prd_revision: "0.3.0"
-tad_revision: "0.3.0"
-adr_revision: "0.3.0"
-mvp_revision: "0.3.0"
-gtm_revision: "0.3.0"
+prd_revision: "0.4.0"
+tad_revision: "0.4.0"
+adr_revision: "0.4.0"
+mvp_revision: "0.4.0"
+gtm_revision: "0.4.0"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
@@ -22,8 +22,8 @@ lifecycle_status: "proposed"
 
 # Local-First AI App Building
 
-**Join:** `AI-APP-BUILDING-001@0.3.0` · **As of:** 2026-12-14 · **Owner:** Product architecture function
-**Stage:** Dev implementation integrated; VCC acceptance and discovery remain incomplete · **Scope:** responsive static PWA from a brief and optional page content; mobile-ready, edge-hostable, local-first and offline-capable, with no cross-device sync. Source integration grants no deployment or demand claim.
+**Join:** `AI-APP-BUILDING-001@0.4.0` · **As of:** 2026-12-14 · **Owner:** Product architecture function
+**Stage:** Dev implementation integrated, including the Build app selector repair; VCC acceptance and discovery remain incomplete · **Scope:** responsive static PWA from a brief and optional page content; mobile-ready, edge-hostable, local-first and offline-capable, with no cross-device sync. Source integration grants no deployment or demand claim.
 
 ## PRD — Product intent and evidence
 
@@ -35,7 +35,7 @@ Help a solo builder turn a brief and optional reference material into an owned, 
 |---|---|---|---|
 | Builder / user | Convert an idea and selected reference content into a small, usable app | Manually move between notes, mockups, editor and browser | Hypothesis only; interview and observe five target builders |
 | Buyer / payer | Decide whether a repeatable first-preview workflow saves enough time | Self-funded tools or manual work | No buyer or payment evidence; do not assert demand |
-| Operator | Keep source, model spend, data and deployment under explicit control | Existing local development workflow | The local builder source is integrated in Dev; its FloatingPanel entry control currently returns to Props Panel, so the merged workflow is not end-to-end usable in the live walkthrough. |
+| Operator | Keep source, model spend, data and deployment under explicit control | Existing local development workflow | Graph's Build app selector repair is integrated and browser-verified; URL intake, Chat submission and full VCC acceptance remain incomplete. |
 
 ### Journey stage and Must stories
 
@@ -51,19 +51,20 @@ First value is the first safe, reviewable local preview. The optional URL is sou
 
 | ID | Verifiable condition (VCC) | Check and evidence status |
 |---|---|---|
-| V1 / M1 | A clean local session accepts a brief and optional bounded page, retains source refs, and creates an editable app map through the existing Chat diagram path; local `Path` input works provider-off, and refinements preserve existing graph identity. | **Blocked on the merged UI entry.** On 2026-12-14 the local page displayed the `Build app` tab, but selecting it left the panel on Props Panel. In merged source `agentic-graph@8811f6f1`, `canvas/src/hooks/store/uiSliceInitialState.ts` omits `appBuilder` from the accepted view allowlist, which routes the selection back to Props Panel. A direct builder fixture emitted source-manifest digest `12ae9f7e0fa9b16537a79c397a303a5d982be73b0dee6eb8ce3269506064206d` with `/sources/example.md`, `https://example.com/reference`, retrieval time `2026-12-14T01:30:00.000Z` and the supplied page digest; this confirms manifest serialization only. Importer-receipt validation, current-head URL intake, Chat map refinement and workspace read-back remain unverified. [PR #2287](https://github.com/huijoohwee/agentic-graph/pull/2287) owns the same `#app-building-mvp` scope; no follow-up source edit was started. |
-| V2 / M2 | With providers disabled, a deterministic sample brief and accepted diagram ref produce a typed draft of at most eight modules, with no network call and no script execution; diagram drift blocks drafting. | **Partial, direct function evidence at `8811f6f1`.** A bounded Node harness ran the merged deterministic draft builder twice with the same brief/map fixture: 4 app modules plus the source manifest, 5,619 total UTF-8 bytes, matching draft digest `e80d816d8c5f7846dfe8783b5ff1a90802b93a05c60c9b5da714d1a6183f15ae`, all five paths in the full diff, restrictive preview CSP, and 0 calls to a network-denying `fetch` stub. The UI, workspace read-back, stale-diagram rejection and sandbox execution boundary were not exercised because V1 cannot enter the view. |
-| V3 / M3 | A user can inspect the full diff, preview at 360 CSS px, export source and reopen the exported app offline; no write occurs before an explicit apply action. | **Historical pre-provenance browser evidence only.** [PR #2287](https://github.com/huijoohwee/agentic-graph/pull/2287) records review gating, isolated local WorkspaceFs apply, ZIP integrity and offline reopen at source head `17e6ee6d`; that walkthrough predates the merged provenance extension and does not prove the current entry path. Current merged code inspection confirms the explicit review gate and opaque preview contract; current UI, mobile layout, apply receipt and offline reload remain unverified because of V1. |
-| V4 / safety | Unknown provider cost or missing hard `$0` cap blocks the provider before any request; the local path remains available. | **Partial provider-off evidence at `8811f6f1`.** The V2 harness observed 0 network calls in the deterministic local builder; the builder exposes no provider adapter and identifies the route as provider-off. Missing, exhausted and unknown entitlement cases were not exercised, and any model-backed Chat request remains a separate route. |
+| V1 / M1 | A clean local session accepts a brief and optional bounded page, retains source refs, and creates an editable app map through the existing Chat diagram path; local `Path` input works provider-off, and refinements preserve existing graph identity. | **Partial; selector repaired, intake and Chat acceptance open.** Graph PR #2290 at head `c5af5f9c1337188217fa0d912fb51854c64effbb` merged as `fcf87ed3f69a2997dadc6cad98a754178f0f9fa1`. The current-tree browser walkthrough activated Build app and accepted the `agentic-graph-animatic-demo.md` map fixture. The draft produced four app modules plus a source manifest. A separate seeded FloatingPanel Chat was opened but not submitted because no current hard `$0` cap was proven. URL-import receipt validation, current URL intake, Chat-created/refined map acceptance, local `Path` input and Graph workspace read-back remain unverified. The earlier direct fixture's manifest digest `12ae9f7e0fa9b16537a79c397a303a5d982be73b0dee6eb8ce3269506064206d` proves serialization only. PR #2287 was closed after its scope was integrated through PR #2289; it no longer owns the selector fix. |
+| V2 / M2 | With providers disabled, a deterministic sample brief and accepted diagram ref produce a typed draft of at most eight modules, with no network call and no script execution; diagram drift blocks drafting. | **Partial; direct and browser evidence.** The base `8811f6f1` harness ran the deterministic builder twice: 4 app modules plus source manifest, 5,619 UTF-8 bytes, matching digest `e80d816d8c5f7846dfe8783b5ff1a90802b93a05c60c9b5da714d1a6183f15ae`, all five paths in the full diff, restrictive preview CSP and 0 calls to a network-denying `fetch` stub. On the repaired current-tree UI, the accepted map fixture produced 4 modules plus source manifest at 5,729 UTF-8 bytes with 0 provider calls. Stale-map rejection and the sandbox execution boundary remain unverified. |
+| V3 / M3 | A user can inspect the full diff, preview at 360 CSS px, export source and reopen the exported app offline; no write occurs before an explicit apply action. | **Partial; current-tree browser proof.** The full diff was reviewed; the 360 CSS px preview was inspected; an explicit apply wrote into isolated browser-local WorkspaceFs and read the files back before receipt. A second draft ZIP was 6,233 bytes, SHA-256 `0d73cb07ab988e9966ed3fc316c92b8f0c90b658e4bc5049dba314ffb814e96f`; `ZipFile.testzip()` returned `None` for five entries. The exported app loaded from a local server and reopened after browser network was forced offline through its service worker, with no external requests. The embedded preview's strict CSP blocked its own `icon.svg` request; the exported app's local icon loaded. This does not prove a clean-session mobile pilot. |
+| V4 / safety | Unknown provider cost or missing hard `$0` cap blocks the provider before any request; the local path remains available. | **Partial provider-off evidence.** Both the deterministic base harness and current UI draft recorded 0 provider calls; the local builder exposes no provider adapter. FloatingPanel Chat was seeded but not submitted because hard `$0` headroom was unavailable. Missing, exhausted and unknown entitlement cases remain unexercised. |
 
 ### Implementation and cleanup receipts
 
 | Effect | Exact evidence | Limit |
 |---|---|---|
-| Dev source integration | [`agentic-graph` PR #2289](https://github.com/huijoohwee/agentic-graph/pull/2289) merged head `8efeac22f84ff524a0831751f8f53fced131ae93` as merge commit `8811f6f1cd0a1c9499ee97ac982bf09b8793351f`; required [Integration Gate run #49160133533](https://github.com/huijoohwee/agentic-graph/actions/runs/49160133533) passed. | Proves source integration, not VCC completion, runtime release, deployment or demand. |
-| Recoverable lane cleanup | Native Agentic OS END/quarantine used plan digest `757fad9f98e76d4f5aa86338b193a09e269cde4b23809b7de2fcc5b05df4e6fd`; completion status reports `cleanupVerified:true`, `laneDisposition:quarantined`, and `residueDisposition:none`. The former worktree path is absent; projection and registration are retained under the repository-private quarantine. | Projection manifest: 2,062,028,680 bytes / 95,213 entries. Receipt records `bytesDeleted:false`, retained refs and unchanged Git objects; this does not claim physical storage reclamation or claim retirement. |
-| Canonical status and delivery | Graph canonical `main` and `origin/main` are both `8811f6f1`; completion status separately reports `canonical-not-current-clean` because the task plan `.agentic-app-building-plan.md` remains untracked. Delivery remains pending; no deploy was run. | Cleanup is complete for the exact lane, while canonical cleanliness/sync and delivery remain separate receipts. |
-| Follow-up source scope | Open PR #2287 remains at `17e6ee6dc7c0dfc14551bc0b017100a4f32e4454` and declares `#app-building-mvp`, the same scope as the selector defect. | Graph's one-active-owner rule blocks a new source lane until that scope is handed off or retired. |
+| Dev source integration | [`agentic-graph` PR #2290](https://github.com/huijoohwee/agentic-graph/pull/2290) approved head `c5af5f9c1337188217fa0d912fb51854c64effbb` merged as `fcf87ed3f69a2997dadc6cad98a754178f0f9fa1`; PR [Integration Gate and docs-contract](https://github.com/huijoohwee/agentic-graph/actions/runs/49202415425) and protected main [run #49203937834](https://github.com/huijoohwee/agentic-graph/actions/runs/49203937834) passed. | Proves selector source integration and required checks, not all VCCs, runtime release, deployment or demand. |
+| Prior builder lane cleanup | Native Agentic OS END/quarantine used plan digest `757fad9f98e76d4f5aa86338b193a09e269cde4b23809b7de2fcc5b05df4e6fd`; completion status reported `cleanupVerified:true`, `laneDisposition:quarantined`, and `residueDisposition:none`. The former worktree path is absent; projection and registration are retained under repository-private quarantine. | Projection manifest: 2,062,028,680 bytes / 95,213 entries. Receipt records `bytesDeleted:false`, retained refs and unchanged Git objects; this does not claim storage reclamation or claim retirement. |
+| Selector-fix lane cleanup | Exact-head END completed merge, sync and cleanup for approved head `c5af5f9c1337188217fa0d912fb51854c64effbb` → canonical `fcf87ed3f69a2997dadc6cad98a754178f0f9fa1`. Plan digest `44dcee256728d2d96279e811b68134186da255f4fe9857658c69bf8220480fa9` quarantined the exact worktree; `workspaceClosed:true`, `bytesDeleted:false`, branch refs and Git objects unchanged. The worktree registration is absent and its branch is retained. | Quarantine retains 2,053,851,474 projection bytes / 93,456 entries and 1,147,351 registration bytes / 25 entries. Physical storage reclamation and authenticated claim retirement are not proven. |
+| Canonical status and delivery | Graph canonical `main` and `origin/main` are both `fcf87ed3f69a2997dadc6cad98a754178f0f9fa1`; protected push CI is green and END reports `sourceComplete:true`, `workspaceClosed:true`, `devRelease.ready:true`, `deliveryState:pending`. Preserved `.agentic-app-building-plan.md` and `planning.md` remain untracked and untouched. No deploy was run. | Source integration and exact-lane quarantine are complete; delivery and canonical cleanliness remain separate. |
+| Follow-up source scope | PR #2287 at `17e6ee6dc7c0dfc14551bc0b017100a4f32e4454` is closed; its builder work was integrated through PR #2289. The selector repair landed separately in PR #2290. | The prior owner conflict is resolved; follow-up VCC work still requires a fresh exact lane and owner admission. |
 
 | Metric | Baseline | Target | Validation / window |
 |---|---|---|---|
@@ -91,11 +92,11 @@ First value is the first safe, reviewable local preview. The optional URL is sou
 
 ### Architecture boundary
 
-Graph Canvas currently hosts the build journey and brief as well as diagram authoring. Reuse its FloatingPanel Chat composer and `/canvas.project` path for maps; the build coordinator consumes only a user-accepted, path-and-digest-bound diagram ref. It owns no importer, graph renderer, panel shell, provider credentials, database or deployment authority. The merged view selector currently rejects `appBuilder` in the store allowlist; that owner defect blocks V1–V3 browser acceptance. Dependency order is contracts → domain owners → adapters → views, with no sibling imports. Lazy-load non-shell modules. Generated source remains data until isolated preview; static assets stay edge-hostable while delivery remains closed.
+Graph Canvas hosts the build journey and brief alongside diagram authoring. Reuse its FloatingPanel Chat composer and `/canvas.project` path for maps; the build coordinator consumes only a user-accepted, path-and-digest-bound diagram ref. It owns no importer, graph renderer, panel shell, provider credentials, database or deployment authority. PR #2290 adds `appBuilder` to the accepted view-state allowlist; current-tree browser proof confirms the selector activates the Build app panel. V1–V3 acceptance is still partial because URL intake, Chat map refinement, importer receipt and clean-session walkthrough are open. Dependency order is contracts → domain owners → adapters → views, with no sibling imports. Lazy-load non-shell modules. Generated source remains data until isolated preview; static assets stay edge-hostable while delivery remains closed.
 
 | Capability | Owner / disposition | Contract and gap |
 |---|---|---|
-| Build intent, brief, review, draft lifecycle | `agentic-graph` Canvas / integrated implementation | `Build app` view, deterministic draft, source manifest, review/apply and archive code are present at `8811f6f1`; selecting the tab fails because the shared view-state allowlist omits `appBuilder`. VCC acceptance remains open. |
+| Build intent, brief, review, draft lifecycle | `agentic-graph` Canvas / integrated implementation | `Build app` view, deterministic draft, source manifest, review/apply and archive code are present at `fcf87ed3f69a2997dadc6cad98a754178f0f9fa1`; PR #2290 adds `appBuilder` to the shared view-state allowlist, and browser proof confirms activation. VCC acceptance remains partial. |
 | Chat-to-diagram authoring | `agentic-graph` FloatingPanel Chat / reuse; prompt catalog / enhance | Reuse `/canvas.project`, `@canvas` and `#canvas`, natural-language create/refine routing, structured flow/Mermaid staging and Canvas authoring transaction. Start with the existing process-map preset; add an app-map preset in the same catalog only if repeated use validates it. This path authors diagrams, not app code. |
 | URL import and provenance | Native importer / reuse | Preserve content-import meaning; bound bytes, retain source/digest and show parse errors. No app generation. |
 | Copied-page transfer | Gateway / reuse | User-triggered bounded transfer only; no app generation or execution. |
@@ -106,7 +107,7 @@ Graph Canvas currently hosts the build journey and brief as well as diagram auth
 
 ### Invocation register
 
-Graph already supports user-submitted Chat-to-diagram authoring; this route edits Canvas diagrams and does not generate app source. Prompt selection and skill discovery are read-only. App generation and app-source apply remain proposed; each route must be registered and checked by its owner before use.
+Graph already supports user-submitted Chat-to-diagram authoring; this route edits Canvas diagrams and does not generate app source. Prompt selection and skill discovery are read-only. The Build app panel now invokes the bounded local builder; a standalone `/app.build` command and app-source apply invocation remain unregistered and require owner checks before use.
 
 | Surface | Entry | Mode | Owner | State / check |
 |---|---|---|---|---|
@@ -117,7 +118,7 @@ Graph already supports user-submitted Chat-to-diagram authoring; this route edit
 | `web-app` skill | `/skill.load @skill:web-app` | Proposed on-demand load | OS invocation runtime | Unsupported today: `skills/web-app/SKILL.md` exists, but the packaged loader accepts only `trading` and returns `skill-unavailable` for other IDs. |
 | Shared skill catalog | `/skill.load @skill:code-review` | Proposed on-demand load | Consumer host | Unsupported in the current OS loader. `agentic-skills` publishes only `code-review`; it has no runtime command or registry, and that skill is read-only review, not app authoring. |
 | App map preset | `/app-building-diagram-prompt-preset` → `/canvas.project` | Proposed selection alias; existing diagram route | Gateway catalog / Graph FloatingPanel Chat | Alias not registered. If repeated use validates it, add a prompt entry to the central catalog that requests an editable app flow/architecture map through the existing route; no new diagram executor. |
-| App generation | `/app.build @build.app #build.spec` | Proposed prepare, then reviewed source apply | Authoring host / build coordinator | Not registered. Accept only a user-selected, digest-verified diagram ref; no code generation or apply is implied by diagram creation. |
+| App generation | Build app FloatingPanel controls; proposed `/app.build @build.app #build.spec` | Local bounded draft; separate explicit review/apply | Graph authoring host / build coordinator | The UI draft path is integrated; standalone command route is not registered. Accept only a user-selected, digest-verified diagram ref; diagram creation alone does not draft or apply source. |
 | MCP / WebMCP app build | `agentic-graph.agentic_canvas_os.docs.invoke`, proposed `mcp_token: /app.build` | Metadata lookup / prepare only | Host capability adapter | No app token or handler is registered; metadata lookup does not execute, spend or mutate. Require route registration and separate effect authorization. |
 
 **Recommended target invocation:** reuse `/canvas-process-prompt-preset` or send `/canvas.project @canvas #canvas` with an app-map request. For guaranteed provider-off input, use Graph's deterministic path syntax: `/canvas.project @canvas #canvas Path "App flow": Brief → map → draft → review`. Structured model-backed requests need a separate explicit Send and hard `$0` gate. Add `/app-building-diagram-prompt-preset` as an alias to `/canvas.project` only if pilot use warrants it. After review, a future `/app.build @build.app #build.spec` may prepare from a selected path and digest; its route and bindings remain unregistered. Keep `/ingest-url` as untrusted reference intake. Catalog selection and MCP metadata lookup do not execute or admit spend.
@@ -241,7 +242,7 @@ sequenceDiagram
 
 AI executor calls, when ever enabled, need per-call cost receipts. No call is enabled by this proposal; no provider proof is available. Output validation failure stops and returns the error; no unbounded agent loop or silent fallback to paid execution.
 
-#### Topology (TP1) — v0.3.0, 2026-12-14
+#### Topology (TP1) — v0.4.0, 2026-12-14
 
 ```mermaid
 flowchart TB
@@ -287,7 +288,7 @@ The topology is a proposed logical map, not a deployed topology. There is no pro
 
 | Lane | Boundary | State | Evidence / next check |
 |---|---|---|---|
-| Authoring | Exact source worktree and local checks | Source integrated; runtime acceptance incomplete | Graph PR #2289 merged at `8811f6f1`; Integration Gate run `49160133533` passed. The app-builder selector defect and unfinished VCC walkthrough remain open. |
+| Authoring | Exact source worktree and local checks | Selector source integrated; runtime acceptance partial | Graph PR #2290 merged at `fcf87ed3`; PR checks and protected push CI passed. Browser evidence covers selector, draft, review/apply, ZIP integrity and offline reopen; importer/Chat acceptance and clean-session VCCs remain open. |
 | Mirror | No mirror or cross-repository write | Closed | No mirror authorization or receipt |
 | Delivery | No release, deploy, production mutation or rollback | Closed | Requires later exact-head approval, green proof and separate delivery plan |
 
@@ -303,7 +304,7 @@ These rows ground reuse decisions in inspected local source at the listed reposi
 |---|---|---|
 | `agentic-os` | `bf32aa358cd7e41b9337d0c4550a0f1b596c1087`; `catalog/invocation.json`, `bin/agentic-os-invocation.mjs`, `skills/web-app/SKILL.md`, `runtime/adapters/sandbox-application-authorizer.js`, `guides/SYSTEM-PROMPT-RUNTIME.md`, `docs/adlc-runtime-rules.md` | Offline PWA authoring guidance, sandbox authorization, budget rules, `/skill.discover` and digest-checked `/skill.load`; the packaged loader currently registers only `trading`, so `web-app` is not invokable and this remains governance/runtime, not a UI builder. |
 | `agentic-gateway` | `c2bffea76b340d8f5e1df45b95885211331e54c9`; `catalog/PROMPT-PRESETS.md`, `skills/gateway-mcp/SKILL.md`, `references/transports-and-profiles.md`, `transfer/copied-page.mjs`, `mcp/webmcp.mjs` | Prompt aliases remain separate from runtime commands; existing process-map preset resolves `/canvas.project`, Website to Chat resolves `/ingest-url`. No app-specific preset or app UI authoring. |
-| `agentic-graph` | `8811f6f1cd0a1c9499ee97ac982bf09b8793351f`; `canvas/src/features/app-building/AppBuilderFloatingPanelView.tsx`, `appBuilderDraft.ts`, `appBuilderWorkspace.ts`, `appBuilderReview.ts`, `appBuilderArchive.ts`, `canvas/src/hooks/store/uiSliceInitialState.ts`, plus the existing Chat and diagram paths listed at `e03de98861400335ca5f3ada5e8da356debee1a5` | App builder source, digest-bound Chat-map handoff, deterministic static-PWA scaffold, provenance manifest, full diff, opaque preview, explicit apply and ZIP export are present. The view-state allowlist at the current merge omits `appBuilder`, blocking UI entry. Import URL remains content intake; Chat refinements remain the graph authoring path. |
+| `agentic-graph` | `fcf87ed3f69a2997dadc6cad98a754178f0f9fa1`; `canvas/src/features/app-building/AppBuilderFloatingPanelView.tsx`, `appBuilderDraft.ts`, `appBuilderWorkspace.ts`, `appBuilderReview.ts`, `appBuilderArchive.ts`, `canvas/src/hooks/store/uiSliceInitialState.ts`, plus the existing Chat and diagram paths listed at `e03de98861400335ca5f3ada5e8da356debee1a5` | App builder source, digest-bound Chat-map handoff, deterministic static-PWA scaffold, provenance manifest, full diff, opaque preview, explicit apply and ZIP export are present. PR #2290 includes `appBuilder` in the view-state allowlist and browser proof activates the UI. Import URL remains content intake; Chat refinement is still its own diagram-authoring route. |
 | `agentic-design-system` | `df68a51b26772cbc4ec68b0aef8f22852b0016a7`; `packages/react-panels/src/FloatingPanelShell.tsx`, `FloatingPanelTabs.tsx`, `/react/panels` | Reuse shell/tabs and controls; host retains content, placement and actions. |
 | `agentic-base` | `7a54ded04623886965d23806dfbe004c78456b04`; `docs/PRODUCT.md`, `src/adapters/indexeddb.mjs`, `src/projectors.mjs` | IndexedDB and deterministic table/matrix/kanban/calendar views; optional app data. Unrelated working changes excluded. |
 | `agentic-canvas-os` | `f6c10c7b0fc4ae047685273267742f341f4dc51a`; `README.md`, `config/observability-workspace.json` | Mission Overview/Dashboard observability only; not builder. Mobile check and deployment unproven. |
@@ -329,9 +330,9 @@ Consequences: the first increment tests workflow and preview value, not model qu
 
 | Must | VCC | Evidence to collect before a rung change | Proposed local / delivered rung |
 |---|---|---|---|
-| M1 | V1 | **Blocked:** merged `Build app` tab does not activate; source page receipt and Chat map acceptance need a current-head walkthrough after owner repair. | undocumented / undocumented |
-| M2 | V2, V4 | **Partial:** direct builder harness at `8811f6f1` produced 4 app modules / 5,619 bytes, stable digest, all diff paths and 0 network calls. UI binding, drift rejection, and missing/exhausted/unknown entitlement cases still need evidence. | undocumented / undocumented |
-| M3 | V3 | PR #2287 has historical browser evidence at `17e6ee6d`; not current-head proof. Re-run preview at 360 CSS px, apply receipt, ZIP integrity and offline reopen after V1 is unblocked. | undocumented / undocumented |
+| M1 | V1 | **Partial:** selector activation and fixture-map acceptance pass in current-tree browser proof; source-page importer receipt, URL intake, Chat Send/refinement, `Path` input and diagram read-back remain unverified. | undocumented / undocumented |
+| M2 | V2, V4 | **Partial:** base harness produced 4 modules / 5,619 bytes with stable digest and 0 network calls; repaired UI produced 4 modules plus manifest / 5,729 bytes with 0 provider calls. Drift rejection and missing/exhausted/unknown entitlement cases remain open. | undocumented / undocumented |
+| M3 | V3 | **Partial:** current-tree browser proof covers 360 px preview, reviewed diff, explicit WorkspaceFs apply/read-back, ZIP integrity and offline service-worker reopen. Clean-session mobile and full VCC acceptance remain open. | undocumented / undocumented |
 
 **Demo skeleton (≤120 seconds total):**
 
@@ -341,7 +342,7 @@ Consequences: the first increment tests workflow and preview value, not model qu
 | M2 | Request first draft | Keep providers off | Bounded typed scaffold and zero-call evidence (V2/V4) | Inspect modules | No remote call or spend | 35 s |
 | M3 | Review app | Use 360 px preview | Full diff and offline export path (V3) | Export and reopen | User controls apply | 40 s |
 
-**Total:** 120 seconds. The demo is not currently runnable from the merged UI because V1 is blocked. Domain-object maturity is unassessed; next evidence is a clean-environment pilot after the entry control is repaired. Implementation cap: 120 active minutes, ≤8 lazy modules, ≤80 KB generated source, zero new runtime dependencies, 0 provider tokens and `$0` spend. Exceeding a cap blocks and triggers re-scope. Source implementation is integrated in Dev; remaining acceptance, deployment and demand evidence stay separate.
+**Total:** 120 seconds. The merged UI entry now activates and the bounded draft/review/export path has current browser evidence, but this is not yet a clean-session end-to-end demo: URL importer receipts, Chat map Send/refinement, and user VCCs remain unverified. Domain-object maturity is unassessed; next evidence is a clean-environment pilot. Implementation cap: 120 active minutes, ≤8 lazy modules, ≤80 KB generated source, zero new runtime dependencies, 0 provider tokens and `$0` spend. Exceeding a cap blocks and triggers re-scope. Source integration, runtime acceptance, deployment and demand evidence stay separate.
 
 ## GTM — Discovery, not a market claim
 
@@ -358,25 +359,25 @@ Operations: one product owner; support by issue template and consented local dia
 
 ## C01–C16 coverage record
 
-**Join:** `AI-APP-BUILDING-001@0.3.0` · **As of:** 2026-12-14 · **Owner:** Product architecture function.
+**Join:** `AI-APP-BUILDING-001@0.4.0` · **As of:** 2026-12-14 · **Owner:** Product architecture function.
 
 | Domain | Disposition | Source section@revision | Evidence or explicit gap | Owner | Next check / trigger |
 |---|---|---|---|---|---|
-| C01 Purpose, customer and pain | deferred | PRD@0.3.0 | Job/workaround are hypotheses; no interviews | Product | Interview 5 builders before commitment |
-| C02 Market and timing | deferred | GTM@0.3.0 | No segment, geography or sizing evidence | Product | After interviews, use two sizing methods |
-| C03 Offer and alternatives | covered | PRD@0.3.0 / ADR@0.3.0 | Offer/manual alternative stated; differentiation and price unvalidated | Product | Test offer in interviews |
-| C04 Product and experience | covered | PRD@0.3.0 | Integrated view currently fails to activate; V1–V3 browser evidence remains incomplete | Product | Repair selector, then rerun current-head walkthrough |
-| C05 Architecture and data | covered | TAD@0.3.0 | App builder and digest-bound Graph bridge are integrated; UI selector defect blocks acceptance | Architecture | Validate interfaces after owner repair |
-| C06 Quality, security and AI | covered | TAD@0.3.0 | Direct provider-off draft harness made 0 network calls; entitlement and sandbox rejection cases remain open | Runtime owner | Run the bounded safety and entitlement checks |
-| C07 Decisions and tradeoffs | covered | ADR@0.3.0 | Graph diagram reuse, alternatives and revisit triggers recorded | Product architecture | Revisit on stated evidence trigger |
-| C08 Smallest validated slice | covered | MVP@0.3.0 | Local draft function is evidenced; UI path and the full acceptance slice are not yet validated | Product | Complete V1–V4 evidence after the selector is repaired |
-| C09 Acquisition through retention | deferred | GTM@0.3.0 | Channel/repeat-use experiment proposed; no result | Product | Run 5-builder cohort |
-| C10 Business operations | covered | TAD@0.3.0 / GTM@0.3.0 | Support/cost/incident boundaries proposed; load unknown | Operations | Review after pilot |
-| C11 Organization and obligations | deferred | TAD@0.3.0 | Jurisdiction/IP/data/payment obligations unassessed | Legal reviewer | Review before public release/payment |
-| C12 Financial viability | deferred | TAD@0.3.0 / GTM@0.3.0 | `$0` is policy; serving/support costs unmeasured; no model | Finance owner | Model costs only if hosted/paid path proposed |
-| C13 Capital and milestones | deferred | GTM@0.3.0 | No funding ask; discovery milestone only | Product | Revisit if capital proposed |
-| C14 ADLC execution | covered | MVP@0.3.0 / TAD@0.3.0 | PR #2289 merged at `8811f6f1`; Integration Gate `49160133533` passed; cleanup quarantine verified with bytes preserved; delivery pending and no deployment receipt | ADLC owner | Resolve V1 owner conflict; keep deployment separate |
-| C15 Audience projections | not-applicable | GTM@0.3.0 | No pitch deck, business plan or financial model requested; projection audience does not exist in this scope | Product reviewer | Reassess if an audience projection is requested |
-| C16 Learning and next increment | covered | GTM@0.3.0 | Threshold, window, owner and continue/revise/stop path stated | Product | Record result and successor revision |
+| C01 Purpose, customer and pain | deferred | PRD@0.4.0 | Job/workaround are hypotheses; no interviews | Product | Interview 5 builders before commitment |
+| C02 Market and timing | deferred | GTM@0.4.0 | No segment, geography or sizing evidence | Product | After interviews, use two sizing methods |
+| C03 Offer and alternatives | covered | PRD@0.4.0 / ADR@0.4.0 | Offer/manual alternative stated; differentiation and price unvalidated | Product | Test offer in interviews |
+| C04 Product and experience | covered | PRD@0.4.0 | Selector activation, draft, review/apply, ZIP and offline reopen have current-tree browser evidence; clean-session VCC walkthrough and URL/Chat path remain incomplete | Product | Complete importer and Chat acceptance in a clean session |
+| C05 Architecture and data | covered | TAD@0.4.0 | App builder and digest-bound Graph bridge are integrated; selector allowlist fix is merged, while importer and diagram read-back receipts remain open | Architecture | Validate importer and selected-diagram read-back |
+| C06 Quality, security and AI | covered | TAD@0.4.0 | Direct provider-off draft harness made 0 network calls; entitlement and sandbox rejection cases remain open | Runtime owner | Run the bounded safety and entitlement checks |
+| C07 Decisions and tradeoffs | covered | ADR@0.4.0 | Graph diagram reuse, alternatives and revisit triggers recorded | Product architecture | Revisit on stated evidence trigger |
+| C08 Smallest validated slice | covered | MVP@0.4.0 | Browser draft/review/apply/export/offline slice is partly evidenced; clean-session importer, Chat and entitlement cases remain unvalidated | Product | Finish bounded acceptance checks before rung change |
+| C09 Acquisition through retention | deferred | GTM@0.4.0 | Channel/repeat-use experiment proposed; no result | Product | Run 5-builder cohort |
+| C10 Business operations | covered | TAD@0.4.0 / GTM@0.4.0 | Support/cost/incident boundaries proposed; load unknown | Operations | Review after pilot |
+| C11 Organization and obligations | deferred | TAD@0.4.0 | Jurisdiction/IP/data/payment obligations unassessed | Legal reviewer | Review before public release/payment |
+| C12 Financial viability | deferred | TAD@0.4.0 / GTM@0.4.0 | `$0` is policy; serving/support costs unmeasured; no model | Finance owner | Model costs only if hosted/paid path proposed |
+| C13 Capital and milestones | deferred | GTM@0.4.0 | No funding ask; discovery milestone only | Product | Revisit if capital proposed |
+| C14 ADLC execution | covered | MVP@0.4.0 / TAD@0.4.0 | PR #2290 merged at `fcf87ed3`; PR checks and protected push run `49203937834` passed; exact lane quarantined with bytes preserved; delivery pending, no deployment receipt | ADLC owner | Keep deployment separate; revisit delivery only with a separate authorized plan |
+| C15 Audience projections | not-applicable | GTM@0.4.0 | No pitch deck, business plan or financial model requested; projection audience does not exist in this scope | Product reviewer | Reassess if an audience projection is requested |
+| C16 Learning and next increment | covered | GTM@0.4.0 | Threshold, window, owner and continue/revise/stop path stated | Product | Record result and successor revision |
 
-**Coverage:** 16/16 dispositioned; 9/15 applicable covered; 6 deferred; 1 not applicable. Deferred domains remain explicit gaps, not validated claims. **Readiness:** local `spec-complete`; delivered `undocumented`; neither indicates runtime acceptance. The source implementation is integrated in Dev, but V1 is blocked and V2–V4 evidence is partial; the product is not deployed.
+**Coverage:** 16/16 dispositioned; 9/15 applicable covered; 6 deferred; 1 not applicable. Deferred domains remain explicit gaps, not validated claims. **Readiness:** local `spec-complete`; delivered `undocumented`; neither indicates runtime acceptance. The selector repair is integrated in Dev; V1–V4 remain partial, its exact lane is quarantined with bytes preserved, and the product is not deployed.

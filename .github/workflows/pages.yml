@@ -181,8 +181,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: development
-    permissions:
-      contents: read
+    permissions: {actions: read, contents: read}
     outputs:
       artifact_id: ${{ steps.assemble.outputs.artifact_id }}
       effect_id: ${{ steps.assemble.outputs.effect_id }}
@@ -327,14 +326,15 @@ jobs:
       - name: Upload exact Pages artifact
         id: upload
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        with:
-          path: ${{ runner.temp }}/pages-site
+        with: {path: '${{ runner.temp }}/pages-site'}
+
+      - name: Wait for exact Pages artifact metadata
+        env: {GH_TOKEN: '${{ github.token }}', ARTIFACT_ID: '${{ steps.upload.outputs.artifact_id }}'}
+        run: node scripts/lib/git-guidelines/pages-artifact-readiness.mjs
 
       - name: Download exact Pages artifact for Development
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          artifact-ids: ${{ steps.upload.outputs.artifact_id }}
-          path: ${{ runner.temp }}/pages-dev-archive
+        with: {artifact-ids: '${{ steps.upload.outputs.artifact_id }}', github-token: '${{ github.token }}', path: '${{ runner.temp }}/pages-dev-archive'}
 
       - name: Extract downloaded Pages artifact
         run: mkdir -p "${RUNNER_TEMP}/pages-dev/site" && tar -xf "${RUNNER_TEMP}/pages-dev-archive/artifact.tar" -C "${RUNNER_TEMP}/pages-dev/site" && rm "${RUNNER_TEMP}/pages-dev-archive/artifact.tar"

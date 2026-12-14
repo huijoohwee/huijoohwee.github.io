@@ -1,8 +1,8 @@
 ---
 title: "Agentic Project Management — PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.0"
-revision: "0.1.0"
+version: "0.2.0"
+revision: "0.2.0"
 date: "2026-12-14"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -10,7 +10,7 @@ owner: "Product function"
 continuity_id: "AGENTIC-PROJECT-MANAGEMENT-001"
 prd_revision: "0.1.0"
 tad_revision: "0.1.0"
-adr_revision: "0.1.0"
+adr_revision: "0.2.0"
 mvp_revision: "0.1.0"
 gtm_revision: "0.1.0"
 local_rung: "spec-complete"
@@ -19,12 +19,12 @@ lane: "authoring"
 universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
-  - "huijoohwee.github.io@70d78568fcc16c9837082dc35334b069ff06a7e6:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
-  - "agentic-os@d331f6d97478d2b7489f4ce2b273cf41274dd59d:guides/FEATURES.md"
-  - "agentic-os@d331f6d97478d2b7489f4ce2b273cf41274dd59d:catalog/dictionaries/DICTIONARY-COMMAND.md"
-  - "agentic-os@d331f6d97478d2b7489f4ce2b273cf41274dd59d:catalog/dictionaries/DICTIONARY-BINDING.md"
-  - "agentic-os@d331f6d97478d2b7489f4ce2b273cf41274dd59d:runtime/agents/docs/SKILLS.md"
-  - "agentic-os@d331f6d97478d2b7489f4ce2b273cf41274dd59d:LICENSE"
+  - "huijoohwee.github.io@58c5b9ed65ac9555ccc9b89d38140ebf10624a17:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:guides/FEATURES.md"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:catalog/dictionaries/DICTIONARY-COMMAND.md"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:catalog/dictionaries/DICTIONARY-BINDING.md"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:runtime/agents/docs/SKILLS.md"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:LICENSE"
   - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/docs/kanban.md"
   - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/docs/TODO.md"
   - "agentic-gateway@212900da54be1ede727fe10f79554bb31a6ddca7:docs/github-mcp.md"
@@ -52,7 +52,7 @@ This is a proposed specification. The source audit establishes contracts and cod
 
 ## Record State and Evidence Boundary
 
-- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.1.0.
+- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.2.0.
 - Local readiness: spec-complete because VCCs are stated and none has a satisfying implementation Evidence Reference.
 - Delivered readiness: undocumented. No delivery or runtime claim is made.
 - Evidence basis: one operator request and a revision-pinned audit of the native owners below. No user interviews, usage baseline, price test, revenue or retention evidence was found.
@@ -365,7 +365,7 @@ No model-powered pipeline is in the Must path, so an AI harness diagram and toke
 
 | Boundary | From → to | Evidence | Operator instruction | Rollback | State |
 |---|---|---|---|---|---|
-| Specification to source | Authoring → source lane | Proposed VCCs; no implementation result | None | Preserve current owner revision and revert only the exact candidate | Closed |
+| Specification to source | Authoring → source lane | ADR-004@0.2.0 authorizes PM-01–PM-06 source work in exact native lanes; implementation evidence is pending | Use the named VCC and check; block writes until the owner binding is verified | Preserve current owner revision and revert only the exact candidate | Authorized |
 | Source to delivery | Source → delivery | No deploy request or receipt | None | Not applicable | Closed |
 
 ## ADR
@@ -429,11 +429,23 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 
 **Consequences:** source documents remain independently editable and have one owner. A local import may be unavailable on another device; display that limitation and require explicit export/import or a shared canonical document reference.
 
+### ADR-004: Authorize Bounded Native Implementation
+
+**Status**: Accepted for source implementation; deployment remains unauthorized · **Date**: 2026-12-14
+
+**Context:** The product owner has authorized implementation of PM-01–PM-06 after this record was generated. The previous boundary limited this work to specification and blocked implementation. The shared workspace board remains the sole task, project and cycle owner; a browser cache or Graph-local project store cannot become another source.
+
+**Decision:** Implement PM-01–PM-06 through existing native owners and exact repository START lanes. The implementation may add a typed task port and additive project/cycle fields to the existing shared workspace contract. Every write carries the expected source revision, expected row revision, actor and idempotency key; stale, offline or unauthorized writes return a typed conflict or denial and preserve the newer row. The Graph work view is a projection and reuses existing dashboard presentation primitives. Keep document content with its current owner and store references only. Do not add a hosted service, paid dependency, external task provider, duplicate task store or automatic background sync. If the exact native write owner or revision precondition cannot be bound, keep that surface read-only and record the blocker.
+
+**Implementation authorization:** Source changes, named checks, independent review and protected source merge/synchronization are authorized within fresh, exact per-repository START reservations. Each PR binds one bounded behavior to its acceptance criterion and check. A new service, production deployment, production credentials, paid spend, external writes, or merging a head without exact green proof and required approval are outside this decision.
+
+**Consequences:** Source implementation can proceed without promoting runtime, usability, demand or delivery claims. Preserve `$0` effect budgets and local/offline behavior. Update this joined record before any later change to owner, storage, external synchronization, deployment or release authority. Revisit if the workspace owner cannot provide revision-checked writes or if a required surface cannot consume its contract without duplicating state.
+
 ## MVP
 
 ### MVP: Project Work Queue and Cycle Board
 
-**Projects**: PRD PM-01–PM-06 · TAD work records, task port, Graph Work view · ADR-001–ADR-003 at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0.
+**Projects**: PRD PM-01–PM-06 · TAD work records, task port, Graph Work view · ADR-001–ADR-003 at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0 and ADR-004 at @0.2.0.
 
 | Feature | VCC | Evidence Reference | Local rung | Delivered rung |
 |---|---|---|---|---|
@@ -441,7 +453,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 | PM-02 triage and owner-checked mutation | VCC-PM-02, VCC-PM-05 | None; handler and checks unverified | spec-complete | undocumented |
 | PM-03 sprint-cycle assignment | VCC-PM-03 | None; cycle schema and view check pending | spec-complete | undocumented |
 | PM-04 linked documents | VCC-PM-04 | None; cross-owner document reference pending | spec-complete | undocumented |
-| PM-05 mobile and offline state | VCC-PM-06 | None; no runtime evidence | spec-complete | undocumented |
+| PM-06 mobile and offline state | VCC-PM-06 | None; no runtime evidence | spec-complete | undocumented |
 
 **Demo Skeleton:** Open project → inspect triage → assign one task to a dated cycle → open its linked document → update status → show revision and evidence. Target duration: 120 seconds; not yet observed.
 
@@ -452,7 +464,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 
 ### Implementation Roadmap
 
-**Owner and join:** one project-owned roadmap at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0.
+**Owner and join:** one project-owned roadmap at AGENTIC-PROJECT-MANAGEMENT-001@0.2.0.
 
 | Phase / outcome | Pain evidence / rank | Reuse / delta / owner | Prerequisite / exit VCC | Bounds / wait | Stop, recovery / next check |
 |---|---|---|---|---|---|
@@ -497,7 +509,7 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## C01–C16 Coverage Record
 
-**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.1.0 · **As of:** 2026-12-14 · **Owner:** Product function
+**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.2.0 · **As of:** 2026-12-14 · **Owner:** Product function
 **0:** a source-grounded hypothesis that fragmented task ownership creates avoidable context reconstruction; frequency and impact are unknown.
 **1:** one operator can triage, assign a task to a cycle and open its linked document from the authorized project workspace; verify in a timed pilot.
 
@@ -507,16 +519,16 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 | C02 | deferred | GTM@0.1.0 | Segment and timing are hypotheses; TAM/SAM/SOM and two sizing methods are absent. | Strategy function | Establish geography/segment, then size independently by two methods before market claims. |
 | C03 | covered | PRD, ADR@0.1.0 | $0 offer and manual-board alternative are stated; FOSS distribution is unverified for Graph and Canvas OS; payer/WTP unknown. | Product function | Resolve license provenance and test the free offer; select a first-dollar path only through a separate decision. |
 | C04 | covered | PRD@0.1.0 | User journey, Must scope, VCCs, mobile/offline target and TTV target are stated; usability is unmeasured. | Product function | Timed clean-environment walkthrough and accessibility review. |
-| C05 | covered | TAD@0.1.0 | Native ownership, data boundaries and interfaces are mapped; task-port binding is unverified. | Architecture function | Verify source read/write interface before implementation baseline. |
+| C05 | covered | TAD@0.1.0; ADR-004@0.2.0 | Native ownership, data boundaries and interfaces are mapped; task-port binding is unverified. | Architecture function | Bind the actual owner handler and exact revision preconditions in its START lane. |
 | C06 | covered | TAD@0.1.0 | Privacy, stale writes, imports, offline behavior and recovery are specified; no runtime security/load evidence and license provenance is incomplete. | Assurance function | Resolve owner licenses and run safety, race and offline checks before runtime claim. |
-| C07 | covered | ADR-001–003@0.1.0 | Owner reuse, guarded mutation and document references are decided as proposals; consequences and revisit triggers are recorded. | Architecture function | Revisit if the shared owner cannot provide the binding. |
-| C08 | covered | MVP@0.1.0 | Smallest cross-surface slice and VCCs are stated; no implementation or demo evidence. | Product function | Build only after zero-blocker baseline; satisfy each VCC independently. |
+| C07 | covered | ADR-001–003@0.1.0; ADR-004@0.2.0 | One-owner reuse, guarded mutation, document references and bounded implementation authority are recorded; source binding remains to be proven. | Architecture function | Revisit if the shared owner cannot provide the binding. |
+| C08 | covered | MVP@0.1.0; ADR-004@0.2.0 | Smallest cross-surface slice and VCCs are stated; no implementation or demo evidence. | Product function | Implement in exact native lanes and satisfy each VCC independently. |
 | C09 | deferred | GTM@0.1.0 | Acquisition, sales cycle, conversion and retention have no evidence. | Growth function | Record pilot activation and repeat use before selecting a channel or revenue claim. |
 | C10 | covered | TAD, GTM@0.1.0 | Owners and failure routes are named; support capacity and incident history are unmeasured. | Operations function | Record onboarding/support minutes and an escalation owner during pilot. |
 | C11 | deferred | TAD@0.1.0 | Jurisdiction, entity, contract, data obligations, owner licenses and reviewer are not established. | Legal/operations function | Review licenses and obligations before public distribution, personal-data collection or use outside local scope. |
 | C12 | deferred | PRD, ADR@0.1.0 | $0 incremental spend is a design target; maintenance labor, storage headroom and actual TCO are unknown. | Finance function | Reconcile actual cost and time receipts after the pilot. |
 | C13 | deferred | GTM@0.1.0 | No funding ask, capital plan or use of funds is selected. | Business owner | Revisit only if an operating decision requires capital. |
-| C14 | covered | MVP@0.1.0 | Source scope, active-time and path/byte/module caps are defined; no source, release or rollback receipt exists. | Delivery function | Apply the current ADLC at implementation; keep delivery separate. |
+| C14 | covered | MVP@0.1.0; ADR-004@0.2.0 | Source scope, active-time and path/byte/module caps are defined; no source, release or rollback receipt exists. | Delivery function | Apply the current ADLC at implementation; keep deployment separate. |
 | C15 | not-applicable | GTM@0.1.0 | No deck, business plan or financial model is requested by this authoring task. | Product function | Product owner reviews applicability before an audience handoff. |
 | C16 | covered | GTM@0.1.0 | Learning hypothesis, proposed threshold and stop condition are stated; no experiment has run. | Product function | Register and run the pilot; create a successor record from observations. |
 
@@ -525,6 +537,6 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## Alignment and Next Decision
 
-No source implementation is authorized by this specification. The next dependent decision is whether the shared workspace owner exposes a safe task-port binding usable by the Graph host. If that is unavailable, keep the product read-only and revise the architecture through a successor revision; do not add a duplicate store or hosted dependency.
+Source implementation of PM-01–PM-06 is authorized by ADR-004. The next step is to bind the existing shared workspace owner to an executable read/write contract in its native source lane and reuse it from the Graph work projection. If that binding cannot enforce both source and row revisions, keep writes disabled and report the exact blocker; do not add a duplicate store or hosted dependency. The implementation is not yet delivered: local readiness remains `spec-complete`, delivered readiness remains `undocumented`, and runtime, usability, demand and deployment evidence remain pending.
 
-The current proposed checks have no Evidence References. Before implementation baseline, owners must register exact commands and independent evaluators, resolve source-interface questions, compare alignment findings against zero blockers, and refresh cost and TTV assumptions. A source release, deployment, first dollar and repeat demand each require separate evidence.
+Each implementation lane must register the exact command and independent evaluator for its VCC before source integration. Resolve the owner binding and compare alignment findings against zero blockers. Refresh cost and TTV assumptions after measurement. Protected source integration is authorized under ADR-004 when exact-head checks and review pass; deployment, first dollar and repeat demand each require separate evidence.

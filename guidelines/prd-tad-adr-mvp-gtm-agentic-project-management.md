@@ -1,8 +1,8 @@
 ---
 title: "Agentic Project Management — PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.2.2"
-revision: "0.2.2"
+version: "0.4.0"
+revision: "0.4.0"
 date: "2026-12-14"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -10,7 +10,7 @@ owner: "Product function"
 continuity_id: "AGENTIC-PROJECT-MANAGEMENT-001"
 prd_revision: "0.1.0"
 tad_revision: "0.1.0"
-adr_revision: "0.2.1"
+adr_revision: "0.4.0"
 mvp_revision: "0.1.0"
 gtm_revision: "0.1.0"
 local_rung: "spec-complete"
@@ -41,6 +41,9 @@ source_docs:
   - "agentic-graph@76a49bebd95b8d043f10ed0328dcce494538df24:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
   - "agentic-graph@76a49bebd95b8d043f10ed0328dcce494538df24:mcp/workspace-project-runtime.js"
   - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:canvas/src/features/design/DesignFloatingPanelView.tsx"
+  - "agentic-graph@9c8af44a004b509eb894d8665e084e1996c84593:canvas/src/features/workspace-project/WorkspaceProjectPanel.tsx"
+  - "agentic-graph@9c8af44a004b509eb894d8665e084e1996c84593:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@9c8af44a004b509eb894d8665e084e1996c84593:docs/collaboration-runtime-contract.md#workspace_project_canvas"
   - "agentic-design-system@df68a51b26772cbc4ec68b0aef8f22852b0016a7:README.md"
   - "agentic-design-system@df68a51b26772cbc4ec68b0aef8f22852b0016a7:LICENSE"
   - "agentic-canvas-os@f6c10c7b0fc4ae047685273267742f341f4dc51a:docs/kanban.md"
@@ -57,12 +60,12 @@ This is a proposed specification. The source audit establishes contracts and cod
 
 ## Record State and Evidence Boundary
 
-- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.2.2.
+- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.4.0.
 - Local readiness: spec-complete because VCCs are stated and none has a satisfying implementation Evidence Reference.
 - Delivered readiness: undocumented. No delivery or runtime claim is made.
 - Evidence basis: one operator request and a revision-pinned audit of the native owners below. No user interviews, usage baseline, price test, revenue or retention evidence was found.
 - Unknown command handlers, source access paths and multi-device document behavior remain explicit implementation gaps.
-- Current authority: task writes remain disabled and the Graph project work view is held under ADR-005. This supersedes ADR-004's source implementation authorization until its stated prerequisites are met.
+- Current authority: ADR-006 authorizes the bounded local AOS task-owner implementation. Runtime writes stay disabled until the owner transaction and named checks pass; the Graph project view remains held until its lane has a safe owner-preserving handoff.
 
 | Owner and revision | Source-grounded capability | Product boundary |
 |---|---|---|
@@ -80,7 +83,7 @@ This is a proposed specification. The source audit establishes contracts and cod
 - The shared workspace declares `Task Rows` as its authored source. Its check script validates planning records and the generated ledger projection; write mode only updates that projection. The current board is `workspace-kanban/v2` and lacks title, triage, project and cycle fields.
 - The Graph Agent Mission view imports `DashboardCanvasLayout`, `DashboardCardGrid` and `DashboardPrimitive`. Those layout, card, text and provenance primitives are reusable. Its retained mission snapshot, trace and local Git project store remain separate from task data and authority.
 - PM-02, PM-03 and PM-05 have no satisfying implementation Evidence Reference. Keep mutations disabled until one shared owner transaction checks source and row revisions, actor, idempotency and failure recovery. No task or project data was changed in this audit.
-- The current review found no trusted caller identity in the AOS task path. Graph has no safe worktree lane available for this view, and the user directed that writes stay disabled and the view remain held. No owner code or task data was changed.
+- The current AOS task path has no actor implementation. ADR-006 selects a local OS-account principal constructed inside the AOS owner; it is not a human identity or remote credential. Browser and Gateway writes remain unavailable without a separate authenticated principal binding. Graph has no safe worktree lane available for this view.
 
 License evidence is partial: the audited OS, Gateway, Design System and Base revisions contain MIT license files. Graph and Canvas OS have no root license file and no package-level license declaration at these revisions. Do not claim the combined product is FOSS or distribute it publicly until those owners resolve the license gap. No new dependency is proposed.
 
@@ -219,7 +222,7 @@ Compatibility: read the current schema without mutation. A migration creates a n
 
 The command dictionary is a description, not proof of an executable handler. Before build baseline, the owner must identify the actual entrypoint and register its exact check. A local command adapter and an optional MCP/WebMCP protocol adapter may expose the same typed contract; neither protocol owns state or authority.
 
-**Task port**: read(project_id, expected_source_revision) returns {records, source_revision, schema_version}; mutate(operation, record_id, expected_source_revision, expected_row_revision, patch, actor, idempotency_key) returns {record, source_revision, row_revision} or a typed conflict/denial with the current revisions. The owner compares both expected revisions within one guarded source update, validates actor permission, and returns the prior result for a repeated idempotency key. A mismatch or denied write changes no bytes and preserves both evidence inputs for explicit resolution.
+**Task port**: read(project_id, expected_source_revision) returns {records, source_revision, schema_version}; mutate(operation, record_id, expected_source_revision, expected_row_revision, patch, idempotency_key) returns {record, source_revision, row_revision} or a typed conflict/denial with the current revisions. The owner derives actor context internally from the OS-authenticated local process account; callers cannot submit or override it. The owner compares both expected revisions within one guarded source update and returns the prior result for a repeated idempotency key. A mismatch or denied write changes no bytes and preserves both evidence inputs for explicit resolution.
 
 ### Data Lifecycle and Security
 
@@ -227,6 +230,7 @@ The command dictionary is a description, not proof of an executable handler. Bef
 - Graph-local imported documents remain under Graph’s existing project/document owner. A task may reference them, but cross-device availability is not claimed unless the exact document revision is shared by an authorized source.
 - Public URL import uses the existing bounded importer and its explicit user action. Imported content is untrusted data; it does not execute, trigger task creation or grant credentials.
 - Store no secrets, session tokens or unrestricted environment data in task records, documents, browser storage or tool payloads.
+- Derive the local actor from OS account APIs inside the owner; request fields, caller claims, environment aliases and browser state never establish identity. This local principal grants no remote or cross-device authority. If the local account cannot be resolved, deny the write.
 - Use least-privilege reads and owner-validated writes. A stale revision, unknown state, malformed reference or unauthorized action fails closed.
 - When the source is unavailable, label the last observed revision and disable writes. No silent background sync, last-write-wins, automatic retry or merge.
 - Multi-device use follows explicit shared-workspace synchronization and exact revisions. Local project imports require explicit export/import to move; this is not real-time sync.
@@ -379,7 +383,7 @@ No model-powered pipeline is in the Must path, so an AI harness diagram and toke
 
 | Boundary | From → to | Evidence | Operator instruction | Rollback | State |
 |---|---|---|---|---|---|
-| Specification to source | Authoring → source lane | ADR-005@0.2.1 holds implementation; trusted actor binding and a safe Graph lane are not available | Keep task writes disabled and hold the Graph work view | Preserve owner state; resume only after ADR-005 prerequisites and a fresh exact reservation | Held |
+| Specification to source | Authoring → source lane | ADR-006@0.3.0 authorizes a bounded AOS local-owner slice; Graph lane is still unavailable | Implement only in the exact AOS reservation; keep remote writes and the Graph view held | Preserve owner state; runtime writes remain disabled until named checks pass | AOS source authorized; Graph held |
 | Source to delivery | Source → delivery | No deploy request or receipt | None | Not applicable | Closed |
 
 ## ADR
@@ -467,11 +471,37 @@ Resume implementation only after the shared owner exposes a trusted actor source
 
 **Consequences:** Product behavior remains specified but undelivered. Keep local readiness at `spec-complete` and delivered readiness at `undocumented`; no task mutation, runtime or delivery claim is added.
 
+### ADR-006: Enable the Local AOS Task Owner
+
+**Status**: Accepted for bounded AOS source implementation; runtime writes, Graph UI and deployment remain gated · **Date**: 2026-12-14 · **Supersedes**: ADR-005 only for the local AOS task-owner slice
+
+**Context:** The user reopened implementation and delegated actor-source selection. The task handler is absent, the existing shared workspace remains the sole task owner, and Graph work lanes are occupied by unrelated unmerged changes. A process-local account can establish who is operating a local owner without inventing a remote identity service.
+
+**Decision:** Add the first write path only inside the AOS local owner. Derive an opaque actor identifier from the effective OS account and OS-provided host identity using native runtime APIs; construct it inside the owner and never accept it from request fields, environment aliases, browser state or Gateway claims. Treat this as local account attribution, not a verified human identity or cross-device credential. Local filesystem permissions govern the write; existing Git authentication governs later synchronization. Do not add per-user ACL claims. If account or host identity is unavailable, deny mutation. Browser-origin and Gateway writes stay read-only until a separate trusted principal mapping exists.
+
+Each mutation must bind the expected source revision, expected row revision and idempotency key in one owner transaction. Conflicts, offline state, unresolved identity or failed authorization change no task bytes. Do not modify current task rows as part of implementation. Before AOS source edits, extend the active reservation and module budgets by at most +225 `bin` lines, +25 `src` lines and one module, including the budget files; stop and record a new decision if the inspected change exceeds those caps. Keep the Graph view held until a safe lane handoff is available; do not reuse, merge or clean unrelated Graph lanes to make room.
+
+**Implementation authority:** AOS source edits and named local checks are authorized in the exact registered task lane after its scope and budget revision. Runtime write enablement requires the actor-binding, revision-race, idempotency, denial/no-byte-change and recovery checks. Protected source promotion still requires exact-head green proof and any current repository approval. No deployment, external write, paid effect or cleanup authority is granted here.
+
+**Consequences:** ADR-005 remains the historical hold for Graph presentation and remote callers. The runtime remains read-only until the new owner passes its checks; this decision adds no runtime, delivery, demand or usability evidence. If the host cannot provide a trustworthy local principal or the source transaction cannot be made atomic, keep writes disabled and revisit the ADR.
+
+### ADR-007: Reopen the Graph Task Snapshot View
+
+**Status**: Accepted for bounded, read-only PM-01 presentation; browser writes and deployment remain gated · **Date**: 2026-12-14 · **Supersedes**: ADR-005 only for this Graph view
+
+**Context:** ADR-006 establishes the local AOS writer and OS-derived local actor. The browser still has no trusted caller binding, and a safe Graph lane is now available.
+
+**Decision:** Reopen PM-01 only. Graph may load an explicit AOS `workspace kanban` snapshot (schema v1 or v2), validate its schema, status, non-authority flag, source path/revision, byte length and content digest, then show each unique task with all available source fields and provenance. Reuse Graph's dashboard layout, card and text primitives without the Mission data model. Keep the snapshot in memory: no task, project or sprint mutation; persistence; background refresh; or external request. Render document references without copying their contents. Fields absent from the source remain unavailable. The local AOS owner remains the only task writer; keep browser-origin writes disabled until a trusted local invocation binding exists.
+
+**Acceptance and check:** VCC-PM-01 passes when a valid fixture projects each source ID exactly once with all available fields and revision, and malformed, duplicate-ID or digest-mismatched snapshots fail visibly without writes. Run the registered `workspace_project_canvas` affected check, which includes `workspaceProjectPanel.test.tsx` and `workspaceProjectBridge.test.ts`.
+
+**Consequences:** This decision implements no cycle assignment, remote sync, runtime readiness, usability, demand or deployment claim. PM-02–PM-06 remain pending their owner contracts and checks. Revisit browser writes only after a trusted local invocation contract is available.
+
 ## MVP
 
 ### MVP: Project Work Queue and Cycle Board
 
-**Projects**: PRD PM-01–PM-06 · TAD work records, task port, Graph Work view · ADR-001–ADR-003 at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0, ADR-004 at @0.2.0, and current hold ADR-005 at @0.2.1.
+**Projects**: PRD PM-01–PM-06 · TAD work records, task port, Graph Work view · ADR-001–ADR-003 at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0, ADR-004 at @0.2.0, ADR-005 at @0.2.1, ADR-006 at @0.3.0 and current ADR-007 at @0.4.0.
 
 | Feature | VCC | Evidence Reference | Local rung | Delivered rung |
 |---|---|---|---|---|
@@ -535,7 +565,7 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## C01–C16 Coverage Record
 
-**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.2.1 · **As of:** 2026-12-14 · **Owner:** Product function
+**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.4.0 · **As of:** 2026-12-14 · **Owner:** Product function
 **0:** a source-grounded hypothesis that fragmented task ownership creates avoidable context reconstruction; frequency and impact are unknown.
 **1:** one operator can triage, assign a task to a cycle and open its linked document from the authorized project workspace; verify in a timed pilot.
 
@@ -545,16 +575,16 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 | C02 | deferred | GTM@0.1.0 | Segment and timing are hypotheses; TAM/SAM/SOM and two sizing methods are absent. | Strategy function | Establish geography/segment, then size independently by two methods before market claims. |
 | C03 | covered | PRD, ADR@0.1.0 | $0 offer and manual-board alternative are stated; FOSS distribution is unverified for Graph and Canvas OS; payer/WTP unknown. | Product function | Resolve license provenance and test the free offer; select a first-dollar path only through a separate decision. |
 | C04 | covered | PRD@0.1.0 | User journey, Must scope, VCCs, mobile/offline target and TTV target are stated; usability is unmeasured. | Product function | Timed clean-environment walkthrough and accessibility review. |
-| C05 | covered | TAD@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1; owner-binding check above | The source owner is identified, but the executable mutation transaction and trusted actor binding are absent; reads are exact and read-only. | Architecture function | Satisfy ADR-005 before implementing or enabling writes. |
+| C05 | covered | TAD@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1; ADR-006@0.3.0; owner-binding check above | The actor source is selected as a local OS-account principal; the executable mutation transaction and checks remain unverified. | Architecture function | Implement and verify the local owner; keep remote writes read-only. |
 | C06 | covered | TAD@0.1.0 | Privacy, stale writes, imports, offline behavior and recovery are specified; no runtime security/load evidence and license provenance is incomplete. | Assurance function | Resolve owner licenses and run safety, race and offline checks before runtime claim. |
-| C07 | covered | ADR-001–003@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1 | One-owner reuse and guarded mutation are specified; current implementation authority is held pending the safe owner and Graph lane conditions. | Architecture function | Reopen only through a successor decision after ADR-005 prerequisites are met. |
-| C08 | covered | MVP@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1 | Smallest cross-surface slice and VCCs are stated; implementation and demo evidence are absent, and the Graph view is held. | Product function | Resume in exact native lanes only after the recorded hold is lifted. |
+| C07 | covered | ADR-001–003@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1; ADR-006@0.3.0 | One-owner guarded mutation is specified; implementation is authorized only for the local AOS owner. | Architecture function | Verify local actor derivation and transactional revision checks. |
+| C08 | covered | MVP@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1; ADR-006@0.3.0; ADR-007@0.4.0 | The AOS task-owner slice and read-only Graph PM-01 view are authorized; implementation and demo evidence remain pending. | Product function | Implement the bounded owner and snapshot view; keep browser writes gated. |
 | C09 | deferred | GTM@0.1.0 | Acquisition, sales cycle, conversion and retention have no evidence. | Growth function | Record pilot activation and repeat use before selecting a channel or revenue claim. |
 | C10 | covered | TAD, GTM@0.1.0 | Owners and failure routes are named; support capacity and incident history are unmeasured. | Operations function | Record onboarding/support minutes and an escalation owner during pilot. |
 | C11 | deferred | TAD@0.1.0 | Jurisdiction, entity, contract, data obligations, owner licenses and reviewer are not established. | Legal/operations function | Review licenses and obligations before public distribution, personal-data collection or use outside local scope. |
 | C12 | deferred | PRD, ADR@0.1.0 | $0 incremental spend is a design target; maintenance labor, storage headroom and actual TCO are unknown. | Finance function | Reconcile actual cost and time receipts after the pilot. |
 | C13 | deferred | GTM@0.1.0 | No funding ask, capital plan or use of funds is selected. | Business owner | Revisit only if an operating decision requires capital. |
-| C14 | covered | MVP@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1 | Source scope and caps are specified; current source work is held, with no release or rollback receipt. | Delivery function | Reopen only within an admitted reservation; keep deployment separate. |
+| C14 | covered | MVP@0.1.0; ADR-004@0.2.0; ADR-005@0.2.1; ADR-006@0.3.0 | AOS source scope and maximum budget extension are specified; no release or rollback receipt exists. | Delivery function | Update the exact reservation and budget before source edits; keep deployment separate. |
 | C15 | not-applicable | GTM@0.1.0 | No deck, business plan or financial model is requested by this authoring task. | Product function | Product owner reviews applicability before an audience handoff. |
 | C16 | covered | GTM@0.1.0 | Learning hypothesis, proposed threshold and stop condition are stated; no experiment has run. | Product function | Register and run the pilot; create a successor record from observations. |
 
@@ -563,6 +593,6 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## Alignment and Next Decision
 
-Source implementation of PM-01–PM-06 is held by ADR-005, which pauses ADR-004's earlier authorization. The shared workspace has no executable task mutation handler or trusted actor binding; AOS currently exposes an exact read-only snapshot. Keep writes disabled and hold the Graph project view until the actor, owner transaction, admitted AOS budget and safe Graph lane are established. The Agent Mission dashboard's layout, card, text and provenance primitives remain reusable without its data model; the Graph view has not been implemented. Do not add a duplicate store, hosted dependency or background sync. Local readiness remains `spec-complete`; delivered readiness remains `undocumented`; runtime, usability, demand and deployment evidence remain pending.
+ADR-006 reopens the bounded AOS local task-owner implementation; ADR-007 reopens only the read-only Graph PM-01 snapshot view. The shared workspace remains the task owner. Reuse the Agent Mission dashboard's layout, card and text primitives without its data model. Do not add a duplicate store, hosted dependency or background sync. Browser-origin writes remain disabled. Local readiness remains `spec-complete`; delivered readiness remains `undocumented`; runtime, usability, demand and deployment evidence remain pending.
 
-After the ADR-005 hold is lifted by a successor decision, each implementation lane must register the exact command and independent evaluator for its VCC before source integration. Resolve the owner binding and compare alignment findings against zero blockers. Refresh cost and TTV assumptions after measurement. Any protected integration needs exact-head checks, review and its own current authority; deployment, first dollar and repeat demand each require separate evidence.
+Before source edits, revise the AOS reservation and module budgets within ADR-006's caps and register the exact command and independent evaluator for its VCC. Resolve owner binding and compare alignment findings against zero blockers. Refresh cost and TTV assumptions after measurement. Any protected integration needs exact-head checks, review and its own current authority; deployment, first dollar and repeat demand each require separate evidence.

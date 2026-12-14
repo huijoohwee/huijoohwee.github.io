@@ -1,8 +1,8 @@
 ---
 title: "ADLC Guidelines"
 doc_type: "Guidelines"
-version: "2.4.1"
-date: "2026-12-12"
+version: "2.4.2"
+date: "2026-12-14"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -65,12 +65,12 @@ Use existing records for these facts. A link to a valid receipt can serve severa
 - `mantra-application` — the framing mantra
 - [Specification Chain](./adlc-specification-chain.md) — artifact roles, the requirements-design-tasks seams, re-derivation cascade, phase-advance authority, and seam-preserving adaptation; [Artifact Continuity](./adlc-artifact-continuity.md) — CID-to-RAO coverage, companion-artifact joins, outcome evidence, revision freshness, and successor feedback; `specification-chain-phases` owns the mandatory execution seam over that chain
 ## Boundary with the Authoring Set
-Start with baselined PRD and TAD sections and their [Verifiable Completion Conditions (VCCs)](./prd-tad-adr-mvp-gtm-verification.md#the-vcc-primitive). Return named results to those criteria. A joined artifact can contain both sections.
+Start with baselined PRD and TAD sections and their [Verifiable Completion Conditions (VCCs)](./prd-tad-adr-mvp-gtm-verification.md#the-vcc-primitive). A one-behavior change already covered by a current VCC may use a one-sentence diff naming its branch, check and PR; the PR records that criterion and check. New interfaces, data, cost or irreversible choices require an updated joined record and ADR before dispatch. Return named results to the selected criteria. A joined artifact can contain both sections.
 | Concern | Owner | This set's relationship |
 |---|---|---|
 | Document contents, non-native-input Codebase Grounding Records, templates, phase gates | Authoring set | Consumes as precondition |
 | Readiness Ladder and rung derivation | Authoring set | Writes Evidence References that the ladder reads |
-| Rule ID scheme and artifact-bearing classification | Authoring set | Reuses unchanged for execution rules |
+| Rule ID scheme and artifact-bearing classification | Authoring set | Reuses the Artifact-bearing/Advisory classes; this set owns execution Rule IDs and keeps each ID beside its exact rule text |
 | Finding recording contract, severities, determinism | Authoring set | Reuses unchanged; extends the type enumeration only |
 | VCC primitive and Evidence Reference shape | Authoring set | Produces Evidence References during execution |
 | Pain-point-to-monetization ranking of candidate VCCs (validated pain, evidenced WTP, reusable solution, feature, time-to-first-dollar) | Authoring set | Consumes the resulting order; breaks ties among equally-ready candidates per Task Model's Granularity, with the reasoning trail recorded |
@@ -87,7 +87,7 @@ Start with baselined PRD and TAD sections and their [Verifiable Completion Condi
 | Experiments, audience projections and audience actions ([Lean Startup](./lean-startup-guidelines.md), [Pitch Deck](./pitch-deck-guidelines.md), [Business Plan](./business-plan-guidelines.md), [Financial Model](./financial-model-guidelines.md)) | Authoring set | Executes only tasks derived from their execution-integrity VCCs; never originates a claim, value or decision; sends, publication, contact and charges run at the release seam under Tool Permission classes |
 | ADLC Cost Ledger fields and period attribution ([Venture Record](./pd-bp-fm-guidelines.md#adlc-cost-ledger)) | Authoring set | Emits per-task cost fields in every return, including failed and abandoned work; never estimates where a receipt exists |
 **Directives**:
-- Require baselined PRD and TAD sections with zero open `blocker` findings and a current Codebase Grounding Record for each non-native specification input. A material claim marked `contradicted`, `absent`, or `unverified` blocks only dependent execution; return it to the authoring loop, correct and re-ground within existing authorized scope, and re-derive affected joins before dispatch. Escalate only a product, scope, or authority decision that remains unresolved; never present planned capabilities as existing ones
+- Require a baselined PRD/TAD pair with zero open `blocker` findings and a current Codebase Grounding Record for each non-native specification input. Exception: one behavior already covered by a current VCC may use the PR's one-sentence branch/check/PR record and the VCC's named check. New interfaces, data, cost or irreversible choices return to authoring for an updated joined record and ADR. A material claim marked `contradicted`, `absent`, or `unverified` blocks only dependent execution; re-ground within existing authorized scope and re-derive affected joins. Never present planned capabilities as existing ones — `unimplemented-guideline`
 - Reuse the authoring set's Rule ID derivation and finding recording contract verbatim; forbid a second, parallel conformance vocabulary
 - Forbid either set redefining a Finding Type the other owns; the conformance vocabulary is the union of the two enumerations
 - Name the companion set wherever a rule crosses the seam; forbid an execution rule that silently assumes an authoring rule the reader has not been pointed at
@@ -473,7 +473,7 @@ The **execution-domain** half of the conformance vocabulary. The recording contr
 | Upstream admission | `upstream-plan-overblocked` | `major` |
 **Directives**:
 - Treat this enumeration as the single source of truth for execution-domain finding names; forbid redefining any authoring-domain type here
-- Anchor every finding to the Rule ID of the violated rule in this set, per the authoring set's Rule Identity & Classification, and report counts per the [verification companion](./prd-tad-adr-mvp-gtm-verification.md)'s zero-count rule
+- Anchor each finding to this set's stable Rule ID and exact rule text; the authoring set owns only its `PAG` IDs. Report counts per the [verification companion](./prd-tad-adr-mvp-gtm-verification.md)'s zero-count rule
 - Forbid a type in this enumeration with no rule in this set that can raise it
 ## Execution Load Budget
 | Stage | Sections to load |

@@ -1,8 +1,8 @@
 ---
 title: "Agentic Project Management — PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.2.0"
-revision: "0.2.0"
+version: "0.2.1"
+revision: "0.2.1"
 date: "2026-12-14"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -21,12 +21,16 @@ lifecycle_status: "proposed"
 source_docs:
   - "huijoohwee.github.io@58c5b9ed65ac9555ccc9b89d38140ebf10624a17:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
   - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:guides/FEATURES.md"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:bin/agentic-os-workspace-sync.mjs"
+  - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:__tests__/workspace-sync.test.mjs"
   - "agentic-gateway@a38af5528a064c45cf0eb87c04a44239437ac4f1:references/index.json#route-dictionary/command"
   - "agentic-gateway@a38af5528a064c45cf0eb87c04a44239437ac4f1:references/index.json#route-dictionary/binding"
   - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:runtime/agents/docs/SKILLS.md"
   - "agentic-os@f8c88c57928dff8634f9b16a2fe6c98208120bff:LICENSE"
   - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/docs/kanban.md"
   - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/docs/TODO.md"
+  - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/README.md"
+  - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/scripts/check.mjs"
   - "agentic-gateway@a38af5528a064c45cf0eb87c04a44239437ac4f1:docs/github-mcp.md"
   - "agentic-gateway@a38af5528a064c45cf0eb87c04a44239437ac4f1:LICENSE"
   - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:docs/documents/agentic-graph-import-url-complete-page-prd-tad-adr-mvp-gtm.md"
@@ -34,7 +38,8 @@ source_docs:
   - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:package.json"
   - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:canvas/src/features/markdown/ui/MarkdownDataViewKanbanView.tsx"
   - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:canvas/src/features/markdown/ui/MarkdownDataViewCalendarView.tsx"
-  - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@76a49bebd95b8d043f10ed0328dcce494538df24:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@76a49bebd95b8d043f10ed0328dcce494538df24:mcp/workspace-project-runtime.js"
   - "agentic-graph@fcf87ed3f69a2997dadc6cad98a754178f0f9fa1:canvas/src/features/design/DesignFloatingPanelView.tsx"
   - "agentic-design-system@df68a51b26772cbc4ec68b0aef8f22852b0016a7:README.md"
   - "agentic-design-system@df68a51b26772cbc4ec68b0aef8f22852b0016a7:LICENSE"
@@ -52,7 +57,7 @@ This is a proposed specification. The source audit establishes contracts and cod
 
 ## Record State and Evidence Boundary
 
-- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.2.0.
+- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.2.1.
 - Local readiness: spec-complete because VCCs are stated and none has a satisfying implementation Evidence Reference.
 - Delivered readiness: undocumented. No delivery or runtime claim is made.
 - Evidence basis: one operator request and a revision-pinned audit of the native owners below. No user interviews, usage baseline, price test, revenue or retention evidence was found.
@@ -60,13 +65,20 @@ This is a proposed specification. The source audit establishes contracts and cod
 
 | Owner and revision | Source-grounded capability | Product boundary |
 |---|---|---|
-| agentic-os @ d331f6d97478d2b7489f4ce2b273cf41274dd59d | Feature register names the private shared workspace as task owner. Command and skill catalogs describe task, handoff, sync and collaboration routes. | The checked-out tree did not expose a runnable task mutation handler. Treat the binding as a contract until an executable owner path is verified. |
+| agentic-os @ f8c88c57928dff8634f9b16a2fe6c98208120bff | `workspace kanban` reads the exact local workspace board snapshot; the focused suite passes 7/7 on an identical tree. | Read-only snapshot only; no task, project or cycle mutation handler is registered. |
 | workspace @ 5d76c5128d4e13071c6ba0ba0c66dce298b191eb | The workspace-kanban/v2 Markdown contract owns authored task rows; a ledger projection is generated from immutable records. Statuses are backlog, ready, doing, blocked, review and done. | Required board columns omit title, while the agentic-os task-row binding requires it. There is no triage state or project/cycle field in the current required schema. |
 | agentic-gateway @ 212900da54be1ede727fe10f79554bb31a6ddca7 | Existing connector surface is bounded and read-only by default, with a separate approval boundary for writes. | Optional source intake only; it is not a task database or product-management authority. |
-| agentic-graph @ fcf87ed3f69a2997dadc6cad98a754178f0f9fa1 | Existing Markdown Kanban and Calendar views, URL-to-Markdown import, and a local Git-backed project-document workspace. The project runtime has remote access disabled. | Product UI and document navigation; its local project store is not the shared task owner. URL import does not itself create a task. |
+| agentic-graph @ fcf87ed3f69a2997dadc6cad98a754178f0f9fa1; dashboard @ 76a49bebd95b8d043f10ed0328dcce494538df24 | Existing Markdown Kanban and Calendar views, URL-to-Markdown import, and local Git-backed project documents. The Agent Mission view uses shared dashboard layout, card and text primitives for retained, read-only evidence. | Reuse presentation primitives for the task projection; mission snapshots and the local project store do not own task state. URL import does not itself create a task. |
 | agentic-design-system @ df68a51b26772cbc4ec68b0aef8f22852b0016a7 | Shared panel shell and generic dashboard renderers. | Reusable layout and controls; it owns no task or sprint data. |
 | agentic-canvas-os @ f6c10c7b0fc4ae047685273267742f341f4dc51a | Kanban documentation is an owner route; checks forbid a competing local board. | Execution composition and handoff may consume accepted work; Canvas does not own task state. |
 | agentic-base @ 7a54ded04623886965d23806dfbe004c78456b04 | Portable Table, Multi-dimensional Table, Kanban and Calendar views. Hosts provide data and mutation callbacks. | Reusable renderers only; project and task semantics remain in their owner. |
+
+### Current owner-binding check (2026-12-14)
+
+- AOS `readWorkspaceKanban` returns source identity, board blob, content digest and `grantsAuthority: false`; it has no mutation path. The focused suite passed 7/7 on `b2a4b4d`, whose tree equals protected `f8c88c5`.
+- The shared workspace declares `Task Rows` as its authored source. Its check script validates planning records and the generated ledger projection; write mode only updates that projection. The current board is `workspace-kanban/v2` and lacks title, triage, project and cycle fields.
+- The Graph Agent Mission view imports `DashboardCanvasLayout`, `DashboardCardGrid` and `DashboardPrimitive`. Those layout, card, text and provenance primitives are reusable. Its retained mission snapshot, trace and local Git project store remain separate from task data and authority.
+- PM-02, PM-03 and PM-05 have no satisfying implementation Evidence Reference. Keep mutations disabled until one shared owner transaction checks source and row revisions, actor, idempotency and failure recovery. No task or project data was changed in this audit.
 
 License evidence is partial: the audited OS, Gateway, Design System and Base revisions contain MIT license files. Graph and Canvas OS have no root license file and no package-level license declaration at these revisions. Do not claim the combined product is FOSS or distribute it publicly until those owners resolve the license gap. No new dependency is proposed.
 
@@ -164,8 +176,8 @@ From an authorized workspace board and document references, the project adapter 
 | Component | Current owner / exact source | Responsibility in this proposal | State |
 |---|---|---|---|
 | Work records | workspace @ 5d76c5128d4e13071c6ba0ba0c66dce298b191eb, .todo/docs/kanban.md | Own project, cycle, task and handoff records in versioned Markdown. | Existing task owner; schema extension proposed. |
-| Command and skill contract | agentic-os @ d331f6d97478d2b7489f4ce2b273cf41274dd59d, feature register, command dictionary and runtime skill index | Route task and cycle operations to the shared owner; validate input, actor authority, expected revision and output. Extend the existing collaboration skill rather than add a parallel coordinator. | Catalog exists; runnable task handler unverified. |
-| Project work view | agentic-graph @ fcf87ed3f69a2997dadc6cad98a754178f0f9fa1, Markdown data views | Bind source rows to existing Kanban, Table and Calendar renderers; display task detail in the shared panel shell. | Existing renderers; shared-board adapter proposed. |
+| Command and skill contract | agentic-os @ f8c88c57928dff8634f9b16a2fe6c98208120bff, feature register, command dictionary and runtime skill index | Route task and cycle operations to one shared owner; validate actor, source and row revisions, idempotency and output. | Read-only snapshot exists; mutation handler and evaluator remain unimplemented. |
+| Project work view | agentic-graph @ 76a49bebd95b8d043f10ed0328dcce494538df24, Markdown data views and Agent Mission dashboard | Bind owner rows to existing Kanban, Table and Calendar renderers; reuse Agent Mission layout, card, text and provenance primitives. | Presentation primitives exist; shared-board adapter is not implemented. |
 | Documents | agentic-graph @ fcf87ed3f69a2997dadc6cad98a754178f0f9fa1, Import URL and local project workspace | Open existing Markdown or explicitly import a URL; attach a stable document reference and source provenance to a task. | Existing local import; shared retention and cross-device content sync unverified. |
 | Shared presentation | agentic-design-system @ df68a51b26772cbc4ec68b0aef8f22852b0016a7 | Supply panel, dashboard and accessible control primitives. | Reuse existing owner. |
 | Data-view components | agentic-base @ 7a54ded04623886965d23806dfbe004c78456b04 | Render supplied rows through existing Kanban and Calendar callbacks. | Reuse existing owner. |
@@ -464,7 +476,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 
 ### Implementation Roadmap
 
-**Owner and join:** one project-owned roadmap at AGENTIC-PROJECT-MANAGEMENT-001@0.2.0.
+**Owner and join:** one project-owned roadmap at AGENTIC-PROJECT-MANAGEMENT-001@0.2.1.
 
 | Phase / outcome | Pain evidence / rank | Reuse / delta / owner | Prerequisite / exit VCC | Bounds / wait | Stop, recovery / next check |
 |---|---|---|---|---|---|
@@ -509,7 +521,7 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## C01–C16 Coverage Record
 
-**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.2.0 · **As of:** 2026-12-14 · **Owner:** Product function
+**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.2.1 · **As of:** 2026-12-14 · **Owner:** Product function
 **0:** a source-grounded hypothesis that fragmented task ownership creates avoidable context reconstruction; frequency and impact are unknown.
 **1:** one operator can triage, assign a task to a cycle and open its linked document from the authorized project workspace; verify in a timed pilot.
 
@@ -519,7 +531,7 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 | C02 | deferred | GTM@0.1.0 | Segment and timing are hypotheses; TAM/SAM/SOM and two sizing methods are absent. | Strategy function | Establish geography/segment, then size independently by two methods before market claims. |
 | C03 | covered | PRD, ADR@0.1.0 | $0 offer and manual-board alternative are stated; FOSS distribution is unverified for Graph and Canvas OS; payer/WTP unknown. | Product function | Resolve license provenance and test the free offer; select a first-dollar path only through a separate decision. |
 | C04 | covered | PRD@0.1.0 | User journey, Must scope, VCCs, mobile/offline target and TTV target are stated; usability is unmeasured. | Product function | Timed clean-environment walkthrough and accessibility review. |
-| C05 | covered | TAD@0.1.0; ADR-004@0.2.0 | Native ownership, data boundaries and interfaces are mapped; task-port binding is unverified. | Architecture function | Bind the actual owner handler and exact revision preconditions in its START lane. |
+| C05 | covered | TAD@0.1.0; ADR-004@0.2.0; owner-binding check above | The source owner is identified, but the executable mutation transaction is absent; reads are exact and read-only. | Architecture function | Implement and check one source-and-row-revision owner handler before enabling writes. |
 | C06 | covered | TAD@0.1.0 | Privacy, stale writes, imports, offline behavior and recovery are specified; no runtime security/load evidence and license provenance is incomplete. | Assurance function | Resolve owner licenses and run safety, race and offline checks before runtime claim. |
 | C07 | covered | ADR-001–003@0.1.0; ADR-004@0.2.0 | One-owner reuse, guarded mutation, document references and bounded implementation authority are recorded; source binding remains to be proven. | Architecture function | Revisit if the shared owner cannot provide the binding. |
 | C08 | covered | MVP@0.1.0; ADR-004@0.2.0 | Smallest cross-surface slice and VCCs are stated; no implementation or demo evidence. | Product function | Implement in exact native lanes and satisfy each VCC independently. |
@@ -537,6 +549,6 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## Alignment and Next Decision
 
-Source implementation of PM-01–PM-06 is authorized by ADR-004. The next step is to bind the existing shared workspace owner to an executable read/write contract in its native source lane and reuse it from the Graph work projection. If that binding cannot enforce both source and row revisions, keep writes disabled and report the exact blocker; do not add a duplicate store or hosted dependency. The implementation is not yet delivered: local readiness remains `spec-complete`, delivered readiness remains `undocumented`, and runtime, usability, demand and deployment evidence remain pending.
+Source implementation of PM-01–PM-06 remains authorized by ADR-004. The audit confirms that the shared workspace has no executable task mutation handler; AOS currently exposes an exact read-only snapshot. Implement the task port in the existing owner, with source and row revision checks, actor identity, idempotency and typed conflict outcomes, then reuse it from the Graph work projection. Reuse the Agent Mission dashboard's layout, card, text and provenance primitives without reusing its data model. If the owner transaction cannot be proven, keep writes disabled. Do not add a duplicate store, hosted dependency or background sync. Local readiness remains `spec-complete`; delivered readiness remains `undocumented`; runtime, usability, demand and deployment evidence remain pending.
 
 Each implementation lane must register the exact command and independent evaluator for its VCC before source integration. Resolve the owner binding and compare alignment findings against zero blockers. Refresh cost and TTV assumptions after measurement. Protected source integration is authorized under ADR-004 when exact-head checks and review pass; deployment, first dollar and repeat demand each require separate evidence.

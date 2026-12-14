@@ -1,0 +1,1 @@
+{"schema":"agentic-gateway/pages-security/v1","contentSecurityPolicy":"default-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'"}

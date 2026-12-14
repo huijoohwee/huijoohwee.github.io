@@ -1,0 +1,54 @@
+{
+  "name": "Gateway References",
+  "short_name": "Gateway",
+  "description": "Offline browser for pinned Agentic Gateway references, schemas, skills, and invocation catalogs.",
+  "start_url": "/agentic-gateway/",
+  "scope": "/agentic-gateway/",
+  "id": "/agentic-gateway/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/agentic-gateway/icons/icon-any.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/agentic-gateway/icons/icon-maskable.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse skills",
+      "short_name": "Skills",
+      "url": "/agentic-gateway/?kind=skill"
+    },
+    {
+      "name": "Browse commands",
+      "short_name": "Commands",
+      "url": "/agentic-gateway/?kind=command"
+    }
+  ],
+  "share_target": {
+    "action": "/agentic-gateway/",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
+}

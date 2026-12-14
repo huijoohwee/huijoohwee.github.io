@@ -111,7 +111,7 @@ Graph Canvas hosts the build journey and brief alongside diagram authoring. Reus
 
 ### Invocation register
 
-Graph already supports user-submitted Chat-to-diagram authoring; this route edits Canvas diagrams and does not generate app source. Prompt selection and skill discovery are read-only. The Build app panel now invokes the bounded local builder; a standalone `/app.build` command and app-source apply invocation remain unregistered and require owner checks before use.
+Graph already supports user-submitted Chat-to-diagram authoring; this route edits Canvas diagrams and does not generate app source. Prompt preset selection is read-only. App-authoring skill discovery/loading was proposed in Agentic OS PR #894, which closed unmerged, so those routes are not registered in protected main. The Build app panel invokes the bounded local builder; a standalone `/app.build` command and app-source apply invocation remain unregistered and require owner checks before use.
 
 | Surface | Entry | Mode | Owner | State / check |
 |---|---|---|---|---|

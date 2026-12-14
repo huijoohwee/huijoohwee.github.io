@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Policy check for the PRD, TAD & ADR guideline set.
 //
-// Enforces the two structural rules the set claims for itself: single responsibility
-// per file, and a hard 600-line ceiling on every file. Also verifies that every
+// Enforces the structural rules the set claims for itself: single responsibility
+// per file, a 600-line and 64-KiB ceiling, explicit directive classification and
+// stable Rule IDs. Also verifies that every
 // section anchor the set publishes still resolves in the index document, so splitting
 // a module never silently breaks an inbound reference.
 
@@ -41,6 +42,7 @@ const MODULES = [
   "prd-tad-adr-mvp-gtm-diagram-guidelines.companion.md",
   "prd-tad-adr-mvp-gtm-diagram-canvas-render.companion.md",
   "prd-tad-adr-mvp-gtm-diagram-templates.companion.md",
+  "prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md",
   "pitch-deck-guidelines.md",
   "lean-startup-guidelines.md",
   "business-plan-guidelines.md",
@@ -62,6 +64,7 @@ const PUBLISHED_ANCHORS = [
   "readiness-ladder",
   "agent-platform-readiness",
   "lane-topology--deploy-boundary",
+  "agent-harness--git-seam",
   "autonomous-implementation-verification",
   "cid-directive-matrix",
   "core-templates",
@@ -99,6 +102,8 @@ const slug = (s) =>
     .replace(/ /g, "-");
 
 const files = [INDEX, ...MODULES, ...RECORDS];
+const LINE_BUDGET = 600;
+const BYTE_BUDGET = 64 * 1024;
 const report = [];
 
 for (const name of files) {
@@ -114,8 +119,10 @@ for (const name of files) {
   assert.doesNotMatch(fm[1], /^status:/m, `${name}: forbid a blended status key`);
 
   const count = lines[lines.length - 1] === "" ? lines.length - 1 : lines.length;
-  assert.ok(count < 600, `${name}: must remain below 600 lines (found ${count})`);
-  report.push(`${name} ${count} lines`);
+  assert.ok(count < LINE_BUDGET, `${name}: must remain below ${LINE_BUDGET} lines (found ${count})`);
+  const bytes = Buffer.byteLength(text, "utf8");
+  assert.ok(bytes < BYTE_BUDGET, `${name}: must remain below ${BYTE_BUDGET} UTF-8 bytes (found ${bytes})`);
+  report.push(`${name} ${count} lines/${bytes} B`);
 }
 
 for (const name of RECORDS) {
@@ -144,6 +151,43 @@ for (const anchor of PUBLISHED_ANCHORS) {
 // Every module is reachable from the index, so no module is orphaned.
 for (const name of MODULES) {
   assert.ok(indexText.includes(`./${name}`), `${INDEX}: must link the ${name} module`);
+}
+
+// The index and extracted capability/reuse companion own explicit, stable directive IDs.
+// Every artifact-bearing directive must name an enumerated finding; advisory guidance carries none.
+const DIRECTIVE_FILES = [INDEX, "prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md"];
+const directiveIds = new Set();
+for (const name of DIRECTIVE_FILES) {
+  const lines = read(name).split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const header = /^\*\*(Artifact-bearing directives|Advisory guidance)\*\*:$/.exec(lines[i]);
+    assert.doesNotMatch(lines[i], /^\*\*Directives\*\*:?$/,
+      `${name}:${i + 1}: classify each directive block`);
+    if (!header) continue;
+    const kind = header[1];
+    let count = 0;
+    for (let j = i + 1; j < lines.length && lines[j].startsWith("- ");) {
+      let bullet = lines[j];
+      const id = /^- \*\*(PAG-\d{3})\*\* — /.exec(lines[j]);
+      if (kind === "Artifact-bearing directives") {
+        assert.ok(id, `${name}:${j + 1}: artifact-bearing directive needs a written PAG Rule ID`);
+        assert.ok(!directiveIds.has(id[1]), `${name}:${j + 1}: duplicate Rule ID ${id[1]}`);
+        directiveIds.add(id[1]);
+      } else {
+        assert.ok(!id, `${name}:${j + 1}: advisory guidance must not carry a Rule ID`);
+      }
+      j++;
+      while (j < lines.length && lines[j] && lines[j].startsWith("  ")) {
+        bullet += `\n${lines[j]}`;
+        j++;
+      }
+      if (kind === "Artifact-bearing directives")
+        assert.match(bullet, /—(?:\s+otherwise)?\s*`[a-z][a-z0-9-]*`/,
+          `${name}:${j}: artifact-bearing directive needs a finding`);
+      count++;
+    }
+    assert.ok(count > 0, `${name}:${i + 1}: directive block must contain at least one rule`);
+  }
 }
 
 // Delegating sections must name their module rather than restating it.

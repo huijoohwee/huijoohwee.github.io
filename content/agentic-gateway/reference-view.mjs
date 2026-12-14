@@ -12,7 +12,7 @@ const source = selection.querySelector('a');
 const selectedTitle = selection.querySelector('span');
 const details = section.querySelector('#reference-details');
 const detailBody = details.querySelector('pre');
-const sourceLinks = new Map([...fallback.querySelectorAll('a')].map(link => [link.textContent, link.href]));
+const sourceLinks = new Map();
 
 const VALID_LAYOUTS = new Set(['table', 'multiDimensional', 'kanban']);
 const VALID_ORIENTATIONS = new Set(['rows', 'columns']);
@@ -32,6 +32,10 @@ const [{ entries }, { descriptions, records }] = await Promise.all(
   }),
 );
 const owners = new Map(entries.map(({ id, owner }) => [id, owner]));
+for (const { id, owner, revision, path } of entries) {
+  const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+  sourceLinks.set(id, `https://github.com/huijoohwee/${encodeURIComponent(owner)}/blob/${revision}/${encodedPath}`);
+}
 const inventory = [
   ...entries.map(({ id, kind, version }) => ({
     id, name: id, kind, referenceId: id, summary: [version, descriptions[id]].filter(Boolean).join(' · '),

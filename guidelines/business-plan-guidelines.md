@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.4"
+parent_version: "3.5.5"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -36,7 +36,7 @@ the same claims, a longer form.
 | Pain, monetization and readiness labels | [Pain-Point Mapping](./prd-tad-adr-mvp-gtm-guidelines.md#pain-point-to-feature-mapping), [Monetization](./prd-tad-adr-mvp-gtm-guidelines.md#monetization), [Readiness Ladder](./prd-tad-adr-mvp-gtm-guidelines.md#readiness-ladder) | prints the owner's label beside the claim |
 | Experiments, hypotheses and pivot decisions | [Lean Startup Guidelines](./lean-startup-guidelines.md) | reports them; never re-scores a result |
 | Numbers, statements, scenarios, headline rows | [Financial Model](./pd-bp-fm-guidelines.md#financial-model), [Financial Model Guidelines](./financial-model-guidelines.md) | cites headline IDs at the same revision |
-| Participants, interfaces and value exchange | [Ecosystem](./prd-tad-adr-mvp-gtm-guidelines.md#ecosystem) | cites rows in operations and partnerships |
+| Participants, interfaces and value exchange | [Ecosystem](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md#ecosystem) | cites rows in operations and partnerships |
 | Roadmap phases, thresholds and exit VCCs | [Roadmap](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap) | cites phases as milestones |
 | Deck variants, Claim Manifest, deck delivery | [Pitch Deck Guidelines](./pitch-deck-guidelines.md#deck-lifecycle) | shares the revision, claims and ask; owns no deck rule |
 | Lanes, integration and publication | [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam), [Lane Topology & Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary) | routes plan source and publication through them |

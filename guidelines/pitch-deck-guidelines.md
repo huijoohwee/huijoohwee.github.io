@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: true
 parent: "PRD, TAD & ADR Guidelines"
-parent_version: "3.5.4"
+parent_version: "3.5.5"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
 ---
@@ -35,7 +35,7 @@ GTM and venture projections (Phase 5) → a successor Context.
 | Coverage domains C01–C16 and their dispositions | [From-0-to-1 coverage contract](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to-1-coverage-contract) | reads dispositions at audience handoff; shows gaps, never re-decides them |
 | Hook, Probe, Reveal, `[domain action]`, Close beats and the Reveal VCC | [Demo Skeleton](./prd-tad-adr-mvp-gtm-guidelines.md#demo-skeleton) | orders register rows onto those beats |
 | Pain, monetization and readiness labels | [Pain-Point Mapping](./prd-tad-adr-mvp-gtm-guidelines.md#pain-point-to-feature-mapping), [Monetization](./prd-tad-adr-mvp-gtm-guidelines.md#monetization), [Readiness Ladder](./prd-tad-adr-mvp-gtm-guidelines.md#readiness-ladder) | prints the owner's label on the slide |
-| Built, proposed and deferred capability; rubric level | [Codebase Grounding](./prd-tad-adr-mvp-gtm-codebase-grounding.md), [Ecosystem](./prd-tad-adr-mvp-gtm-guidelines.md#ecosystem), [Domain-Object Rubric](./prd-tad-adr-mvp-gtm-guidelines.md#domain-object-rubric-assessment) | displays the recorded split and level |
+| Built, proposed and deferred capability; rubric level | [Codebase Grounding](./prd-tad-adr-mvp-gtm-codebase-grounding.md), [Ecosystem](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md#ecosystem), [Domain-Object Rubric](./prd-tad-adr-mvp-gtm-guidelines.md#domain-object-rubric-assessment) | displays the recorded split and level |
 | Time-to-value, AI harness and serving cost | [Economics & Time-to-Value](./prd-tad-adr-mvp-gtm-economics.md) | cites the TTV row and harness record |
 | Instrument, channel and price choices | [Selection Criteria](./prd-tad-adr-mvp-gtm-selection.md) | cites the recorded decision in the ask |
 | Numbers, formulas, scenarios and headline rows | [Financial Model](./pd-bp-fm-guidelines.md#financial-model), [Headline Register](./financial-model-guidelines.md#headline-register) | displays Headline Register rows by HL-id at the same revision |
@@ -147,7 +147,7 @@ it never changes a claim.
 | Audience | Lead beat | Emphasis | Ask shape |
 |---|---|---|---|
 | Funder | Hook | market, economics, team, use of funds | instrument, amount, milestone it buys |
-| Partner | Reveal | interfaces, value exchange and obligations from [Ecosystem](./prd-tad-adr-mvp-gtm-guidelines.md#ecosystem) | integration scope and milestone |
+| Partner | Reveal | interfaces, value exchange and obligations from [Ecosystem](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md#ecosystem) | integration scope and milestone |
 | First customer | Hook, in the customer's words | Reveal on their workflow, price, onboarding time-to-value from the PRD TTV row, support | paid pilot terms and start date |
 | Program or judge | Hook | stated criteria mapped to rows, eligibility, milestones | award use tied to Roadmap phases |
 

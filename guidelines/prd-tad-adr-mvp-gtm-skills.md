@@ -87,15 +87,12 @@ source_docs:
   - "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195:skills/receiving-code-review/SKILL.md"
   - "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195:LICENSE"
   - "huijoohwee.github.io@2072bfd2999784882874d3558b5ebaf1bd3a6025:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:catalog/invocation.json"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:runtime/agents/docs/SKILLS.md"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:skills/software-forensics/SKILL.md"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:skills/customizations/SKILL.md"
   - "agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:catalog/skills.json"
   - "agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:skills/code-review/SKILL.md"
   - "agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:.github/workflows/validate.yml"
   - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:skills/gateway-mcp/SKILL.md"
   - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:skills/open-data-research/SKILL.md"
+  - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:references/owners.json"
   - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:references/index.json"
 ---
 
@@ -254,7 +251,7 @@ pins and opt-in; product skills and invocation stay with their owners.
 | Cross-fleet skill identity and authoring rules | `huijoohwee.github.io/guidelines/skill-guidelines.md` | Owns portable skill structure and cross-repo authoring policy; this product record does not redefine those rules. |
 | Portable skill source and source catalog | `agentic-skills` at `5f41392ac6f64741e87b445ff78765ac6b794a40` | Owns shared skill bodies, references, stable IDs, paths, and revision/digest metadata. Current `code-review` is 4,508 bytes / `29adc9082762cad484eb314c8f64ff6990eec4fcb4301ebdd7fc70558e33b21e`; consumer pins still select the earlier exact 3,817-byte body. |
 | Invocation syntax, discovery, and load | `agentic-os` invocation core, dictionaries, and route catalog | Owns `/`, `#`, and `@` plus the registered `/skill.discover` and `/skill.load` read-only routes. Portable content does not define command handlers or permissions. |
-| OS skill index and package adapter | `agentic-os/runtime/agents/docs/SKILLS.md`, `catalog/invocation.json`, and `catalog/portable-skill-pins/` | Pins and verifies local bytes; the body loads on demand. Eight native skill files exist; package presence and metadata grant no permission. |
+| OS skill index and package adapter | AOS owner checkout `c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c`; `runtime/agents/docs/SKILLS.md`, `catalog/invocation.json`, and `catalog/portable-skill-pins/` | Pins and verifies local bytes; the body loads on demand. Eight native skill files exist; package presence and metadata grant no permission. |
 | Fleet ownership and consumer map | `agentic-os/catalog/fleet-ownership.json` | Remains the fleet-wide owner/consumer inventory. It names `agentic-skills` as the portable source; AOS is the first selected default consumer. Other repos own their exact pins, opt-ins, and refresh decisions. The map does not duplicate skill descriptions or bodies. |
 | Gateway product integration | `agentic-gateway/plugins/`, `skills/`, and `references/` | `gateway-mcp` and `open-data-research` remain product-owned with their transports, tools, and Singapore data. Its shared `code-review` entry remains an exact pinned read-only reference. Do not move product bindings or duplicate the shared body. |
 | Product-specific skill projections | Each owning product repo, including Graph's existing vdeoxpln registry and generators | Domain skill metadata, product workflows, data, credentials, and tool bindings remain with the product owner. A shared developer skill is consumed by exact pin and added to product runtime metadata only when required by that host. |

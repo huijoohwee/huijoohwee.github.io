@@ -1,18 +1,18 @@
 ---
 title: "Agent Toolkit Evaluation and Red-Team Evidence"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.3"
-revision: "0.1.3"
+version: "0.1.4"
+revision: "0.1.4"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product function"
 continuity_id: "AGENT-TOOLKIT-EVAL-001"
-prd_revision: "0.1.3"
-tad_revision: "0.1.3"
-adr_revision: "0.1.3"
-mvp_revision: "0.1.3"
-gtm_revision: "0.1.3"
+prd_revision: "0.1.4"
+tad_revision: "0.1.4"
+adr_revision: "0.1.4"
+mvp_revision: "0.1.4"
+gtm_revision: "0.1.4"
 local_rung: "dev-proven"
 delivered_rung: "spec-complete"
 lane: "authoring"
@@ -44,9 +44,9 @@ source_docs:
 ---
 # Agent Toolkit Evaluation and Red-Team Evidence
 
-**Join**: AGENT-TOOLKIT-EVAL-001@0.1.3 · **As of**: 2026-12-16 · **Owner**: Product function
+**Join**: AGENT-TOOLKIT-EVAL-001@0.1.4 · **As of**: 2026-12-16 · **Owner**: Product function
 
-This is one joined PRD, TAD, ADR, MVP, and GTM record at 0.1.3. Source candidates now extend the
+This is one joined PRD, TAD, ADR, MVP, and GTM record at 0.1.4. Source candidates now extend the
 Agent Toolkit evaluator contract, add Gateway fixture coverage, and reuse the existing Agent Mission
 Manifest Dashboard. AOS PR #901, Gateway PR #121, and Graph PR #2309 remain open; exact heads,
 check states, and limits are recorded below. No protected merge, deployment, user pilot, application-quality claim, demand, or revenue result is claimed.
@@ -60,7 +60,7 @@ check states, and limits are recorded below. No protected merge, deployment, use
 
 | Implementation owner | Candidate and proof | Scope and remaining boundary |
 |---|---|---|
-| agentic-os | [PR #901](https://github.com/huijoohwee/agentic-os/pull/901), refreshed head `fb18ce5c00557cdd7669b071fbac9ad8196e6e88`, base `e3d9ea02b7c3c40f9905b57db493fcd30751c9d2`; required `test` and `budgets` pass on hosted [CI run 49632302361](https://github.com/huijoohwee/agentic-os/actions/runs/49632302361). | Adds bounded, digest-bound suite/case evaluation, resource admission, and tests rejecting unverified telemetry/private evaluator fields from comparisons and records. Evaluator is injected and unsandboxed; its app-reported cost does not prove zero spend or egress. |
+| agentic-os | [PR #901](https://github.com/huijoohwee/agentic-os/pull/901), head `fe66a2a670669107f48f21ba893d04060d30c85d`, base `e3d9ea02b7c3c40f9905b57db493fcd30751c9d2`; required `test` and `budgets` pass on hosted [CI run 49655011253](https://github.com/huijoohwee/agentic-os/actions/runs/49655011253). | Adds bounded, digest-bound suite/case evaluation. Per-case deadlines now bound resource admission, evaluator work, and settlement; a late reservation is settled as unknown and later cases stop. Evaluator is injected and unsandboxed; its app-reported cost does not prove zero spend or egress. Refreshed Security Review found no confirmed issues; candidate remains unmerged. |
 | agentic-gateway | [PR #121](https://github.com/huijoohwee/agentic-gateway/pull/121), refreshed head `817dfa691e82510860b39b739c1c3936b75d42b5`, base `a630a074f2bd74cb810eee7f37b417cb219e3d86`; hosted [Integration Gate run 49648266422](https://github.com/huijoohwee/agentic-gateway/actions/runs/49648266422) passes. The provider refresh retained the test-only reservation. | Fixture test checks selected prompt/local-tool paths, network-call count, and a secret sentinel. Existing read-only MCP tests cover redirect and oversized-response rejection under local stubs; the full Integration Gate includes them. |
 | agentic-graph | [PR #2309](https://github.com/huijoohwee/agentic-graph/pull/2309), head `1092d0ffba7c3aa37b9e69be9c9e47cfe9034f8c`, base `ecff7d96563857192c09bf9133ba72fed6f5271a`; focused projection tests pass (3/3), docs-contract and Integration Gate pass on [run 49643741778](https://github.com/huijoohwee/agentic-graph/actions/runs/49643741778). | Saved snapshots hide evaluation/comparison actions and the summary limits claims to its suite, cohort, and revisions. Prior 390×844 browser proof predates this UI change; current visual proof, deployment, and deployed-snapshot proof remain unverified. |
 
@@ -98,7 +98,7 @@ The primary journey is one developer-goal pair: establish a pinned baseline, sel
 locally, inspect evidence, then decide whether to investigate or compare a candidate. This increment
 does not approve a release or change the application.
 ### User journey map
-**Diagram AT-D-01** · Class: Journey stage map · Notation: flowchart LR · Version: 0.1.3
+**Diagram AT-D-01** · Class: Journey stage map · Notation: flowchart LR · Version: 0.1.4
 **Caption**: The maintainer moves from a known revision to bounded evidence and a human-owned next decision.
 
 ```mermaid
@@ -131,8 +131,8 @@ not establish protected integration or delivery.
 
 | ID | Given / When / Then | VCC and current Evidence Reference |
 |---|---|---|
-| AT-VCC-01 | Given a suite run, when it is admitted, then resource admission and target, candidate, adapter, evaluator, suite, dataset, and metric identity checks finish before evaluator work. | AOS PR #901 tests provenance and missing resource admission rejection before evaluator invocation; hosted `test` and `budgets` pass on run 49632302361. Candidate is unmerged. |
-| AT-VCC-02 | Given an admitted suite of at most 20 cases, when it completes or stops, then every case is represented by a terminal status or an explicit blocked/unscored reason, with aggregate counts equal to case records. | AOS PR #901 tests bounded cases, timeout/cancellation accounting, duplicate evidence, and summary counts; local affected suites and hosted CI pass. Candidate is unmerged. |
+| AT-VCC-01 | Given a suite run, when it is admitted, then resource admission and target, candidate, adapter, evaluator, suite, dataset, and metric identity checks finish before evaluator work. | AOS PR #901 tests provenance and missing resource admission rejection before evaluator invocation; hosted `test` and `budgets` pass on run 49655011253. Candidate is unmerged. |
+| AT-VCC-02 | Given an admitted suite of at most 20 cases, when it completes or stops, then every case is represented by a terminal status or an explicit blocked/unscored reason, with aggregate counts equal to case records. | AOS PR #901 head `fe66a2a670669107f48f21ba893d04060d30c85d` tests bounded cases, delayed admission, hanging settlement, timeout/cancellation accounting, duplicate evidence, and summary counts; 23/262 affected suites and hosted `test`/`budgets` pass. Security Review found no confirmed issues. Candidate is unmerged. |
 | AT-VCC-03 | Given an untrusted or stale evaluator result, when comparison is requested, then it is excluded or held and cannot create a passing comparison or proposal. | AOS PR #901 tests remote-unverified exclusion/hold and suite mismatch. Proposals are unsupported globally; stale-reservation suite comparisons remain untested. Partial. |
 | AT-VCC-04 | Given the default fixture suite, when it runs, then it performs no provider call, network request, credential read, or persistent application mutation and reports $0 external spend. | AOS requires app-reported per-case zero-cost logs but records `actualUsd:null`; Gateway fixture paths observe zero fetches. App-callback egress, credential reads, and mutations remain unproven. |
 | AT-VCC-05 | Given retained evidence, when its serialized record is inspected, then it contains bounded identities, statuses, metrics, timings, cost state, and evidence digests only; it contains no prompt, input, output, tool payload, secret, or private reasoning. | AOS PR #901 sentinel test confirms selected payload markers are absent from serialized results; Graph projection accepts only bounded summary/case fields. Hosted checks pass; full export/storage coverage remains incomplete. |
@@ -228,7 +228,7 @@ with an explicit reason; retry uses the same idempotency key and cannot overwrit
 **Postconditions**: Every admitted case is accounted for, retained content is sanitized, and all
 comparison or proposal authority remains false.
 
-**Diagram AT-D-02** · Class: User workflow · Notation: sequenceDiagram · Version: 0.1.3
+**Diagram AT-D-02** · Class: User workflow · Notation: sequenceDiagram · Version: 0.1.4
 **Caption**: The app owner supplies execution; AOS admits and records evidence; Graph only displays a saved snapshot.
 
 ```mermaid
@@ -264,7 +264,7 @@ owner. Only bounded identity digests, case IDs, status, reason codes, aggregate 
 cost state, and evidence references reach the existing Toolkit record and saved Mission snapshot.
 The Dashboard does not receive prompt or output bodies.
 
-**Diagram AT-D-03** · Class: Data flow · Notation: flowchart LR · Version: 0.1.3
+**Diagram AT-D-03** · Class: Data flow · Notation: flowchart LR · Version: 0.1.4
 **Caption**: Raw test inputs stay in the local evaluator; only sanitized evidence moves to Toolkit storage and the saved Dashboard snapshot.
 
 ```mermaid
@@ -306,7 +306,7 @@ zero network calls. A model-backed local run is deferred until an exact runtime 
 profile can supply measured average prompt/completion tokens, latency, device memory, and cost
 basis. Unknown model or device cost blocks that optional path; no price is guessed.
 
-**Diagram AT-D-04** · Class: Orchestration / harness flow · Notation: flowchart LR · Version: 0.1.3
+**Diagram AT-D-04** · Class: Orchestration / harness flow · Notation: flowchart LR · Version: 0.1.4
 **Caption**: AOS bounds and observes an app-owned evaluator pass without becoming the app runner.
 
 ```mermaid
@@ -332,10 +332,10 @@ flowchart LR
 | ATO8 | Stop path | Existing authorization and abort controls | Ends safely before further evaluation work. |
 #### Runtime topology
 
-**Topology version**: 0.1.3 · **Date**: 2026-12-16. The default path is local and offline.
+**Topology version**: 0.1.4 · **Date**: 2026-12-16. The default path is local and offline.
 Cloud-backed Toolkit state is an existing optional runtime; it is not required for the local fixture MVP.
 
-**Diagram AT-D-05** · Class: Runtime topology · Notation: flowchart TB · Version: 0.1.3
+**Diagram AT-D-05** · Class: Runtime topology · Notation: flowchart TB · Version: 0.1.4
 **Caption**: Existing owners exchange only versioned metadata; the local app and evidence snapshot remain under their source owners.
 
 ```mermaid
@@ -487,7 +487,7 @@ suite semantics, or measured adaptation cost exceeds the existing owner budget. 
 requires two real consumers, an interface-equivalence check, an ADR, and a rollback plan.
 ## MVP — one offline suite and one existing evidence view
 
-**Projects**: PRD-AT-01–04 · TAD-AT-01–05 · ADR-AT-01 at AGENT-TOOLKIT-EVAL-001@0.1.3.
+**Projects**: PRD-AT-01–04 · TAD-AT-01–05 · ADR-AT-01 at AGENT-TOOLKIT-EVAL-001@0.1.4.
 
 | Must feature | VCC | Evidence reference | Local rung | Delivered rung |
 |---|---|---|---|---|
@@ -524,7 +524,7 @@ schema cannot be kept compatible. No persistent raw data migration is planned.
 ## GTM — free local evaluation capability
 
 **Projects**: MVP local fixture slice · pain P1 · WTP unknown at
-AGENT-TOOLKIT-EVAL-001@0.1.3.
+AGENT-TOOLKIT-EVAL-001@0.1.4.
 
 | Stream | Segment exists now | Distance to first dollar | Mechanism | Demand | Collected revenue |
 |---|---|---|---|---|---|
@@ -546,26 +546,26 @@ Graph renders evidence. Consumer adoption requires each owner's exact revision, 
 The proposal does not claim fleet adoption.
 ## C01–C16 coverage record
 
-**Join**: AGENT-TOOLKIT-EVAL-001@0.1.3 · **As of**: 2026-12-16 · **Owner**: Product function
+**Join**: AGENT-TOOLKIT-EVAL-001@0.1.4 · **As of**: 2026-12-16 · **Owner**: Product function
 
 | Domain | Decision | Source section@revision | Evidence / gap | Owner | Next check / trigger |
 |---|---|---|---|---|---|
-| C01 Purpose, customer, pain | covered | PRD Problem statement@0.1.3 | Existing evaluator and Dashboard gap is source-grounded; user pain is a hypothesis. | Product function | Three maintainer observations. |
-| C02 Market and timing | deferred | GTM@0.1.3 | Segment counts, geography, timing, and two market-sizing methods are unknown. | Product function | Research bottom-up eligible teams and top-down category; record method and uncertainty. |
-| C03 Offer and alternatives | covered | PRD MoSCoW; ADR-AT-01@0.1.3 | Free local fixture offer and do-nothing/manual test alternative stated; differentiation and WTP unvalidated. | Product function | Offer test after interviews. |
-| C04 Product and experience | covered | Journey; PRD VCCs@0.1.3 | Source candidates implement bounded local evaluation and a read-only view; local saved-snapshot browser proof exists, but no user demo or runtime pilot exists. | Product function | Clean-checkout TTV pilot. |
-| C05 Architecture and data | covered | TAD@0.1.3 | AOS, Gateway, and Graph candidates use the shared suite-summary contract; protected integration and end-to-end runtime interoperability remain pending. | System architecture function | Merge exact heads, then verify integrated schema on a saved snapshot. |
-| C06 Quality, security, AI | covered | TAD security and VCCs@0.1.3 | Selected deterministic tests, hosted checks, and local saved-snapshot import pass; arbitrary evaluator egress, stale-trust comparison, and model-quality coverage remain open. Existing Gateway redirect/size tests pass as part of the pinned suite. | Evaluation function | Close named VCC gaps before pilot claims. |
-| C07 Decisions and tradeoffs | covered | ADR-AT-01@0.1.3 | Extend the existing owner; alternatives, FOSS, consequences, and revisit trigger recorded. | Product function | Revisit on incompatible consumer need or measured excess cost. |
-| C08 Smallest validated slice | covered | MVP@0.1.3 | Candidate code and local/hosted check receipts exist; no user demo or delivered runtime evidence exists. | Product function | Accept only with all Must VCC receipts. |
-| C09 Acquisition through retention | deferred | GTM@0.1.3 | Channel, activation, conversion, support, and retention are unknown. | Product function | Observe three maintainers and one repeat-use window. |
-| C10 Business operations | deferred | TAD and GTM@0.1.3 | Support capacity, incident handling, and ongoing owner workload are not measured. | Product function | Record support/time costs during pilot. |
-| C11 Organization and obligations | deferred | ADR and GTM@0.1.3 | Contributor capacity, jurisdiction, data obligations, and license inventory need review before a public runtime expansion. | Product function | Review exact dependency and data scope before release. |
-| C12 Financial viability | deferred | GTM@0.1.3 | No linked unit economics, traffic, support cost, hardware energy, or cash evidence exists. | Product function | Build a decision-specific model only after pilot inputs exist. |
-| C13 Capital and milestones | deferred | MVP Roadmap@0.1.3 | No funding request or capital use is proposed; future milestone financing need is unknown. | Product function | Revisit only if a funded delivery is selected. |
-| C14 ADLC execution | deferred | MVP and Deploy Boundary@0.1.3 | Three implementation PRs are open with required checks passing. No protected merge, sync, deployment, or rollback receipt exists. | ADLC owner | Revisit after exact-head approval and at each separately authorized effect. |
-| C15 Audience projections | not-applicable | GTM@0.1.3 | No deck, business plan, or financial-model handoff is requested. Product function is the applicability reviewer; its review receipt is pending. | Product function | Revisit for a named audience decision. |
-| C16 Learning and next increment | covered | MVP Roadmap and GTM@0.1.3 | Three-observation learning cycle, thresholds, owners, stop condition, and successor trigger are specified. | Product function | Record actual outcomes before changing this revision. |
+| C01 Purpose, customer, pain | covered | PRD Problem statement@0.1.4 | Existing evaluator and Dashboard gap is source-grounded; user pain is a hypothesis. | Product function | Three maintainer observations. |
+| C02 Market and timing | deferred | GTM@0.1.4 | Segment counts, geography, timing, and two market-sizing methods are unknown. | Product function | Research bottom-up eligible teams and top-down category; record method and uncertainty. |
+| C03 Offer and alternatives | covered | PRD MoSCoW; ADR-AT-01@0.1.4 | Free local fixture offer and do-nothing/manual test alternative stated; differentiation and WTP unvalidated. | Product function | Offer test after interviews. |
+| C04 Product and experience | covered | Journey; PRD VCCs@0.1.4 | Source candidates implement bounded local evaluation and a read-only view; local saved-snapshot browser proof exists, but no user demo or runtime pilot exists. | Product function | Clean-checkout TTV pilot. |
+| C05 Architecture and data | covered | TAD@0.1.4 | AOS, Gateway, and Graph candidates use the shared suite-summary contract; protected integration and end-to-end runtime interoperability remain pending. | System architecture function | Merge exact heads, then verify integrated schema on a saved snapshot. |
+| C06 Quality, security, AI | covered | TAD security and VCCs@0.1.4 | Selected deterministic tests, hosted checks, and local saved-snapshot import pass; arbitrary evaluator egress, stale-trust comparison, and model-quality coverage remain open. Existing Gateway redirect/size tests pass as part of the pinned suite. | Evaluation function | Close named VCC gaps before pilot claims. |
+| C07 Decisions and tradeoffs | covered | ADR-AT-01@0.1.4 | Extend the existing owner; alternatives, FOSS, consequences, and revisit trigger recorded. | Product function | Revisit on incompatible consumer need or measured excess cost. |
+| C08 Smallest validated slice | covered | MVP@0.1.4 | Candidate code and local/hosted check receipts exist; no user demo or delivered runtime evidence exists. | Product function | Accept only with all Must VCC receipts. |
+| C09 Acquisition through retention | deferred | GTM@0.1.4 | Channel, activation, conversion, support, and retention are unknown. | Product function | Observe three maintainers and one repeat-use window. |
+| C10 Business operations | deferred | TAD and GTM@0.1.4 | Support capacity, incident handling, and ongoing owner workload are not measured. | Product function | Record support/time costs during pilot. |
+| C11 Organization and obligations | deferred | ADR and GTM@0.1.4 | Contributor capacity, jurisdiction, data obligations, and license inventory need review before a public runtime expansion. | Product function | Review exact dependency and data scope before release. |
+| C12 Financial viability | deferred | GTM@0.1.4 | No linked unit economics, traffic, support cost, hardware energy, or cash evidence exists. | Product function | Build a decision-specific model only after pilot inputs exist. |
+| C13 Capital and milestones | deferred | MVP Roadmap@0.1.4 | No funding request or capital use is proposed; future milestone financing need is unknown. | Product function | Revisit only if a funded delivery is selected. |
+| C14 ADLC execution | deferred | MVP and Deploy Boundary@0.1.4 | Three implementation PRs are open with required checks passing. No protected merge, sync, deployment, or rollback receipt exists. | ADLC owner | Revisit after exact-head approval and at each separately authorized effect. |
+| C15 Audience projections | not-applicable | GTM@0.1.4 | No deck, business plan, or financial-model handoff is requested. Product function is the applicability reviewer; its review receipt is pending. | Product function | Revisit for a named audience decision. |
+| C16 Learning and next increment | covered | MVP Roadmap and GTM@0.1.4 | Three-observation learning cycle, thresholds, owners, stop condition, and successor trigger are specified. | Product function | Record actual outcomes before changing this revision. |
 
 **Coverage**: 16/16 dispositioned; 8/15 applicable domains covered; 7 deferred; 1 not applicable.
 Unknowns remain gaps and do not raise readiness.

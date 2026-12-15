@@ -58,7 +58,6 @@ source_docs:
   - "agentic-os@e43e0242d76f14d941f238e97f77e75e43253042:bin/agentic-os-invocation.mjs"
   - "agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2:catalog/fleet-ownership.json"
   - "agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2:catalog/portable-skill-pins/code-review.json"
-  - "agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2:catalog/invocation.json"
   - "agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2:lib/portable-skill.mjs"
   - "agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2:package.json"
   - "agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2:scripts/project-portable-skill.mjs"

@@ -1,27 +1,27 @@
 ---
 title: "Shared Native Agent Skills — PRD-TAD-ADR-MVP-GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.5.6"
-date: "2026-12-14"
+version: "0.5.7"
+date: "2026-12-15"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product function"
 continuity_id: "SHARED-NATIVE-SKILLS-001"
-prd_revision: "0.5.6"
-tad_revision: "0.5.6"
-adr_revision: "0.5.6"
-mvp_revision: "0.5.6"
-gtm_revision: "0.5.6"
+prd_revision: "0.5.7"
+tad_revision: "0.5.7"
+adr_revision: "0.5.7"
+mvp_revision: "0.5.7"
+gtm_revision: "0.5.7"
 local_rung: "dev-proven"
 delivered_rung: "undocumented"
 lane: "authoring"
-worktree_id: "device-0232231d4a19--prd-tad-adr-mvp-gtm-skills"
+worktree_id: "device-0232231d4a19--native-skills-audit"
 agent_id: "codex"
 universal_scope: true
 load_policy: "on-demand"
 runtime_readiness_policy: "fail-closed"
 lifecycle_status: "proposed"
-guideline_revision: "3.5.4"
+guideline_revision: "3.5.5"
 source_docs:
   - "huijoohwee.github.io@c6fa32f466a3d5dc7fd61465c34d6edbdf3e3e32:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
   - "huijoohwee.github.io@4e7aaa182be1740f5f2d88a1629bd4b713da4d4f:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
@@ -86,31 +86,35 @@ source_docs:
   - "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195:skills/requesting-code-review/SKILL.md"
   - "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195:skills/receiving-code-review/SKILL.md"
   - "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195:LICENSE"
+  - "huijoohwee.github.io@2072bfd2999784882874d3558b5ebaf1bd3a6025:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
+  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:catalog/invocation.json"
+  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:runtime/agents/docs/SKILLS.md"
+  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:skills/software-forensics/SKILL.md"
+  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:skills/customizations/SKILL.md"
+  - "agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:catalog/skills.json"
+  - "agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:skills/code-review/SKILL.md"
+  - "agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:.github/workflows/validate.yml"
+  - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:skills/gateway-mcp/SKILL.md"
+  - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:skills/open-data-research/SKILL.md"
+  - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:references/index.json"
 ---
 
 # Shared Native Agent Skills — PRD-TAD-ADR-MVP-GTM
 
-**Join**: `SHARED-NATIVE-SKILLS-001@0.5.6` · **As of**: 2026-12-14 · **Owner**: Product function
+**Join**: `SHARED-NATIVE-SKILLS-001@0.5.7` · **As of**: 2026-12-15 · **Owner**: Product function
 
-This proposal selects standalone `agentic-skills` as the default portable source and `agentic-os` as its first
-consumer. AOS PR #891 (`19cd2feb242e3d802c192b0455d5f9dbfdaf1e2a`) merged as `d331f6d97478d2b7489f4ce2b273cf41274dd59d`;
-it adds exact-pinned bytes, digest checks, on-demand loading, and symlink-safe output-parent checks. Gateway PR #115
-(`67fdac9d2cabefd9f6aad73caa95b5110d2e8832`) merged as `212900da54be1ede727fe10f79554bb31a6ddca7`. Source PR #2
-(`1c80e0be31f422315d9a6bcd6bb204468e308811`) merged as `942365406e3121df1ee5f4f8f25b0c1228c09276` and adds the
-missing-plan refusal case. Required checks passed; no GitHub review ran for these three PRs. Local Qwen opinions are
-advisory only. Merged consumer code does not establish runtime use, quality, or production delivery. Product skills
-and host behavior remain with their owners; further repositories need their own exact pins and opt-in. It follows the parent
-[PRD/TAD/ADR authoring contract](./prd-tad-adr-mvp-gtm-guidelines.md) and [skill guidelines](./skill-guidelines.md).
+This proposal keeps standalone `agentic-skills` as the default portable source, `agentic-os` as the first
+consumer, and Gateway as the opted-in validation consumer. AOS PR #891 merged at
+`d331f6d97478d2b7489f4ce2b273cf41274dd59d`, Gateway PR #115 at `212900da54be1ede727fe10f79554bb31a6ddca7`,
+and source PR #2 at `942365406e3121df1ee5f4f8f25b0c1228c09276`; required checks passed at those historical heads.
+No GitHub review ran for those PRs. These merges prove code integration only; runtime use, quality, demand, and
+production delivery remain unproven. Product behavior and invocation stay with their existing owners. This record
+follows the parent [PRD/TAD/ADR authoring contract](./prd-tad-adr-mvp-gtm-guidelines.md) and
+[skill guidelines](./skill-guidelines.md).
 
-All five section roles use the same continuity ID and revision. `agentic-skills` main is
-`942365406e3121df1ee5f4f8f25b0c1228c09276`; its code-review skill remains 3,817 bytes with SHA-256
-`849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`. PR #1 and the EV-07 PR #2 are merged;
-`check` and `test` passed. AOS PR #891 merged to main at `d331f6d97478d2b7489f4ce2b273cf41274dd59d` from base
-`98a94a27863711e3b7be846c236a3913a2a2318e`; `test` and `budgets` passed. Gateway PR #115 merged to main at
-`212900da54be1ede727fe10f79554bb31a6ddca7` from base `c2bffea76b340d8f5e1df45b95885211331e54c9`; its
-`Integration Gate` passed. A local Gateway route read returned the pinned 3,817 bytes and digest offline. Exact-head
-approvals were granted, but no GitHub review ran; local Qwen feedback was advisory. Source and consumer code are
-integrated; runtime use, demand, time saved, broader fleet use, and production delivery remain unproven.
+At this audit, protected `agentic-skills` main is `5f41392ac6f64741e87b445ff78765ac6b794a40`; its catalog
+records `code-review` at 4,508 bytes with SHA-256 `29adc9082762cad484eb314c8f64ff6990eec4fcb4301ebdd7fc70558e33b21e`.
+AOS and Gateway remain bound to the earlier exact `e7553e213b97c70690502f82ef8d328b88295319` / `849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7` revision. Keep that as a reviewed pin boundary; use the existing source-triggered Gateway PR path for any adoption. A local `agentic-skills` `npm run check` passed; current-source tests and consumer refresh checks were not run.
 
 ## Joined identity and bounds
 
@@ -120,7 +124,7 @@ integrated; runtime use, demand, time saved, broader fleet use, and production d
 | Intent | `INT-01` | Publish one portable skill owner and let named consumers resolve exact reviewed bytes. |
 | Directives | `DIR-01`–`DIR-07` | One standalone owner for portable skill content; preserve runtime and product owners; keep skills advisory; pin consumer bytes; load on demand; make no unsupported adoption, demand, or readiness claim. |
 | Product criteria | `PRD-SKL-01`–`PRD-SKL-07` | User outcome and measurable acceptance below. |
-| Five section roles | PRD/TAD/ADR/MVP/GTM `0.5.6` | One joined proposal, not five separate artifacts. |
+| Five section roles | PRD/TAD/ADR/MVP/GTM `0.5.7` | One joined proposal, not five separate artifacts. |
 | Delivery boundary | Public source; AOS PR #891 and Gateway PR #115 are merged | AOS is the default consumer; Gateway is the opted-in validation consumer. Merges establish code integration, not runtime use or production delivery. Other consumers remain opt-in. |
 
 **Operating bounds.** The first AOS integration is one skill, one exact `agentic-skills` revision,
@@ -149,7 +153,7 @@ package or projection below 500 kB.
 
 | Rank | Pain hypothesis | Near-built solution | Evidence and state |
 |---|---|---|---|
-| P1 | Portable instructions spread across the planned consumer fleet can drift, making maintainers repeat edits and re-review behavior. | Use standalone `agentic-skills` as the default source for portable skill bodies; package one exact, verified projection in AOS and load it on demand. Other repositories opt in by exact pin. | The public source catalog and digest are verified. AOS PR #891 and Gateway PR #115 merged the exact projection and local route; Gateway retrieval matched the source offline. Drift, time lost, runtime use, workarounds, and user impact remain unmeasured. |
+| P1 | Portable instructions can diverge across consumers, forcing repeat review and making current behavior hard to identify. | Keep one source catalog and use the existing exact-pin projections and source-triggered Gateway PR path. | Protected source main now records a newer `code-review` body; AOS and Gateway still bind their earlier exact revision. The local source catalog check passed; consumer refresh, runtime use, time saved, and user impact remain unmeasured. |
 | P2 | Host-specific packaging can make one procedure appear to have multiple owners. | Keep host manifests and generated files as read-only projections of one skill body. | Gateway's merged PR #115 reads the shared bytes; repeated cross-owner use is not yet observed. |
 | P3 | A reviewer in the implementer's own harness can be mistaken for independent release review. | Make the skill produce advisory findings; retain the independent evaluator and protected review gate in each repository's release workflow. | The governing guidelines require an evaluator distinct from the implementer. No new independent-review mechanism is proposed here. |
 
@@ -209,7 +213,7 @@ pull request, certify independence, merge, deploy, or grant execution access.
 | VCC | Observable end state | Required check |
 |---|---|---|
 | VCC-01 | Exactly one standalone source owner and one discoverable identity exist for the pilot skill. | Inspect the `agentic-skills` catalog, owner record, and consumer projections; reject duplicate definitions or unregistered paths. |
-| VCC-02 | AOS resolves exact owner bytes by default, and Gateway validates cross-host reuse. | Merged AOS projection and Gateway route checks bind the source digest; Gateway returned the same 3,817 bytes offline. This is code-conformance evidence, not measured runtime use. Reject byte drift, missing files, and unpinned revisions; wider fleet opt-in remains separate. |
+| VCC-02 | AOS resolves its selected exact owner bytes by default, and Gateway validates the selected revision through its read-only route. | Historical AOS/Gateway checks bind `e7553e213b97c70690502f82ef8d328b88295319` and returned the matching 3,817-byte digest offline. Newer source bytes remain a separate owner-reviewed adoption; runtime use is unmeasured. |
 | VCC-03 | Review output is tied to one plan, repository, base, head, and bounded diff. | One local synthetic run returned refusal with no findings for EV-03 (stale base) and EV-07 (missing plan). The initial response failed JSON validation; a constrained retry passed. This is narrow contract evidence, not general review-quality evidence. |
 | VCC-04 | Every reported finding has a source location and evidence; feedback is verified before implementation. | Check valid, stale, unsupported, and unresolved examples. No unsupported claim is treated as accepted. |
 | VCC-05 | The skill cannot be represented as the independent release gate. | Inspect instructions and consumer workflow; require the independent evaluator and protected checks separately. |
@@ -240,21 +244,19 @@ and copies no upstream content.
 
 ## TAD — Reference implementation and ownership
 
-The reusable artifact is a small instruction package, not an executing service. `agentic-skills` is
-the default source for portable content. AOS is the first default consumer; Gateway is the opted-in
-validation consumer. Merged PR #891 packages the read-only, digest-verified projection, default invocation
-metadata, and generated documentation index. Merged Gateway PR #115 pins the same source in its read-only
-reference catalog; its route was verified offline. This records code integration, not runtime use. Preserve product owners; other consumers need
-their own exact pin and opt-in. Bodies and references load only on demand.
+The reusable artifact is a plain instruction package. `agentic-skills` owns portable content; AOS is the
+first default consumer and Gateway opted in through its read-only reference route. Their merged integrations
+verify exact local bytes and load on demand; they do not prove runtime use. Other consumers choose their own
+pins and opt-in; product skills and invocation stay with their owners.
 
 | Capability | Reference implementation owner | Contract and boundary |
 |---|---|---|
 | Cross-fleet skill identity and authoring rules | `huijoohwee.github.io/guidelines/skill-guidelines.md` | Owns portable skill structure and cross-repo authoring policy; this product record does not redefine those rules. |
-| Portable skill source and source catalog | Public standalone `agentic-skills` repository at `e7553e213b97c70690502f82ef8d328b88295319` | Owns shared skill bodies, small local references, stable IDs, paths, and source revision/digest metadata. It contains no invocation grammar, command runtime, credentials, or product schemas. The current code-review skill digest is `849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`. |
-| Invocation syntax, discovery, and load | `agentic-os` invocation core, dictionaries, and route catalog | Owns `/`, `#`, and `@` syntax and `/skill.discover` and `/skill.load`. Merged PR #891 adds portable metadata and on-demand local body loading. AOS does not own the shared skill semantics. |
-| OS skill index and package adapter | `agentic-os/runtime/agents/docs/SKILLS.md`, `agentic-os/runtime/agents/MIGRATION-DOCS.json`, and `agentic-os/package.json` | Merged PR #891 adds the exact pinned package projection, digest checks, default metadata, and generated read-only index entry. Its projection check ties the index to the pin; do not maintain a second body or fetch during invocation. Package presence grants no permission. |
+| Portable skill source and source catalog | `agentic-skills` at `5f41392ac6f64741e87b445ff78765ac6b794a40` | Owns shared skill bodies, references, stable IDs, paths, and revision/digest metadata. Current `code-review` is 4,508 bytes / `29adc9082762cad484eb314c8f64ff6990eec4fcb4301ebdd7fc70558e33b21e`; consumer pins still select the earlier exact 3,817-byte body. |
+| Invocation syntax, discovery, and load | `agentic-os` invocation core, dictionaries, and route catalog | Owns `/`, `#`, and `@` plus the registered `/skill.discover` and `/skill.load` read-only routes. Portable content does not define command handlers or permissions. |
+| OS skill index and package adapter | `agentic-os/runtime/agents/docs/SKILLS.md`, `catalog/invocation.json`, and `catalog/portable-skill-pins/` | Pins and verifies local bytes; the body loads on demand. Eight native skill files exist; package presence and metadata grant no permission. |
 | Fleet ownership and consumer map | `agentic-os/catalog/fleet-ownership.json` | Remains the fleet-wide owner/consumer inventory. It names `agentic-skills` as the portable source; AOS is the first selected default consumer. Other repos own their exact pins, opt-ins, and refresh decisions. The map does not duplicate skill descriptions or bodies. |
-| Gateway product integration | `agentic-gateway/plugins/`, `skills/`, and `references/` | `gateway-mcp` and `open-data-research` remain Gateway-owned with their Gateway tools and Singapore catalog. Merged PR #115 opts Gateway into the shared `code-review` skill through an exact pin and existing read-only reference route. No wholesale migration or second edited procedure is allowed. |
+| Gateway product integration | `agentic-gateway/plugins/`, `skills/`, and `references/` | `gateway-mcp` and `open-data-research` remain product-owned with their transports, tools, and Singapore data. Its shared `code-review` entry remains an exact pinned read-only reference. Do not move product bindings or duplicate the shared body. |
 | Product-specific skill projections | Each owning product repo, including Graph's existing vdeoxpln registry and generators | Domain skill metadata, product workflows, data, credentials, and tool bindings remain with the product owner. A shared developer skill is consumed by exact pin and added to product runtime metadata only when required by that host. |
 | Independent review and release | Each consumer repository's protected workflow | Requires the repository's distinct evaluator, exact-head review, required checks, and current authority. Skill output alone satisfies none of these. |
 
@@ -266,12 +268,20 @@ approval, consumer opt-in, an exact revision/digest pin, and a read-only project
 Keep mixed skills split at the content boundary; do not migrate whole directories or infer another
 repository's adoption from its use of AOS.
 
-**Dependency direction**: authoring guideline → `agentic-skills` portable source → exact AOS source pin
-→ generated local package projection → AOS metadata discovery and on-demand load. Other consumers
-follow the same direction only after their own opt-in. `agentic-os` owns invocation routes and the
-execution boundary; shared skills do not depend on AOS runtime code. Consumer adapters may add
-supported host bindings but may not edit shared skill bodies or create reverse dependencies.
-Product-specific skills and capability documentation stay with their existing owners.
+**Dependency direction**: authoring guideline → portable source → exact consumer pin → verified local
+projection → owner-controlled discovery and on-demand load. Consumers opt in independently; shared
+content has no host runtime dependency and never replaces product-owned skills, tools, or policy.
+
+### Native capability audit and recommended increments
+
+| Rank | Audited capability | Minimum recommendation | Evidence boundary |
+|---|---|---|---|
+| P1 · Near-built source refresh | The source catalog contains one portable `code-review` skill; its current body adds a clearly labeled local fallback and preserves the independent-review boundary. AOS and Gateway still pin the earlier revision. | Reuse the existing source-triggered Gateway PR workflow and exact-pin projections. Review the new source head and checks in each owner lane; do not auto-merge, deploy, or imply consumer adoption from a source update. | The current source `npm run check` passed locally. Current-head tests, CI, consumer refresh, and runtime use remain unverified. |
+| P2 · Discovery reach | AOS has eight native skill files, but `@skill:` descriptors expose `trading`, `web-app`, and shared `code-review`; the executable route catalog registers only `/skill.discover` and `/skill.load`. Other lifecycle operations appear in skill documentation, not as registered slash commands. | Add a small owner-to-skill-to-route crosswalk to existing metadata. Expose more native IDs only through the current discovery/load contract after parity checks; add no command aliases without a real handler, owner, effect boundary, and check. | Static catalog and documentation audit only; discovery success and missed-skill frequency are unknown. |
+| P3 · Feature investigation | AOS already has `software-forensics` for stateful UI/source evidence and `customizations` for skill authoring and packaging. | Extend those native instructions only where a measured gap exists: capture authorized input/action/state/output/error behavior, evidence and unknowns, then hand off a neutral behavior contract to its owning repository. Do not create a second forensic skill or runtime. | No new investigation implementation or product behavior is authorized by this record. |
+| P4 · Product skill ownership | Gateway's two local skills bind its MCP transports, profiles, open-data tools, freshness, and product caveats. | Keep those skills Gateway-owned. Share a procedure only when it is host-neutral and repeated use justifies a source entry; keep connectors, credentials, and datasets local. | Gateway's current skill files and exact reference index were inspected; user adoption is unmeasured. |
+
+These are successor recommendations for owner review; this record adds no runtime or consumer update.
 
 **External design reference — provenance only.** For review structure, consult the pinned
 [requesting-code-review](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md)
@@ -289,7 +299,7 @@ production delivery remain separate lanes; each needs its own exact evidence and
 
 | Lane or boundary | State and residency | Evidence Reference | Operator instruction | Rollback statement |
 |---|---|---|---|---|
-| Authoring lane | `agentic-skills` source is public at `942365406e3121df1ee5f4f8f25b0c1228c09276`; this PRD revision is a local candidate. | Source PR #2, AOS PR #891, and Gateway PR #115 merged with required checks passing. Exact-head approvals were granted; no GitHub review ran for these PRs. Local Qwen opinions are advisory. | This record selects AOS and records Gateway's opt-in; it grants no merge or deployment authority. | Revert an affected consumer pin to its last verified digest; preserve the canonical skill source. |
+| Authoring lane | `agentic-skills` source main is `5f41392ac6f64741e87b445ff78765ac6b794a40`; this PRD revision is a local candidate. | Source `npm run check` passed locally. Historical source and consumer PR checks passed at their recorded heads; current-source tests and consumer checks were not run. | This record selects AOS and records Gateway's opt-in; it grants no merge or deployment authority. | Revert an affected consumer pin to its last verified digest; preserve the canonical skill source. |
 | A · Authoring → Mirror | Closed; no mirror artifact is created. | Before opening: reviewed exact protected source SHA, required checks, and sealed artifact digest. | None recorded; require the repository owner's explicit instruction for the exact SHA. | Discard the candidate mirror artifact and verify the prior mirror identity and digest remain served. |
 | Mirror lane | Closed; if later used, keep the sealed artifact on the ephemeral runner until its gate completes. | No mirror receipt exists. | None recorded. | Delete only the unpromoted candidate artifact and verify the prior mirror is intact. |
 | B · Mirror → Delivery | Closed; no public artifact is deployed. | Before opening: matching sealed artifact, successful Development readback, and current exact-head authorization. | None recorded; deployment needs separate authorization. | Redeploy the prior exact protected revision through the current controller and capture a fresh readback receipt; never use a local Git reset. |
@@ -441,10 +451,9 @@ projection.
 
 ### Selected slice and implementation state
 
-1. Use public `agentic-skills` as the default source for portable skill bodies. Its first-party
-   `code-review` skill is pinned at `e7553e213b97c70690502f82ef8d328b88295319`, with digest
-   `849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`; source main is now
-   `942365406e3121df1ee5f4f8f25b0c1228c09276` after the evaluation-only EV-07 change.
+1. Use public `agentic-skills` as the default source for portable skill bodies. AOS and Gateway still
+   select `e7553e213b97c70690502f82ef8d328b88295319` / `849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`;
+   current source main is `5f41392ac6f64741e87b445ff78765ac6b794a40` with a newer catalog digest.
 2. AOS PR #891 implemented the first default consumer: an exact-pinned generated read-only package
    projection, digest checks, metadata discovery by default, and body loading on demand. It merged
    at `d331f6d97478d2b7489f4ce2b273cf41274dd59d` after `test` and `budgets` passed.
@@ -459,18 +468,17 @@ projection.
 
 ### Readiness and gates
 
-The source and both consumer integrations are merged: source main `942365406e3121df1ee5f4f8f25b0c1228c09276`,
-AOS main `d331f6d97478d2b7489f4ce2b273cf41274dd59d`, and Gateway main
-`212900da54be1ede727fe10f79554bb31a6ddca7`. Their required checks passed and exact-head approvals
-were granted. No GitHub review ran; local Qwen opinions are advisory, not independent review. The Gateway
-route returned the pinned bytes and digest offline. Demand, runtime use, time saved, broad adoption, and
-model quality remain unvalidated; no production delivery is claimed.
+The source and consumer integrations are merged. Current source main is
+`5f41392ac6f64741e87b445ff78765ac6b794a40`; AOS and Gateway still select their verified earlier pin
+`e7553e213b97c70690502f82ef8d328b88295319`. Historical required checks passed and Gateway returned the
+selected bytes offline. No GitHub review ran for those integrations. Demand, runtime use, time saved,
+broad adoption, and model quality remain unvalidated; no production delivery is claimed.
 
 | Gate | Required evidence | Failure response |
 |---|---|---|
-| G1 · Owner | Public source main `942365406e3121df1ee5f4f8f25b0c1228c09276` resolves the catalog and skill; consumers pin the unchanged skill at `e7553e213b97c70690502f82ef8d328b88295319` with digest `849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7`; `check` and `test` passed. | Preserve the exact revision/digest in source and consumer records; refuse a mismatched projection. |
+| G1 · Owner | Current source main `5f41392ac6f64741e87b445ff78765ac6b794a40` records 4,508 bytes / `29adc9082762cad484eb314c8f64ff6990eec4fcb4301ebdd7fc70558e33b21e`; local `npm run check` passed. Consumers still select the earlier exact pin; current-source tests and consumer checks were not run. | Preserve both exact bindings; adopt new source bytes only through owner-reviewed consumer PRs and their required checks. |
 | G2 · Provenance | Fleet ownership names `agentic-skills` as default portable source; AOS package bytes match its exact source revision. | Refuse distribution; reconcile the owner or package before retry. |
-| G3 · Consumer | Merged AOS package and Gateway route bind the exact pin; the Gateway route reads the same 3,817-byte body with matching SHA-256 and no network. | Code integration is verified; do not claim runtime use until observed. Revert only the affected consumer pin; preserve the shared source. |
+| G3 · Consumer | Historical AOS package and Gateway route checks bind the selected pin; Gateway returned its 3,817-byte body with matching SHA-256 offline. | Integration at that pin is verified; adoption of newer source bytes and runtime use are not. Revert only an affected consumer pin; preserve the shared source. |
 | G4 · Review behavior | A seeded finding uses `blocker`, `major`, or `minor`, with location, evidence and a criterion link; execute EV-03 and EV-07 to verify stale-head and missing-plan refusal; incoming advice is verified before edits. | Fix the skill or mark the case unsupported; do not infer a pass. |
 | G5 · Independence | Consumer release workflow still requires its distinct evaluator and exact-head required checks. | Block release under the existing workflow; skill output cannot waive the gate. |
 | G6 · Cost and privacy | No runtime dependency, network fetch, secret exposure, paid service, or nonzero skill-load cost. | Stop the affected operation and remove the unsupported dependency or route. |
@@ -481,7 +489,7 @@ Reveal: emit findings tied to the acceptance plan and exact head. Close: verify 
 evidence-backed disposition, and show the independent gate as a separate pending status. No live code
 is changed by the skill demo.
 
-**Source evidence — `ER-SKILLS-SOURCE-01`.** Source PR #1 merged at
+**Historical source evidence — `ER-SKILLS-SOURCE-01`.** Source PR #1 merged at
 `e7553e213b97c70690502f82ef8d328b88295319`; source PR #2 (`1c80e0be31f422315d9a6bcd6bb204468e308811`)
 merged as `942365406e3121df1ee5f4f8f25b0c1228c09276`, adding EV-07. Required `check` and `test` passed.
 The source catalog records the unchanged `code-review` body at 3,817 bytes and SHA-256
@@ -512,7 +520,7 @@ existing capability and reuse-adjusted cost, then distance to a collected first 
 | Phase / outcome | Pain evidence / rank | Reuse / new delta / owner | Prerequisite / exit VCC | Bounds / wait condition | Stop, recovery / next check |
 |---|---|---|---|---|---|
 | 0 · Discovery | P1 duplication hypothesis; future portfolio is sponsor-stated, adoption remains unmeasured. | Outstanding; Product owner records evidence. It is not a prerequisite to the already selected bounded AOS integration. | Before wider fleet expansion or outcome claims: three maintainer observations; repeated pain from at least two; each additional consumer opts in explicitly. | ≤3 active hours when resumed; outreach still needs separate approval. Wait on replies without an ETA; recheck on response/refusal. | Do not claim validated pain, savings, or broad adoption. If observations fail the threshold, stop expansion and record a successor decision with evidence. |
-| 1 · Portable source | Public source and license are established; pain validation remains deferred. | `agentic-skills` source, catalog, MIT license, one code-review skill, validator and source checks; source owner. | PR #1 and EV-07 PR #2 are merged at source main `942365406e3121df1ee5f4f8f25b0c1228c09276`; `check` and `test` pass. This is source evidence only. | One skill; 300 changed lines per review, 8,000 input and 2,000 output tokens; no paid runtime. | Preserve exact source revision/digest; stop on a cap, license, privacy, or provenance failure. |
+| 1 · Portable source | Public source and license are established; pain validation remains deferred. | `agentic-skills` source, catalog, MIT license, one code-review skill, validator and source checks; source owner. | Current main is `5f41392ac6f64741e87b445ff78765ac6b794a40`; local `check` passed, but current-head tests and CI were not checked. This is source evidence only. | One skill; 300 changed lines per review, 8,000 input and 2,000 output tokens; no paid runtime. | Preserve exact revision/digest; owner-review any consumer update and stop on a cap, license, privacy, or provenance failure. |
 | 2 · AOS default consumer | Owner-selected first consumer; PR #891 merged the exact projection, default metadata, on-demand load, and generated index. | Maintain exact source bytes in AOS; load body/references on demand; AOS owner. | Merge `d331f6d97478d2b7489f4ce2b273cf41274dd59d`; `test` and `budgets` passed; local Qwen review was advisory. Runtime use is unmeasured. | One skill; one default consumer; local/offline pins; no paid runtime. Further hosts remain opt-in. | Revert only the affected AOS pin on drift. Follow AOS review and promotion workflow. |
 | 2a · Gateway validation consumer | Opted-in second host checks whether the portable bytes work through another existing runtime. | Pin the same `code-review` source in Gateway's read-only reference catalog; Gateway owner. | PR #115 merged as `212900da54be1ede727fe10f79554bb31a6ddca7`; `Integration Gate` passed and offline retrieval matched the digest. Local Qwen review was advisory. | One skill and one existing route; no new runtime or network fetch. Broader Gateway skill migration remains out of scope. | Revert only the Gateway pin on drift. Follow Gateway review and promotion workflow. |
 | 3 · Paid path test | Only after an opted-in team reports a repeat need. | Offer manual setup using existing local tooling; Product owner. | Real request, quoted offer, fulfillment boundary, and payment receipt; stated interest alone is not a sale. | $0 added infrastructure; separate approval for outreach and payment handling; no completion ETA while awaiting a buyer. | Stop if there is no request or collected payment; do not report first-dollar or repeat-demand evidence. Revisit after a new buyer event. |
@@ -561,7 +569,7 @@ No other repository is automatically enrolled or migrated.
 ## C01–C16 coverage and deferred evidence
 
 Coverage status records whether this proposal makes a decision or exposes a gap; it does not claim
-runtime readiness. Each row joins `SHARED-NATIVE-SKILLS-001@0.5.6` and the exact source revisions in
+runtime readiness. Each row joins `SHARED-NATIVE-SKILLS-001@0.5.7` and the exact source revisions in
 `source_docs` above.
 
 | Domain | Disposition | Evidence or explicit gap | Owner and next check |
@@ -570,10 +578,10 @@ runtime readiness. Each row joins `SHARED-NATIVE-SKILLS-001@0.5.6` and the exact
 | C02 · Market and timing | deferred | No geography, TAM/SAM/SOM, two market estimates, timing evidence, or segment size is grounded. | Product owner: collect two independent estimates if discovery confirms repeated pain and before any audience plan. |
 | C03 · Offer and alternatives | covered | Free local package is the reuse offer; manual duplication and each host's built-in review are the do-nothing alternatives. Paid setup remains a hypothesis. | Product owner: compare the offer after three observations; keep payment and stated WTP separate. |
 | C04 · Product and experience | covered | The procedure is on-demand, local, and read-only with a manual fallback. Accessibility and device-specific discovery are host-owned gaps. | Consumer owners: inspect mobile/browser/offline and accessibility behavior before adoption. |
-| C05 · Architecture and data | covered | `agentic-skills` is the default portable-content source; merged AOS PR #891 provides the local projection and on-demand loader. Merged Gateway PR #115 pins the same bytes; its local route returned matching digest. | AOS and Gateway owners: observe local use and record quality; further consumers opt in and pin independently. |
+| C05 · Architecture and data | covered | AOS PR #891 and Gateway PR #115 proved local projections at the selected earlier pin. Source main now contains a newer exact `code-review` revision; consumers have not adopted it. | AOS and Gateway owners: decide on the source-triggered review PR, run their checks, and observe local use; further consumers opt in independently. |
 | C06 · Quality, security, and AI | deferred | Risk and privacy rules are defined; only the narrow synthetic EV-03/EV-07 refusal check ran. No approved product model, quota proof, or broader quality/security evaluation exists. | OS and consumer evaluators: verify local model/token cap, security cases, and evaluation before distribution. |
 | C07 · Decisions and tradeoffs | covered | ADR-01 selects `agentic-skills` as default source for portable content, AOS as the first default consumer, on-demand bodies, host-owned invocation, and no global enrollment; duplicate bodies and an advisory reviewer as a release gate are rejected. | Product owner: revisit only at the stated triggers in ADR-01. |
-| C08 · Smallest validated slice | covered | Public source and both consumer integrations are merged with exact offline byte proof. Eight VCCs are defined; runtime use, independent review evidence, and five manual cases remain open. | AOS and Gateway owners: observe the integrated flows; obtain opt-ins only for later consumers. |
+| C08 · Smallest validated slice | covered | Public source and both consumer integrations are merged with exact offline byte proof. Eight VCCs are defined; runtime use, independent review evidence, and six of eight manual cases remain open. | AOS and Gateway owners: observe the integrated flows; obtain opt-ins only for later consumers. |
 | C09 · Acquisition and retention | deferred | No channel, sales cycle, activation, conversion, repeat use, or support evidence exists. | GTM owner: revisit after consumer trials and a paid setup request. |
 | C10 · Business operations | deferred | No support capacity, incident workflow, supplier, or continuity plan exists; pilot cap is one engineer-day. | Operator: define only if a team requests paid setup or production support. |
 | C11 · Organization and obligations | deferred | MIT first-party source is public, but third-party contribution review, jurisdiction, per-consumer license compatibility, and further repository permissions/opt-ins remain unverified. | Repository owners: verify FOSS compatibility and exact consumer authority before each additional adoption. |

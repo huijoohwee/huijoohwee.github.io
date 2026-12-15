@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light dark;
+  background: var(--agentic-base-surface);
+}
+
+body {
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  max-width: 76rem;
+  color: var(--agentic-base-text-primary);
+}
+
+h1 {
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-block-end: 1.5rem;
+}
+
+nav a, #reference-selection a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+#gateway-reference-browser {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#reference-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block-end: 0.5rem;
+}
+
+#reference-filters label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+#reference-filters label:last-child {
+  flex: 1 1 16rem;
+}
+
+#reference-filters select, #reference-filters input {
+  width: 100%;
+  min-height: 44px;
+}
+
+#reference-details {
+  margin-block-end: 0.5rem;
+}
+
+#reference-details pre {
+  max-height: 15rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+#reference-view {
+  min-width: 0;
+  overflow: auto;
+  max-height: 65vh;
+  border: 1px solid var(--agentic-base-border);
+  border-radius: 0.5rem;
+}
+
+#reference-toolbar .base-layout-picker,
+#reference-toolbar .base-record-controls button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#reference-selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  min-height: 44px;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}

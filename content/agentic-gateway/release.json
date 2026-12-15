@@ -1,0 +1,142 @@
+{
+  "schema": "agentic-gateway/static-pages-release/v1",
+  "source": {
+    "repository": "huijoohwee/agentic-gateway",
+    "revision": "fd55f24bd4205c4c4c34bb3d7a06b9465d6076bb"
+  },
+  "basePath": "/agentic-gateway/",
+  "fileCount": 26,
+  "payloadBytes": 721641,
+  "files": [
+    {
+      "path": "connectors/web-app-capabilities.mjs",
+      "bytes": 20498,
+      "sha256": "b0f794893ce6e889e85c25f972dca32dc93e6905372b9fea571d52180292ba34"
+    },
+    {
+      "path": "connectors/web-app-manifest.mjs",
+      "bytes": 25874,
+      "sha256": "96b49b7899aa5018f046ce45e40d93f525d04aa13773e9f69b616c095b782cd2"
+    },
+    {
+      "path": "gateway-security.json",
+      "bytes": 261,
+      "sha256": "ed2efd05d89988c19bc6ac6b5e3b9d06d01501146aa50c3084fdf7e25be5de3a"
+    },
+    {
+      "path": "icons/icon-any.svg",
+      "bytes": 364,
+      "sha256": "d61c994cc20d5e4410b0bd9ecdcfa097d1d5bb6cf84c96bca635c62189d213e7"
+    },
+    {
+      "path": "icons/icon-maskable.svg",
+      "bytes": 346,
+      "sha256": "3384a18dc51f2a813e3fd1a6faa09fa1a5e5a686b7c9ee41e4fc77c51585be77"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8801,
+      "sha256": "fd5851252f0f1e793879b58ae1d6fa9eb6e40ecd4b4045bac168249f06b98fea"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1067,
+      "sha256": "939721e4008a40f28594af8bdd7c122e388d9b22534ef1e6799dc771023691a1"
+    },
+    {
+      "path": "licenses/agentic-base-record-links.txt",
+      "bytes": 1067,
+      "sha256": "939721e4008a40f28594af8bdd7c122e388d9b22534ef1e6799dc771023691a1"
+    },
+    {
+      "path": "licenses/agentic-base-views-react.txt",
+      "bytes": 1067,
+      "sha256": "939721e4008a40f28594af8bdd7c122e388d9b22534ef1e6799dc771023691a1"
+    },
+    {
+      "path": "licenses/agentic-design-system.txt",
+      "bytes": 1272,
+      "sha256": "b2e476300173b31043c1222c840b5cd3a8c234d50ffc5f44f104fcbf66fc5ffe"
+    },
+    {
+      "path": "licenses/react-dom.txt",
+      "bytes": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": "licenses/react.txt",
+      "bytes": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 1323,
+      "sha256": "5555abfae7acef761e1986b8155d37348085488286772ed4a0f804aae8f11b21"
+    },
+    {
+      "path": "reference-view.css",
+      "bytes": 1577,
+      "sha256": "57b7f56d6ee47b0f7b314019e5c26fdbed7db312a59efdfffd6224d9465100a8"
+    },
+    {
+      "path": "reference-view.mjs",
+      "bytes": 9568,
+      "sha256": "3f8e0ac4dfeebe4df592cd3bfaba78aa671d29c56edc48f7c63afe79ed204747"
+    },
+    {
+      "path": "references/browse.json",
+      "bytes": 143377,
+      "sha256": "5cd3c7c929ed25fce2080b29af1af16d735b7e4213c8ec834a7dd6cc2ee24563"
+    },
+    {
+      "path": "references/index.json",
+      "bytes": 19814,
+      "sha256": "f11c5d00c1bd4a4ea1275364feff9e9033f5a0357bae295ea0466dcfd6c9c4b5"
+    },
+    {
+      "path": "references/pin.json",
+      "bytes": 247,
+      "sha256": "f8553b75cd6f4a06fb4a7523bd3190a31ec00c2772b7f471866fc3616a67b356"
+    },
+    {
+      "path": "resolver.mjs",
+      "bytes": 5333,
+      "sha256": "57328c6fe58e2c10c0ea276084d4880dfe2b84d7cbdcb1aa73e6287ab018237c"
+    },
+    {
+      "path": "shared/annotation-targets.js",
+      "bytes": 8005,
+      "sha256": "60e75bf2e31cdc84f75b8b36d4b49409e3c0e13b7be619b0369cd44b6248d1fe"
+    },
+    {
+      "path": "shared/base.css",
+      "bytes": 60120,
+      "sha256": "617630d50cd66a62ef3561da6f7ecb17bf9eff3756145c317419c382b5aa65ca"
+    },
+    {
+      "path": "shared/base.js",
+      "bytes": 396527,
+      "sha256": "437414555b0677edad39ff86b740153b919a11e18ae017102fd8cea6589d53aa"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 2512,
+      "sha256": "6b18c08bbd0568e7577a6276ad780940e72c7b46bb3f5cc60b909214219ed604"
+    },
+    {
+      "path": "transfer/browser-files.mjs",
+      "bytes": 2056,
+      "sha256": "5816be9e6336695bf53e5b4d4d3019e99c1ccb18a8665783ece9471dfa52f595"
+    },
+    {
+      "path": "transfer/record-export.mjs",
+      "bytes": 2471,
+      "sha256": "79e108308b536935f48277d956a25a76d0fa9c3fe0a90e2b63cb3645a121c5b8"
+    },
+    {
+      "path": "vendor/agentic-base/record-links.mjs",
+      "bytes": 5922,
+      "sha256": "e93cb76b0b59b60af426be88b8bbd5b6ba1357ee771c1905ddfc339ba73003dc"
+    }
+  ]
+}

@@ -33,14 +33,12 @@ source_docs:
   - "huijoohwee.github.io@2072bfd2999784882874d3558b5ebaf1bd3a6025:guidelines/prd-tad-adr-mvp-gtm-diagram-guidelines.companion.md"
   - "huijoohwee.github.io@2072bfd2999784882874d3558b5ebaf1bd3a6025:guidelines/prd-tad-adr-mvp-gtm-diagram-canvas-render.companion.md"
   - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:runtime/agents/docs/AGENT-TOOLKIT.md"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:catalog/dictionaries/DICTIONARY-COMMAND.md"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:catalog/dictionaries/DICTIONARY-SEMANTIC.md"
-  - "agentic-os@c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c:catalog/dictionaries/DICTIONARY-BINDING.md"
   - "agentic-graph@7dba54741d0d113f37231e824564f7a284dbf880:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
   - "agentic-graph@7dba54741d0d113f37231e824564f7a284dbf880:canvas/src/features/agent-ready/missionControlProjection.ts"
   - "agentic-graph@7dba54741d0d113f37231e824564f7a284dbf880:canvas/src/features/agent-ready/agentMissionDashboardSnapshot.ts"
   - "agentic-graph@7dba54741d0d113f37231e824564f7a284dbf880:docs/runtime-readiness-contract.md"
   - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:README.md"
+  - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:references/index.json"
   - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:mcp/prompts.mjs"
   - "agentic-gateway@dc6a6a9d702138615fc558d15512f29e768628a7:test/reviewed-api-tools.test.mjs"
 ---
@@ -58,7 +56,7 @@ and passing checks are recorded below. No protected merge, deployment, user pilo
 |---|---|---|
 | agentic-os | The on-demand Agent Toolkit binds target, candidate, adapter, evaluator, dataset, and metric identities to declared digests. It supports evaluation, comparison, profiling, and review-pending proposals. Stored telemetry is metadata-only; evaluator work is injected by the application. | Remains the shared contract and evidence owner. Extend its current evaluator path; do not add a second runner, database, or dashboard. See [Agent Toolkit](https://github.com/huijoohwee/agentic-os/blob/c1acbbd5f6c87da4f66f6286d7fa7eb97625c54c/runtime/agents/docs/AGENT-TOOLKIT.md). |
 | agentic-graph | The Agent Mission Manifest Dashboard displays run and evaluation status, score, spans, and evidence. Its current view is explicitly read-only and has no execution or release authority. | Reuse the existing Observe & Evaluate card and Evaluation evidence view to render sanitized case summaries. See [Agent Mission Dashboard](https://github.com/huijoohwee/agentic-graph/blob/7dba54741d0d113f37231e824564f7a284dbf880/canvas/src/features/agent-ready/AgentMissionDashboardView.tsx) and [mission projection](https://github.com/huijoohwee/agentic-graph/blob/7dba54741d0d113f37231e824564f7a284dbf880/canvas/src/features/agent-ready/missionControlProjection.ts). |
-| agentic-gateway | Gateway owns MCP prompt and tool contracts. | Add only Gateway-owned deterministic cases against existing interfaces. Gateway does not become the shared evaluator. See [Gateway prompts](https://github.com/huijoohwee/agentic-gateway/blob/dc6a6a9d702138615fc558d15512f29e768628a7/mcp/prompts.mjs) and [adversarial fixture candidate](https://github.com/huijoohwee/agentic-gateway/blob/902b2006489514e99b19b8e9aacf665431c5e4a1/test/agent-toolkit-adversarial.test.mjs). |
+| agentic-gateway | Gateway owns MCP prompt and tool contracts; its pinned reference index resolves the shared command, semantic, and binding vocabularies through `route-dictionary/command`, `route-dictionary/semantic`, and `route-dictionary/binding`. | Add only Gateway-owned deterministic cases against existing interfaces. Gateway does not become the shared evaluator. See [Gateway prompts](https://github.com/huijoohwee/agentic-gateway/blob/dc6a6a9d702138615fc558d15512f29e768628a7/mcp/prompts.mjs), [reference index](https://github.com/huijoohwee/agentic-gateway/blob/dc6a6a9d702138615fc558d15512f29e768628a7/references/index.json), and [adversarial fixture candidate](https://github.com/huijoohwee/agentic-gateway/blob/902b2006489514e99b19b8e9aacf665431c5e4a1/test/agent-toolkit-adversarial.test.mjs). |
 
 | Implementation owner | Candidate and proof | Scope and remaining boundary |
 |---|---|---|

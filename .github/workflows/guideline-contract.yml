@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      GRAPH_DOCS_REVISION: c85c7841289a5e572aa5bddd2e574a8082bcf2cd
+      GRAPH_DOCS_REVISION: 7dba54741d0d113f37231e824564f7a284dbf880
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

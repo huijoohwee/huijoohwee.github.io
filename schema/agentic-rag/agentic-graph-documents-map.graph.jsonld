@@ -5529,6 +5529,22 @@
       "language": "en-us"
     },
     {
+      "@id": "node:agentic-graph:doc:prd-tad-adr-mvp-gtm-blender-mcp",
+      "@type": "kg:Node",
+      "labels": [
+        "Document"
+      ],
+      "name": [
+        "prd-tad-adr-mvp-gtm-blender-mcp.md"
+      ],
+      "properties": {
+        "repo": "agentic-graph",
+        "relPath": "docs/documents/prd-tad-adr-mvp-gtm-blender-mcp.md"
+      },
+      "documentPath": "docs/documents/prd-tad-adr-mvp-gtm-blender-mcp.md",
+      "language": "en-us"
+    },
+    {
       "@id": "node:agentic-graph:doc:prd-tad-adr-mvp-gtm-block-editor",
       "@type": "kg:Node",
       "labels": [

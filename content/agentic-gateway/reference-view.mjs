@@ -7,6 +7,8 @@ const toolbar = section.querySelector('#reference-toolbar');
 const view = section.querySelector('#reference-view');
 const category = section.querySelector('#reference-category');
 const search = section.querySelector('#reference-search');
+const sharedReference = section.querySelector('#shared-reference');
+const sharedReferenceLink = sharedReference.querySelector('a');
 const selection = section.querySelector('#reference-selection');
 const source = selection.querySelector('a');
 const selectedTitle = selection.querySelector('span');
@@ -156,6 +158,17 @@ function hydrateFromUrl() {
   if (kindParam && VALID_CATEGORIES.has(kindParam)) category.value = kindParam;
   const queryParam = (params.get('q') ?? params.get('text') ?? '').trim().slice(0, 128);
   if (queryParam) search.value = queryParam;
+  const sharedUrl = params.get('url');
+  if (sharedUrl) {
+    try {
+      const target = new URL(sharedUrl);
+      if (['http:', 'https:'].includes(target.protocol) && !target.username && !target.password) {
+        sharedReferenceLink.href = target.href;
+        sharedReferenceLink.textContent = params.get('title')?.trim().slice(0, 128) || target.hostname;
+        sharedReference.hidden = false;
+      }
+    } catch { /* Malformed shared URLs stay hidden. */ }
+  }
   const layoutParam = params.get('layout');
   if (layoutParam && VALID_LAYOUTS.has(layoutParam)) layout = layoutParam;
   const orientationParam = params.get('orientation');

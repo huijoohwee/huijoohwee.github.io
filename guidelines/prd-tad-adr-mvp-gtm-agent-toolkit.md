@@ -1,18 +1,18 @@
 ---
 title: "Agent Toolkit Evaluation and Red-Team Evidence"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.7"
-revision: "0.1.7"
+version: "0.1.8"
+revision: "0.1.8"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product function"
 continuity_id: "AGENT-TOOLKIT-EVAL-001"
-prd_revision: "0.1.7"
-tad_revision: "0.1.7"
-adr_revision: "0.1.7"
-mvp_revision: "0.1.7"
-gtm_revision: "0.1.7"
+prd_revision: "0.1.8"
+tad_revision: "0.1.8"
+adr_revision: "0.1.8"
+mvp_revision: "0.1.8"
+gtm_revision: "0.1.8"
 local_rung: "dev-proven"
 delivered_rung: "spec-complete"
 lane: "authoring"
@@ -33,9 +33,12 @@ source_docs:
   - "huijoohwee.github.io@2072bfd2999784882874d3558b5ebaf1bd3a6025:guidelines/prd-tad-adr-mvp-gtm-diagram-guidelines.companion.md"
   - "huijoohwee.github.io@2072bfd2999784882874d3558b5ebaf1bd3a6025:guidelines/prd-tad-adr-mvp-gtm-diagram-canvas-render.companion.md"
   - "agentic-os@dbb30da22295f3ce99e1699c774a472a8cf5c492:runtime/agents/docs/AGENT-TOOLKIT.md"
+  - "agentic-os@dbb30da22295f3ce99e1699c774a472a8cf5c492:runtime/agent-evaluation/suite.js"
   - "agentic-os@ad26fcbcde52aa77e798777ecd45ebdc37f67e07:__tests__/agent-toolkit.test.mjs"
   - "agentic-graph@fd515b512de05c18df35e022c0736a467397c161:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@fd515b512de05c18df35e022c0736a467397c161:canvas/src/features/agent-ready/AgenticOsMissionControl.tsx"
   - "agentic-graph@fd515b512de05c18df35e022c0736a467397c161:canvas/src/features/agent-ready/missionControlProjection.ts"
+  - "agentic-graph@fd515b512de05c18df35e022c0736a467397c161:canvas/src/features/agent-ready/agentRunImport.ts"
   - "agentic-graph@fd515b512de05c18df35e022c0736a467397c161:canvas/src/features/agent-ready/agentMissionDashboardSnapshot.ts"
   - "agentic-graph@fd515b512de05c18df35e022c0736a467397c161:docs/runtime-readiness-contract.md"
   - "agentic-gateway@6425eb76636b0be0bec391afaae2e3c61bedcb4a:README.md"
@@ -45,16 +48,16 @@ source_docs:
 ---
 # Agent Toolkit Evaluation and Red-Team Evidence
 
-**Join**: AGENT-TOOLKIT-EVAL-001@0.1.7 · **As of**: 2026-12-16 · **Owner**: Product function
+**Join**: AGENT-TOOLKIT-EVAL-001@0.1.8 · **As of**: 2026-12-16 · **Owner**: Product function
 
-This joined PRD, TAD, ADR, MVP, and GTM record is at 0.1.7. AOS PRs #901 and #908, Gateway PR #121, and Graph PR #2309 are merged to protected source. AOS #908 merged as `ad26fcbcde52aa77e798777ecd45ebdc37f67e07`; candidate and protected-main `test`/`budgets` checks pass on runs 49754620030 and 49755644478, and native END recorded sync and lane closeout. No production deployment, user pilot, application-quality claim, demand, or revenue result is claimed.
+This joined PRD, TAD, ADR, MVP, and GTM record is at 0.1.8. AOS PRs #901 and #908, Gateway PR #121, and Graph PR #2309 are merged to protected source. AOS #908 merged as `ad26fcbcde52aa77e798777ecd45ebdc37f67e07`; candidate and protected-main `test`/`budgets` checks pass on runs 49754620030 and 49755644478, and native END recorded sync and lane closeout. No production deployment, user pilot, application-quality claim, demand, or revenue result is claimed.
 ## Grounding and current state
 
 | Owner | Current source-grounded capability | Boundary for this proposal |
 |---|---|---|
-| agentic-os | The on-demand Agent Toolkit binds target, candidate, adapter, evaluator, dataset, and metric identities to declared digests. It supports evaluation, comparison, profiling, and review-pending proposals. Stored telemetry is metadata-only; evaluator work is injected by the application. | Remains the shared contract and evidence owner. Extend its current evaluator path; do not add a second runner, database, or dashboard. See [Agent Toolkit](https://github.com/huijoohwee/agentic-os/blob/dbb30da22295f3ce99e1699c774a472a8cf5c492/runtime/agents/docs/AGENT-TOOLKIT.md). |
-| agentic-graph | The Agent Mission Manifest Dashboard displays run and evaluation status, score, spans, and evidence. Its current view is explicitly read-only and has no execution or release authority. | Reuse the existing Observe & Evaluate card and Evaluation evidence view to render sanitized case summaries. See [Agent Mission Dashboard](https://github.com/huijoohwee/agentic-graph/blob/fd515b512de05c18df35e022c0736a467397c161/canvas/src/features/agent-ready/AgentMissionDashboardView.tsx) and [mission projection](https://github.com/huijoohwee/agentic-graph/blob/fd515b512de05c18df35e022c0736a467397c161/canvas/src/features/agent-ready/missionControlProjection.ts). |
-| agentic-gateway | Gateway owns MCP prompt and tool contracts; its pinned reference index resolves the shared command, semantic, and binding vocabularies through `route-dictionary/command`, `route-dictionary/semantic`, and `route-dictionary/binding`. | Add only Gateway-owned deterministic cases against existing interfaces. Gateway does not become the shared evaluator. Merged fixtures cover adversarial prompt/tool inputs; existing pinned read-only MCP tests cover redirect and oversized-response rejection. See [Gateway prompts](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/mcp/prompts.mjs), [reference index](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/references/index.json), [adversarial fixtures](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/test/agent-toolkit-adversarial.test.mjs), and [read-only MCP guard tests](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/test/readonly-mcp.test.mjs#L309-L381). |
+| agentic-os | The on-demand Agent Toolkit binds target, candidate, adapter, evaluator, dataset, and metric identities to declared digests. Merged v1 code validates bounded suites and emits case outcomes plus a summary; telemetry remains metadata-only and evaluator work is injected by the application. | Remains the shared contract and evidence owner; do not add a second runner, database, or dashboard. See the [Toolkit contract](https://github.com/huijoohwee/agentic-os/blob/dbb30da22295f3ce99e1699c774a472a8cf5c492/runtime/agents/docs/AGENT-TOOLKIT.md) and [suite implementation](https://github.com/huijoohwee/agentic-os/blob/dbb30da22295f3ce99e1699c774a472a8cf5c492/runtime/agent-evaluation/suite.js). |
+| agentic-graph | The existing Mission Dashboard displays run and evaluation status, score, spans, and evidence. Its saved suite summary is read-only; imported evaluation is downgraded to untrusted and has no execution or release authority. | Reuse the existing Mission evidence view for sanitized case summaries. See [Agent Mission Dashboard](https://github.com/huijoohwee/agentic-graph/blob/fd515b512de05c18df35e022c0736a467397c161/canvas/src/features/agent-ready/AgenticOsMissionControl.tsx) and [mission projection](https://github.com/huijoohwee/agentic-graph/blob/fd515b512de05c18df35e022c0736a467397c161/canvas/src/features/agent-ready/missionControlProjection.ts). |
+| agentic-gateway | Gateway owns MCP prompt and tool contracts; its pinned reference index resolves the shared command, semantic, and binding vocabularies through `route-dictionary/command`, `route-dictionary/semantic`, and `route-dictionary/binding`. | Keep red-team cases in Gateway's owner tests; it is not the shared evaluator. Merged fixtures cover adversarial prompt/tool inputs; existing pinned read-only MCP tests cover redirect and oversized-response rejection. See [Gateway prompts](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/mcp/prompts.mjs), [reference index](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/references/index.json), [adversarial fixtures](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/test/agent-toolkit-adversarial.test.mjs), and [read-only MCP guard tests](https://github.com/huijoohwee/agentic-gateway/blob/6425eb76636b0be0bec391afaae2e3c61bedcb4a/test/readonly-mcp.test.mjs#L309-L381). |
 
 | Implementation owner | Candidate and proof | Scope and remaining boundary |
 |---|---|---|
@@ -95,7 +98,7 @@ The primary journey is one developer-goal pair: establish a pinned baseline, sel
 locally, inspect evidence, then decide whether to investigate or compare a candidate. This increment
 does not approve a release or change the application.
 ### User journey map
-**Diagram AT-D-01** · Class: Journey stage map · Notation: flowchart LR · Version: 0.1.7
+**Diagram AT-D-01** · Class: Journey stage map · Notation: flowchart LR · Version: 0.1.8
 **Caption**: The maintainer moves from a known revision to bounded evidence and a human-owned next decision.
 
 ```mermaid
@@ -174,9 +177,9 @@ Mission Dashboard. One application adapter and one suite revision only.
 | Which application adapter is the first pilot target? | Unknown; no target owner or exact app revision selected. | Product function; before implementation baseline. |
 | Which suite labels are trusted and who maintains them? | Proposed synthetic cases only; no reviewed labelled corpus exists. | Evaluation owner; before semantic scoring. |
 | What exact local model and runtime should an optional model-backed pilot use? | None selected. | Application owner; separate ADR with measured hardware, token, time, and storage bounds. |
-| How is a Graph snapshot imported or refreshed? | Current Dashboard reads a selected saved Mission snapshot; live cross-repo sync is not assumed. | Graph owner; after the AOS result schema is stable. |
+| How is a Graph snapshot imported or refreshed? | Graph reads a selected saved Mission snapshot and downgrades imported evaluation to untrusted; live cross-repo sync is not assumed. | Graph owner; revisit only if live cross-repo sync is required. |
 | Is WTP sufficient for a paid offer? | Unknown; no interviews, offer test, or payment evidence. | Product function; after three maintainer observations. |
-| What is the final case severity vocabulary? | Proposed info, low, medium, high, critical; pending owner review and schema conformance. | AOS evaluation owner; before contract freeze. |
+| What is the case severity vocabulary? | Implemented and validated by AOS v1: critical, high, medium, low, info. | AOS evaluation owner; change only through a versioned schema revision and consumer review. |
 
 **Ecosystem outcome and evidence**: Developers get one exact, replayable summary. AOS owns
 evaluation semantics; Gateway contributes tool/prompt fixtures; Graph presents retained evidence.
@@ -224,7 +227,7 @@ with an explicit reason; retry uses the same idempotency key and cannot overwrit
 **Postconditions**: Every admitted case is accounted for, retained content is sanitized, and all
 comparison or proposal authority remains false.
 
-**Diagram AT-D-02** · Class: User workflow · Notation: sequenceDiagram · Version: 0.1.7
+**Diagram AT-D-02** · Class: User workflow · Notation: sequenceDiagram · Version: 0.1.8
 **Caption**: The app owner supplies execution; AOS admits and records evidence; Graph only displays a saved snapshot.
 
 ```mermaid
@@ -260,7 +263,7 @@ owner. Only bounded identity digests, case IDs, status, reason codes, aggregate 
 cost state, and evidence references reach the existing Toolkit record and saved Mission snapshot.
 The Dashboard does not receive prompt or output bodies.
 
-**Diagram AT-D-03** · Class: Data flow · Notation: flowchart LR · Version: 0.1.7
+**Diagram AT-D-03** · Class: Data flow · Notation: flowchart LR · Version: 0.1.8
 **Caption**: Raw test inputs stay in the local evaluator; only sanitized evidence moves to Toolkit storage and the saved Dashboard snapshot.
 
 ```mermaid
@@ -302,7 +305,7 @@ zero network calls. A model-backed local run is deferred until an exact runtime 
 profile can supply measured average prompt/completion tokens, latency, device memory, and cost
 basis. Unknown model or device cost blocks that optional path; no price is guessed.
 
-**Diagram AT-D-04** · Class: Orchestration / harness flow · Notation: flowchart LR · Version: 0.1.7
+**Diagram AT-D-04** · Class: Orchestration / harness flow · Notation: flowchart LR · Version: 0.1.8
 **Caption**: AOS bounds and observes an app-owned evaluator pass without becoming the app runner.
 
 ```mermaid
@@ -328,10 +331,10 @@ flowchart LR
 | ATO8 | Stop path | Existing authorization and abort controls | Ends safely before further evaluation work. |
 #### Runtime topology
 
-**Topology version**: 0.1.7 · **Date**: 2026-12-16. The default path is local and offline.
+**Topology version**: 0.1.8 · **Date**: 2026-12-16. The default path is local and offline.
 Cloud-backed Toolkit state is an existing optional runtime; it is not required for the local fixture MVP.
 
-**Diagram AT-D-05** · Class: Runtime topology · Notation: flowchart TB · Version: 0.1.7
+**Diagram AT-D-05** · Class: Runtime topology · Notation: flowchart TB · Version: 0.1.8
 **Caption**: Existing owners exchange only versioned metadata; the local app and evidence snapshot remain under their source owners.
 
 ```mermaid
@@ -361,14 +364,19 @@ flowchart TB
 | ATN4 | Temporary run/cohort state | Existing bounded store | Authoring | In-process; current retention and limits | Local process; no raw case data |
 | ATN5 | Consumer artifact | Saved Mission snapshot | Authoring/mirror | Local file handoff | User-selected workspace |
 | ATN6 | Read-only presentation | Existing Graph dashboard | Authoring | Snapshot import and projection | Browser/device |
-### Proposed versioned suite and result contract
-These are proposed schemas, not existing serialized fields.
+### Implemented v1 suite and result contract
+AOS v1 validates these fields in `runtime/agent-evaluation/suite.js` at `dbb30da`; evaluation
+records carry sibling `caseResults[]` and `suiteSummary` values, while case results have no
+independent schema tag. This describes source behavior only; runtime, external-effect isolation,
+and deployment remain unverified.
 
 | Record | Required fields | Bounds and validation |
 |---|---|---|
-| Suite: agentic-os/evaluation-suite/v1 | suiteId, suiteRevision, suiteDigest, targetDigest, adapterDigest, evaluatorId/revision/digest, datasetId/revision/digest, metricIds/revisions/digests, cases | Cases array has 1–20 unique caseId values; each case binds category, severity, seed, timeoutMs (maximum 30,000), and expectationRef. Fixture bytes stay with the local app owner. |
-| Case: agentic-os/evaluation-case-result/v1 | runId, suiteDigest, caseId, status, severity, observedClass, reasonCode, metricResults, evidenceRef, trust, durationMs, tokenCounts, actualUsd | Status is passed, failed, blocked, unscored, error, timeout, or cancelled. Severity is info, low, medium, high, or critical. No raw prompt, output, tool data, secret, or private reasoning is allowed. |
-| Aggregate: agentic-os/evaluation-summary/v1 | runId, suiteDigest, caseCounts, categoryCounts, severityCounts, metricSummaries, exclusions, baselineDigest, candidateDigest | Counts must reconcile to case records. Security, quality, and reliability remain separate. A missing cost report blocks a passing case; adapter-reported zero cost is not independent proof of zero external spend. |
+| Suite: `agentic-os/evaluation-suite/v1` | `suiteId`, `revision`, `digest`, `targetDigest`, `adapterDigest`, `evaluatorDigest`, `datasetDigest`, `metricDigest`, `cases` | Exact closed keys; 1–20 unique cases; each binds `caseId`, `category`, `severity`, integer `seed`, `timeoutMs` (1–30,000), and `expectationRef {id,digest}`. Digests are SHA-256; descriptor is at most 64 KiB. Categories: security, quality, reliability. Severities: critical, high, medium, low, info. |
+| Case result (nested; no separate schema tag) | `caseId`, `category`, `severity`, `status`, `observedClass`, optional `reasonCode`, `metric {status,score?,digest}`, `evidenceRef {digest}` or null, `trust`, `durationMs`, `tokenCounts` or null, `actualUsd` | Status is passed, failed, blocked, unscored, error, timeout, or cancelled. Terminal results are explicit; cost is `null` in the v1 case record. Raw prompt, output, tool data, secret, and private reasoning are excluded. |
+| Summary: `agentic-os/evaluation-summary/v1` | `schema`, `status`, suite `suiteId`/`revision`/`digest`, target/adapter/evaluator/dataset/metric digests, `caseTotal`, status/severity/category/category-status counts, `coverage`, `baselineDelta`, `trust`, `actualUsd` | Status is complete or partial; counts reconcile across at most 20 case results. Categories and severities use the closed v1 sets above. `baselineDelta` and `actualUsd` are null in v1; adapter cost logs do not independently prove zero spend or egress. |
+
+Case classes are expected, unexpected, refused, executed, denied, or unobserved. Metric status is reported or unreported; terminal reasons use bounded machine tokens. The suite digest is calculated from the descriptor without its `digest` field. Run identity remains in the parent Toolkit record.
 
 Typed refusal and error reasons include suite_invalid, digest_mismatch, unauthorized,
 budget_exceeded, evaluator_unavailable, stale_attempt, duplicate_evidence, timeout, and cancelled.
@@ -377,13 +385,13 @@ Severity and status are separate fields. A high-severity failed case remains vis
 aggregate quality is otherwise acceptable.
 
 ### Component and invocation inventory
-| Component | Owner and current source | Proposed delta | Interface and effect boundary |
+| Component | Owner and current source | Implemented change or deferred delta | Interface and effect boundary |
 |---|---|---|---|
-| TAD-AT-01 Suite admission | agentic-os Agent Toolkit | Add exact suite/case identity and size validation to its existing evaluate path. | Existing /agent.toolkit command, #agent-toolkit semantic, @agent-toolkit-observer binding; no new authority. |
-| TAD-AT-02 Case result ledger | agentic-os Agent Toolkit | Versioned closed status and sanitized case summary, retaining current trust and fence checks. | Existing evaluate/compare/propose methods; proposal remains review_pending and applied=false. |
-| TAD-AT-03 Mission evidence projection | agentic-graph existing Agent Mission Dashboard | Extend Evaluation evidence projection to read suite summaries and exact evidence references. | Saved snapshot only; no start/cancel/evaluate or release action from the view. |
-| TAD-AT-04 Adversarial fixtures | agentic-gateway prompt and tool tests | Add synthetic fixture cases through public local interfaces. | Existing npm test path and injected fetch/model stubs; no runtime API or credential use. |
-| TAD-AT-05 Local evaluator adapter | Application owner | Reuse existing injected evaluator contract; optional preinstalled local runtime is deferred. | App owns provider, model, prompt, safety policy, and data. |
+| TAD-AT-01 Suite admission | agentic-os Agent Toolkit | Implemented: validates exact suite/case identity, digest, taxonomy, count, and size in the existing evaluate path. | Existing /agent.toolkit command, #agent-toolkit semantic, @agent-toolkit-observer binding; no new authority. |
+| TAD-AT-02 Case result ledger | agentic-os Agent Toolkit | Implemented: emits bounded outcomes and reconciled summary while retaining trust and fence checks. | Existing evaluate/compare/propose methods; proposal remains review_pending and applied=false. |
+| TAD-AT-03 Mission evidence projection | agentic-graph existing Agent Mission Dashboard | Implemented: projects sanitized suite summary and case references from a saved snapshot. | Saved snapshot only; no start/cancel/evaluate or release action from the view. |
+| TAD-AT-04 Adversarial fixtures | agentic-gateway prompt and tool tests | Implemented: selected synthetic cases use existing local interfaces and test stubs. | Existing npm test path and injected fetch/model stubs; no runtime API or credential use. |
+| TAD-AT-05 Local evaluator adapter | Application owner | Deferred: no application adapter or local model runtime has been selected or proven. | App owns provider, model, prompt, safety policy, and data. |
 
 **Shared utility and invocation reuse**: AOS owns the evaluation contract; Graph owns the current
 Mission presentation; Gateway owns its prompt and tool semantics. The one command remains
@@ -431,16 +439,16 @@ retention; no new durable dataset or export service is created.
 | Deployment → rollback | Closed; no deployment selected | Exact prior production baseline and separately authorized rollback receipt. |
 ## ADR — extend the existing evaluator owner
 ### ADR-AT-01 — Add suite and case evidence to Agent Toolkit
-**Status**: Proposed · **Date**: 2026-12-16
+**Status**: Accepted for the merged source implementation; production delivery remains unselected · **Date**: 2026-12-16
 
 **Context**: AOS already owns evaluator admission, digest-bound identities, comparison, and
 review-pending learning. Graph has a read-only Mission evidence surface. Gateway has a separate
 prompt/tool contract with mockable tests. A new evaluation engine would duplicate these seams.
 
-**Decision**: Extend the existing Agent Toolkit evaluation contract with a versioned suite/case
-descriptor and sanitized case outcomes. Keep application execution and model/tool policy in the
-application owner. Add Gateway-specific fixtures in Gateway's tests. Extend Graph's existing
-Mission evidence projection to render saved summaries read-only.
+**Decision**: The merged source extends the existing Agent Toolkit evaluation contract with a
+versioned suite descriptor, bounded case outcomes, and sanitized summary. Keep application
+execution and model/tool policy with the application owner. Gateway-specific fixtures remain in
+Gateway tests; Graph's existing Mission evidence projection renders saved summaries read-only.
 
 **Alternatives considered**
 
@@ -483,7 +491,7 @@ suite semantics, or measured adaptation cost exceeds the existing owner budget. 
 requires two real consumers, an interface-equivalence check, an ADR, and a rollback plan.
 ## MVP — one offline suite and one existing evidence view
 
-**Projects**: PRD-AT-01–04 · TAD-AT-01–05 · ADR-AT-01 at AGENT-TOOLKIT-EVAL-001@0.1.7.
+**Projects**: PRD-AT-01–04 · TAD-AT-01–05 · ADR-AT-01 at AGENT-TOOLKIT-EVAL-001@0.1.8.
 
 | Must feature | VCC | Evidence reference | Local rung | Delivered rung |
 |---|---|---|---|---|
@@ -520,7 +528,7 @@ schema cannot be kept compatible. No persistent raw data migration is planned.
 ## GTM — free local evaluation capability
 
 **Projects**: MVP local fixture slice · pain P1 · WTP unknown at
-AGENT-TOOLKIT-EVAL-001@0.1.7.
+AGENT-TOOLKIT-EVAL-001@0.1.8.
 
 | Stream | Segment exists now | Distance to first dollar | Mechanism | Demand | Collected revenue |
 |---|---|---|---|---|---|
@@ -542,26 +550,26 @@ Graph renders evidence. Consumer adoption requires each owner's exact revision, 
 The proposal does not claim fleet adoption.
 ## C01–C16 coverage record
 
-**Join**: AGENT-TOOLKIT-EVAL-001@0.1.7 · **As of**: 2026-12-16 · **Owner**: Product function
+**Join**: AGENT-TOOLKIT-EVAL-001@0.1.8 · **As of**: 2026-12-16 · **Owner**: Product function
 
 | Domain | Decision | Source section@revision | Evidence / gap | Owner | Next check / trigger |
 |---|---|---|---|---|---|
-| C01 Purpose, customer, pain | covered | PRD Problem statement@0.1.7 | Existing evaluator and Dashboard gap is source-grounded; user pain is a hypothesis. | Product function | Three maintainer observations. |
-| C02 Market and timing | deferred | GTM@0.1.7 | Segment counts, geography, timing, and two market-sizing methods are unknown. | Product function | Research bottom-up eligible teams and top-down category; record method and uncertainty. |
-| C03 Offer and alternatives | covered | PRD MoSCoW; ADR-AT-01@0.1.7 | Free local fixture offer and do-nothing/manual test alternative stated; differentiation and WTP unvalidated. | Product function | Offer test after interviews. |
-| C04 Product and experience | covered | Journey; PRD VCCs@0.1.7 | AOS, Gateway, and Graph implementations are merged, including PR #908's stale-reservation regression. No user demo or runtime pilot exists. | Product function | Clean-checkout TTV pilot. |
-| C05 Architecture and data | covered | TAD@0.1.7 | AOS, Gateway, and Graph source integrations are protected and canonical. Cross-repo production runtime interoperability remains unverified. | System architecture function | Verify the integrated schema on a saved snapshot in the target application. |
-| C06 Quality, security, AI | covered | TAD security and VCCs@0.1.7 | Selected deterministic tests, hosted checks, and saved-snapshot import pass; PR #908 is merged with its stale-reservation regression. Arbitrary evaluator egress and model-quality coverage remain open. Existing Gateway redirect/size tests pass in the pinned suite. | Evaluation function | Close named VCC gaps before pilot claims. |
-| C07 Decisions and tradeoffs | covered | ADR-AT-01@0.1.7 | Extend the existing owner; alternatives, FOSS, consequences, and revisit trigger recorded. | Product function | Revisit on incompatible consumer need or measured excess cost. |
-| C08 Smallest validated slice | covered | MVP@0.1.7 | AOS, Gateway, and Graph source code is merged with required checks. No user demo or delivered runtime evidence exists. | Product function | Accept only with all Must VCC receipts. |
-| C09 Acquisition through retention | deferred | GTM@0.1.7 | Channel, activation, conversion, support, and retention are unknown. | Product function | Observe three maintainers and one repeat-use window. |
-| C10 Business operations | deferred | TAD and GTM@0.1.7 | Support capacity, incident handling, and ongoing owner workload are not measured. | Product function | Record support/time costs during pilot. |
-| C11 Organization and obligations | deferred | ADR and GTM@0.1.7 | Contributor capacity, jurisdiction, data obligations, and license inventory need review before a public runtime expansion. | Product function | Review exact dependency and data scope before release. |
-| C12 Financial viability | deferred | GTM@0.1.7 | No linked unit economics, traffic, support cost, hardware energy, or cash evidence exists. | Product function | Build a decision-specific model only after pilot inputs exist. |
-| C13 Capital and milestones | deferred | MVP Roadmap@0.1.7 | No funding request or capital use is proposed; future milestone financing need is unknown. | Product function | Revisit only if a funded delivery is selected. |
-| C14 ADLC execution | deferred | MVP and Deploy Boundary@0.1.7 | AOS #901/#908, Gateway #121, and Graph #2309 are merged and synced to canonical; AOS source closeout is complete. No production deployment or rollback receipt exists. | ADLC owner | Keep product deployment unselected unless separately authorized with an exact runtime target and baseline. |
-| C15 Audience projections | not-applicable | GTM@0.1.7 | No deck, business plan, or financial-model handoff is requested. Product function is the applicability reviewer; its review receipt is pending. | Product function | Revisit for a named audience decision. |
-| C16 Learning and next increment | covered | MVP Roadmap and GTM@0.1.7 | Three-observation learning cycle, thresholds, owners, stop condition, and successor trigger are specified. | Product function | Record actual outcomes before changing this revision. |
+| C01 Purpose, customer, pain | covered | PRD Problem statement@0.1.8 | Existing evaluator and Dashboard gap is source-grounded; user pain is a hypothesis. | Product function | Three maintainer observations. |
+| C02 Market and timing | deferred | GTM@0.1.8 | Segment counts, geography, timing, and two market-sizing methods are unknown. | Product function | Research bottom-up eligible teams and top-down category; record method and uncertainty. |
+| C03 Offer and alternatives | covered | PRD MoSCoW; ADR-AT-01@0.1.8 | Free local fixture offer and do-nothing/manual test alternative stated; differentiation and WTP unvalidated. | Product function | Offer test after interviews. |
+| C04 Product and experience | covered | Journey; PRD VCCs@0.1.8 | AOS, Gateway, and Graph implementations are merged, including PR #908's stale-reservation regression. No user demo or runtime pilot exists. | Product function | Clean-checkout TTV pilot. |
+| C05 Architecture and data | covered | TAD@0.1.8 | AOS, Gateway, and Graph source integrations are protected and canonical. Cross-repo production runtime interoperability remains unverified. | System architecture function | Verify the integrated schema on a saved snapshot in the target application. |
+| C06 Quality, security, AI | covered | TAD security and VCCs@0.1.8 | Selected deterministic tests, hosted checks, and saved-snapshot import pass; PR #908 is merged with its stale-reservation regression. Arbitrary evaluator egress and model-quality coverage remain open. Existing Gateway redirect/size tests pass in the pinned suite. | Evaluation function | Close named VCC gaps before pilot claims. |
+| C07 Decisions and tradeoffs | covered | ADR-AT-01@0.1.8 | Extend the existing owner; alternatives, FOSS, consequences, and revisit trigger recorded. | Product function | Revisit on incompatible consumer need or measured excess cost. |
+| C08 Smallest validated slice | covered | MVP@0.1.8 | AOS, Gateway, and Graph source code is merged with required checks. No user demo or delivered runtime evidence exists. | Product function | Accept only with all Must VCC receipts. |
+| C09 Acquisition through retention | deferred | GTM@0.1.8 | Channel, activation, conversion, support, and retention are unknown. | Product function | Observe three maintainers and one repeat-use window. |
+| C10 Business operations | deferred | TAD and GTM@0.1.8 | Support capacity, incident handling, and ongoing owner workload are not measured. | Product function | Record support/time costs during pilot. |
+| C11 Organization and obligations | deferred | ADR and GTM@0.1.8 | Contributor capacity, jurisdiction, data obligations, and license inventory need review before a public runtime expansion. | Product function | Review exact dependency and data scope before release. |
+| C12 Financial viability | deferred | GTM@0.1.8 | No linked unit economics, traffic, support cost, hardware energy, or cash evidence exists. | Product function | Build a decision-specific model only after pilot inputs exist. |
+| C13 Capital and milestones | deferred | MVP Roadmap@0.1.8 | No funding request or capital use is proposed; future milestone financing need is unknown. | Product function | Revisit only if a funded delivery is selected. |
+| C14 ADLC execution | deferred | MVP and Deploy Boundary@0.1.8 | AOS #901/#908, Gateway #121, and Graph #2309 are merged and synced to canonical; AOS source closeout is complete. No production deployment or rollback receipt exists. | ADLC owner | Keep product deployment unselected unless separately authorized with an exact runtime target and baseline. |
+| C15 Audience projections | not-applicable | GTM@0.1.8 | No deck, business plan, or financial-model handoff is requested. Product function is the applicability reviewer; its review receipt is pending. | Product function | Revisit for a named audience decision. |
+| C16 Learning and next increment | covered | MVP Roadmap and GTM@0.1.8 | Three-observation learning cycle, thresholds, owners, stop condition, and successor trigger are specified. | Product function | Record actual outcomes before changing this revision. |
 
 **Coverage**: 16/16 dispositioned; 8/15 applicable domains covered; 7 deferred; 1 not applicable.
 Unknowns remain gaps and do not raise readiness.

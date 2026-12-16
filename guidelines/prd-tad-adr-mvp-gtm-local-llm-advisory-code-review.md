@@ -1,18 +1,18 @@
 ---
 title: "Local LLM Advisory Code Review"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.2.0"
-revision: "0.2.0"
+version: "0.3.0"
+revision: "0.3.0"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Developer tooling function"
 continuity_id: "LOCAL-ADVISORY-REVIEW-001"
-prd_revision: "0.2.0"
-tad_revision: "0.2.0"
-adr_revision: "0.2.0"
-mvp_revision: "0.2.0"
-gtm_revision: "0.2.0"
+prd_revision: "0.3.0"
+tad_revision: "0.3.0"
+adr_revision: "0.3.0"
+mvp_revision: "0.3.0"
+gtm_revision: "0.3.0"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
@@ -25,12 +25,12 @@ guideline_revision: "3.5.5"
 
 # Local LLM Advisory Code Review
 
-This is one joined record at LOCAL-ADVISORY-REVIEW-001@0.2.0. The product contract is a portable,
+This is one joined record at LOCAL-ADVISORY-REVIEW-001@0.3.0. The product contract is a portable,
 optional local inference adapter for a bounded, read-only code review. A host may add a local runtime
 without changing the shared review procedure. Local findings remain advisory and cannot satisfy a
 policy requiring independent review or prove correctness. A distinct, owner-authorized
-code-host publishing mode may submit an automated review only when the exact repository policy
-accepts its identity and reviewed head; that mode is not part of the local advisory operation.
+code-host publishing mode may publish findings or refusal only when repository policy accepts its
+reviewer identity, receipt type, and exact reviewed head; it remains separate from local advisory.
 
 ## Reference Implementation — Non-Binding
 
@@ -42,7 +42,8 @@ adopted dependencies, or authority to change the referenced repositories.
 | `agentic-os@67dc84e98aa13d38482a9a5b8f159daf018be882:guides/LOCAL-REVIEW.md` and `src/local-review.mjs` | Existing host command performs an exact-diff, read-only, advisory review; verifies model bytes and license; caps input, output, time, and findings. | Its current inference endpoint and model manifest are tied to Ollama, and its internal findings use `P1/P2/P3` while the portable procedure uses `blocker/major/minor`. This record requires an explicit, tested host-side translation. No performance or offline runtime proof was run here. |
 | `agentic-skills@5f41392ac6f64741e87b445ff78765ac6b794a40:skills/code-review/SKILL.md` | The shared procedure owns review semantics, exact plan/base/head binding, read-only behavior, finding shape, and feedback disposition. Its current limits are 300 changed lines, 8,000 input tokens, and 2,000 output tokens. A local fallback is not independent. | The host must consume this procedure and its future revisions rather than copying the review policy or inventing a second severity vocabulary. |
 | Optional runtime/model reference: [Apple MLX](https://github.com/ml-explore/mlx), [MLX-VLM](https://github.com/Blaizzy/mlx-vlm), and the mutable Hugging Face page for [`mlx-community/Qwen3.5-9B-4bit`](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit) | The model page documents loading this MLX checkpoint through MLX-VLM and currently lists Apache-2.0 and approximately 6 GB of weights. This is a candidate for an Apple Silicon proof, not a selected dependency. | The page's current branch is not an immutable pin. No model revision, digest, license receipt, compatibility result, or benchmark is selected by this record. Pin and verify before use. Other FOSS local runtimes and model sources remain possible through the same adapter contract. |
-| Optional publisher: [PR-Agent v0.51.0](https://github.com/The-PR-Agent/pr-agent/releases/tag/v0.51.0) ([MIT](https://github.com/The-PR-Agent/pr-agent); candidate only) | Its [GitHub Action docs at v0.51.0](https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/docs/docs/installation/github.md) support local Ollama/Qwen; [host config](https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/pr_agent/settings/configuration.toml) documents commit-bound, host-only approval. | The action needs read plus pull-request/issue write. Shared-skill schema/limits, stale-head refusal, repository policy, and a free runner route are unproved. No dependency or authority selected. |
+| Optional publisher reference: [PR-Agent v0.51.0](https://github.com/The-PR-Agent/pr-agent/releases/tag/v0.51.0) ([MIT](https://github.com/The-PR-Agent/pr-agent); candidate only) | Its [version-pinned GitHub integration guide](https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/docs/docs/installation/github.md) describes GitHub App/Action deployment and supports local Ollama. Its [output settings](https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/docs/docs/usage-guide/automations_and_usage.md) publish a persistent PR comment by default or a GitHub Check Run; its [host-only auto-approval setting](https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/pr_agent/settings/configuration.toml) defaults off. | It is a FOSS candidate, not an independent identity or a selected dependency. A comment/check is not automatically accepted by the repository's review gate or equivalent to a native approval. Local Ollama must be reachable from the Action container. Any use needs an immutable Action/image pin and a separately controlled GitHub App identity or self-hosted runner. No compatible isolated runner, accepted receipt policy, shared-skill conformance, stale-head refusal, or runtime proof is established. |
+| GitHub runner-cost and event-security references: [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [privileged pull-request workflows](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) | Standard hosted runners on public repositories and self-hosted runners have no GitHub runner charge; private hosted usage draws on included compute and may be billed. Privileged pull-request events must not execute untrusted PR code and may be blocked by public-repository policy. | Runner compute price alone does not prove a total $0 route. This repository's event policy, runner compatibility, local costs, permissions, and overage controls remain unverified. |
 
 The device-local inference reference may use MLX-VLM with a model artifact explicitly obtained once
 from Hugging Face, but review-time inference must load verified local bytes. It must not fetch weights,
@@ -50,9 +51,12 @@ contact a hosted model, or silently select another runtime or remote provider. T
 replaceable and does not constrain the portable skill or another consumer. Existing MCP/WebMCP and
 `/`, `#`, `@` invocation routes may reuse this contract; this record adds none.
 
-No target repository's Actions policy, permissions, or quota is verified. [GitHub documents](https://docs.github.com/en/actions/concepts/billing-and-usage)
-public standard and self-hosted runners as free; private hosted use draws on account allowance and
-can be billed. Any trial requires a verified $0, no-overage route.
+No target repository's Actions policy, permissions, runner, or quota is verified. Public standard
+and self-hosted runners have no GitHub runner charge; private hosted usage draws on account
+allowance and may be billed. A public hosted runner cannot reach same-device Ollama by default, and
+exposing the local endpoint publicly would violate this record's custody boundary. A compatible
+self-hosted runner or local app process remains unproven; hardware, electricity, maintenance, network,
+and storage costs remain unknown. Any trial requires a verified $0, no-overage route.
 
 ## PRD
 
@@ -98,9 +102,9 @@ refuse visibly so it cannot silently switch runtimes, broaden scope, or appear i
 | LAR-05 | Each runtime has a declared FOSS license, pinned model revision, verified digest, local artifact path, supported platform, and resource limits. | A license, digest, platform, or headroom mismatch refuses before inference; no unknown license or limit is treated as zero-cost or supported. |
 | LAR-06 | The runtime adapter is independently replaceable; adding an adapter changes no portable review skill and creates no second prompt, model, or finding registry. | A fake adapter and one selected reference adapter pass the same contract suite; the skill revision and review result schema remain unchanged. |
 | LAR-07 | The run is single-pass, cancellable, time-bounded, and reports measured tokens, elapsed time, model digest, and available resource metrics without raw source text. | Timeout/cancellation stops the process; one request yields no second call; receipt contains only approved metadata. |
-| LAR-08 | Empty findings never imply correctness; local advisory output cannot satisfy a policy requiring independent review. A bot approval is a separate code-host effect, not proof of correctness. | The result schema identifies local advisory origin and authorizes no effects; empty output never becomes approval. Test publisher identity and policy acceptance separately under LAR-10. |
+| LAR-08 | Empty findings never imply correctness; local advisory output cannot satisfy a policy requiring independent review. A publisher receipt is a separate code-host effect, not proof of correctness or approval. | The result schema identifies local advisory origin and authorizes no effects; empty output never becomes approval. Test publisher identity and policy acceptance separately under LAR-10. |
 | LAR-09 | Model usefulness is evaluated on a version-bound, local labeled set before the adapter is called usable. | Across 10 known-defect and 10 clean diffs, flag at least 8 known defects and emit at most 1 unsupported finding on clean diffs; report counts and exact model/runtime revisions. |
-| LAR-10 | A code-host publisher is disabled by default, separate from local advisory, and may submit an approval only when host-owned configuration permits it, the review is bound to the exact current head, and repository policy accepts that reviewer identity. It never writes source or merges. | In an isolated repository, verify actor, full reviewed head, policy result, and minimum permissions. Change the head or disable policy and verify zero approval; confirm pull-request configuration cannot alter the model endpoint or approval setting. |
+| LAR-10 | A code-host publisher is disabled by default and separate from local advisory. When separately authorized, it may publish findings or refusal as a review comment or Check Run only if repository policy accepts that reviewer identity, receipt type, and exact current full head SHA. The receipt records the full SHA; it cannot write source, merge, deploy, or auto-approve. | In an isolated repository, verify reviewer identity, PR, full reviewed head, procedure/model/runtime revisions, receipt state, and minimum permissions. Change the head, policy, configuration, or permissions and verify zero write. Confirm trusted base configuration is used, untrusted PR code is never executed with write access, and automatic approval remains disabled. |
 
 ### Success Metrics
 
@@ -171,9 +175,9 @@ The caller owns request authorization and exact revisions. A host request gate v
 plan, diff, budgets, and model profile. The existing diff reader remains read-only. A replaceable local
 adapter loads verified local weights and returns a typed response. A response validator checks schema,
 severity, and exact changed-line evidence before the caller prints the advisory report. The local
-advisory path has no writes. A separate code-host publisher is a deferred component: it may submit an
-exact-head review under host-owned configuration and narrow permissions, but cannot push source or
-merge. It must consume the shared review procedure or remain unselected.
+advisory path has no writes. A separately controlled code-host publisher is deferred; it may publish
+an exact-head findings/refusal receipt under trusted configuration and narrow permissions only after
+the repository accepts its identity and receipt type. It cannot auto-approve, push source, or merge.
 
 | Component | Single responsibility | Input → output | Failure behavior |
 |---|---|---|---|
@@ -183,17 +187,17 @@ merge. It must consume the shared review procedure or remain unselected.
 | Local inference adapter | Verify and invoke one selected local runtime | Envelope → bounded text response | Refuse on license, digest, platform, memory, timeout, or runtime failure |
 | Output validator | Enforce the shared result shape and changed-line evidence | Model text → typed findings/refusal | Refuse malformed, stale, or unsupported output |
 | Reporter | Emit local advisory plus non-sensitive measurements | Valid result → stdout/return value | Never writes review service state or grants authority |
-| Optional publisher | Submit a permitted review for the exact current head | Valid findings plus host policy → review receipt | Disabled by default; refuse on identity, head, policy, configuration, or permission drift; never writes source or merges |
+| Optional publisher | Publish a permitted findings/refusal receipt for the exact current head | Valid findings plus host policy → comment or Check Run | Disabled by default; refuse on identity, head, policy, configuration, or permission drift; never auto-approves, writes source, or merges |
 
 ### Journey, Workflow, Data, Harness, and Topology Flows
 
 | Flow type | Applicability and contract |
 |---|---|
-| User journey | Select exact candidate → check local profile → request one review → inspect advisory → separately satisfy the repository's required review gate. A future publisher is a distinct, explicitly authorized path. |
-| Workflow | Validate request → read diff → verify local model → invoke once → validate output → return or refuse. A future LAR-10 publisher rechecks policy and exact head before one review write. No retry loop; one cancellation boundary. |
-| Data flow | Plan metadata and bounded diff enter memory as untrusted data; local runtime returns text; validated findings and measurements leave through stdout. Raw prompts/diffs are not persisted. A future publisher sends only the permitted review to the code host. |
+| User journey | Select exact candidate → check local profile → request one review → inspect advisory → separately satisfy the repository's required review gate. A publisher is distinct, explicitly authorized, and counts only if policy accepts its identity, receipt type, and exact head. |
+| Workflow | Validate request → read diff → verify local model → invoke once → validate output → return or refuse. A future LAR-10 publisher rechecks policy and full head immediately before one write; it reads PR metadata through the provider API and never executes PR code. No retry loop; one cancellation boundary. |
+| Data flow | Plan metadata and bounded diff enter memory as untrusted data; local runtime returns text; validated findings and measurements leave through stdout. Raw prompts/diffs are not persisted. A future publisher sends only policy-permitted findings or refusal to the code host. |
 | Orchestration / harness | One executor and at most one model call. System instruction ≤1,000 UTF-8 bytes with LF; context and diff are separate typed, untrusted input. Honor the shared skill's 300-line, 8,000-input-token and 2,000-output-token limits. |
-| Topology | Caller, adapter, model process, and model files remain on the same device. Each device independently verifies the same pinned model; source and prompts are never sent to a model provider. Edge-hosted inference is out of scope. Any loopback transport is confined to loopback and the runtime itself must have non-local egress denied. A future publisher may contact only the code host under its explicit policy and token scope. |
+| Topology | Caller, adapter, model process, and model files remain on the same device. Each device independently verifies the same pinned model; source and prompts are never sent to a model provider. Edge-hosted inference is out of scope. Any loopback transport is confined to an isolated local runner/container network and the runtime has non-local egress denied. A future publisher may contact only the code host under explicit policy and token scope; a public hosted runner cannot reach device-local inference by default. |
 | Deployment / value movement | Not applicable: this feature moves no funds, creates no public service, and does not deploy repository changes. The deployment boundary stays closed. |
 
 ### Interfaces and Safety Boundaries
@@ -212,12 +216,18 @@ merge. It must consume the shared review procedure or remain unselected.
 - **Privacy and security:** deny non-local egress for the inference process; treat source text and
   model output as untrusted; parse structured output strictly; never execute model output. Do not log
   raw source, prompt, secrets, or path contents. Refuse on an unverifiable runtime or artifact. A
-  publisher must use host-owned configuration and must not execute untrusted pull-request code with a
-  write token, use a privileged pull_request_target flow for untrusted code, or load model/approval
-  settings from an untrusted change.
+  publisher must use trusted base-branch configuration and minimum permissions: contents read-only,
+  issue/pull-request write only for the selected comment path, and `checks: write` only for Check Run
+  output; it never gets contents write. It must not check out, build,
+  install, or execute untrusted pull-request code with a write token, or load model, endpoint, or
+  approval settings from the pull request. A privileged `pull_request_target` event requires an
+  owner-verified event policy and API-only handling; public repositories may block it by default.
+  Automatic approval stays disabled.
 - **Resource and economics:** one pass, hard input/output and elapsed-time ceilings, user-configured
-  per-device memory headroom, and a FOSS-only runtime/model. Spend cap is $0. Unknown memory,
-  licensing, or provider spend blocks invocation; electricity and maintainer time remain unmeasured.
+  per-device memory headroom, and a FOSS-only runtime/model. Spend cap is $0. Public standard and
+  self-hosted runner use has no GitHub compute fee, but private hosted use may consume paid allowance;
+  no local runner, electricity, maintenance, network, or storage cost is treated as zero without
+  measurement. Unknown licensing, headroom, or provider spend blocks invocation.
 - **Performance:** verify model bytes once per invocation unless an integrity-preserving immutable
   artifact store is proven. Measure hashing, load, prefill, generation, peak memory, and energy
   separately. Do not trade away digest integrity for a faster unverified cache.
@@ -225,7 +235,7 @@ merge. It must consume the shared review procedure or remain unselected.
   insufficient headroom returns a typed refusal. There is no remote, vendor-specific, or silent
   alternate-runtime fallback. A local result requested in place of an unavailable independent
   reviewer must be explicitly authorized and labeled `in-place fallback`. Publisher failure returns
-  the local advisory only and never falls back to approval.
+  the local advisory only; it never falls back to approval or marks the review gate satisfied.
 
 ### Reuse and Invocation
 
@@ -251,7 +261,7 @@ on demand; source changes declare their byte/module delta in the implementation 
 | Reliability | Typed refusal on all unavailable or invalid conditions | Failure fixtures for license, digest, resource, timeout, cancellation, and malformed output |
 | Performance | Meet the declared input budget and provisional latency target | Timed cold/warm benchmark with exact hardware/model/runtime revisions |
 | Portability | Stable adapter contract; no runtime name in shared procedure | Fake adapter plus each supported runtime's contract suite |
-| Cost | $0 external provider spend; no paid dependency | License/provenance review and per-run spend receipt |
+| Cost | $0 external provider spend; no paid dependency or overage | License/provenance review, hard quota behavior, and per-run spend receipt |
 
 No mirror or production projection is in scope. Authoring → mirror and mirror → delivery boundaries
 remain `closed`; any future publication or deployment needs its own exact source, authority, and receipt.
@@ -266,16 +276,19 @@ remain `closed`; any future publication or deployment needs its own exact source
 adds a distinct write permission.
 
 **Decision:** The portable procedure owns semantics; a host-owned local adapter handles optional,
-read-only inference. Any future publisher is a separate opt-in write, requiring host configuration,
-exact-head binding, and repository-policy acceptance. No publisher or model dependency is selected
-before schema, license, digest, resource, permission, and evaluation checks pass.
+read-only inference. The optional publisher in the reference block is the preferred FOSS candidate
+for isolated evaluation because it supports local Ollama and GitHub output, but it is not selected or
+deployed. Any publisher is a separate opt-in write, requiring trusted base configuration, a separately
+controlled identity, exact-head binding, receipt-type acceptance, and verified $0/no-overage behavior.
+Automatic approval remains off. No publisher or model dependency is selected before schema, license,
+digest, resource, permission, security, and evaluation checks pass.
 
 | Alternative | Advantages | Disadvantages / decision |
 |---|---|---|
 | Bind the shared procedure to one runtime | Small first change | Couples every consumer and future model to one provider; rejected. |
 | Send review input to a hosted model | Lower local resource need | Violates source-custody and $0 constraints; rejected. |
 | Embed inference inside the procedure/skill | One apparent entrypoint | Mixes policy with host code and cannot be reused neutrally; rejected. |
-| Use a FOSS code-host reviewer with local inference | Connects local inference to review events | Needs write permissions; shared-skill conformance and policy are unproved. Isolated evaluation only; no dependency selected. |
+| Use a FOSS code-host reviewer with local inference | Connects local inference to review events without a hosted model API; a self-hosted runner has no GitHub runner fee | Needs a separately controlled identity and narrow write scope; Action/container reachability, shared-skill conformance, exact-head refusal, repository acceptance, and all-in $0 cost are unproved. Isolated evaluation only; no dependency selected. |
 | Deterministic checks plus existing independent review | FOSS, local, and no model resource use | No local model second opinion; retained as the no-model alternative and failure fallback. |
 
 **Consequences:** consumers keep one review contract; model quality varies by host; conformance and
@@ -283,13 +296,15 @@ license checks remain required. Local output is advisory. A publisher is an exte
 only under verified policy, and never proves correctness or weakens independent-review requirements.
 
 **Recovery and revisit:** disable the adapter or publisher and retain existing checks and review.
-Revisit publication after an owner request and isolated exact-head, policy, permission, security, and
-$0-cost proof. Migrate only after current callers pass the shared contract.
+Revisit publication after separate authorization for the app/runner effect and isolated exact-head,
+policy, permission, security, and $0/no-overage proof. This document update alone authorizes no app
+installation, runner registration, event-policy change, credential issuance, or PR write. Migrate only
+after current callers pass the shared contract.
 
 ## MVP
 
 **Projects:** PRD criteria LAR-01–LAR-09 · TAD local adapter and safety boundaries · ADR-01 at
-LOCAL-ADVISORY-REVIEW-001@0.2.0. LAR-10 is deferred and is not part of the local advisory MVP.
+LOCAL-ADVISORY-REVIEW-001@0.3.0. LAR-10 is deferred and is not part of the local advisory MVP.
 
 | Must | VCC | Evidence Reference | Local rung | Delivered rung |
 |---|---|---|---|---|
@@ -322,8 +337,9 @@ this document-authoring increment.
 ### Deferred Ideas
 
 Mobile browser invocation, a second runtime, model auto-discovery, public distribution, paid support,
-and code-host publication remain deferred. Revisit publication only after the repository owner
-requests it and the LAR-10 isolated proof passes; no hosted allowance or bot identity is assumed.
+and code-host publication remain deferred. The request to document a publisher candidate does not
+authorize integration. Revisit publication only after separate approval of the exact app/runner effect
+and the LAR-10 isolated proof; no hosted allowance or bot identity is assumed.
 Revisit mobile only when the browser can access the repository and execute inference entirely on the
 same device without remote code transfer. Revisit a second adapter only when a consumer provides an
 exact compatibility need and the existing adapter cannot meet it.
@@ -365,7 +381,7 @@ need their own evidence. No external outreach is authorized by this record.
 | C09 Acquisition through retention | deferred | GTM | No channel, activation, or repeat-use evidence | GTM owner | Authorized pilot |
 | C10 Business operations | deferred | TAD / GTM | Support capacity, incident process, and model updates unobserved | Operations owner | First permitted user trial |
 | C11 Organization and obligations | deferred | TAD | Jurisdiction, organizational duties, and model-license review remain open | Legal/operations function | Before distributing a model profile |
-| C12 Financial viability | deferred | PRD / TAD / GTM | Cash, electricity, hardware, and hosted-runner allowance unverified | Finance owner | Timed local benchmark and zero-overage review |
+| C12 Financial viability | deferred | PRD / TAD / GTM | Public standard and self-hosted runner fees are documented as free; electricity, hardware, maintenance, network/storage, and private hosted allowance remain unverified | Finance owner | Timed local benchmark and zero-overage review |
 | C13 Capital and milestones | deferred | GTM | Bootstrap is the default; no ask or funding evidence | Venture owner | Revisit only if validated demand requires capital |
 | C14 ADLC execution | covered | MVP / ADR | Scoped START, exact checks, and separate publisher, source-promotion, and deploy authority | Repository owner | At implementation admission |
 | C15 Audience projections | not-applicable | GTM | Internal discovery spec; no audience decision needs a deck or financial projection. Reviewed by Product owner. | Product owner | Reassess at external funding or partner decision |

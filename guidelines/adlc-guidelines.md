@@ -1,8 +1,8 @@
 ---
 title: "ADLC Guidelines"
 doc_type: "Guidelines"
-version: "2.4.2"
-date: "2026-12-14"
+version: "3.0.0"
+date: "2026-12-17"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -16,54 +16,39 @@ upstream_blocking_policy: "prevent-not-bypass"
 lifecycle_status: "proposed"
 ---
 # ADLC Guidelines
+
+Use the smallest change that meets one accepted outcome. The [joined plan](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) owns requirements and acceptance criteria. This guide owns execution.
+
 ## Scope & Neutrality Contract
 
-Use the smallest change that meets one accepted outcome. The [joined plan](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) owns the requirement and acceptance criteria. This guide owns execution. Keep the same `continuity_id@revision` across repositories, devices and agents. Each repository retains its own write scope, candidate and evidence.
+**Admission test.** A rule belongs here only if something can still fail when version control, CI and protected-branch settings are the sole enforcement. Otherwise configure the tool and link to it.
 
-| Decision | Minimum action | Evidence to carry forward |
+| Tier | Holds | Loaded |
 |---|---|---|
-| Is a repository change needed? | Answer read-only questions from current metadata. Fetch only the bytes needed to settle a claim. | Source identity, observation and remaining uncertainty |
-| Who can write? | Resume the admitted scope or claim one isolated lane from the protected base. An overlapping writer waits. | Repository, base, claim, scope, lane and current authority |
-| What should run? | Name the acceptance check. [Reuse matching results](#verification-strategy) and cover gaps once. | Exact inputs, check, run, result and independent verdict |
-| Who integrates first? | Integrate the owner, pin its protected revision in consumers, then verify affected interfaces. Continue disjoint work within capacity. | Owner receipt, consumer pin and local review identity |
-| When is source work done? | Verify the protected revision, sync canonical and retire only the completed scope under its cleanup policy. | Integration, sync and closeout evidence, remaining risk |
-| Is delivery requested? | Stop at source closeout unless the target and effect are authorized. Verify the deployed identity before reporting delivery. | Separate delivery and runtime receipts, recovery target |
+| **Core** | Invariants in this file | By section, at the current stage |
+| **Modules** | Existing canonical ADLC modules | Only when the relevant trigger occurs |
 
-Use existing records for these facts. A link to a valid receipt can serve several readers. Authority stays with the issuing owner and the exact effect. Preserve gates, bounds and independent evaluation even when phases collapse.
+**Artifact-bearing directives**:
+- `scope--neutrality-contract#1` Admit a new rule only with the observed or plausible failure that existing tools miss — `cid-density-violation`
+- `scope--neutrality-contract#2` Name capabilities by function; keep brands and commands under a "reference implementation" label — `vendor-coupling`
 
-- Use functional roles and replaceable transports. Keep concrete tools in labelled reference implementations. Judge content and parsed frontmatter independently of path or mirror.
-- Reuse stable section anchors and the shared CID/RAO/SVO fields. Prefer the simplest sufficient check. Record typed findings for observable violations and label advice separately.
-- Continue authorized, dependency-ready work. Ask once for a missing choice or authority. Keep retries, identifiers and transport details inside the operator workflow.
-
-**Reference implementation — Git.** [START](../docs/START-WORKFLOW.md) opens or resumes a scoped lane. [RELEASE](../docs/RELEASE-WORKFLOW.md) uses LAND for review and END for authorized closeout. [DEPLOY](../docs/DEPLOY-WORKFLOW.md) is a separate decision. The [runtime rules](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md) own the commands. Consult [source-control economy](https://github.com/huijoohwee/agentic-os/blob/main/guides/prd-tad-adr-mvp-gtm-start-remote-refresh.md#source-control-economy) for checkout or inventory costs.
+**Reference implementation.** Git with protected branches, required checks and pull requests. [START](../docs/START-WORKFLOW.md), [RELEASE](../docs/RELEASE-WORKFLOW.md), [DEPLOY](../docs/DEPLOY-WORKFLOW.md) and the [runtime rules](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md) own the commands.
 ## Module Index
-- `scope--neutrality-contract` — universality, neutrality, agnosticity, modularity, enforceability, complementarity rules
-- `boundary-with-the-authoring-set` — what this set owns, what it consumes, and where the seam sits
-- `agent-roles--independence` — the four execution roles and the independence rule that must not collapse
-- `specification-to-task-bridge` — how baselined documents become an executable task list
+
 - `task-model` — task identity, minimum-resource core-value granularity, dependency graph, orchestration-reasoned completion-time estimation, and state vocabulary
-- [Scoped Concurrent Lane Admission](./adlc-scoped-lane-admission.md) — additive authoring admission, authoritative write-scope comparison, remote fencing, and preservation proof; [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md) — provider-neutral multi-device claims, fencing, offline admission, and remote runtime-readiness
-- `execution-contract` — what an agent receives, what it must surface, and what closes a task
-- `tool-permission--blast-radius` — capability classes, escalation, and irreversibility rules
-- `per-task-budgets` — token, iteration, wall-clock, and context bounds per task
-- `verification-strategy` — test obligations, property-based testing, and evidence emission
-- `checkpoint--recovery` — resumability, compaction survival, and partial-failure handling
-- [Autonomous Continuation & Interaction Economy](./adlc-autonomous-continuation.md) — bounded autonomous progress, decision-versus-transport separation, and minimum necessary Operator interruption
-- `human-in-the-loop-gates` — which decisions an agent must not make alone
-- `global-release-control-rule` — universal control boundary for every enrolled repository and deployment target
-- [Dependency-Ordered Integration](./adlc-integration-order.md) — canonical-frontier planning, no-op detection, dependency waves, and exact integration closure
-- `atomic-lane-convergence` — one externally simple controller for integration, preservation, recovery, retirement, and minimal active-lane closure through modular adapters
-- [Proportionate Closeout](./adlc-proportionate-closeout.md) — least-powerful outcome selection, disjoint progress, exact evidence reuse, and retained cleanup
-- [End-to-End Production Release Lifecycle](./adlc-production-release-lifecycle.md) — provider-neutral release frontiers, adapter ports, joined receipts, exact authorization, state reconciliation, transport-separated verification, rollback, publication, and cleanup
-- `runtime-readiness-enforcement` — fail-closed derivation of layer-specific runtime claims from joined evidence, consuming [Behavioral Conformance Runtime](./adlc-conformance-runtime.md) and [Repository Runtime Readiness](./adlc-repository-runtime-readiness.md)
-- [Upstream Dependency Admission](./adlc-upstream-dependency-admission.md) — early admission, bounded deferral, and disjoint-work continuation
-- `execution-conformance-findings` — the execution-domain finding vocabulary and severities
-- `execution-load-budget` — phase-scoped loading of this set
-- [Rapid MVP Sprint Profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) — reference-implementation phase-collapse mapping for a declared, time-boxed sprint clock, and what a collapse may never elide
-- `validation-checklist` — pre-execution, per-task, and post-run gates
-- [Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md) — prohibited execution patterns and their corrections
-- `mantra-application` — the framing mantra
-- [Specification Chain](./adlc-specification-chain.md) — artifact roles, the requirements-design-tasks seams, re-derivation cascade, phase-advance authority, and seam-preserving adaptation; [Artifact Continuity](./adlc-artifact-continuity.md) — CID-to-RAO coverage, companion-artifact joins, outcome evidence, revision freshness, and successor feedback; `specification-chain-phases` owns the mandatory execution seam over that chain
+
+| Add-on | Trigger |
+|---|---|
+| [Scoped Lane Admission](./adlc-scoped-lane-admission.md), [Cloud Collaboration](./adlc-cloud-collaboration.md) | More than one writer or device can touch the same scope |
+| [Specification Chain](./adlc-specification-chain.md), [Artifact Continuity](./adlc-artifact-continuity.md) | A joined record is created or re-derived |
+| [Integration Order](./adlc-integration-order.md) | A change has dependent units or repositories |
+| [Proportionate Closeout](./adlc-proportionate-closeout.md) | Lanes need retirement or recovery |
+| [Production Release Lifecycle](./adlc-production-release-lifecycle.md) | Delivery or publication is requested |
+| [Conformance Runtime](./adlc-conformance-runtime.md), [Repository Runtime Readiness](./adlc-repository-runtime-readiness.md) | A runtime claim is made |
+| [Upstream Admission](./adlc-upstream-dependency-admission.md) | Work waits on an upstream owner |
+| [Autonomous Continuation](./adlc-autonomous-continuation.md) | Work continues without the Operator present |
+| [Rapid MVP Sprint](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) | A Sprint Clock is declared |
+| [Anti-Pattern Guards](./adlc-anti-pattern-guards.md) | Reviewing a failed or suspect run |
 ## Boundary with the Authoring Set
 Start with baselined PRD and TAD sections and their [Verifiable Completion Conditions (VCCs)](./prd-tad-adr-mvp-gtm-verification.md#the-vcc-primitive). A one-behavior change already covered by a current VCC may use a one-sentence diff naming its branch, check and PR; the PR records that criterion and check. New interfaces, data, cost or irreversible choices require an updated joined record and ADR before dispatch. Return named results to the selected criteria. A joined artifact can contain both sections.
 | Concern | Owner | This set's relationship |
@@ -94,47 +79,42 @@ Start with baselined PRD and TAD sections and their [Verifiable Completion Condi
 - Apply the Artifact Continuity companion and shared [CID/RAO/SVO grammar](./cid-guidelines.md) to each authoring-to-execution handoff; forbid parallel schemas or dispatch from an unjoined or stale lineage
 - Close execution with a verified Integration Receipt before invoking a release controller; forbid an Implementer task from preparing, authorizing, or deploying a release
 - Complete source work through START and RELEASE. Require separate authorization for DEPLOY. When Dev and Prod share a delivery workflow, record a receipt for each environment.
+- For diagram-bearing tasks, emit the projection check named by the authoring set's canvas-render contract as an Evidence Reference.
+- Keep one root `AGENTS.md` under 200 lines with check commands, definition of done, do-not rules and section links — `cid-budget-exceeded`
 ## Agent Roles & Independence
-Four execution roles. Roles are **functions**, not people and not necessarily separate processes — except where the independence rule says otherwise.
+
 | Role | Owns | Must not |
 |---|---|---|
-| **Orchestrator** | Reads the task list, dispatches ready tasks, records state transitions, enforces budgets and concurrency | Write product code, run product tests, or judge task completion |
-| **Implementer** | Performs one task: writes code, writes tests, runs them, surfaces output | Mark its own task complete, alter the task list, or widen its own permissions |
-| **Evaluator** | Judges each VCC against surfaced output only, records the Evidence Reference, emits findings | Modify the artifact it judges, or accept a verdict it derived from unsurfaced state |
-| **Operator** | Supplies scope decisions, approves promotion, resolves escalations | Be inferred, defaulted, scheduled, or simulated |
+| **Orchestrator** | Dispatch, state, budgets | Judge completion |
+| **Implementer** | One task and its surfaced result | Mark itself verified or widen permissions |
+| **Evaluator** | Verdict and evidence | Modify what it judges |
+| **Operator** | Scope, promotion, escalations | Be inferred or simulated |
+
 ### The Independence Rule
-**The Evaluator must be a different mechanism from the Implementer.** This is the one role separation that survives every collapse.
-- Independence is **mechanical**, not organisational: a deterministic check, a hook, or a separate evaluating process satisfies it; a different job title applying the same judgement does not
-- Solo-operator delegation is owned by the [verification companion](./prd-tad-adr-mvp-gtm-verification.md); self-reading one's own output is never a verdict
-- The Implementer may collapse into the Orchestrator only where the Orchestrator performs no judgement; forbid an Orchestrator that both implements and marks complete
-- A verdict produced by the Implementer about its own task is a `self-graded-verdict` finding at `blocker` severity, regardless of how convincing the output reads
-**Directives**:
-- Name the mechanism that discharges the Evaluator role before execution starts; forbid execution with an unnamed evaluator
-- Route every completion verdict through the Evaluator; forbid a task transitioning to a terminal success state on the Implementer's assertion alone
-- Record which role produced every state transition, so a self-graded verdict is detectable after the fact rather than only in the moment
+
+**The Evaluator must be a different mechanism from the Implementer.** A title change alone does not establish independence; a verdict produced by the Implementer about its own task is a `self-graded-verdict` finding at `blocker` severity.
+
+**Artifact-bearing directives**:
+- `agent-roles--independence#1` Name an Evaluator mechanism before execution — `unnamed-evaluator`
+- `agent-roles--independence#2` Keep it mechanically distinct from the Implementer; a different title applying the same judgment does not count — `self-graded-verdict`
 ## Specification Chain Phases
-The separately loadable [Specification Chain Module](./adlc-specification-chain.md) owns the complete reusable protocol for the three artifact roles — requirements, design, task list — the two coverage seams between them, the re-derivation cascade, phase-advance authority, and seam-preserving adaptation. This section owns its mandatory execution seam.
-A specification reaches this set as a chain, not as a single document. Execution consumes the task list, but a task list is only trustworthy to the degree its upstream seams are closed.
-**Directives**:
-- Verify both chain seams are closed before dispatching any task derived from them; an uncovered criterion is an `undesigned-criterion` and an ungrounded design element is an `ungrounded-design-element`
-- Reject a task list whose upstream artifact revision no longer matches the artifact it was derived from; a stale downstream artifact is a `stale-downstream-artifact` and re-derivation precedes dispatch
-- Forbid an execution task deciding structure or introducing behaviour absent upstream; either is a `requirement-introduced-downstream` at `blocker` severity and returns to the owning phase
-- Bind each seam crossing to a recorded Operator decision covering its scope and effect, plus independent coverage checks; reuse that decision for authorized reversible transitions. An uncovered decision remains `phase-advanced-without-approval`; new scope, product choices, irreversible effects, or promotion require their own authority
-- Permit a collapsed or reordered chain only where both seams still carry joins; a missing coverage obligation is a `seam-elided` at `blocker` severity, however small the change
-- Run the chain as one closed loop—intent → specification → read-only plan (the pre-dispatch WBS) → reviewed change → runtime signal → successor intent—loading each owner on demand; the post-release return is owned by [Artifact Continuity successor feedback](./adlc-artifact-continuity.md#re-derivation-and-successor-feedback)
+
+The post-release return is owned by [Artifact Continuity successor feedback](./adlc-artifact-continuity.md#re-derivation-and-successor-feedback).
+
+**Artifact-bearing directives**:
+- `specification-chain-phases#1` Dispatch only when every criterion is designed and every design element traces to a criterion — `undesigned-criterion`, `ungrounded-design-element`
+- `specification-chain-phases#2` Re-derive tasks when the upstream revision changes — `stale-downstream-artifact`
+- `specification-chain-phases#3` Keep both joins when phases collapse or reorder — `seam-elided`
 ## Specification to Task Bridge
-The authoring set ends at a baselined pair with derived VCCs. Execution begins at a task list. The bridge is a **derivation**, not a fresh authoring act.
-```
-Acceptance criterion → VCC → Task (or task group) → Evidence Reference → Readiness rung
-```
-**Directives**:
-- Derive every task from at least one VCC; a task tracing to no VCC is an `ungrounded-task`
-- Ensure every VCC is covered by at least one task; a VCC with no task is an `unexecuted-condition`
-- Record the source criterion and VCC identifiers on each task; forbid a task list that cannot be joined back to the specification
-- Report bridge coverage as covered VCCs over total VCCs; forbid claiming a task list is complete without that ratio
-- Forbid introducing a requirement at task-authoring time: a task that needs behaviour absent from the specification is a specification defect, so return it to the authoring loop rather than inventing scope inside the task list
-- Re-derive the task list whenever a VCC changes; a task list outrunning its specification produces work no rung will ever credit
+
+`Criterion → VCC → Task → Evidence Reference → Readiness rung`
+
+**Artifact-bearing directives**:
+- `specification-to-task-bridge#1` Trace every task to a VCC — `ungrounded-task`
+- `specification-to-task-bridge#2` Cover every VCC with a task and report covered over total — `unexecuted-condition`
 ## Task Model
+Order candidates as the authoring set ranks them. Size each task to one verifiable outcome within one budget.
+
 ### Task Identity
 ```
 Task ID = [hierarchical ordinal within the task list, maximum two levels]
@@ -224,49 +204,39 @@ not-started → queued → ready → in-progress → {verified | failed | blocke
 - Record a reason on every transition to `failed`, `blocked`, or `abandoned`; an unexplained terminal state is a `state-without-reason` finding
 - Forbid transitioning out of a terminal state except by an explicit re-derivation that resets the task to `not-started` and records why
 - Never infer a state from an artifact's existence; a file appearing on disk is not a verdict
+
+**Artifact-bearing directives**:
+- `task-model#1` Use one task, branch, writer and PR; parallel tasks use separate worktrees, and an overlapping writer waits — `concurrent-write-conflict`
+- `task-model#2` Add `Continuity: <id>@<rev>` to commits when a record exists; parallel worktrees also add `Worktree:` and `Agent:` — `worktree-provenance-missing`
+- `task-model#3` Only the Evaluator sets `verified`, the sole success state — `self-graded-verdict`
+- `task-model#4` Give a reason for `failed`, `blocked` and `abandoned` — `state-without-reason`
+- `task-model#5` Keep task dependencies acyclic — `task-cycle`
+- `task-model#6` Split a task that exceeds its budget — `oversized-task`
+- `task-model#7` Record why one competing candidate was chosen — `ranking-rationale-absent`
+- `task-model#8` Give a completion estimate only with its basis, critical path and assumptions; reforecast when they change — `orchestration-estimate-unfounded`
 ## Execution Contract
-What an Implementer receives, and what it must return.
-### Dispatch Payload
-| Field | Content |
-|---|---|
-| Task ID and text | The task and its sub-tasks verbatim |
-| Source VCCs | Every VCC the task must satisfy, with its stated check and constraint |
-| Traced criteria | The acceptance criterion identifiers behind those VCCs |
-| Permitted capabilities | The capability classes granted for this task (see Tool Permission & Blast Radius) |
-| Budgets | Token, iteration, wall-clock, and context bounds for this task |
-| Lane | Always `authoring`; forbid dispatching a task in any other lane |
-| Collaboration identity | Actor, device, session, worktree, branch, scope, lease epoch, and fence revision |
-| Prior findings | Findings already open against the artifacts this task touches |
-### Return Obligations
-An Implementer must surface, in its own output, everything the Evaluator needs:
-- The **named check** it ran, exactly as invocable
-- The **recorded result** of that check: exit code, counts, test summary, measurement
-- The **artifacts changed**, enumerated
-- The **budget consumed**: tokens, iterations, elapsed time, plus the ADLC Cost Ledger fields — event ID, source revision, task/change ID, cost class, unit, actual or estimate label — with provider execution, waiting and fees where observed and explicit nulls where not
-- Any **constraint violation** it observed, including ones it caused
-**Directives**:
-- Forbid a return that asserts success without a named check and a recorded result; the Evaluator judges surfaced output only, so an unsurfaced pass is indistinguishable from no pass
-- Forbid an Implementer reading state the Evaluator cannot see and relying on it in a verdict request
-- Enumerate artifacts changed even when the change is incidental; an unenumerated change is invisible to the concurrent-write and blast-radius rules
-- Surface the constraint violations the task caused, not only the ones it found; self-reporting is cheaper than detection and is the only path that scales
+
+Dispatch the task, its VCCs and checks, granted capabilities, four budgets, write scope and open findings.
+
+**Artifact-bearing directives**:
+- `execution-contract#1` Return the exact check, its result and the reviewed revision — `unsurfaced-result`
+- `execution-contract#2` Enumerate every changed artifact — `unenumerated-change`
+- `execution-contract#3` Report consumption, including failed and abandoned work; record unknowns as null — `unrecorded-consumption`
 ## Tool Permission & Blast Radius
-Capability is granted per task, not per session, and scales to reversibility.
-| Class | Examples (function, not brand) | Grant | Reversibility |
-|---|---|---|---|
-| **Read** | Read a file, search content, list a directory | Default granted | Fully reversible |
-| **Local write** | Create or edit an artifact inside the task's declared scope | Granted per task with scope stated | Reversible via version control |
-| **Local execute** | Run a build, a test, a linter, a formatter | Granted per task | Reversible |
-| **Environment mutate** | Install a dependency, change configuration, alter shared local state | Granted per task with the change stated in advance | Recoverable with effort |
-| **Irreversible** | Unrecoverable deletion, persistent-state destruction, irreversible external commitment | **Requires an Operator decision binding the exact effect envelope** | Not reversible |
-| **Boundary-crossing** | Anything that mutates a mirror or delivery surface, or transmits project content outward | **Forbidden during execution** | Out of scope |
-**Directives**:
-- Grant the narrowest class that completes the task; forbid granting a class the task does not name a use for
-- Forbid self-escalation: an Implementer that needs a wider class returns `blocked` with the reason, and the Orchestrator re-dispatches with a new grant. Widening a grant mid-task is a `self-escalated-capability` finding at `blocker` severity
-- Require an explicit Operator decision for each distinct irreversible effect envelope; propagate its receipt across unchanged idempotent continuations. A session or broad objective never authorizes unspecified irreversibility
-- Forbid boundary-crossing capability in any task; promotion is the Deploy Boundary's job, and a task that reaches a delivered surface is a `deploy-boundary-breach` under the authoring set's enumeration
-- Forbid transmitting project content, credentials, or user data to an external endpoint during execution unless the Operator requested that specific transmission; classify an audience send or publication as Boundary-crossing and a contact, recruitment or charge to real people as Irreversible, so each runs at the release seam under its own recorded decision
-- State the declared write scope before dispatch; a write outside it is an `out-of-scope-write` finding
-- Permit included free quota only with current limits and a race-safe pre-effect reservation that denies at the owner's allocation. Allocate every shared-account consumer; snapshots and alerts observe usage but do not enforce it. Unknown aggregate headroom blocks. Report quota compliance separately from a provider hard-$0 cap.
+
+| Class | Grant |
+|---|---|
+| Read | Default |
+| Local write, local execute | Per task, within declared scope |
+| Environment mutate | Per task, change stated in advance |
+| Irreversible | Operator decision naming the exact effect |
+| Boundary-crossing | Forbidden during execution |
+
+**Artifact-bearing directives**:
+- `tool-permission--blast-radius#1` Never self-escalate; return `blocked` with the reason — `self-escalated-capability`
+- `tool-permission--blast-radius#2` Write only inside the declared scope; a write outside it is an `out-of-scope-write` finding — `out-of-scope-write`
+- `tool-permission--blast-radius#3` Require the Operator decision before any irreversible effect, including charges or contact with real people — `ungated-irreversible-operation`
+- `tool-permission--blast-radius#4` Withhold deploy credentials from execution — `deploy-boundary-breach`
 ## Per-Task Budgets
 
 Set four bounds and a circuit-breaker before dispatch. A missing bound raises `unbounded-task` at `blocker` severity.
@@ -279,55 +249,33 @@ Set four bounds and a circuit-breaker before dispatch. A missing bound raises `u
 | Context bound | Checkpoint before exhaustion and resume from the record. |
 
 Mark the task `failed` on any of the first three limits or after two consecutive attempts without progress on the named check. Replan within the remaining budget. Keep retries idempotent. Never raise limits mid-run to rescue an attempt. Report actual usage for every bound, total it once per run and flag overruns against the specification.
+- Enforce USD 0 per effect and budget with FOSS and free-tier resources; no paid plans, add-ons or overages. Require a hard cap or deny at quota; unknown cost or headroom blocks. Record actual cost or `null` per effect.
 ## Verification Strategy
-### Obligations Per Task
 
-Name the check before dispatch. For changed behavior, use an automated check that can expose a regression. For a bug, keep the failing example and corrected outcome (`fix-without-witness`). Use focused conformance checks for prose, naming and reversible refactors. Add tests only for uncovered behavior.
+Done means the named check exits 0 and CI reruns it on the reviewed head. Fresh-context review adds findings and does not replace the check.
 
-| Observation | Next action |
-|---|---|
-| Current result covers the same claim | Reuse its Evidence Reference after matching revision, input bytes, dependency closure, check, policy and environment. Preserve the actual coverage. |
-| Equivalent run is pending | Follow the existing run. Resume on completion or a bounded recheck. Surface the blocker and recheck condition. |
-| Coverage is partial | Check the missing risks. Run a costly end-to-end journey on the stable candidate once per required environment. |
-| Inputs changed or a result failed | Keep the diagnostic. Correct the cause, invalidate dependent results and run affected checks. Broaden for an unknown impact or required gate. |
-| A different revision or boundary needs proof | Obtain its own required result. Keep candidate, protected integration, served runtime and production claims separate. |
-
-Every required gate still applies. A local subset proves only the cases it exercised. A retry needs a changed input, a diagnosed transient failure or an explicit gate requirement. Reobserve an uncertain write before attempting it again.
-### Property-Based Obligations
-Example-based tests confirm the cases an author imagined. Properties confirm the ones they did not.
-- Derive a property from every correctness property stated in the specification; a stated property with no executable test is an `unproven-property` finding
-- Where the specification claims parser or serialiser round-trip fidelity, prove that property over its declared input domain; a lossy transform must state its different invariant
-- Pair every ordering, dedup, or aggregation rule with an invariant or metamorphic property
-- State each property's class explicitly — round trip, invariant, metamorphic, idempotence, confluence, error condition — so coverage gaps are visible by class rather than by count
-- Set a minimum iteration count per property and keep shrinking enabled; a property run once is an example test wearing a costume
 ### Evidence Emission
-- Link each satisfied VCC to its named check, observed result, run and surface (`authoring` during execution). Require the result itself or a verifiable reference.
-- For diagram changes run the projection check named by the authoring set's canvas-render contract. Include node, edge and cluster counts and zero cost fields. Record zero counts for a non-projecting class.
 
+**Artifact-bearing directives**:
+- `verification-strategy#1` Name the check before dispatch and link each satisfied VCC to its result — `evidence-without-run`
+- Forbid a return that asserts success without a named check and a recorded result; this is an `evidence-without-run` finding.
+- `verification-strategy#2` Keep a failing example and corrected outcome for each bug fix — `fix-without-witness`
+- `verification-strategy#3` Test each stated correctness property over its input domain — `unproven-property`
+- `verification-strategy#4` Reuse a result only when revision, inputs, dependencies, check, policy and environment match — `unproven-claim`
 ## Checkpoint & Recovery
 
-At terminal transitions and before context runs out, persist task state, reasons, findings, budget use and evidence outside the session. Link existing records. Include the repository and ref, reviewed diff, results, remaining risk and next action with owner and trigger. Keep private evidence at its owner.
-
-Resume from those records. Recheck the live base, claim, scope, candidate and effect receipts. Preserve unrelated edits and use the first unfinished step. Record partially applied work as `failed` with observed state before deciding how to recover. Reopen a `verified` task only by explicit re-derivation when its evidence no longer applies.
+**Artifact-bearing directives**:
+- `checkpoint--recovery#1` Persist state, evidence, remaining risk and next action in the commit, PR or existing record; recheck base, scope and authority on resume — `unresumable-run`
 ## Autonomous Continuation & Interaction Economy
-The canonical [Autonomous Continuation & Interaction Economy](./adlc-autonomous-continuation.md) module owns bounded autonomous progress, decision-versus-transport separation, adapter behavior, findings, and verification. Execution consumes it by reference; this seam does not duplicate its rules.
+
+[Autonomous Continuation](./adlc-autonomous-continuation.md) owns this protocol.
 ## Human-in-the-Loop Gates
-Some decisions an agent must not make alone, regardless of confidence.
-| Gate | Trigger | Agent obligation |
-|---|---|---|
-| **Scope change** | A task requires behaviour absent from the specification | Return `blocked`; return the gap to the authoring loop |
-| **Irreversible operation** | Any Irreversible capability class operation | Return `blocked` with the exact operation stated |
-| **Boundary promotion** | Any movement toward a mirror or delivery surface | Refuse inside execution; emit or consume the explicit lifecycle receipt at the release seam |
-| **Production authorization** | One immutable candidate and its controlled review surface still prove runtime readiness | Revalidate the exact source, dependency closure, probes, candidate, release-run reference, and review-surface locator before requiring an authenticated human to answer the exact candidate-and-target challenge |
-| **Specification defect** | A VCC is unsatisfiable or contradictory | Block the affected transition; repair and re-ground in the authorized authoring loop, or surface the exact unresolved product/scope decision |
-| **Budget re-authorisation** | A bound is exhausted and work remains | Record consumption; split or replan within unchanged run bounds autonomously. Raised bounds, new scope, or an uncovered effect require an Operator decision |
-| **Repeated failure** | The same approach failed twice | Diagnose, state the root cause, and switch approach; escalate on the third distinct failure rather than continuing to vary details |
-**Directives**:
-- Forbid inferring, defaulting, scheduling, or simulating an Operator decision; an absent decision is a `blocked` state, never an assumed yes
-- Present a gate with the decision, the options, and the consequence of each; forbid escalating with a question the Operator cannot answer from what was surfaced
-- Treat the configured interaction adapter—not manual transcription of a machine token—as the decision boundary. After it records an exact decision, propagate that receipt through downstream controllers without asking the Operator to restate it
-- Forbid bundling an unrelated change into a gated task while waiting; a blocked task stays blocked
-- Record the Operator decision reference on the transition it authorises, so the authorisation is auditable later
+
+Gates: scope change, irreversible operation, promotion, production authorization, an unresolvable specification defect and any raised bound.
+
+**Artifact-bearing directives**:
+- `human-in-the-loop-gates#1` Treat an absent decision as `blocked`, never as yes — `assumed-operator-decision`
+- `human-in-the-loop-gates#2` Ask once, with options and consequences; reuse the recorded decision for the same effect — `avoidable-operator-interruption`
 ## Global Release-Control Rule
 Every repository and deployment target governed by this set is subject to one global release-control rule: **only a target-scoped, policy-selected protected integration controller may advance a canonical release frontier or initiate delivery from it.** This is a functional rule, not a Git-, branch-, CI-, cloud-, or vendor-specific mechanism.
 **Directives**:
@@ -387,7 +335,7 @@ Runtime readiness is a derived claim over one immutable execution input and its 
 - Emit `runtime-readiness-unproven` at `blocker` severity when a required receipt, join, budget, check, evaluator, dependency, or boundary proof is absent or stale
 - Require repository-owned stage gates to consume operation-derived evidence and emit digest-bound receipts for admission, review, integration, runtime, candidate, authorization, deployment, and publication; expose a deterministic evaluator command that exits zero only when every required proof joins, and forbid `npx`, `latest`, or dynamic resolution from creating policy identity, gate authority, or runtime-readiness proof
 ## Execution Conformance Findings
-The **execution-domain** half of the conformance vocabulary. The recording contract, severity assignment, deduplication key, ordering, and determinism requirements are the authoring set's and are reused unchanged; only the type enumeration is extended here.
+Version 3.0.0 adds, renames, and retires no finding names. The **execution-domain** half of the conformance vocabulary. The recording contract, severity assignment, deduplication key, ordering, and determinism requirements are the authoring set's and are reused unchanged; only the type enumeration is extended here.
 | Rule family | Finding Type | Severity |
 |---|---|---|
 | Role independence | `self-graded-verdict` | `blocker` |
@@ -476,26 +424,12 @@ The **execution-domain** half of the conformance vocabulary. The recording contr
 - Anchor each finding to this set's stable Rule ID and exact rule text; the authoring set owns only its `PAG` IDs. Report counts per the [verification companion](./prd-tad-adr-mvp-gtm-verification.md)'s zero-count rule
 - Forbid a type in this enumeration with no rule in this set that can raise it
 ## Execution Load Budget
-| Stage | Sections to load |
-|---|---|
-| Run start | `boundary-with-the-authoring-set`, `agent-roles--independence`, `specification-chain-phases`, `specification-to-task-bridge`, [Artifact Continuity](./adlc-artifact-continuity.md) |
-| Chain seam check | `specification-chain-phases`, [Specification Chain](./adlc-specification-chain.md), [Artifact Continuity](./adlc-artifact-continuity.md) |
-| Task derivation | `specification-to-task-bridge`, `task-model`, [Upstream Dependency Admission](./adlc-upstream-dependency-admission.md) |
-| Lane admission | `task-model`, [Scoped Concurrent Lane Admission](./adlc-scoped-lane-admission.md), [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md) |
-| Dispatch | `task-model`, `execution-contract`, `tool-permission--blast-radius`, `per-task-budgets`, [Autonomous Continuation](./adlc-autonomous-continuation.md), [Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md) |
-| Implementation | `execution-contract`, `verification-strategy`, `tool-permission--blast-radius`, [Autonomous Continuation](./adlc-autonomous-continuation.md) |
-| Verification | `verification-strategy`, `runtime-readiness-enforcement`, [Behavioral Conformance Runtime](./adlc-conformance-runtime.md), [Repository Runtime Readiness](./adlc-repository-runtime-readiness.md), `execution-conformance-findings` |
-| Recovery | `checkpoint--recovery`, [Autonomous Continuation](./adlc-autonomous-continuation.md) |
-| Escalation | [Autonomous Continuation](./adlc-autonomous-continuation.md), `human-in-the-loop-gates` |
-| Protected source integration | `global-release-control-rule`, [Proportionate Closeout](./adlc-proportionate-closeout.md), [Dependency-Ordered Integration](./adlc-integration-order.md), `atomic-lane-convergence`, [Autonomous Continuation](./adlc-autonomous-continuation.md), `human-in-the-loop-gates` |
-| Production or publication handoff | `global-release-control-rule`, [Proportionate Closeout](./adlc-proportionate-closeout.md), [Dependency-Ordered Integration](./adlc-integration-order.md), `atomic-lane-convergence`, [End-to-End Production Release Lifecycle](./adlc-production-release-lifecycle.md), `runtime-readiness-enforcement`, [Behavioral Conformance Runtime](./adlc-conformance-runtime.md), [Autonomous Continuation](./adlc-autonomous-continuation.md), `human-in-the-loop-gates` |
-| Any stage | `scope--neutrality-contract`, `module-index` |
-**Directives**:
-- Load by section anchor for the current stage; forbid loading the whole set as a precondition for a single-stage action
-- Record this set's load cost in the per-run token total alongside the authoring set's; the cost of governing the work is part of the cost of the work
-- Load `rapid-mvp-sprint-profile` at Run start alongside the roles and bridge sections whenever a Sprint Clock is declared; skip it entirely otherwise
+
+**Artifact-bearing directives**:
+- `execution-load-budget#1` Load only the sections for the current stage and triggered add-ons; count that cost in the run total — `cid-budget-exceeded`
 ## Rapid MVP Sprint Profile
-The optional [Rapid MVP Sprint Profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) module owns the provider-neutral compression map, Sprint Clock directives, and critical-path reforecast. It is a reference implementation, not universal authority; no phase collapse may elide an obligation.
+
+The optional [sprint profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) may collapse phases but never an obligation.
 ## Validation Checklist
 **Pre-Execution**:
 - [ ] **Frontmatter present** with baseline and conformance keys; `owner` declared; `local_rung` and `delivered_rung` separate
@@ -552,7 +486,8 @@ The optional [Rapid MVP Sprint Profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.
 - [ ] **Minimal active set converged**: every non-canonical work unit and projection is classified as `keep`, `port`, `drop`, or `ambiguous`; each retained item has current evidenced purpose, every eligible terminal item has bounded cleanup evidence, and coordination-only state creates no avoidable content revision
 - [ ] **Turn ends at canonical or parked state**: completed lane payload is absorbed into the protected canonical frontier and the canonical owner is cleanly parked there, or incomplete work is explicitly parked in its owned lane with canonical remaining clean
 ## Anti-Pattern Guards
-The canonical [Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md) module owns the compact prohibited-pattern → required-correction map. This seam keeps the finding vocabulary in this execution owner while avoiding duplicate rule prose.
+
+[Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md) owns the pattern-to-correction map.
 ## Mantra Application
 
-For an offline daily total, verify that only confirmed entries count after a reload. If the journal owner already proves the calculation, cite its exact result. Pin that revision in the consumer and test the reload through its interface. Keep the source receipt separate from any live rollout.
+For an offline daily total, verify that only confirmed entries count after a reload. If the journal owner already proves the calculation, cite that result and pin its revision.

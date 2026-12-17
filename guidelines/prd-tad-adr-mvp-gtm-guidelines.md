@@ -1,8 +1,8 @@
 ---
 title: "PRD, TAD & ADR Guidelines"
 doc_type: "Guidelines"
-version: "3.5.5"
-date: "2026-12-14"
+version: "3.6.0"
+date: "2026-12-17"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -43,7 +43,7 @@ Load by phase. Every file in this authoring set stays under 600 lines and 64 KiB
 
 **From 0 to 1** — `core-default-and-on-demand-routing` · `solo-dev-ai-native-orientation` · `time-to-value` → [Economics & Time-to-Value](./prd-tad-adr-mvp-gtm-economics.md) · `from-0-to-1-prd--tad-creation-process` · `flow-patterns` → [Process & Flow Patterns](./prd-tad-adr-mvp-gtm-process-flows.md) · `pain-point-to-feature-mapping` · `demo-skeleton` · [Capability, Ecosystem & Shared Utilities](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md) · `roadmap` · `monetization` — product owners; venture operating index and learning loop → [Lean Startup Guidelines](./lean-startup-guidelines.md) · `domain-object-rubric-assessment` → [Agent Experience Maturity](./prd-tad-adr-mvp-gtm-maturity.md)
 
-**Roles and projections** — `core-templates` → [Core Templates](./prd-tad-adr-mvp-gtm-templates.md) · `prd-tad-adr-mvp-gtm-planning-record` → [MVP→GTM Planning Record](./prd-tad-adr-mvp-gtm-planning-record.md) · `platform-specific-selection-criteria--multi-agent-reasoning-pipeline` → [Selection Criteria](./prd-tad-adr-mvp-gtm-selection.md) · `venture-record-pitch-deck-business-plan--financial-model` → [PD-BP-FM](./pd-bp-fm-guidelines.md); [Pitch Deck Guidelines](./pitch-deck-guidelines.md), [Business Plan Guidelines](./business-plan-guidelines.md), [Financial Model Guidelines](./financial-model-guidelines.md) · `prd--tad-integration` · `division-of-work` · `roleactionoutcome`
+**Roles and projections** — `core-templates` → [Core Templates](./prd-tad-adr-mvp-gtm-templates.md) · `prd-tad-adr-mvp-gtm-planning-record` → [MVP→GTM Planning Record](./prd-tad-adr-mvp-gtm-planning-record.md) · `active-and-archive-output-pair` · `platform-specific-selection-criteria--multi-agent-reasoning-pipeline` → [Selection Criteria](./prd-tad-adr-mvp-gtm-selection.md) · `venture-record-pitch-deck-business-plan--financial-model` → [PD-BP-FM](./pd-bp-fm-guidelines.md); [Pitch Deck Guidelines](./pitch-deck-guidelines.md), [Business Plan Guidelines](./business-plan-guidelines.md), [Financial Model Guidelines](./financial-model-guidelines.md) · `prd--tad-integration` · `division-of-work` · `roleactionoutcome`
 
 **Readiness and execution** — `readiness-ladder` · `agent-platform-readiness` · `lane-topology--deploy-boundary` → [Readiness & Lane Topology](./prd-tad-adr-mvp-gtm-readiness.md) · `adlc-execution-seam` → [ADLC Guidelines](./adlc-guidelines.md); [Rapid MVP Sprint](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md); [Production Release Lifecycle](./adlc-production-release-lifecycle.md); [Autonomous Continuation](./adlc-autonomous-continuation.md); [Execution Anti-Pattern Guards](./adlc-anti-pattern-guards.md); [Repository Runtime Readiness](./adlc-repository-runtime-readiness.md)
 
@@ -66,7 +66,7 @@ Every artifact-bearing directive in this index and its extracted companion carri
 
 Frontmatter is the SSOT for identity, status, version, renderer activation, and reusable metadata.
 
-- Canonical planning artifacts use `prd-tad-adr-mvp-gtm` locators through the [document naming profile](./conventions-and-syntax-guidelines.md#document-locators-and-format) and declare `doc_type: "PRD-TAD-ADR-MVP-GTM"`; PRD, TAD, ADR, MVP, GTM remain distinct section roles; Pitch Deck, Business Plan, and Financial Model are projections joined by `continuity_id@revision`
+- Canonical planning artifacts use `prd-tad-adr-mvp-gtm` locators through the [document naming profile](./conventions-and-syntax-guidelines.md#document-locators-and-format) and declare `doc_type: "PRD-TAD-ADR-MVP-GTM"`; the archive type and suffix in the [proposed output pair](#active-and-archive-output-pair) require adoption by the owning schema and validators before use; PRD, TAD, ADR, MVP, GTM remain distinct section roles; Pitch Deck, Business Plan, and Financial Model are projections joined by `continuity_id@revision`
 - Use plain YAML; quote scalars containing `:`; a `{key, type, value}` wrapper belongs only in a parse-fidelity fixture — `malformed-document`
 - For reviewed non-executable Markdown template updates, record the exact commit-and-path in existing `source_docs` and follow the [frontmatter maintenance contract](./runtime-frontmatter-guidelines.md#reviewed-markdown-template-maintenance); keep local content outside the managed region
 - **Baseline keys**: `title`, `doc_type`, `version` (semantic), `date`, `lang` (missing required baseline or conformance key → `missing-frontmatter-key`). **Conformance keys**:
@@ -95,6 +95,7 @@ Frontmatter is the SSOT for identity, status, version, renderer activation, and 
 | TAD | 2 | Templates, Division of Work, Diagrams, Lanes | owners, applicable flows, budgets, boundaries | Ownership, Topology, Lane |
 | ADR | 2 | Selection Criteria | decision, alternatives, consequences, recovery | Platform Selection |
 | Alignment | 3 | Conformance, Validation Checklist | zero `blocker` | all |
+| Proposed active page and archive | 3–4 | Active and Archive Output Pair | for adopters: short active page; at a trigger, one archive of the full record | Density, Naming |
 | START / LAND / END and optional delivery | 4 | ADLC Execution Seam | lane, review, protected revision and any deployment | execution-domain |
 | MVP | 4 | Planning Record, Demo Skeleton, Rubric, Readiness | evidenced `Must` slice | Readiness, Demonstration |
 | GTM | 5 | Monetization, Roadmap, Planning Record | ranked first-dollar path | Monetization, Roadmap |
@@ -193,7 +194,7 @@ The [shared field contract](./cid-guidelines.md#shared-field-contract) is the so
 
 ## Artifact Continuity Authoring Seam
 
-Keep the five roles in one addressable document by default. The [Artifact Continuity Module](./adlc-artifact-continuity.md) owns identifiers and joins. Splits need a reason and exact references (`cid-density-violation`, `artifact-naming-noncompliant`).
+Keep the five roles in one addressable document by default. The [Artifact Continuity Module](./adlc-artifact-continuity.md) owns identifiers and joins. Splits need a reason and exact references (`cid-density-violation`, `artifact-naming-noncompliant`). One proposed detail-level split is an [active page and archive](#active-and-archive-output-pair), where the record owner adopts that policy; it does not split by role.
 
 1. Give the outcome a stable continuity ID. Bind each criterion to the PRD revision, the TAD element that implements it and any material ADR. Ground non-native inputs before baseline using the [Codebase Grounding Record](./prd-tad-adr-mvp-gtm-codebase-grounding.md). Mark unverified capabilities as gaps (`unproven-claim`).
 2. Derive bounded RAO Steps only after PRD-to-TAD coverage, decision joins and independent checks pass and the scope decision is recorded. MVP and GTM consume the same revision. Route new requirements or decisions back to the owner (`duplicate-owner`).
@@ -240,7 +241,7 @@ The [Economics & Time-to-Value module](./prd-tad-adr-mvp-gtm-economics.md) owns 
 The [Core Templates module](./prd-tad-adr-mvp-gtm-templates.md) owns the PRD, TAD, ADR, MVP, GTM, and projection template bodies, plus the component inventory, Diagram Register, and Deploy Boundary Register.
 
 **Artifact-bearing directives**:
-- **PAG-038** — Instantiate the templates; a field exists because a rule requires the artifact it names — `unimplemented-guideline`
+- **PAG-038** — Instantiate the templates; a field exists because a rule requires the artifact it names. Where the record owner adopts [PAG-108](#active-and-archive-output-pair), keep the full instantiation in the archive and limit the active page to what PAG-109 lists — `unimplemented-guideline`
 - **PAG-039** — Keep every conformance-bearing field — rungs, Evidence References, VCCs, token budget, TCO per deployment model, boundary state, provenance, assumption IDs, Slide Register bounds — `unimplemented-guideline`
 
 ## PRD-TAD-ADR-MVP-GTM Planning Record
@@ -250,6 +251,37 @@ The [MVP→GTM Planning Record module](./prd-tad-adr-mvp-gtm-planning-record.md)
 **Artifact-bearing directives**:
 - **PAG-040** — Treat MVP and GTM as consumers of PRD criteria, TAD elements, and ADR decisions under one `continuity_id@revision` — `duplicate-owner`
 - **PAG-041** — Join every planning record by `continuity_id@revision` — `artifact-naming-noncompliant`
+
+## Active and Archive Output Pair
+
+This is a proposed authoring convention, not a claim that a repository currently generates or validates a pair. When an owner adopts it, keep an **active page** for decisions between baselines and create a full **archive** only at a named trigger. Load the active page to decide the next step; load the archive on demand. The intended economy is to avoid maintaining and repeatedly loading full sections that no current decision, check or named reader consumes. Measure that benefit in the adopting workflow rather than treating it as established savings.
+
+| Output | Locator form | `doc_type` | `lifecycle_status` | Holds | Edited |
+|---|---|---|---|---|---|
+| Active page | `prd-tad-adr-mvp-gtm-[slug].md` | `PRD-TAD-ADR-MVP-GTM` | current status | Current decision record with stop condition, criteria with VCCs, one-line decisions, roadmap, open questions, baselines, risks, C01–C16 counts, link to the latest archive | In place, at every material change |
+| Archive | `prd-tad-adr-mvp-gtm-[slug]-full-[x.y.z].archive.md` | `PRD-TAD-ADR-MVP-GTM-Archive` | `archived` | Everything the active page omits: personas, pain-point mapping, stories, C01–C16 records, flows and diagrams, full ADRs, GTM and projection tables, market observations, planning record | Never; a change goes to a successor |
+
+`[x.y.z]` is the `version` the archive freezes. The [document naming profile](./conventions-and-syntax-guidelines.md#document-locators-and-format) owns shared locator grammar. The archive suffix above is proposed for this pair and does not extend that grammar until its owner accepts the change. Locators are conventions only: files in this authoring set also begin `prd-tad-adr-mvp-gtm-`, so a role is decided by validated `doc_type`, `lifecycle_status` and `continuity_id`, never by a glob.
+
+**Pair maintenance procedure after owner adoption.**
+1. Author the active page from the [Core Templates](./prd-tad-adr-mvp-gtm-templates.md), in template order, leaving out sections that fail PAG-115.
+2. At a trigger (baseline sign-off, audience handoff, or a material decision that needs an ADR), instantiate the full templates into the archive at the same `continuity_id` and `version`.
+3. Move each fact to exactly one file; replace it in the other with an anchor link.
+4. Record the archive's exact commit-and-path in the active page's `source_docs`, and run the pair checks below.
+
+For adopters, a change sized as a one-sentence diff (PAG-086) creates no archive and no new version.
+
+**Proposed artifact-bearing directives (applicable after owner adoption)**:
+- **PAG-108** — For records whose owner adopts this pair, maintain an active page and create one full archive only at a named trigger; decide each file's role from validated frontmatter and never from its file name — `artifact-naming-noncompliant`, `path-derived-claim`
+- **PAG-109** — Keep the active page to the decision record with a stop condition, criteria with VCCs, one-line decisions, roadmap, open questions, baselines, risks, C01–C16 counts (PAG-007) and the archive link, within 150 lines and 16 KiB (16,384 UTF-8 bytes) — `cid-density-violation`
+- **PAG-110** — Give the archive the same `continuity_id` and `version` as the active page at the trigger, `doc_type: "PRD-TAD-ADR-MVP-GTM-Archive"`, `lifecycle_status: "archived"`, `load_policy: "on-demand"`, and a filename version equal to its frontmatter version; keep it within the authoring-set cap and put overflow in companions joined by `continuity_id@revision` — `artifact-naming-noncompliant`
+- **PAG-111** — Own each decision, VCC and number in exactly one file of the pair and link it from the other by anchor; where the two differ the active page governs, and the archive is not edited to match — `duplicate-owner`, `status-conflict`
+- **PAG-112** — Treat a published archive as immutable: revise the active page and emit a successor archive at the next trigger; never edit an archive in place — `unproven-claim`
+- **PAG-113** — Join the pair by exact reference: the active page lists the archive's commit-and-path in `source_docs`, and neither file loads at startup or enters an always-load surface — `unresolvable-reference`, `cid-budget-exceeded`
+- **PAG-114** — Emit no archive for a change sized as a one-sentence diff or for a revision that changes no section the active page omits; archive a version once and never re-archive it, and reference earlier archives by exact commit — `cid-density-violation`
+- **PAG-115** — Keep a section only if a check, a decision or a named reader consumes it; record a deferred or not-applicable domain as one coverage row in the archive, never as a section — `cid-density-violation`
+
+**Pair checks after owner adoption** (each records the finding named by its directive): both files parse; the archive filename version equals its frontmatter version; the active `source_docs` entry resolves to the archive; the active page is within PAG-109; no fact is owned by both files; the archive's coverage counts equal the active page's counts. These checks require manual owner review until a named validator implements them. Existing document-policy checks do not prove pair integrity, automatic generation, immutability or resource savings.
 
 ## Platform-Specific Selection Criteria — Multi-Agent Reasoning Pipeline
 
@@ -389,6 +421,8 @@ The [Readiness & Lane Topology module](./prd-tad-adr-mvp-gtm-readiness.md) owns 
 
 [ADLC](./adlc-guidelines.md) owns execution. Hand off the accepted criterion and its evidence links in the existing record. The [Rapid MVP Sprint](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) may combine steps while preserving their obligations.
 
+This guide owns shared PRD/TAD/ADR authoring semantics. [`agentic-os`](https://github.com/huijoohwee/agentic-os) owns shared lifecycle and invocation: use its [runtime SSOT](https://github.com/huijoohwee/agentic-os/blob/main/guides/SYSTEM-PROMPT-RUNTIME.md), [START workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/START-WORKFLOW.md), [ADLC runtime rules](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md), and [release workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/RELEASE-WORKFLOW.md). Product/runtime behavior stays with its named repository owners; generated projections stay with their publisher. The [Codebase Grounding companion](./prd-tad-adr-mvp-gtm-codebase-grounding.md) records the bounded owner map and exact revisions used for its observations. These links route to owners; source checks, product runtime evidence, delivery, and demand evidence remain separate.
+
 | Boundary | Give the next owner | Record the result |
 |---|---|---|
 | START | Baselined `continuity_id@revision`, current grounding, no open blockers on the selected criterion, scoped paths and VCCs as bounded RAO Steps. For one behavior already covered by a current criterion, a one-sentence diff may state branch, named check and PR; the PR records that criterion and check. New interface, data, cost or irreversible choice requires an updated joined record and ADR. | Repository, protected base, lane, writer and next check |
@@ -414,7 +448,7 @@ At a material decision or handoff, link the diff, outcomes (including failures),
 - **PAG-089** — Done means the named check exits 0 and CI reruns it on the reviewed head. Fresh-context review adds findings and does not replace the check — `unproven-claim`
 - **PAG-090** — Enforce no-exception rules with branch protection, required checks, and withheld deploy credentials. Hooks and deny rules are an extra local guard — `deploy-boundary-breach`
 - **PAG-091** — After two failed fixes of the same check, record what was learned and restart with clean context — `unbounded-loop`
-- **PAG-092** — The PR, check run, and merge commit form the Integration Receipt; write no second copy — `duplicate-owner`
+- **PAG-092** — Bind the Integration Receipt to the exact PR, required check runs and merged revision; reference it instead of copying. Record canonical sync and cleanup separately, and keep deployment and rollback in their delivery-owner receipts — `duplicate-owner`
 
 ## Autonomous Implementation Verification
 

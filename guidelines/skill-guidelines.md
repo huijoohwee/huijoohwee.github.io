@@ -25,7 +25,7 @@ This document integrates multi-repo orchestration patterns with system design pr
 
 - Skills are progressive capability modules for native harness runs; they must declare inputs, outputs, owner, budget, and validation proof before execution.
 - Skill outputs must return through shared markdown/frontmatter, GraphData, Storyboard Widget, and Rich Media Panel contracts instead of mutating renderer state directly.
-- External skill packs may inspire capability categories only. Do not copy DeerFlow skill code, prompts, directory topology, sandbox scripts, or memory layout.
+- Skills use the repository-owned progressive capability contract. Keep skill content, loading rules, sandbox boundaries, and memory ownership in their local source docs.
 - Cross-repo skills must be located through configuration and SSOT docs, not absolute paths or repo-specific hidden assumptions.
 
 ---

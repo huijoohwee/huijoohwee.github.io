@@ -60,7 +60,7 @@ frontmatter_contract: "required"
 
 - SuperAgent harness metadata such as `superagent_harness_template` and `superagent_harness_demo` is run-planning context; it must not create a second markdown parser, GraphData builder, Storyboard renderer, provider dispatcher, memory store, or graph apply path.
 - Long-horizon runs should name a message gateway, run memory, tools, skills, role-scoped subagents, sandbox/workspace outputs, budgets, trace files, and a review gate for minutes-to-hours work.
-- DeerFlow may be cited only as conceptual inspiration or an optional gateway provider. Do not copy DeerFlow code, prompts, topology, skill packs, memory layout, or architecture into Agentic Graph docs or fixtures.
+- Agentic Graph owns its parser, import, rendering, and gateway contracts in the local modules and docs. Keep those boundaries provider-neutral and do not introduce external runtime code, schemas, prompts, or fixtures.
 - The `flow:` block remains the graph SSOT. A harness may add explicit nodes/edges only by authoring them under `flow:` with normal semantic ports and shared Rich Media Panel output keys.
 - Rich Media Panel outputs stay field-driven: text uses `output`, images use `imageUrl`, audio uses `audioUrl`, video uses `videoUrl`, and charts/inline HTML use `outputSrcDoc`.
 - Validation must prove parser warnings are zero, authored graph counts are stable, `agenticOsCanvas2dRenderer: "storyboard"` remains authoritative, and harness metadata does not change nodes, edges, or rendered surface ownership.

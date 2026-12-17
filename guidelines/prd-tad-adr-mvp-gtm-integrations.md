@@ -1,13 +1,13 @@
 ---
 title: "External-service integrations — reference implementation: agentic-os + agentic-gateway stack"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.0"
-revision: "0.1.0"
-prd_revision: "0.1.0"
-tad_revision: "0.1.0"
-adr_revision: "0.1.0"
-mvp_revision: "0.1.0"
-gtm_revision: "0.1.0"
+version: "0.1.1"
+revision: "0.1.1"
+prd_revision: "0.1.1"
+tad_revision: "0.1.1"
+adr_revision: "0.1.1"
+mvp_revision: "0.1.1"
+gtm_revision: "0.1.1"
 date: "2026-12-17"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -22,7 +22,7 @@ lifecycle_status: "proposed"
 
 # External-service integrations — reference implementation: agentic-os + agentic-gateway stack
 
-**Join:** `PORTABLE-INTEGRATIONS-001@0.1.0` · **As of:** 2026-12-17 · **Owner:** Integration Engineering
+**Join:** `PORTABLE-INTEGRATIONS-001@0.1.1` · **As of:** 2026-12-17 · **Owner:** Integration Engineering
 **Scope:** one portfolio record for end-to-end API/SDK/MCP integration with external services across the execution harness, the capability gateway and consuming repos. It joins existing per-capability records by exact `continuity_id@revision`; it does not restate or replace them, and it advances no rung. Requirements are universal and vendor-neutral; every named product, provider or repo appears only as a reference implementation.
 
 ## Context and authority
@@ -31,7 +31,7 @@ lifecycle_status: "proposed"
 
 **1:** Deliver one baselined portfolio record that (a) classifies every integration surface by transport and effect, (b) joins each to its owning record at an exact revision with separate local/delivered rungs, (c) names the shared credential and effect boundaries, and (d) records gaps and the next bounded recheck. Observation window: this increment. Target outcome: a reviewer can resolve any integration claim to one owning record and one receipt without opening a second register.
 
-**Ranked next outcome:** make the join independently recheckable. Riskiest uncertainty: a portfolio claim drifting from its owning record's evidence. Cheapest sufficient method: read-only digest/revision recheck at exact pins (V4, V6), $0, no live calls. Stop on unresolvable joins or two alignment cycles without blocker reduction; at most three cycles.
+**Ranked next outcome:** close the exact-pin gaps found by the first read-only recheck. Riskiest uncertainty remains portfolio evidence drifting from its owner. Cheapest sufficient method is to resolve the missing V4 revisions and refresh the two changed V6 source pins, then rerun only those checks, $0 and no live calls. Stop on unresolvable joins or two alignment cycles without blocker reduction; at most three cycles.
 
 **Authority:** authoring only. This record may cite protected revisions and published receipts; it authorizes no live provider call, no credential setup, no chargeable dispatch, no deployment, no new provider admission and no consumer dependency change. Deploy Boundaries stay `closed`. Per-capability authority remains with each owning record.
 
@@ -45,7 +45,7 @@ One federated, fail-closed integration fabric: an agent discovers a capability a
 
 | Role | Job | Current workaround | Evidence / gap |
 |---|---|---|---|
-| Operator / integrator | Add an external capability once, safely | Per-repo bespoke adapters | Built gateway exists (E1); portfolio join unrun (G1) |
+| Operator / integrator | Add an external capability once, safely | Per-repo bespoke adapters | Built gateway exists (E1); exact joins are partial and role pins remain open (G1) |
 | Agent consumer | Discover and call tools with typed refusals | Ad hoc tool lists | Registry + tiers implemented (E1, E5) |
 | Buyer / payer | Decide if reuse saves enough time | Manual integration | No WTP or payment evidence; demand unvalidated |
 | Provider / assurance | Keep credentials and spend under control | Shared secrets in code | Operator-owned boundary implemented (E3); live chargeable proof absent (G3) |
@@ -68,7 +68,7 @@ One federated, fail-closed integration fabric: an agent discovers a capability a
 | F3 | Fail-closed effect gate: allowlist, confirmation, recorded estimate, one-dispatch ledger, human approval | Must | Reuses estimate/HITL gate (E3); removes P3 |
 | F4 | Evidence-bound readiness join: exact revisions, separate rungs, explicit gaps | Must | Removes P4; this record's core delta |
 | F5 | Transport-agnostic admission: API/SDK/MCP classified by effect, not vendor | Should | Parity partially evidenced (E3); portfolio recheck unrun |
-| F6 | Cross-repo reuse pins: digest-bound ownership, exact consumer pins | Should | Pins exist (E8); recheck at current pins unrun |
+| F6 | Cross-repo reuse pins: digest-bound ownership, exact consumer pins | Should | E8 digests and owner-reuse audit resolve; two changed gateway sources remain behind the fleet pin (G1) |
 | F7 | Async task/approval parity: bounded polling, never auto-approved, one submission | Should | Evidenced for one backend (E3); parity unrun |
 | F8 | Delivery projection: edge deployment of the gateway surface | Could | Deploy Boundary closed; operator instruction required |
 | — | Won't (this increment): live chargeable dispatch without spend authority; sandboxed multi-call script implementation (owning record Phase F); new provider admission without demand signal; settlement signing (commerce-owned) | Won't | Named deferrals; revisit triggers in Roadmap |
@@ -80,9 +80,9 @@ One federated, fail-closed integration fabric: an agent discovers a capability a
 | V1 | Verify every mounted external tool resolves through one registry with a typed tier by the pinned registry-count and tier-gate tests at the cited gateway revision, with no tool reachable outside the registry | Joined evidence E1; portfolio recheck unrun |
 | V2 | Verify no provider secret enters gateway payloads or logs by the secret-guard and payload-allowlist tests at the cited revision, with operator-owned credentials only | Joined evidence E3; recheck unrun |
 | V3 | Verify chargeable/mutating effects fail closed by the confirmation, estimate-TTL, one-dispatch-ledger and never-auto-approved-approval tests at the cited revision, with $0 spend in the check itself | Joined evidence E3; recheck unrun |
-| V4 | Verify the portfolio join by a read-only recheck that every cited `continuity_id@revision` resolves at the cited protected revision and each rung matches its owning record, with zero blended rungs | Unrun (G1) |
+| V4 | Verify the portfolio join by a read-only recheck that every cited `continuity_id@revision` resolves at the cited protected revision and each rung matches its owning record, with zero blended rungs | Partial (E1–E4 resolve at gateway `b82bd0b9618a1a7c0d47c63e3a1b55f48117c6e1`; E3 historical rungs aligned below; ID-only repo roles and E5/G5 still lack exact joined evidence) |
 | V5 | Verify transport parity by classification checks showing identical effect gates across host-CLI, remote-MCP, HTTPS-builder and offline-codec adapters, with no vendor-specific bypass | Partial (E3 dual backend); portfolio-wide unrun |
-| V6 | Verify reuse pins by rechecking fleet-ownership and owner-reuse digests at the cited revisions, with no second ownership register | Unrun at current pins (G1) |
+| V6 | Verify reuse pins by rechecking fleet-ownership and owner-reuse digests at the cited revisions, with no second ownership register | Blocked: catalog digests and owner-reuse audits resolve, but the exact fleet audit finds two changed gateway sources behind the registered pin (E8/G1) |
 | V7 | Verify async parity by bounded-polling checks (max polls, never re-submit while awaiting approval, terminal rejection/expiry) across backends, with one submission per task | One backend evidenced (E3); parity unrun |
 | V8 | Verify a delivery projection only by an operator-instructed deployment receipt with verified live identity, with the Deploy Boundary closed until then | Unrun; closed (G4) |
 
@@ -101,7 +101,7 @@ One federated, fail-closed integration fabric: an agent discovers a capability a
 
 ### Min-viable scope, exclusions, dependencies
 
-Min-viable: F1–F4 joined at exact revisions with gaps explicit. Excludes all Should/Could implementation, live dispatch, deployment. Dependencies: owning records E1–E8 at cited revisions; execution harness lane tooling for any successor change; operator credentials for any future live rehearsal (never through the agent). Open questions: external integrator demand (S1), edge TCO (G4), per-provider qualification gaps (G2).
+Min-viable: join F1–F4 where exact revisions resolve, with missing owner joins explicit. Excludes all Should/Could implementation, live dispatch, deployment. Dependencies: owner evidence E1–E8, with unresolved exact revisions and the E5/G5 gap tracked in G1/G5; execution harness lane tooling for any successor change; operator credentials for any future live rehearsal (never through the agent). Open questions: external integrator demand (S1), edge TCO (G4), per-provider qualification gaps (G2).
 
 ## TAD — architecture
 
@@ -214,10 +214,10 @@ Reference implementation: the operator's repo family; roles verified by inspecti
 
 | Participant / job | Value exchange / payer | Native owner / exact revision | Interface / authority | Current evidence / gap | Cost, privacy, exit |
 |---|---|---|---|---|---|
-| Agent consumer / call capability | Typed tool result | gateway registry @ E1 revision | MCP/WebMCP; tier gate | E1 pins; recheck G1 | $0 read; no secret exposure; exit = unmount |
+| Agent consumer / call capability | Typed tool result | gateway registry @ E1 revision | MCP/WebMCP; tier gate | E1 exact pin checked; remaining role joins open (G1) | $0 read; no secret exposure; exit = unmount |
 | Operator / control spend & credentials | Safety, receipts | effect gate @ E3 revision | confirm/estimate/HITL | E3 mocked proofs; live G3 | $0 checks; operator-owned secrets; exit = revoke grant |
 | Provider / serve API | Quota, ToS compliance | admission register rows | allowlist + scope split | per-row receipts; G2 gaps | provider quota/ToS; exit = remove admission |
-| Consuming repo / reuse | Saved integration time | fleet-ownership/owner-reuse pins E8 | digest pins, exact consumer revisions | pins exist; recheck G1 | FOSS licenses; exit = unpin |
+| Consuming repo / reuse | Saved integration time | fleet-ownership/owner-reuse pins E8 | digest pins, exact consumer revisions | digests checked; two source pins stale (G1) | FOSS licenses; exit = unpin |
 
 **Developer path:** discovery → local rehearsal (mocked) → authenticated invocation (operator-established) → events/webhooks → reconciliation (receipt vs order) → support (typed refusals) → version retirement (pin bump). **Dependency order:** portable contract → domain owner → transport adapter → view; acyclic, pins exact. **External seams:** provider ToS/quota provenance per admission row; $0 fallback = offline codec or refusal; no hidden vendor dependency in the requirement layer.
 
@@ -252,8 +252,8 @@ Reference implementation: the operator's repo family; roles verified by inspecti
 | Layer | Component | File / Module (reference implementation) | Local rung | Delivered rung |
 |---|---|---|---|---|
 | Federation | Tool registry + tiers | agentic-gateway `mcp/tools.mjs` | runtime-ready (E1) | undocumented |
-| Safety | Effect gate + chargeable ledger | `connectors/alibaba-cloud-core.mjs`, `-mcp.mjs` | dev-proven (E3, mocked) | undocumented |
-| Safety | Secret guards | `test/mcp-security.test.mjs` | dev-proven (E3) | undocumented |
+| Safety | Effect gate + chargeable ledger | `connectors/alibaba-cloud-core.mjs`, `-mcp.mjs` | runtime-ready (E3 owner; mocked proof) | undocumented |
+| Safety | Secret guards | `test/mcp-security.test.mjs` | runtime-ready (E3 owner; mocked proof) | undocumented |
 | Transport | Host-CLI / remote-MCP / HTTPS / codec adapters | `connectors/*` | per owning record (E1–E4) | undocumented |
 | Harness | Invocation catalog + MCP server | agentic-os `catalog/invocation.json`, `src/mcp-server.mjs` | undocumented here (G5: owning record not re-verified) | undocumented |
 | Evidence | Fleet ownership / reuse pins | agentic-os `catalog/fleet-ownership.json`, `owner-reuse.json` | spec-complete (pins exist; recheck unrun) | undocumented |
@@ -310,14 +310,14 @@ Reference implementation: the operator's repo family; roles verified by inspecti
 
 ## MVP — federated read-only baseline
 
-**Projects:** PRD Must F1–F4 · TAD registry/gate/adapters/evidence plane · ADR-1–4 at `PORTABLE-INTEGRATIONS-001@0.1.0`.
+**Projects:** PRD Must F1–F4 · TAD registry/gate/adapters/evidence plane · ADR-1–4 at `PORTABLE-INTEGRATIONS-001@0.1.1`.
 
 | Feature | VCC | Evidence Reference | Local rung | Delivered rung |
 |---|---|---|---|---|
 | F1 | V1 | E1: gateway record @1.3.2, registry pins 37 tools/12 resources/4 prompts, suite 559/559 receipted at cited revision; surface authoring | runtime-ready (owner) | undocumented |
-| F2 | V2 | E3: secret-guard + payload-allowlist tests at `87f6e0bd` (PR #140, protected-push run 49962565692); surface authoring | dev-proven (owner, mocked) | undocumented |
-| F3 | V3 | E3: chargeable-gate tests at `68ab56a4` (PR #135, run 49951724153); MCP HITL/ledger at `87f6e0bd`; surface authoring | dev-proven (owner, mocked) | undocumented |
-| F4 | V4 | This record's join table; recheck unrun (G1) | spec-complete | undocumented |
+| F2 | V2 | E3: secret-guard + payload-allowlist tests at `87f6e0bd6f50b664dbeba5e83ddca75b4e8e808b` (PR #140, protected-push run 49962565692); surface authoring | runtime-ready (owner record at this pin; mocked evidence) | undocumented |
+| F3 | V3 | E3: chargeable-gate tests at `68ab56a4a872097b7275942b0c8a1c78b33cf5d3` (PR #135, run 49951724153); MCP HITL/ledger at `87f6e0bd6f50b664dbeba5e83ddca75b4e8e808b`; surface authoring | runtime-ready (owner records at these pins; mocked evidence) | undocumented |
+| F4 | V4 | This record's join table; E1–E4 exact gateway pin checked; role-only revisions and E5/G5 remain open (G1) | spec-complete | undocumented |
 
 **Demo Skeleton:** Hook (5 s) → Probe (10 s) → Reveal = V1 (15 s) → discover a capability, invoke one read-only tool, show its digest-bound receipt (30 s) → Close (5 s). Total 65 s ≤ 90 s budget. Domain action is the product's own federated invocation; no device or channel hardcoded.
 **Domain-Object Rubric:** unassessed at portfolio level; blocker = no clean pilot run (G1). Next assessment after the V4–V6 recheck.
@@ -337,11 +337,11 @@ Reference implementation: the operator's repo family; roles verified by inspecti
 
 ## GTM — solo operator / integrator segment
 
-**Projects:** MVP slice · pains P1–P4 · WTP unvalidated at `PORTABLE-INTEGRATIONS-001@0.1.0`.
+**Projects:** MVP slice · pains P1–P4 · WTP unvalidated at `PORTABLE-INTEGRATIONS-001@0.1.1`.
 
 | Stream | Segment exists now | Distance to first dollar | Mechanism | Demand | Collected revenue |
 |---|---|---|---|---|---|
-| S1 integration-reuse savings (internal stack) | yes (operator's own repos) | 1 | proven (pins E8) | not validated | none |
+| S1 integration-reuse savings (internal stack) | yes (operator's own repos) | 1 | historical pins exist; current source-pin drift remains (E8/G1) | not validated | none |
 | S2 hosted gateway/edge delivery | hypothetical | 2 | not proven live | not validated | none |
 | S3 commerce settlement rails | owned elsewhere | 3 | commerce record owns | not validated here | none (no duplicate ownership) |
 
@@ -349,27 +349,27 @@ Reference implementation: the operator's repo family; roles verified by inspecti
 
 ## Coverage — C01–C16
 
-**Join:** `PORTABLE-INTEGRATIONS-001@0.1.0` · **As of:** 2026-12-17 · **Owner:** Integration Engineering
+**Join:** `PORTABLE-INTEGRATIONS-001@0.1.1` · **As of:** 2026-12-17 · **Owner:** Integration Engineering
 **0:** grounded opportunity = built federated gateway + unjoined portfolio evidence; unknowns = demand, edge TCO, live proofs. **1:** one recheckable portfolio join; scope = authoring; window = this increment.
 
 | Domain ID | Decision | Source section@revision | Evidence / gap | Owner | Next check / trigger |
 |---|---|---|---|---|---|
-| C01 | covered | PRD@0.1.0 | personas/pains; demand unvalidated | Product | S1 demand test |
-| C02 | deferred | GTM@0.1.0 | no buyer evidence; internal-tooling stage | GTM | first external integrator request |
-| C03 | covered | GTM + ADR-1@0.1.0 | offer = reuse fabric; alternatives stated | GTM | S1 test |
-| C04 | covered | PRD@0.1.0 | journey, Must stories, VCCs | Product | V4 recheck |
-| C05 | covered | TAD@0.1.0 | topology, contracts, boundaries, pins | Architecture | V5/V6 |
-| C06 | covered | TAD quality + ADR-2/3@0.1.0 | guards, ledger, recovery; live gaps G2/G3 | Architecture | qualification receipts |
-| C07 | covered | ADR-1–4@0.1.0 | alternatives, consequences, revisit | Architecture | drift trigger |
-| C08 | covered | MVP@0.1.0 | slice + evidence joins + gaps | Product | Phase II |
-| C09 | deferred | GTM@0.1.0 | no external users yet | GTM | S1 test |
-| C10 | covered | TAD ecosystem@0.1.0 | operator-owned delivery/support; typed refusals | Integration Engineering | first admission |
-| C11 | covered | TAD seams@0.1.0 | solo operator; FOSS license + provider ToS pins; no hiring | Integration Engineering | new provider ToS review |
-| C12 | deferred | GTM@0.1.0 | $0 baseline; venture model owns statements | GTM | first-dollar test |
+| C01 | covered | PRD@0.1.1 | personas/pains; demand unvalidated | Product | S1 demand test |
+| C02 | deferred | GTM@0.1.1 | no buyer evidence; internal-tooling stage | GTM | first external integrator request |
+| C03 | covered | GTM + ADR-1@0.1.1 | offer = reuse fabric; alternatives stated | GTM | S1 test |
+| C04 | covered | PRD@0.1.1 | journey, Must stories, VCCs | Product | resolve role-only revisions and E5/G5 (G1) |
+| C05 | covered | TAD@0.1.1 | topology, contracts, boundaries, pins | Architecture | V5/V6 |
+| C06 | covered | TAD quality + ADR-2/3@0.1.1 | guards, ledger, recovery; live gaps G2/G3 | Architecture | qualification receipts |
+| C07 | covered | ADR-1–4@0.1.1 | alternatives, consequences, revisit | Architecture | drift trigger |
+| C08 | covered | MVP@0.1.1 | slice + evidence joins + gaps | Product | Phase II |
+| C09 | deferred | GTM@0.1.1 | no external users yet | GTM | S1 test |
+| C10 | covered | TAD ecosystem@0.1.1 | operator-owned delivery/support; typed refusals | Integration Engineering | first admission |
+| C11 | covered | TAD seams@0.1.1 | solo operator; FOSS license + provider ToS pins; no hiring | Integration Engineering | new provider ToS review |
+| C12 | deferred | GTM@0.1.1 | $0 baseline; venture model owns statements | GTM | first-dollar test |
 | C13 | not-applicable | — | bootstrap, no capital ask; $0 FOSS stack | Integration Engineering (reviewer) | funding decision |
-| C14 | covered | Context + E1–E8@0.1.0 | lane/receipt discipline cited; authoring-only | Integration Engineering | successor lane |
+| C14 | covered | Context + E1–E8@0.1.1 | lane/receipt discipline cited; authoring-only | Integration Engineering | successor lane |
 | C15 | not-applicable | — | no audience projection requested | Integration Engineering (reviewer) | audience decision |
-| C16 | covered | MVP roadmap + GTM@0.1.0 | learn loop, thresholds, successor | Product | Phase II |
+| C16 | covered | MVP roadmap + GTM@0.1.1 | learn loop, thresholds, successor | Product | Phase II |
 
 **Coverage:** 16/16 dispositioned; 11/14 applicable covered; 3 deferred; 2 not applicable.
 **Local / delivered readiness:** spec-complete / undocumented for this record; per-capability rungs preserved at their owning records (E1–E4), never blended.
@@ -382,21 +382,21 @@ Reference implementation — evidence joins cite the operator's repos at exact p
 |---|---|---|
 | E1 | agentic-gateway `docs/prd-tad-adr-mvp-gtm-agentic-gateway.md` @1.3.2 (2026-12-16), local runtime-ready / delivered undocumented; registry pins 37/12/4; latest receipted suite 559/559 | source + local runtime claims at cited revision; not deployment or demand |
 | E2 | WhatsApp Cloud record @1.1.0 (2026-12-11), runtime-ready / undocumented; host-bound send + webhook | owner-scoped; live provider proof per its own receipts |
-| E3 | Alibaba Cloud Core record @1.8.0, merge `b82bd0b9` ([PR #142](https://github.com/huijoohwee/agentic-gateway/pull/142), Integration Gate run 49965300325, protected-push run 49965511627); read-only runtime-ready via V6 rehearsal `7893dc1e` ([PR #131](https://github.com/huijoohwee/agentic-gateway/pull/131)); chargeable gate dev-proven `68ab56a4` ([PR #135](https://github.com/huijoohwee/agentic-gateway/pull/135)); MCP Core dev-proven `87f6e0bd` ([PR #140](https://github.com/huijoohwee/agentic-gateway/pull/140), protected-push 49962565692); RunScript admission planned only | mocked proofs + one live read-only rehearsal; not live chargeable, not script admission |
+| E3 | `portable-capability-gateway-alibaba-cloud-core@1.8.0` at gateway `b82bd0b9618a1a7c0d47c63e3a1b55f48117c6e1`: runtime-ready / undocumented; merge ([PR #142](https://github.com/huijoohwee/agentic-gateway/pull/142), Integration Gate run 49965300325, protected-push run 49965511627). Historical owner records: read-only rehearsal `7893dc1e1fd9d0f683e5a6c078853986f30727f9` (`@1.1.0`, dev-proven / undocumented, PR #131); chargeable gate `68ab56a4a872097b7275942b0c8a1c78b33cf5d3` (`@1.3.0`, runtime-ready / undocumented, PR #135, run 49951724153); MCP Core `87f6e0bd6f50b664dbeba5e83ddca75b4e8e808b` (`@1.6.0`, runtime-ready / undocumented, PR #140, protected-push 49962565692). RunScript admission planned only | Exact owner rungs kept per pin; mocked evidence and one read-only rehearsal; not live chargeable or script admission |
 | E4 | Lark suites `portable-table-handoff@1.0.1` (2026-12-07), dev-proven / undocumented, synthetic/offline | export-first read-only slice; not live suite proof |
 | E5 | agentic-os `server.json` + `__tests__/mcp-server.test.mjs`; `catalog/invocation.json` (41 commands, digest-verified) + `__tests__/invocation.test.mjs`; loopback-only HTTP, deploymentAllowed:false | harness MCP + invocation contract; owning record rung not re-verified (G5) |
 | E6 | `docs/protocol-interoperability.md`: UCP 2026-08-25 (`b4bafbb5`), ACP 2026-04-17 (`7fdd78df`) offline adapters, digest-pinned | codec conformance; no dispatch or settlement |
 | E7 | `docs/a2a-x402.md` + `qualification/a2a-x402.md`: x402 v1/v2, AP2 v0.2, CAIP-2, $0-reserved facilitator (hardCap $0, reservedCalls=1, replay fence) | qualification at $0; settlement owned by commerce record |
-| E8 | agentic-os `catalog/fleet-ownership.json` + `owner-reuse.json`: gateway resolver/references/provider-profiles consumers; ~30 market-data connector files digest-pinned | ownership joins exist; recheck at current pins unrun (G1) |
+| E8 | At `agentic-os@5027f1d1500e3527198cffc736c18d7b795007d8`, `catalog/fleet-ownership.json` SHA-256 `b72b923caa4339eee4c6629b391be44759d1f7d82f2bc5b3a3112b53aefa1e44`; `catalog/owner-reuse.json` SHA-256 `638fa9402426afde252ffcce1eed98e1b557f820b61376eca8604c752cc39f5f`. Owner-reuse audits passed at website baseline `f924c1f9a6cfb371f9a34fa89bafdd25e8f1bde7` → `9d94591091a6fd29acec1699ed766060c42b5f37` and OS baseline `3ed239e9f3591ade6bfb84b5262e2c0487bd7039` → OS pin above, with zero errors or pin discrepancies. Exact `check-fleet-reuse` at the OS pin checked 3 capabilities, 0 repairs, 5 stale pins; two changed gateway sources are pinned at `b7f09173f7d6178327ed4797a86166ede7559ad1` versus owner main `b82bd0b9618a1a7c0d47c63e3a1b55f48117c6e1` (57 commits behind): `references.mjs` and `catalog/PROMPT-PRESETS.md`. Three other stale pins report no changed source bytes. `fleet-ownership.json` is the sole owner list; `owner-reuse.json` holds reuse digests. | Digests resolve, but V6 is blocked by changed owner sources; no second ownership register |
 
 | Gap | Missing evidence | Owner | Next check / unblock |
 |---|---|---|---|
-| G1 | Portfolio VCCs V4–V7 unrun at current pins; no suite receipt pinned at gateway main `b82bd0b9` | Integration Engineering | Phase II read-only recheck lane ($0) |
+| G1 | V4 resolves E1–E4 at gateway `b82bd0b9618a1a7c0d47c63e3a1b55f48117c6e1`, but role-only rows lack exact revisions and E5/G5 remains unverified. V6 digests resolve, while two changed gateway sources remain behind the registered reuse pin. V5/V7 are unrun; no new suite receipt was generated. | Integration Engineering | Supply exact owner revisions for the unresolved V4 rows and refresh the two gateway reuse pins in agentic-os; then rerun V4/V6 and inspect V5/V7 |
 | G2 | Per-provider qualification receipts: Notion/Airtable handoff, market-data desk, local audio | Integration Engineering | receipt lane per provider at next admission |
 | G3 | Live chargeable proof (spend authority absent); MCP live rehearsal (connection authority granted, connection not established); script admission planned | Operator | explicit operator authority + out-of-band connection; one confirmed dispatch; digest-bound redacted receipt |
 | G4 | Delivered rung everywhere undocumented; edge TCO unverified | Operator | operator-instructed delivery lane + deployment receipt |
 | G5 | Harness owning-record rungs not re-verified; `mcp` repo working tree absent | Integration Engineering | inspect owning records at next recheck |
 
-**Readiness statement:** local `spec-complete` — the join is baselined and source-grounded, but this record's own VCCs (V4–V8) are unrun; joined per-capability rungs stay exactly as their owning records state. Delivered `undocumented` — no deployment receipt exists in the joined set. No claim here advances any rung.
+**Readiness statement:** local `spec-complete` — V4 is partial because several repo-role joins still lack exact revisions and E5/G5 is unverified; V6 is blocked by the E8 reuse-pin drift; V5, V7 and V8 remain unrun. Joined per-capability rungs stay exactly as their owning records state. Delivered `undocumented` — no deployment receipt exists in the joined set. No claim here advances any rung.
 
-**Next bounded action:** a read-only Phase II recheck lane running V4/V6 (and V5/V7 parity inspection) at the exact cited pins, $0, no live calls; route any drift to the owning record. Live rehearsals, delivery and new admissions remain operator-gated.
+**Next bounded action:** route the missing V4 revisions to their owning records and the two changed gateway sources to the agentic-os reuse-pin owner; rerun V4/V6 after those inputs change, then perform the still-unrun V5/V7 parity inspection. This recheck made no provider calls and incurred $0 external spend. Live rehearsals, delivery and new admissions remain operator-gated.

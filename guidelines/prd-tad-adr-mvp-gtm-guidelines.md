@@ -259,7 +259,7 @@ This is a proposed authoring convention, not a claim that a repository currently
 | Output | Locator form | `doc_type` | `lifecycle_status` | Holds | Edited |
 |---|---|---|---|---|---|
 | Active page | `prd-tad-adr-mvp-gtm-[slug].md` | `PRD-TAD-ADR-MVP-GTM` | current status | Current decision record with stop condition, criteria with VCCs, one-line decisions, roadmap, open questions, baselines, risks, C01–C16 counts, link to the latest archive | In place, at every material change |
-| Archive | `prd-tad-adr-mvp-gtm-[slug]-full-[x.y.z].archive.md` | `PRD-TAD-ADR-MVP-GTM-Archive` | `archived` | Everything the active page omits: personas, pain-point mapping, stories, C01–C16 records, flows and diagrams, full ADRs, GTM and projection tables, market observations, planning record | Never; a change goes to a successor |
+| Archive | `prd-tad-adr-mvp-gtm-[slug]-[x.y.z].archive.md` | `PRD-TAD-ADR-MVP-GTM-Archive` | `archived` | Everything the active page omits: personas, pain-point mapping, stories, C01–C16 records, flows and diagrams, full ADRs, GTM and projection tables, market observations, planning record | Never; a change goes to a successor |
 
 `[x.y.z]` is the `version` the archive freezes. The [document naming profile](./conventions-and-syntax-guidelines.md#document-locators-and-format) owns shared locator grammar. The archive suffix above is proposed for this pair and does not extend that grammar until its owner accepts the change. Locators are conventions only: files in this authoring set also begin `prd-tad-adr-mvp-gtm-`, so a role is decided by validated `doc_type`, `lifecycle_status` and `continuity_id`, never by a glob.
 

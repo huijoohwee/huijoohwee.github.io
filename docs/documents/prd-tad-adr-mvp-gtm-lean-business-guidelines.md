@@ -98,3 +98,5 @@ Source release proceeds through this lane's protected PR and required exact-cand
 by canonical synchronization. At this authoring checkpoint those provider receipts are pending;
 production delivery and operational business validation remain unclaimed. The next check is the
 required PR check conclusion, and deployment requires its own exact effect authority and receipt.
+
+Shared-skill disposition: no-change: this lane records sandbox and long-horizon guidance in local owner files; portable Skills and consumers are unchanged.

@@ -45,7 +45,7 @@ source_section_lines: "479-956"
 
 ### Context
 
-Agentic Graph's probe-tree and Hermes agents need to execute agent-generated code safely. A previously evaluated monolithic self-hosted sandbox/workspace platform failed the FOSS hard gate on license grounds, leaving an open question of what primary execution tier to adopt.
+Agentic Graph's probe-tree agents need to execute agent-generated code safely. A previously evaluated monolithic self-hosted sandbox/workspace platform failed the FOSS hard gate on license grounds, leaving an open question of what primary execution tier to adopt.
 
 ### Decision
 

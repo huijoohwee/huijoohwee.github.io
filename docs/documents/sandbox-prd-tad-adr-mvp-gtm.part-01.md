@@ -59,13 +59,13 @@ source_section_lines: "1-478"
 
 ### Problem Statement
 
-Agentic Graph's probe-tree and Hermes agents increasingly need to run agent-generated code (data transforms, test harnesses, generated controllers, CI-style checks) as part of their own reasoning loop. Running that code on the same process or host as the orchestrator is a liability — untrusted, model-authored code must not share a kernel, a filesystem, or a credential store with anything else in the stack. Without an isolated execution surface, every new agent capability that "runs code" either gets blocked at design time or ships with an ad-hoc, unaudited execution path. The opportunity is a single, reusable, typed execution surface that any probe-tree node or Hermes tool call can invoke, at near-zero TCO and without violating the FOSS hard gate.
+Agentic Graph's probe-tree agents increasingly need to run agent-generated code (data transforms, test harnesses, generated controllers, CI-style checks) as part of their own reasoning loop. Running that code on the same process or host as the orchestrator is a liability — untrusted, model-authored code must not share a kernel, a filesystem, or a credential store with anything else in the stack. Without an isolated execution surface, every new agent capability that "runs code" either gets blocked at design time or ships with an ad-hoc, unaudited execution path. The opportunity is a single, reusable, typed execution surface that any probe-tree node or agent tool call can invoke, at near-zero TCO and without violating the FOSS hard gate.
 
 ### Personas
 
 | Persona | Jobs-to-be-done |
 |---|---|
-| **Autonomous Coding Agent** (Hermes runtime / probe-tree node) | Submit agent-generated code for execution mid-reasoning-loop; receive a typed result (stdout/stderr/exit code/artifacts) it can act on; never see or leak a raw credential |
+| **Autonomous Coding Agent** (calling runtime / probe-tree node) | Submit agent-generated code for execution mid-reasoning-loop; receive a typed result (stdout/stderr/exit code/artifacts) it can act on; never see or leak a raw credential |
 | **Solo Founder / AI Orchestrator** | Configure execution-tier policy and cost ceilings; monitor tier-switch and cost events; keep a FOSS-pure fallback path available without ongoing vendor dependency |
 
 ### User Journey Stage
@@ -139,7 +139,7 @@ The smallest deliverable that satisfies the Must-tier acceptance criteria: **San
 
 - Existing Cloudflare Workers / Durable Object / D1 / R2 topology (doc-sync architecture)
 - Oracle Cloud ARM Ampere free-tier host (existing Ollama inference anchor) as the Self-Hosted tier's compute
-- Hermes Agent runtime and probe-tree StateGraph as the calling surface
+- The local agent runtime and probe-tree state graph provide the calling surface
 
 ### Open Questions
 
@@ -173,7 +173,7 @@ The smallest deliverable that satisfies the Must-tier acceptance criteria: **San
 
 ### Workflow: Agent Code Execution Request
 
-**Trigger**: A probe-tree node or Hermes tool call emits a code-execution intent.
+**Trigger**: A probe-tree node or agent tool call emits a code-execution intent.
 **Actors**: Calling Agent, Sandbox Tier Router, Managed Edge Sandbox Executor, Self-Hosted FOSS Sandbox Executor, Egress Credential Boundary, Cost & Telemetry Observer.
 
 **Happy Path**:
@@ -214,7 +214,7 @@ The smallest deliverable that satisfies the Must-tier acceptance criteria: **San
 | Dispatcher | Sandbox Tier Router | `SandboxExecRequest` | `TierAssignment` | — | Reject with typed error |
 | Executor | Managed Edge Sandbox / Self-Hosted FOSS Sandbox | `TierAssignment` | `SandboxExecResult` | ✓ (required) | Retry (≤3) → tier failover → typed error |
 | Observer | Cost & Telemetry Observer | Execution outcome stream | `sandbox_cost_log` row | — | Silent-fail; log gap flagged |
-| Consumer | Calling Agent (Hermes runtime / probe-tree node) | `SandboxExecResult` | Updated probe-tree state | — | Upstream error propagation |
+| Consumer | Calling Agent (local agent runtime / probe-tree node) | `SandboxExecResult` | Updated probe-tree state | — | Upstream error propagation |
 
 **Happy path**: Trigger fires → Dispatcher validates and routes → Executor runs code and emits cost log → Observer persists it → Consumer receives typed output.
 **Alternate paths**: Invalid input schema → Dispatcher rejects before any tier is touched. Provisioning failure → retry up to 3 times, then tier failover.
@@ -227,7 +227,7 @@ The smallest deliverable that satisfies the Must-tier acceptance criteria: **San
 
 | Node | Role | Type | Lane | Connects to | Connection type | Data residency |
 |---|---|---|---|---|---|---|
-| Calling Agent (Hermes runtime) | Producer | Worker-hosted process | Delivery | Sandbox Tier Router | Sync (tool call) | Cloudflare edge |
+| Calling Agent (local agent runtime) | Producer | Worker-hosted process | Delivery | Sandbox Tier Router | Sync (tool call) | Cloudflare edge |
 | Sandbox Tier Router | Router | Worker | Delivery | Managed Edge Sandbox, Self-Hosted FOSS Sandbox, Durable Object Lease Coordinator | Sync REST | Cloudflare edge |
 | Durable Object Lease Coordinator | Coordinator | Durable Object | Delivery | Managed/Self-Hosted Executors | Sync | Cloudflare edge, single-writer lease per sandbox session |
 | Managed Edge Sandbox Executor | Consumer/Producer | Managed container runtime | Delivery | Egress Credential Boundary, Cost & Telemetry Observer | Sync + async event | Global edge (region pinning: open question) |
@@ -238,7 +238,7 @@ The smallest deliverable that satisfies the Must-tier acceptance criteria: **San
 ```mermaid
 flowchart TB
   subgraph EdgeRuntime[Cloudflare edge runtime]
-    Agent([Calling Agent<br/>Hermes runtime])
+    Agent([Calling Agent<br/>local runtime])
     Router([Sandbox Tier Router])
     Lease([Durable Object<br/>Lease Coordinator])
     Managed([Managed Edge<br/>Sandbox Executor])
@@ -286,7 +286,7 @@ flowchart TB
 |---|---|---|---|---|---|
 | Discover | Agent Code Execution Request (step 1) | Ingest | Dispatcher | Sandbox Tier Router | Sandbox Tier Router |
 | Engage | Agent Code Execution Request (steps 2–4) | Transform → Store | Executor + Observer | Managed/Self-Hosted Executor, Observer | Executor adapters, Cost & Telemetry Observer |
-| Complete | Agent Code Execution Request (step 5) | Serve | Consumer | Calling Agent | Hermes runtime / probe-tree node |
+| Complete | Agent Code Execution Request (step 5) | Serve | Consumer | Calling Agent | calling runtime / probe-tree node |
 
 ### Topology
 
@@ -486,19 +486,21 @@ See the Topology diagram above (Mermaid `flowchart TB`).
 | `/sandbox.execute` | Command | Sandbox Tier Router | `SandboxExecRequest` | Local host / control-plane (agent-internal, not externally federated) | 0 |
 | `#sandbox-tier` | Tag | Sandbox Tier Router | — | Read | 0 |
 | `@sandbox` | Binding | Sandbox Tier Router | — | Read | 0 |
-| `sandbox.execute` | Tool identity | Sandbox Tier Router | `SandboxExecRequest` → `SandboxExecResult` | Local host (Hermes runtime internal tool call) | 0 (harness) + tier compute cost |
+| `sandbox.execute` | Tool identity | Sandbox Tier Router | `SandboxExecRequest` → `SandboxExecResult` | Local host (local agent runtime tool call) | 0 (harness) + tier compute cost |
 
-**Directives applied**: `sandbox.execute` is registered here as its single declaration site; it is federated in the internal Hermes tool catalog only — it is **not** exposed through an external MCP Gateway surface in this increment (see Agent-Platform Readiness below), so no Gateway federation contract entry is required yet.
+**Directives applied**: `sandbox.execute` is registered here as its single declaration site; it is federated in the internal local tool catalog only — it is **not** exposed through an external MCP Gateway surface in this increment (see Agent-Platform Readiness below), so no Gateway federation contract entry is required yet.
 
 ---
 
 ## Agent-Platform Readiness
 
-**Dimensions in scope**: this increment addresses none of the three readiness dimensions as externally-facing capabilities. The sandbox execution surface is an **internal** tool called by the Hermes runtime itself, not a surface an external agent discovers or a gateway federates.
+**Dimensions in scope**: this increment addresses none of the three readiness dimensions as externally-facing capabilities. The sandbox execution surface is an **internal** tool called by the local agent runtime itself, not a surface an external agent discovers or a gateway federates.
 
 - **Agentic OS-ready**: out of scope this increment. A read-only `sandbox` view (tier-switch counts, cost summary) over the Cost & Telemetry Observer is a natural Follow-on addition to an existing OS Status Surface, but no such surface is being built or extended here.
-- **AI Agent-ready**: out of scope for external discovery. Internally, `sandbox.execute` is catalogued in the Hermes tool catalog (see Invocation Register) so the calling agent can select it without HTML-scraping or ad-hoc wiring — but no external agent onboarding path is in scope.
-- **MCP Gateway-ready**: not applicable. There is exactly one internal transport (the Hermes tool catalog); the ≥2-transport condition that would require a federation-vs-unified-proxy ADR comparison does not hold, so none is produced.
+- **AI Agent-ready**: out of scope for external discovery. Internally, `sandbox.execute` is catalogued in the local tool catalog (see Invocation Register) so the calling agent can select it without HTML-scraping or ad-hoc wiring — but no external agent onboarding path is in scope.
+- **MCP Gateway-ready**: not applicable. There is exactly one internal transport (the local tool catalog); the ≥2-transport condition that would require a federation-vs-unified-proxy ADR comparison does not hold, so none is produced.
+
+Shared-skill disposition: no-change — this lane updates sandbox guidance and local owner documentation; no portable Skills file or skill consumer changes.
 
 ---
 

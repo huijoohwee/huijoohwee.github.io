@@ -118,7 +118,7 @@ superagent_harness_template:
   schema_version: "agentic-graph-superagent-harness-template/v1"
   harness_id: "example_superagent_harness"
   mode: "local-template-long-horizon"
-  inspiration_policy: "deer-flow-inspired concepts only; no copied code, no copied architecture"
+  capability_ownership: "local contracts define capability boundaries and implementation owners"
   native_owners:
     - "agentic-graph_parser/superagent_harness.py"
     - "mcp/local-tool-contract.js"

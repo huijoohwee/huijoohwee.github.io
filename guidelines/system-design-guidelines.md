@@ -25,7 +25,7 @@ frontmatter_contract: "required"
 - Subagents; scope roles to planner, worker, verifier, and synthesizer contracts; forbid unbounded autonomous loops.
 - Sandbox; write generated artifacts into a reviewable workspace; forbid direct renderer mutation from tool output.
 - Review gate; require parser, graph, rich-media, and cost/trace proof before completion; forbid silent success.
-- External inspiration; cite DeerFlow only for high-level long-horizon concepts or optional gateway use; forbid copied code, prompts, topology, skills, or architecture.
+- Long-running orchestration and gateway behavior follow the local typed state, checkpoint, tool, memory, and review contracts.
 
 ---
 

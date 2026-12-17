@@ -220,7 +220,7 @@ Comply with [`codebase-neutrality-guidelines.md`](../../guidelines/codebase-neut
 - Test only bounded diffs; forbid indefinite runs.
  - Treat `.md`, `.markdown`, `.mmd`, `.mdx` as canonical Markdown ingest extensions in the graph pipeline; keep document path/provenance neutral.
 - On toolbar Markdown import, sync Markdown Editor SSOT (`markdownDocumentName/text/sourceUrl`) and Graph SSOT together; forbid split-brain Editor/Viewer state.
-- Keep the Agentic Graph docs map (`schema/agentic-rag/agentic-graph-documents-map.graph.jsonld`) in sync with `agentic-graph/docs/documents` via `schema/agentic-rag/sync_map.py --mode check` so schema comments and Markdown docs remain aligned as the import→render pipeline evolves.
+- Keep the Agentic Graph docs map (`schema/agentic-rag/agentic-graph-documents-map.graph.jsonld`) in sync with active `agentic-graph/docs/documents` files via `schema/agentic-rag/sync_map.py --mode check`. The sync omits records whose frontmatter status is `retired`, leaving their history in Git but out of the active retrieval map.
 
 ## Canvas Layout Rules
 - FORBID GRAPHS Elements overlaps or single‑line formations.

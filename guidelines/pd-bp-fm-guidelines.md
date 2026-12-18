@@ -2,7 +2,7 @@
 title: "Pitch Deck, Business Plan & Financial Model Module"
 doc_type: "Guidelines Module"
 version: "2.2.3"
-date: "2026-12-12"
+date: "2026-12-18"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Projection and ADLC cost ledger contract"
@@ -323,6 +323,13 @@ For a $0 scope verify the license and a provider-enforced hard cap or denial at 
 ## ADLC Seam
 
 Link [execution receipts](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) by exact identity (`duplicate-owner`). Use the same period and allocations in the deck, plan and model (`status-conflict`).
+
+For projection, cost-ledger and owner transfers that need explicit limits, artifacts, recipients,
+checks or failure routing, use the canonical [handoff-chain form](./prompt-guidelines.md#handoff-chain-form).
+Bind its input and delivered view to the same `continuity_id@revision`; point `checked by` to the
+exact reconciliation result. Route a failed check or missing source through `on failure` to the
+owning record, and keep affected claims unknown until repaired. The chain describes flow; it grants
+no spending, audience, integration or deployment authority.
 
 | Observed event | Ledger treatment |
 |---|---|

@@ -32,7 +32,7 @@ This repository owns universal, provider-neutral authoring and execution guideli
 | End-to-end artifact continuity | [`guidelines/adlc-artifact-continuity.md`](./guidelines/adlc-artifact-continuity.md) | CID-to-RAO coverage, companion joins, revision freshness, and successor feedback |
 | Production release protocol | [`guidelines/adlc-production-release-lifecycle.md`](./guidelines/adlc-production-release-lifecycle.md) | Release Frontier sealing, typed adapter ports, human authorization, transport-separated verification, and rollback |
 | Documentation & frontmatter contracts | [`guidelines/documentation-guidelines.md`](./guidelines/documentation-guidelines.md), [`guidelines/runtime-frontmatter-guidelines.md`](./guidelines/runtime-frontmatter-guidelines.md) | Single-source authoring, companion sharding (`< 600` lines), and bounded YAML metadata |
-| Prompt authoring and reusable task templates | [Prompt Guidelines](./guidelines/prompt-guidelines.md), [Prompt Template Guidelines](./guidelines/prompt-template-guidelines.md) | Prompt metadata, provenance, and on-demand templates for bounded agent work |
+| Prompt authoring and reusable task templates | [Prompt Guidelines](./guidelines/prompt-guidelines.md) | Prompt metadata, provenance, and the on-demand template for bounded agent work |
 
 
 ## Declarative JSON-LD Schemas (`schema/agentic-rag/`)

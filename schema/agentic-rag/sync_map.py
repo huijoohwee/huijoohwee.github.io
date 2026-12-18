@@ -227,6 +227,20 @@ def upsert_document_node(existing: GraphItem | None, doc_rel_path: str) -> Graph
     return updated
 
 
+def has_retired_status(frontmatter_source: str) -> bool:
+    text = frontmatter_source.lstrip("\ufeff")
+    if not text.startswith("---\n"):
+        return False
+    frontmatter_end = text.find("\n---", 4)
+    if frontmatter_end < 0:
+        return False
+    for line in text[4:frontmatter_end].splitlines():
+        key, separator, value = line.partition(":")
+        if separator and key.strip().lower() == "status":
+            return value.strip().strip(chr(34) + chr(39)).lower() == "retired"
+    return False
+
+
 def committed_doc_rel_paths(docs_dir: Path) -> list[str]:
     # Use the selected Graph checkout's HEAD so local drafts and staged additions
     # cannot become references in the public document map.
@@ -243,7 +257,35 @@ def committed_doc_rel_paths(docs_dir: Path) -> list[str]:
             paths.append(path)
     if not paths:
         raise RuntimeError(f"no committed Graph documents found in {docs_dir}")
-    return sorted(paths)
+
+    repo_root = Path(subprocess.check_output(
+        ["git", "-C", str(docs_dir), "rev-parse", "--show-toplevel"],
+        text=True,
+    ).strip()).resolve()
+    docs_rel_root = docs_dir.resolve().relative_to(repo_root)
+    retired_result = subprocess.run(
+        [
+            "git", "-C", str(repo_root), "grep", "-l", "-I", "-E",
+            r"""^status:[[:space:]]*(retired|"retired"|'retired')[[:space:]]*$""",
+            "HEAD", "--", docs_rel_root.as_posix(),
+        ],
+        capture_output=True,
+        check=False,
+        text=True,
+    )
+    if retired_result.returncode not in (0, 1):
+        raise RuntimeError(f"could not read document status from Graph HEAD: {retired_result.stderr.strip()}")
+    retired_paths = set()
+    for result_path in retired_result.stdout.splitlines():
+        path = result_path.split(":", 1)[-1]
+        try:
+            retired_paths.add(Path(path).relative_to(docs_rel_root).as_posix())
+        except ValueError:
+            continue
+    return sorted(
+        path for path in paths
+        if path not in retired_paths
+    )
 
 
 def iter_doc_rel_paths(docs_dir: Path) -> list[str]:
@@ -254,6 +296,8 @@ def iter_doc_rel_paths(docs_dir: Path) -> list[str]:
         if not path.is_file():
             continue
         if path.name.endswith(".md") or path.name.endswith(".json"):
+            if has_retired_status(path.read_text(encoding="utf-8")):
+                continue
             rel_paths.append(path.relative_to(docs_dir).as_posix())
     return sorted(rel_paths)
 

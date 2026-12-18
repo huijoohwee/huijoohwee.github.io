@@ -2,7 +2,7 @@
 title: "ADLC Guidelines"
 doc_type: "Guidelines"
 version: "3.0.0"
-date: "2026-12-17"
+date: "2026-12-18"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -217,6 +217,14 @@ not-started → queued → ready → in-progress → {verified | failed | blocke
 ## Execution Contract
 
 Dispatch the task, its VCCs and checks, granted capabilities, four budgets, write scope and open findings.
+
+Describe dispatch and cross-role transfers with the canonical
+[handoff-chain form](./prompt-guidelines.md#handoff-chain-form), omitting irrelevant optional hops
+as keyword-led units. Bind `within` to the task's four budgets, `via` to an already granted
+capability, `transforms` and `delivers` to the task's input and output artifacts, and `to` to the
+next consumer. `checked by` names the independent Evaluator and result; `on failure` states the
+typed stop, blocked or failed route and includes a failed check. The line describes responsibility
+and routing; scope, grants, claims and receipts continue to govern authority.
 
 **Artifact-bearing directives**:
 - `execution-contract#1` Return the exact check, its result and the reviewed revision — `unsurfaced-result`

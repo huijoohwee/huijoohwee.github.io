@@ -2,7 +2,7 @@
 title: "PRD, TAD & ADR Guidelines"
 doc_type: "Guidelines"
 version: "3.6.0"
-date: "2026-12-17"
+date: "2026-12-18"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -199,6 +199,13 @@ Keep the five roles in one addressable document by default. The [Artifact Contin
 1. Give the outcome a stable continuity ID. Bind each criterion to the PRD revision, the TAD element that implements it and any material ADR. Ground non-native inputs before baseline using the [Codebase Grounding Record](./prd-tad-adr-mvp-gtm-codebase-grounding.md). Mark unverified capabilities as gaps (`unproven-claim`).
 2. Derive bounded RAO Steps only after PRD-to-TAD coverage, decision joins and independent checks pass and the scope decision is recorded. MVP and GTM consume the same revision. Route new requirements or decisions back to the owner (`duplicate-owner`).
 3. When an input changes, link the successor to its predecessor, recheck Directive-to-RAO coverage and reopen affected claims. Preserve unaffected evidence by exact reference. Advance readiness only on current independent results.
+
+When a criterion crosses an owner boundary, express its transfer in the canonical
+[handoff-chain form](./prompt-guidelines.md#handoff-chain-form). Bind the input and delivered RAO
+artifacts to `continuity_id@revision`, `within` to the stated bounds, `via` to the owning mechanism,
+and `to` to the receiving role. Name the independent result at `checked by`; make `on failure` cover
+any failed hop, including a failed check. This readable line supplements the shared CID/RAO/SVO
+contract and does not grant authority.
 
 ## Concurrent Collaboration & Work-Tree Integrity
 
@@ -421,6 +428,10 @@ The [Readiness & Lane Topology module](./prd-tad-adr-mvp-gtm-readiness.md) owns 
 
 [ADLC](./adlc-guidelines.md) owns execution. Hand off the accepted criterion and its evidence links in the existing record. The [Rapid MVP Sprint](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) may combine steps while preserving their obligations.
 
+Describe task and phase transfers with the canonical [handoff-chain form](./prompt-guidelines.md#handoff-chain-form)
+where its hops apply. Bind each delivered artifact, check and failure route to the exact receipt in
+the table below; keep effect authority in the owner-defined record.
+
 This guide owns shared PRD/TAD/ADR authoring semantics. [`agentic-os`](https://github.com/huijoohwee/agentic-os) owns shared lifecycle and invocation: use its [runtime SSOT](https://github.com/huijoohwee/agentic-os/blob/main/guides/SYSTEM-PROMPT-RUNTIME.md), [START workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/START-WORKFLOW.md), [ADLC runtime rules](https://github.com/huijoohwee/agentic-os/blob/main/docs/adlc-runtime-rules.md), and [release workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/RELEASE-WORKFLOW.md). Product/runtime behavior stays with its named repository owners; generated projections stay with their publisher. The [Codebase Grounding companion](./prd-tad-adr-mvp-gtm-codebase-grounding.md) records the bounded owner map and exact revisions used for its observations. These links route to owners; source checks, product runtime evidence, delivery, and demand evidence remain separate.
 
 | Boundary | Give the next owner | Record the result |
@@ -510,6 +521,10 @@ The [Verification & Conformance module](./prd-tad-adr-mvp-gtm-verification.md) o
 ## Role—Action—Outcome
 
 Each entry is the document-scope `role`/`action`/`outcome` envelope. A role may be one human, one LLM, or several agents across work trees.
+
+The canonical [handoff-chain form](./prompt-guidelines.md#handoff-chain-form) supplements this
+envelope when a responsibility needs an explicit bound, mechanism, recipient, check or failure
+route. It does not replace RAO fields or their shared schema.
 
 - **Product Manager** → problems, journeys, stories, VCCs, MoSCoW, success metrics → user-centric PRD
 - **System Architect** → interactions, flows, interfaces, ADRs, quality attributes, deployment → implementable TAD

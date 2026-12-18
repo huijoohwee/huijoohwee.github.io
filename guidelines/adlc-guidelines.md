@@ -21,7 +21,7 @@ Use the smallest change that meets one accepted outcome. The [joined plan](./prd
 
 ## Scope & Neutrality Contract
 
-**Admission test.** The harness enforces only what git, CI and protected-branch rules, the model provider, the OS sandbox and the package manager cannot reliably guarantee: disjoint write scopes, squash-safe integration proof, an independent evaluator, per-effect authority and receipts, a trust anchor, recovery-first cleanup, an always-load byte cap and a human review gate. Configure branch protection, required checks, spend caps and sandboxing in those tools and link to them.
+**Admission test.** The harness enforces only what git, CI and protected-branch rules, the model provider, the OS sandbox and the package manager cannot reliably guarantee. Configure branch protection, required checks, spend caps and sandboxing in those tools, and add enforcement only for a reproduced failure they miss ([LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md)).
 
 | Tier | Holds | Loaded |
 |---|---|---|
@@ -257,7 +257,7 @@ Set four bounds and a circuit-breaker before dispatch. A missing bound raises `u
 | Context bound | Checkpoint before exhaustion and resume from the record. |
 
 Mark the task `failed` on any of the first three limits or after two consecutive attempts without progress on the named check. Replan within the remaining budget. Keep retries idempotent. Never raise limits mid-run to rescue an attempt. Report actual usage for every bound, total it once per run and flag overruns against the specification.
-- Enforce USD 0 per effect and budget with FOSS and free-tier resources; no paid plans, add-ons or overages. The provider or platform enforces the cap; unknown cost or headroom blocks. Record actual cost or `null` per effect.
+- Enforce USD 0 per effect and budget with FOSS and free-tier resources; no paid plans, add-ons or overages. The provider enforces the cap; verify a hard cap or deny at quota with current provider proof before the effect. Unknown cost or headroom blocks. Record actual cost or `null` per effect.
 ## Verification Strategy
 
 Done means the named check exits 0 and CI reruns it on the reviewed head. Fresh-context review adds findings and does not replace the check.

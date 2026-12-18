@@ -21,7 +21,7 @@ Use the smallest change that meets one accepted outcome. The [joined plan](./prd
 
 ## Scope & Neutrality Contract
 
-**Admission test.** A rule belongs here only if something can still fail when version control, CI and protected-branch settings are the sole enforcement. Otherwise configure the tool and link to it.
+**Admission test.** The harness enforces only what git, CI and protected-branch rules, the model provider, the OS sandbox and the package manager cannot reliably guarantee. Configure branch protection, required checks, spend caps and sandboxing in those tools, and add enforcement only for a reproduced failure they miss ([LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md)).
 
 | Tier | Holds | Loaded |
 |---|---|---|
@@ -92,7 +92,7 @@ Start with baselined PRD and TAD sections and their [Verifiable Completion Condi
 
 ### The Independence Rule
 
-**The Evaluator must be a different mechanism from the Implementer.** A title change alone does not establish independence; a verdict produced by the Implementer about its own task is a `self-graded-verdict` finding at `blocker` severity.
+**The Evaluator must be a different mechanism from the Implementer.** A title change alone does not establish independence; a verdict produced by the Implementer about its own task is a `self-graded-verdict` finding at `blocker` severity. Report the actual reviewer identity; loading a role is not independent review.
 
 **Artifact-bearing directives**:
 - `agent-roles--independence#1` Name an Evaluator mechanism before execution — `unnamed-evaluator`
@@ -257,7 +257,7 @@ Set four bounds and a circuit-breaker before dispatch. A missing bound raises `u
 | Context bound | Checkpoint before exhaustion and resume from the record. |
 
 Mark the task `failed` on any of the first three limits or after two consecutive attempts without progress on the named check. Replan within the remaining budget. Keep retries idempotent. Never raise limits mid-run to rescue an attempt. Report actual usage for every bound, total it once per run and flag overruns against the specification.
-- Enforce USD 0 per effect and budget with FOSS and free-tier resources; no paid plans, add-ons or overages. Require a hard cap or deny at quota; unknown cost or headroom blocks. Record actual cost or `null` per effect.
+- Enforce USD 0 per effect and budget with FOSS and free-tier resources; no paid plans, add-ons or overages. The provider enforces the cap; verify a hard cap or deny at quota with current provider proof before the effect. Unknown cost or headroom blocks. Record actual cost or `null` per effect.
 ## Verification Strategy
 
 Done means the named check exits 0 and CI reruns it on the reviewed head. Fresh-context review adds findings and does not replace the check.
@@ -273,7 +273,7 @@ Done means the named check exits 0 and CI reruns it on the reviewed head. Fresh-
 ## Checkpoint & Recovery
 
 **Artifact-bearing directives**:
-- `checkpoint--recovery#1` Persist state, evidence, remaining risk and next action in the commit, PR or existing record; recheck base, scope and authority on resume — `unresumable-run`
+- `checkpoint--recovery#1` Persist state, evidence, remaining risk and next action in the commit, PR or existing record; recheck base, scope and authority on resume; clean up by quarantine, never by deleting dirty or unmerged work — `unresumable-run`
 ## Autonomous Continuation & Interaction Economy
 
 [Autonomous Continuation](./adlc-autonomous-continuation.md) owns this protocol.
@@ -434,7 +434,7 @@ Version 3.0.0 adds, renames, and retires no finding names. The **execution-domai
 ## Execution Load Budget
 
 **Artifact-bearing directives**:
-- `execution-load-budget#1` Load only the sections for the current stage and triggered add-ons; count that cost in the run total — `cid-budget-exceeded`
+- `execution-load-budget#1` Load only the sections for the current stage and triggered add-ons, under a fixed always-load byte cap; count that cost in the run total — `cid-budget-exceeded`
 ## Rapid MVP Sprint Profile
 
 The optional [sprint profile](./adlc-rapid-prd-tad-adr-mvp-gtm-sprint.md) may collapse phases but never an obligation.

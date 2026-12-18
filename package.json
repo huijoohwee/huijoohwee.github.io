@@ -35,6 +35,8 @@
     "check:plan": "node node_modules/agentic-os/bin/agentic-os-validation.mjs plan",
     "check:ci": "node node_modules/agentic-os/bin/agentic-os-validation.mjs ci",
     "test:all": "node node_modules/agentic-os/bin/agentic-os-validation.mjs run --all --fresh",
+    "alignment-audit:verify": "cd scripts/alignment-audit && node bin/alignment-audit.mjs bin/alignment-audit/alignment-audit.config.json --mode verify",
+    "alignment-audit:test": "cd scripts/alignment-audit && node --test --test-concurrency=2 __tests__/*.test.mjs",
     "venture:joins:check": "node scripts/check-venture-record-joins.mjs",
     "guideline:pin-drift:report": "node scripts/report-guideline-pin-drift.mjs"
   },

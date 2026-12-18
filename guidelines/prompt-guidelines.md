@@ -1,10 +1,10 @@
 ---
 title: "Prompt Guidelines"
 doc_type: "Guidelines"
-date: "2026-05-27"
+date: "2026-12-18"
 lang: "en-US"
 frontmatter_contract: "required"
-version: "1.0.0"
+version: "1.1.0"
 ---
 
 # Prompt Guidelines
@@ -16,6 +16,12 @@ version: "1.0.0"
 **GFM-Enhanced, CommonMark-Safe**: Design for visual richness (tables, task lists, collapsibles) -> ensure graceful degradation -> test without extensions
 
 **Domain-Agnostic Templates**: Use `{{ semantic_placeholders }}` -> zero hardcoding -> universal algorithms -> schema-driven detection
+
+## Reusable Task Templates
+
+[Prompt Template Guidelines](./prompt-template-guidelines.md) covers on-demand templates for
+bounded agent work. This document remains the owner for prompt metadata, YAML frontmatter,
+placeholders, provenance, and Markdown conventions.
 
 ## Markdown YAML Frontmatter Enforcement
 

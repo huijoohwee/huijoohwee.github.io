@@ -15,17 +15,18 @@ Keep the ref from [START](./START-WORKFLOW.md). One review covers one scoped can
 
 ## From canonical
 
-Stop lane writers, then run the [shared END workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/RELEASE-WORKFLOW.md).
-For explicit approval use the reviewed SHA for both head arguments.
+Stop lane writers, then run the [shared END workflow](https://github.com/huijoohwee/agentic-os/blob/main/docs/RELEASE-WORKFLOW.md)
+from canonical:
 
 ```sh
-npm run end -- --ref=<lane> --stopped --expected-head=<sha> --authority-head=<sha>
+npm run end -- --ref=<lane> --stopped
 ```
 
-Omit `--authority-head` when relying on a valid standing grant. END verifies authorized integration,
-sync, protected push CI, canonical source and recoverable cleanup. This repository quarantines the
-integrated worktree and retains refs. Preserve local edits. On exit `2` read the missing condition,
-wait for the relevant event and resume the same closeout. Checks and receipts confer no authority.
+END binds the published candidate and applies the committed profile. It verifies authorized integration,
+sync, protected push CI, canonical source and recoverable cleanup. If it reports a missing exact-head approval,
+obtain owner approval once and retry the same command; do not add routine head or effect overrides. This repository
+quarantines the integrated worktree and retains refs. Preserve local edits. On exit `2`, resolve the named condition
+and resume the same closeout. Checks and receipts confer no authority.
 
 Report the protected revision, checks, remaining risk and next action. [Pages delivery](./DEPLOY-WORKFLOW.md)
 needs separate authorization and verifies its own sealed artifact.

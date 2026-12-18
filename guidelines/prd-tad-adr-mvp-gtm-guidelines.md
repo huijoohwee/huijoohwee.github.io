@@ -453,11 +453,11 @@ At a material decision or handoff, link the diff, outcomes (including failures),
 
 **Artifact-bearing directives**:
 - **PAG-085** — Keep one root `AGENTS.md` under 200 lines with check commands, definition of done, do-not rules, and links to the needed guideline sections. Never load this full guideline at startup — `cid-budget-exceeded`
-- **PAG-086** — Size each change first. A one-sentence diff names branch, check, and PR; one bounded behavior carries its criterion and check in the PR. New interfaces, data, cost, or irreversible choices require a joined record and ADR — `cid-density-violation`
+- **PAG-086** — Size each change first. A one-sentence diff names branch, check, and PR; one bounded behavior carries its criterion and check in the PR. New interfaces, data, cost, or irreversible choices require a joined record and ADR. Each requirement and ADR names the invariant a tool already guarantees and adds enforcement only for a reproduced failure that tool misses — `cid-density-violation`
 - **PAG-087** — Use one task, branch, writer, and PR; parallel tasks use separate worktrees — `duplicate-capability-owner`
 - **PAG-088** — Commit small passing increments. When a record exists, add `Continuity: <id>@<rev>`; parallel worktrees also record `Worktree:` and `Agent:` — `worktree-provenance-missing`
 - **PAG-089** — Done means the named check exits 0 and CI reruns it on the reviewed head. Fresh-context review adds findings and does not replace the check — `unproven-claim`
-- **PAG-090** — Enforce no-exception rules with branch protection, required checks, and withheld deploy credentials. Hooks and deny rules are an extra local guard — `deploy-boundary-breach`
+- **PAG-090** — Leave branch protection, required checks, spend caps and sandboxing to the tools that enforce them, and withhold deploy credentials. The harness keeps only disjoint write scopes, squash-safe integration proof, an independent evaluator, per-effect authority receipts, a trust anchor, recovery-first cleanup, an always-load byte cap and a human review gate. Hooks and deny rules are an extra local guard — `deploy-boundary-breach`
 - **PAG-091** — After two failed fixes of the same check, record what was learned and restart with clean context — `unbounded-loop`
 - **PAG-092** — Bind the Integration Receipt to the exact PR, required check runs and merged revision; reference it instead of copying. Record canonical sync and cleanup separately, and keep deployment and rollback in their delivery-owner receipts — `duplicate-owner`
 

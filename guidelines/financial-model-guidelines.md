@@ -159,6 +159,8 @@ sensitivities. This section fixes how they are built.
 
 ## Actuals, Variance and Re-forecast
 
+The [Board Pack Guidelines](./board-pack-guidelines.md) give the periodic view of this variance for a board or investors.
+
 **Artifact-bearing directives**:
 - Close each period at a declared cut-off and import actuals from payment evidence, invoices, receipts and the ADLC Cost Ledger; an actual typed without its source is `financial-assumption-unsourced`
 - Keep the forecast that was current at period start frozen beside the actual; overwriting forecast history is `duplicate-owner`
@@ -195,7 +197,7 @@ A view selects outputs for an audience; it never changes an input or formula.
 | Funder | investor | unit economics, scenarios, runway, use of funds, capitalization |
 | Lender | creditor | Downside cash coverage, repayment schedule, working capital |
 | Program | grant or program body | milestone costs by board cycle, eligible cost classes |
-| Board | board or investor update | runway, variance against plan, scenarios, decisions requested |
+| Board (investor update) | board or investors | runway, variance against plan, scenarios, decisions requested |
 | Buyer | enterprise customer | price and pilot economics for that buyer only |
 
 **Artifact-bearing directives**:

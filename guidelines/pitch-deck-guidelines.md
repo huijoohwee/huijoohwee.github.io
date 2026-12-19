@@ -126,7 +126,7 @@ it never changes a claim.
 ```markdown
 | Variant | Audience (function) | Decision sought | Format | Slot: speak / Reveal reserve / Q&A | Rows: slide · combined · appendix · deferred | Stage | Confidentiality | Authorizing role |
 |---|---|---|---|---|---|---|---|---|
-| V1 | [funder / partner / first customer / program / board] | [one decision] | presented \| sent \| teaser | [m] / [m] / [m] | [1,2,5] · [3+8] · [10] · [none] | [stage] | public \| shared-under-terms \| private | [role] |
+| V1 | [funder / partner / first customer / program / board (investor update)] | [one decision] | presented \| sent \| teaser | [m] / [m] / [m] | [1,2,5] · [3+8] · [10] · [none] | [stage] | public \| shared-under-terms \| private | [role] |
 ```
 
 | Format | Read by | Consequence |
@@ -150,7 +150,7 @@ it never changes a claim.
 | Partner | Reveal | interfaces, value exchange and obligations from [Ecosystem](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md#ecosystem) | integration scope and milestone |
 | First customer | Hook, in the customer's words | Reveal on their workflow, price, onboarding time-to-value from the PRD TTV row, support | paid pilot terms and start date |
 | Program or judge | Hook | stated criteria mapped to rows, eligibility, milestones | award use tied to board cycles |
-| Board or investor update | Traction | variance against plan, runway, decisions requested | decision, owner, decision-by date |
+| Board (investor update) | Traction | variance against plan, runway, decisions requested | decision, owner, decision-by date |
 
 For a program or judged audience, keep a criteria map — each stated criterion to the register rows and
 manifest rows that answer it — in the Variant Register; a criterion with no answering row is shown as a
@@ -386,6 +386,7 @@ the audience.
 - Author deck source in an authoring lane, publish exports across a named Deploy Boundary, and authorize every external send, upload, presentation or publication (Boundary-crossing) and real-person contact, recruitment or charge (Irreversible) by recorded operator instruction at the release seam per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) and [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`, `ungated-promotion`
 - Declare each variant's deliverables as execution-integrity VCCs in the GTM role (resolved Claim Manifest, timed rehearsal, passing reconciliation) under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves deck integrity, not audience decision — `unimplemented-guideline`
 - Carry `worktree_id` and `agent_id` when variants are drafted across multiple work trees; one Deck Author per variant — `worktree-provenance-missing`, `duplicate-capability-owner`
+- Retain task detail in execution receipts and join GTM/planning records at material claim/variant changes, deliveries, outcomes, or handoffs before dependent audience actions — `unimplemented-guideline`
 - Classify content per variant; link private evidence (customer data, contracts, capitalization detail) from a private appendix or data room instead of copying it into a shared export — `unimplemented-guideline`
 - Cite the Business Plan's legal, IP and regulatory row for the offering, solicitation, disclosure and forward-looking-statement duties of the variant's audience and jurisdiction; unknown applicability blocks the dependent audience action — `unimplemented-guideline`. This module gives no legal advice
 - State a regulatory or licensing claim on a slide only as the Business Plan row records it, with jurisdiction and date; a slide asserting compliance the row does not evidence is `unproven-claim`
@@ -403,7 +404,7 @@ independent checks and cost receipts of the [Projection Contract](./pd-bp-fm-gui
 **Artifact-bearing directives**:
 - Emit a Claim Manifest with every generated deck and fail closed on any unresolved item; keep the Evaluator that judges it distinct from the generating agent — `pitch-claim-unsourced`, `unproven-claim`
 - Label generated imagery `concept` by default; never generate a product screen, logo, testimonial, chart value or quote that the manifest cannot source — `unproven-claim`
-- Bound generation by iteration, token and wall-clock ceilings with a circuit-breaker — `unbounded-loop` at `blocker`
+- Bound generation by iteration, token and wall-clock ceilings with a circuit-breaker, and fall back to the last accepted deck revision or the register rendered as plain slides — `unbounded-loop` at `blocker`
 - Record generation and rehearsal cost from the harness cost log. The [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger) is specified but its receipts are not yet linked, so an unmeasured cost stays `unknown` — `adlc-cost-unledgered`
 - Ground every claim the agent drafts against the owning record before use; a claim taken from a prior deck, chat or draft without re-resolving it is `cid-grounding-unverified`
 

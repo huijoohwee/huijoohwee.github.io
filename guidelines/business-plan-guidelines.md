@@ -94,7 +94,7 @@ A plan variant is a view: it selects, orders and sets depth; it never changes a 
 ```markdown
 | Variant | Audience (function) | Decision sought | Depth | Sections: full · summary · appendix · deferred | Stage | Confidentiality | Authorizing role | Domain reviewers |
 |---|---|---|---|---|---|---|---|---|
-| P1 | [operator / funder / lender / program / partner / enterprise buyer / board] | [one decision] | one-page \| standard \| full | [...] | [stage] | public \| shared-under-terms \| private | [role] | [legal / tax / sector roles] |
+| P1 | [operator / funder / lender / program / partner / enterprise buyer / board (investor update)] | [one decision] | one-page \| standard \| full | [...] | [stage] | public \| shared-under-terms \| private | [role] | [legal / tax / sector roles] |
 ```
 
 **Artifact-bearing directives**:
@@ -111,7 +111,7 @@ A plan variant is a view: it selects, orders and sets depth; it never changes a 
 | Funder | Executive summary | market, economics, team, capitalization, use of funds |
 | Lender | Financial plan | Downside cash coverage, repayment schedule, security, covenants |
 | Program or grant | Eligibility and milestones | stated criteria mapped to sections, award use by board cycle |
-| Board or investor update | Milestones & KPIs | variance against plan, runway, decisions requested |
+| Board (investor update) | Milestones & KPIs | variance against plan, runway, decisions requested |
 | Partner | Operations and ecosystem | interfaces, obligations, value exchange, exit terms |
 | Enterprise buyer | Offer & MVP | outcome, onboarding TTV, support, security and data obligations |
 

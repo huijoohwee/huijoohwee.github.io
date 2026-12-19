@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck Guidelines"
 doc_type: "Guidelines Module"
-version: "1.3.1"
-date: "2026-12-06"
+version: "1.3.2"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Pitch deck authoring and delivery contract"
@@ -126,7 +126,7 @@ it never changes a claim.
 ```markdown
 | Variant | Audience (function) | Decision sought | Format | Slot: speak / Reveal reserve / Q&A | Rows: slide · combined · appendix · deferred | Stage | Confidentiality | Authorizing role |
 |---|---|---|---|---|---|---|---|---|
-| V1 | [funder / partner / first customer / program] | [one decision] | presented \| sent \| teaser | [m] / [m] / [m] | [1,2,5] · [3+8] · [10] · [none] | [stage] | public \| shared-under-terms \| private | [role] |
+| V1 | [funder / partner / first customer / program / board (investor update)] | [one decision] | presented \| sent \| teaser | [m] / [m] / [m] | [1,2,5] · [3+8] · [10] · [none] | [stage] | public \| shared-under-terms \| private | [role] |
 ```
 
 | Format | Read by | Consequence |
@@ -149,7 +149,8 @@ it never changes a claim.
 | Funder | Hook | market, economics, team, use of funds | instrument, amount, milestone it buys |
 | Partner | Reveal | interfaces, value exchange and obligations from [Ecosystem](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md#ecosystem) | integration scope and milestone |
 | First customer | Hook, in the customer's words | Reveal on their workflow, price, onboarding time-to-value from the PRD TTV row, support | paid pilot terms and start date |
-| Program or judge | Hook | stated criteria mapped to rows, eligibility, milestones | award use tied to Roadmap phases |
+| Program or judge | Hook | stated criteria mapped to rows, eligibility, milestones | award use tied to board cycles |
+| Board (investor update) | Traction | variance against plan, runway, decisions requested | decision, owner, decision-by date |
 
 For a program or judged audience, keep a criteria map — each stated criterion to the register rows and
 manifest rows that answer it — in the Variant Register; a criterion with no answering row is shown as a
@@ -201,7 +202,7 @@ elapsed. Sent and teaser variants carry a reading-time estimate instead of speak
 
 ## The Ask
 
-The ask is the third thing a deck adds. The Venture Record ties it to Roadmap phases, use-of-funds rows
+The ask is the third thing a deck adds. The Venture Record ties it to board cycles, use-of-funds rows
 and capitalization; this section fixes its shape.
 
 ```markdown
@@ -210,7 +211,7 @@ and capitalization; this section fixes its shape.
 | Decision | [what the audience is asked to do] | Variant Register |
 | Instrument / terms | [equity, debt, grant, paid pilot, purchase, integration, none] | Selection Criteria record; Business Plan capitalization or GTM offer |
 | Amount / scope | [currency or pilot scope] | Financial Model use of funds or GTM price |
-| Buys | [Roadmap phase R-id and its exit VCC] | Roadmap |
+| Buys | [board cycle and its exit VCC] | [Roadmap](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap), PAG-065 |
 | By when | [dated milestone or observation period] | Roadmap bounds |
 | Runway effect | [Base and Downside runway after the ask] | Scenario Set |
 | Next step | [one concrete action, owner, date] | Variant Register |
@@ -221,7 +222,7 @@ and capitalization; this section fixes its shape.
 - Show runway after a funding ask under Base and Downside from the [Scenario Set](./pd-bp-fm-guidelines.md#scenario-set); an upside-only runway is `scenario-set-incomplete`
 - For a customer ask, state price, pilot scope, a success criterion expressed as a VCC and the end-of-pilot decision; a pilot with no success criterion is `unimplemented-guideline`
 - Take the instrument from a recorded selection decision when more than one was considered; an instrument chosen without its constraint gate is `constraint-gate-skipped`
-- Keep the Roadmap phase the ask buys identical to the owner's phase, prerequisite and exit VCC; a deck-only milestone is `duplicate-owner`
+- Keep the board cycle the ask buys identical to the Roadmap owner's cycle, prerequisite and exit VCC; a deck-only milestone is `duplicate-owner`
 
 **Advisory**: when the audience cannot decide in the meeting, the ask still names the next concrete step
 and who takes it.
@@ -379,30 +380,13 @@ the audience.
 
 ---
 
-## Execution and Publication
-
-Deck source is authored work; publishing it on a reachable surface is a delivery. Both reuse the
-parent's [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) without a
-deck-specific path.
-
-| Verb | Deck instance | Returns |
-|---|---|---|
-| **START** | one scoped lane for the deck source and its manifest | lane identity, base revision |
-| **RELEASE** | the exact deck source candidate with its manifest check | Integration Receipt |
-| **DEPLOY** | publication of an export on a public or shared surface | deployment receipt, live identity, rollback predecessor |
-
-**Artifact-bearing directives**:
-- Author deck source in an authoring lane and publish exports across a named Deploy Boundary per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) — `deploy-boundary-breach`, `ungated-promotion`
-- Declare each variant's deliverables as execution-integrity VCCs in the GTM role (resolved Claim Manifest, timed rehearsal, passing reconciliation) under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves deck integrity, not audience decision — `unimplemented-guideline`
-- Carry `worktree_id` and `agent_id` when variants are drafted across multiple work trees; one Deck Author per variant — `worktree-provenance-missing`, `duplicate-capability-owner`
-- Retain task detail in execution receipts and join GTM/planning records at material claim/variant changes, deliveries, outcomes, or handoffs before dependent audience actions — `unimplemented-guideline`
-
----
-
 ## Distribution and Confidentiality
 
 **Artifact-bearing directives**:
-- Authorize every external send, upload, presentation, or publication (Boundary-crossing) and real-person contact, recruitment, or charge (Irreversible) at the release seam per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) and [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`
+- Author deck source in an authoring lane, publish exports across a named Deploy Boundary, and authorize every external send, upload, presentation or publication (Boundary-crossing) and real-person contact, recruitment or charge (Irreversible) by recorded operator instruction at the release seam per the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract) and [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius) — `human-gate-unstated`, `deploy-boundary-breach`, `ungated-promotion`
+- Declare each variant's deliverables as execution-integrity VCCs in the GTM role (resolved Claim Manifest, timed rehearsal, passing reconciliation) under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); such a VCC proves deck integrity, not audience decision — `unimplemented-guideline`
+- Carry `worktree_id` and `agent_id` when variants are drafted across multiple work trees; one Deck Author per variant — `worktree-provenance-missing`, `duplicate-capability-owner`
+- Retain task detail in execution receipts and join GTM/planning records at material claim/variant changes, deliveries, outcomes, or handoffs before dependent audience actions — `unimplemented-guideline`
 - Classify content per variant; link private evidence (customer data, contracts, capitalization detail) from a private appendix or data room instead of copying it into a shared export — `unimplemented-guideline`
 - Cite the Business Plan's legal, IP and regulatory row for the offering, solicitation, disclosure and forward-looking-statement duties of the variant's audience and jurisdiction; unknown applicability blocks the dependent audience action — `unimplemented-guideline`. This module gives no legal advice
 - State a regulatory or licensing claim on a slide only as the Business Plan row records it, with jurisdiction and date; a slide asserting compliance the row does not evidence is `unproven-claim`
@@ -414,21 +398,14 @@ deck-specific path.
 ## Agent-Generated Decks
 
 An agent may draft, render and check a deck inside the
-[AI-native harness pattern](./prd-tad-adr-mvp-gtm-economics.md#ai-native-harness-pattern).
-
-| Harness part | Deck instance |
-|---|---|
-| Typed input | Slide Register, coverage record, Variant Register row, spine and sources at one revision |
-| Typed output | deck source, Claim Manifest and change row |
-| Cost log | tokens, iterations and wall-clock per generation, read by the [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger) |
-| Fallback | the last accepted deck revision, or the register rendered as plain slides |
+[AI-native harness pattern](./prd-tad-adr-mvp-gtm-economics.md#ai-native-harness-pattern), with the limits,
+independent checks and cost receipts of the [Projection Contract](./pd-bp-fm-guidelines.md#projection-contract).
 
 **Artifact-bearing directives**:
-- Emit a Claim Manifest with every generated deck and fail closed on any unresolved item — `pitch-claim-unsourced`
+- Emit a Claim Manifest with every generated deck and fail closed on any unresolved item; keep the Evaluator that judges it distinct from the generating agent — `pitch-claim-unsourced`, `unproven-claim`
 - Label generated imagery `concept` by default; never generate a product screen, logo, testimonial, chart value or quote that the manifest cannot source — `unproven-claim`
-- Bound generation by iteration, token and wall-clock ceilings with a circuit-breaker — `unbounded-loop` at `blocker`
-- Keep the Evaluator that judges the manifest distinct from the generating agent — `unproven-claim`
-- Ledger generation and rehearsal cost from the harness cost log — `adlc-cost-unledgered`
+- Bound generation by iteration, token and wall-clock ceilings with a circuit-breaker, and fall back to the last accepted deck revision or the register rendered as plain slides — `unbounded-loop` at `blocker`
+- Record generation and rehearsal cost from the harness cost log. The [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger) is specified but its receipts are not yet linked, so an unmeasured cost stays `unknown` — `adlc-cost-unledgered`
 - Ground every claim the agent drafts against the owning record before use; a claim taken from a prior deck, chat or draft without re-resolving it is `cid-grounding-unverified`
 
 ---
@@ -466,7 +443,7 @@ Each role may be one person, one agent, or several, mapped per the [Role-Action-
 
 ## Conformance Findings
 
-This module introduces no new finding type. It raises the Venture Record family —
+Raises existing types only: the Venture Record family —
 `pitch-claim-unsourced`, `market-size-single-method`, `financial-assumption-unsourced`,
 `revenue-recognized-unpaid`, `scenario-set-incomplete`, `adlc-cost-unledgered` — and the parent's
 existing types: `missing-demo-beat`, `monetization-demand-unvalidated`, `unproven-claim`,
@@ -480,44 +457,11 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 
 ---
 
-## Reference Implementation
-
-Non-binding per Scope & Neutrality. A solo operator keeps one Markdown deck source per increment beside
-the joined artifact and derives three variants from one Slide Register: a presented funder variant, a
-sent variant and a first-customer pilot variant. The Reveal replays the Demo Skeleton capture from the
-MVP build revision, with simulated inputs labelled on screen. An agent drafts the deck, Claim Manifest
-and change row inside a bounded harness in its own lane, an independent check resolves every manifest
-row, and the operator authorizes each send. In this repository, the
-[full](../template/pitchdeck-prd-tad-adr-mvp-gtm-template.md) and
-[lite](../template/pitchdeck-prd-tad-adr-mvp-gtm-template-lite.md) planning templates carry a condensed
-deck rendering bound to the Slide Register. No vendor, funder, tool or platform is named here.
-
----
-
 ## Validation Checklist
 
-- [ ] Deck built from a baselined `continuity_id@revision`, stamped on cover and footer
-- [ ] Coverage record current at handoff; both counts shown; deferred domains appear as gaps
-- [ ] Variant Register row per variant: audience, decision, format, slot with Reveal and Q&A reserves, row disposition, stage, confidentiality, authorizing role
-- [ ] All twelve register roles accounted for per variant; every supplementary slide hosted on a role
-- [ ] Spine records beat, bound and transition per slide; throughline clauses sourced
-- [ ] Claim Manifest resolves every headline, number, name, quote and screen; third-party facts dated; judged by an independent Evaluator
-- [ ] Stage declared from owners' labels; gaps shown with next check and date
-- [ ] Capabilities marked implemented, proposed or deferred; rubric level not overclaimed; AI claims evidenced with fallback named
-- [ ] Displayed numbers match model values, rounding and periods at the same revision; illustrative figures labelled
-- [ ] Ask sourced: decision, terms, amount or scope, milestone, date, Base and Downside runway, next step
-- [ ] Reveal mode recorded; fallback and runbook ready; simulated data and edits disclosed
-- [ ] Notes, appendix and Objection Register add no unsourced claim; risks link the Business Plan
-- [ ] Change row recorded for every revision after a delivered one
-- [ ] Exports from source; native design tokens; accessibility and reach obligations met
-- [ ] Timed rehearsal recorded before first external delivery
-- [ ] Deck source integrated through a lane; publication crossed a named Deploy Boundary
-- [ ] External delivery authorized by the named role; private evidence linked, not copied
-- [ ] Delivery & Outcome Log row per delivery; outcomes and the continue/pivot/stop decision routed to a successor Context
-- [ ] Material variant changes, deliveries, and audience outcomes are joined before dependent audience use; task receipts retain task-level detail
-
----
-
-## Mantra Application
-
-**"One audience, one decision, one revision · Order on the demo's beats · Every headline is a sourced claim · Labels live on the slide · Numbers match the model · Built, planned and simulated stay distinct · The Reveal shows only what the VCC proves · Show the gap, never pad it · An agent drafts, an Evaluator checks, an operator sends · Outcomes feed the next revision"**
+- [ ] Built from a baselined `continuity_id@revision`; coverage record current; a Variant Register row per variant accounts for all twelve register roles
+- [ ] Claim Manifest resolves every headline, number, name, quote and screen, judged by an independent Evaluator; displayed numbers match the model at the same revision
+- [ ] Stage declared from owners' labels; gaps shown; capabilities marked implemented, proposed or deferred; ask sourced with Base and Downside runway
+- [ ] Reveal mode, fallback and runbook recorded; timed rehearsal before the first external delivery
+- [ ] Exports from source with native design tokens; external delivery authorized by a recorded operator instruction across a named Deploy Boundary; private evidence linked, not copied
+- [ ] Delivery & Outcome Log row per delivery and change row per revision after a delivered one; outcomes routed to a successor Context; material changes joined before dependent audience use

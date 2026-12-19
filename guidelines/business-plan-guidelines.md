@@ -1,8 +1,8 @@
 ---
 title: "Business Plan Guidelines"
 doc_type: "Guidelines Module"
-version: "1.2.2"
-date: "2026-12-06"
+version: "1.2.3"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Business plan authoring and delivery contract"
@@ -37,7 +37,7 @@ the same claims, a longer form.
 | Experiments, hypotheses and pivot decisions | [Lean Startup Guidelines](./lean-startup-guidelines.md) | reports them; never re-scores a result |
 | Numbers, statements, scenarios, headline rows | [Financial Model](./pd-bp-fm-guidelines.md#financial-model), [Financial Model Guidelines](./financial-model-guidelines.md) | cites headline IDs at the same revision |
 | Participants, interfaces and value exchange | [Ecosystem](./prd-tad-adr-mvp-gtm-harness-git-continuity.companion.md#ecosystem) | cites rows in operations and partnerships |
-| Roadmap phases, thresholds and exit VCCs | [Roadmap](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap) | cites phases as milestones |
+| Board cycles, thresholds and exit VCCs | [Roadmap](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap), PAG-065 | cites cycles as milestones |
 | Deck variants, Claim Manifest, deck delivery | [Pitch Deck Guidelines](./pitch-deck-guidelines.md#deck-lifecycle) | shares the revision, claims and ask; owns no deck rule |
 | Lanes, integration and publication | [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam), [Lane Topology & Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary) | routes plan source and publication through them |
 | Tokens, typography, contrast and reach | [Native design contract](./design-theme-contract.md#ownership-and-adoption) | applies them; no plan-local theme |
@@ -94,7 +94,7 @@ A plan variant is a view: it selects, orders and sets depth; it never changes a 
 ```markdown
 | Variant | Audience (function) | Decision sought | Depth | Sections: full · summary · appendix · deferred | Stage | Confidentiality | Authorizing role | Domain reviewers |
 |---|---|---|---|---|---|---|---|---|
-| P1 | [operator / funder / lender / program / partner / enterprise buyer] | [one decision] | one-page \| standard \| full | [...] | [stage] | public \| shared-under-terms \| private | [role] | [legal / tax / sector roles] |
+| P1 | [operator / funder / lender / program / partner / enterprise buyer / board (investor update)] | [one decision] | one-page \| standard \| full | [...] | [stage] | public \| shared-under-terms \| private | [role] | [legal / tax / sector roles] |
 ```
 
 **Artifact-bearing directives**:
@@ -110,7 +110,8 @@ A plan variant is a view: it selects, orders and sets depth; it never changes a 
 | Operator (internal) | Milestones & KPIs | owners, cadence, risk triggers, capacity and cash floor |
 | Funder | Executive summary | market, economics, team, capitalization, use of funds |
 | Lender | Financial plan | Downside cash coverage, repayment schedule, security, covenants |
-| Program or grant | Eligibility and milestones | stated criteria mapped to sections, award use by Roadmap phase |
+| Program or grant | Eligibility and milestones | stated criteria mapped to sections, award use by board cycle |
+| Board (investor update) | Milestones & KPIs | variance against plan, runway, decisions requested |
 | Partner | Operations and ecosystem | interfaces, obligations, value exchange, exit terms |
 | Enterprise buyer | Offer & MVP | outcome, onboarding TTV, support, security and data obligations |
 
@@ -258,7 +259,7 @@ An agent may draft, reconcile and check a plan inside the
 - Never generate a market figure, quote, customer name, obligation or number the record cannot source — `unproven-claim`
 - Ground every drafted claim against the owning record, not a prior plan or chat — `cid-grounding-unverified`
 - Bound generation by iteration, token and wall-clock ceilings with a circuit-breaker — `unbounded-loop` at `blocker`
-- Ledger generation cost from the harness cost log — `adlc-cost-unledgered`
+- Record generation cost from the harness cost log. The [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger) is specified but its receipts are not yet linked, so an unmeasured cost stays `unknown` — `adlc-cost-unledgered`
 - Carry `worktree_id` and `agent_id` when variants are drafted in more than one work tree — `worktree-provenance-missing`
 - Preserve task detail in its execution receipt; update joined GTM/planning records at a material assumption, decision, operating outcome, or delivery handoff, including blocked/failed work when the joined revision is due — `unimplemented-guideline`
 
@@ -293,7 +294,7 @@ Roles map onto ADLC execution roles per the [Role-Action-Outcome Contract](./adl
 
 ## Conformance Findings
 
-This module introduces no new finding type. It raises the Venture Record family —
+Raises existing types only: the Venture Record family —
 `pitch-claim-unsourced`, `market-size-single-method`, `financial-assumption-unsourced`,
 `revenue-recognized-unpaid`, `scenario-set-incomplete`, `adlc-cost-unledgered` — and the parent's
 existing types: `gate-sequence-violation`, `stale-evidence`, `artifact-naming-noncompliant`,
@@ -305,37 +306,12 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 
 ---
 
-## Reference Implementation
-
-Non-binding per Scope & Neutrality. A solo operator keeps one Markdown plan source per increment beside
-the joined artifact and derives two variants: an internal operating plan reviewed at a fixed cadence and
-a funder or program variant delivered with the deck at the same revision. Model numbers enter by headline
-ID; an agent drafts the plan and claim record inside a bounded harness, an independent check resolves
-every row and reconciles deck, plan and model, and the operator authorizes each send. No vendor, funder,
-tool or platform is named here.
-
----
-
 ## Validation Checklist
 
-- [ ] Plan built from a baselined `continuity_id@revision`, stamped on cover and footer
-- [ ] Coverage record current; deferred domains shown as gaps
-- [ ] Variant Register row per variant: audience, decision, depth, section disposition, stage, confidentiality, authorizing role, domain reviewers
-- [ ] Every Section Contract row accounted for per variant
-- [ ] Stage declared from owners' labels; gaps shown with owner, next check and date
-- [ ] Section Claim Record resolves every claim; model numbers cited by headline ID; third-party facts dated
-- [ ] Capabilities marked implemented, proposed or deferred
+- [ ] Built from a baselined `continuity_id@revision`; coverage record current; a Variant Register row per variant accounts for every Section Contract row
+- [ ] Section Claim Record resolves every claim; model numbers cited by headline ID; third-party facts dated; capabilities marked implemented, proposed or deferred
 - [ ] Risks include business risks, open riskiest hypotheses and every open `blocker`; cash risk tied to Downside
-- [ ] Deck, plan and model reconciled at one revision; the ask identical across them
-- [ ] Evaluator verdict and domain-reviewer evidence recorded separately
-- [ ] Exports from source; native design tokens; accessibility and reach obligations met
-- [ ] External delivery authorized; publication crossed a named Deploy Boundary; private evidence linked, not copied
-- [ ] Operating reviews at the declared cadence; threshold breaches routed to a pivot-or-persevere decision
-- [ ] Delivery & Outcome Log row per delivery; outcomes routed to a successor Context
-- [ ] Material business-plan assumptions, decisions, outcomes, and deliveries are joined before dependent use; task receipts retain task-level detail
-
----
-
-## Mantra Application
-
-**"One segment, one revision, one claim set · Write the summary last · Every section opens with a sourced claim · Depth follows the decision · Deck, plan and model agree · Risks show what could fail, including what we have not tested · Reviewers sign, the Evaluator checks, the operator sends · The plan runs the business between revisions"**
+- [ ] Deck, plan and model reconciled at one revision with the ask identical across them
+- [ ] Independent Evaluator verdict and domain-reviewer review evidence recorded separately
+- [ ] Exports from source with native design tokens; external delivery authorized across a named Deploy Boundary; private evidence linked, not copied
+- [ ] Operating reviews at the declared cadence, with threshold breaches routed to a pivot-or-persevere decision; Delivery & Outcome Log row per delivery routed to a successor Context

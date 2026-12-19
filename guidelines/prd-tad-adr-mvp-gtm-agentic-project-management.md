@@ -19,18 +19,20 @@ lane: "authoring"
 universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
-  - "huijoohwee.github.io@5e34c8da1b2eaf841fa8a0b68237a926cb4f817c:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
-  - "agentic-os@c8cfdfcf7ae9491764ce988bca8375740a0d0485:bin/agentic-os-workspace-kanban.mjs"
-  - "agentic-os@c8cfdfcf7ae9491764ce988bca8375740a0d0485:guides/LEAN-AUDIT.md"
+  - "huijoohwee.github.io@51cedc1230480c763d4915c02931e80fbd06b671:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
+  - "agentic-os@3ec814d2ea23829e7af7e3714abc5807ed2d7672:bin/agentic-os-workspace-kanban.mjs"
+  - "agentic-os@3ec814d2ea23829e7af7e3714abc5807ed2d7672:guides/LEAN-AUDIT.md"
   - "agentic-gateway@faab27a5bae87e72faaa2165e4804fb0a22e7e23:docs/github-mcp.md"
-  - "agentic-graph@fb8f5079f8b79339af4441ca3aa7bfa44992099b:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
-  - "agentic-graph@fb8f5079f8b79339af4441ca3aa7bfa44992099b:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
-  - "workspace@5d76c5128d4e13071c6ba0ba0c66dce298b191eb:.todo/docs/kanban.md"
+  - "agentic-graph@1bb4d12569584df385aae52e38308cd6d15824e2:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
+  - "agentic-graph@1bb4d12569584df385aae52e38308cd6d15824e2:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "workspace@ed9a2df883924b8b95b5a082da5fa18c9bec70eb:.todo/docs/kanban.md"
 ---
 
 # Agentic Project Management
 
 One joined product record for managing projects, tasks, sprint cycles, documents and triage through the existing native workspace. It is a lean, Git-native, provider-agnostic harness: one work-state owner, reused native views and guarded commands, no hosted service or second task store. It enforces only invariants that Git, the forge and CI cannot guarantee; the admission test and keep list live once in [agentic-os LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
+
+PRD authoring input: agentic-skills `build-prd-core` and `build-prd-product`. Product-building scope: [product management guideline](prd-tad-adr-mvp-gtm-agentic-product-management.md).
 
 This is a proposed specification with a partly delivered write path (ADR-004). The audit establishes contracts and code locations, not user demand, end-to-end behavior, deployed service, paid conversion or runtime readiness.
 
@@ -41,23 +43,23 @@ This is a proposed specification with a partly delivered write path (ADR-004). T
 - Delivered readiness: undocumented. No delivery or runtime claim is made.
 - Evidence basis: one operator request and a revision-pinned audit of the native owners below. No user interviews, usage baseline, price test, revenue or retention evidence was found.
 - Unknown command handlers, source access paths and multi-device document behavior remain explicit implementation gaps.
-- Current authority: ADR-004. Delivered locally: task create/update in agentic-os and status/priority edits in the Graph task view. Undelivered: title, triage, project and cycle fields, Graph create and cycle controls, Gateway writes and deployment.
+- Current authority: ADR-004. Delivered locally: task create/update in agentic-os, including triage status, required title and declared cycle, and status/priority edits in the Graph task view, which also shows title and cycle and renders the board read-only. Undelivered: project field, Graph create, title, triage and cycle controls, Gateway writes and deployment.
 
 | Owner and revision | Source-grounded capability | Product boundary |
 |---|---|---|
-| agentic-os @ c8cfdfcf7ae9491764ce988bca8375740a0d0485 | `workspace kanban` reads the board snapshot. `workspace kanban task --input <file>` commits one create or update to a local per-actor Git ref (`bin/agentic-os-workspace-kanban.mjs:137-165`; PR #896, commit 0a7ce483). | Local only; nothing is pushed. The row set (`REQUIRED`, :9) and update allowlist (:98) exclude title, triage, project and cycle. |
-| workspace @ 5d76c5128d4e13071c6ba0ba0c66dce298b191eb | The workspace-kanban/v2 Markdown contract owns authored task rows; a ledger projection is generated from immutable records. Statuses are backlog, ready, doing, blocked, review and done. | Required board columns omit title, while the agentic-os task-row binding requires it. There is no triage state or project/cycle field in the current required schema. |
+| agentic-os @ 3ec814d2ea23829e7af7e3714abc5807ed2d7672 | `workspace kanban` reads the board snapshot. `workspace kanban task --input <file>` commits one create or update to a local per-actor Git ref (`bin/agentic-os-workspace-kanban.mjs:150-194`). | Local only; nothing is pushed. `triage` is in `STATUSES` (:10), a title is required when the board header has one (:100-103), and `cycle` must match the declared header lines (:84-89). `REQUIRED` (:9) omits title; no project field exists. |
+| workspace @ ed9a2df883924b8b95b5a082da5fa18c9bec70eb | The workspace-kanban/v2 Markdown contract owns authored task rows; a ledger projection is generated from immutable records. Statuses are triage, backlog, ready, doing, blocked, review and done. Task Rows carry `title` and `cycle` columns; cycle id, start and end are header lines (`.todo/docs/kanban.md`). | No project field. |
 | agentic-gateway @ faab27a5bae87e72faaa2165e4804fb0a22e7e23 | Connector is read-only by default (`docs/github-mcp.md:33`), with a separate approval boundary for writes. | Optional source intake only; it is not a task database or product-management authority. |
-| agentic-graph @ fb8f5079f8b79339af4441ca3aa7bfa44992099b | Markdown Kanban and Calendar views and URL import (audited at fcf87ed3, not re-read). The task view (`WorkspaceTaskSnapshotView.tsx:85-93`) writes status and priority on a live local v2 snapshot. The Agent Mission view (`AgentMissionDashboardView.tsx:2-3`) uses the shared dashboard layout, card and text primitives for retained, read-only evidence. | Reuse presentation primitives; mission snapshots and the local project store never own task state. No create, triage, cycle or title control exists. URL import does not itself create a task. |
+| agentic-graph @ 1bb4d12569584df385aae52e38308cd6d15824e2 | Markdown Kanban and Calendar views and URL import (audited at fcf87ed3, not re-read). The task view (`WorkspaceTaskSnapshotView.tsx:101-121`) writes status and priority on a live local v2 snapshot, shows title and cycle (:47-48) and renders the board read-only through the Markdown data views (:31-39). The Agent Mission view (`AgentMissionDashboardView.tsx:2-3`) uses the shared dashboard layout, card and text primitives for retained, read-only evidence. | Reuse presentation primitives; mission snapshots and the local project store never own task state. No create, title, triage or cycle control exists. URL import does not itself create a task. |
 | agentic-design-system @ df68a51b26772cbc4ec68b0aef8f22852b0016a7 | Shared panel shell and generic dashboard renderers. | Reusable layout and controls; it owns no task or sprint data. |
 | agentic-canvas-os @ f6c10c7b0fc4ae047685273267742f341f4dc51a | Kanban documentation is an owner route; checks forbid a competing local board. | Execution composition and handoff may consume accepted work; Canvas does not own task state. |
 | agentic-base @ 7a54ded04623886965d23806dfbe004c78456b04 | Portable Table, Multi-dimensional Table, Kanban and Calendar views. Hosts provide data and mutation callbacks. | Reusable renderers only; project and task semantics remain in their owner. |
 
 ### Current owner-binding check (2026-12-19)
 
-- Delivered, agentic-os c8cfdfcf: the owner derives the actor from OS user, uid and host (`bin/agentic-os-workspace-kanban.mjs:13-20`) and rejects a request that supplies one (:145). One transaction compares the source revision (:159) and row revision (:100), refuses a dirty board (:160), and replays the stored receipt for a repeated idempotency key or fails on a mismatch (:149-153).
-- Delivered, agentic-graph fb8f5079: the task view writes status and priority only, only on a live local v2 snapshot, through the loopback same-origin route with a session token (`mcp/workspace-project-server.js:108-118`). Pasted snapshots stay read-only. The browser never supplies the actor; whether the session token is a sufficient principal binding is unmeasured.
-- Undelivered: title, triage, project and cycle fields; a Graph control to create a task or set a cycle; Gateway writes. The board file itself (workspace @ 5d76c512) was not re-read; its schema claims rest on the owner code above.
+- Delivered, agentic-os 3ec814d2: the owner derives the actor from OS user, uid and host (`bin/agentic-os-workspace-kanban.mjs:14-20`) and rejects a request that supplies one (:158). One transaction compares the source revision (:172) and row revision (:111), refuses a dirty board (:173), and replays the stored receipt for a repeated idempotency key or fails on a mismatch (:163-167).
+- Delivered, agentic-graph 1bb4d125: the task view writes status and priority only, only on a live local v2 snapshot, through the loopback same-origin route with a session token (`mcp/workspace-project-server.js:108-119`), which accepts one status or priority update per request (`mcp/workspace-kanban-owner.mjs:82-96`). Pasted snapshots stay read-only. The browser never supplies the actor; whether the session token is a sufficient principal binding is unmeasured.
+- Undelivered: project field; a Graph control to create a task or set title, triage or cycle; Gateway writes. The board file (workspace @ ed9a2df8) was re-read for its title and cycle columns and header lines.
 - Dashboard reuse: the Agent Mission view imports `DashboardCanvasLayout`, `DashboardCardGrid` and `DashboardPrimitive`. Reuse that shell, the card layout and read-only provenance. Never use its mission snapshot or run trace as task state.
 - PM-02, PM-03 and PM-05 have no registered Evidence Reference in this record. Check results were not run for this edit. Pins on the design-system, base and canvas-os rows are carried from the 2026-12-14 audit and not re-read; only their license heads were re-read on 2026-12-19.
 
@@ -67,7 +69,7 @@ License evidence is partial. A root LICENSE exists at agentic-os, agentic-gatewa
 
 ### Problem Statement
 
-Operators coordinate engineering work across repositories and devices. The native workspace already has a durable task-board contract and a local write path, while product views, project documents and execution surfaces live with separate owners. The board schema lacks a required title field and a triage state, and has no first-class project or sprint-cycle relation.
+Operators coordinate engineering work across repositories and devices. The native workspace already has a durable task-board contract and a local write path, while product views, project documents and execution surfaces live with separate owners. The board has title, triage and cycle, but no first-class project relation and no Graph write control for them.
 
 **Hypothesis:** a small team will spend less time reconstructing task ownership, context and next actions when one Graph work surface presents the shared task source, triage queue, cycle assignment and linked documents.
 
@@ -135,14 +137,11 @@ The provisional ROI ranking follows the requested outcome and near-built native 
 
 - The shared workspace remains the live work-state owner. Graph is a projection and navigation surface.
 - The Graph local Git project workspace remains a document/artifact owner with explicit import/export; it does not become the shared task store.
-- Existing board task fields remain authoritative until a versioned owner migration adds title, project and cycle references.
+- Existing board task fields remain authoritative until a versioned owner migration adds the project reference.
 - The work surface uses one owner-bound read/write port. If a local or authorized shared workspace binding is unavailable, keep the view read-only and block the dependent write feature; do not add a service to hide the gap.
 - Gateway adapters are optional and read-only for intake. The canonical task source is never derived from an adapter.
-- No model call is required for the Must path. Agent execution remains an explicit, separate action with a bounded task, context and acceptance contract.
-- The MVP targets a mobile browser and local/device/offline use. Edge hosting is not a Must dependency; consider it only if an existing owner demonstrates the same $0 boundary and local recovery behavior.
-- Paid infrastructure, credentials in browser state, broad workspace scanning and unbounded URL capture are excluded.
-- **Triage** (specified, not yet delivered): a board status before `backlog`. A new row cannot enter planning without acceptance, an owner decision and a next action. New rows require a title. Forge labels feeding it through the read-only Gateway connector are unverified.
-- **Cycle** (specified, same PRs, not yet delivered): a cycle id, start and end declared as header lines in the board, plus a `cycle` column on rows, through schema version v3 that keeps unknown columns. Planning cycles are not the ADLC Sprint Clock.
+- **Triage**: a board status before `backlog`, accepted by the owner writer (`bin/agentic-os-workspace-kanban.mjs:10`). Specified, not enforced: a new row cannot enter planning without acceptance, an owner decision and a next action; the writer requires only an owner and acceptance on create. New rows require a title when the header has one. Forge labels feeding it through the read-only Gateway connector are unverified.
+- **Cycle** (delivered in the owner writer, `:84-89`): a cycle id, start and end declared as header lines in the board, plus a `cycle` column on rows; the writer accepts only the declared id or empty. Planning cycles are not the ADLC Sprint Clock.
 - **Run status** comes from the Graph Agent Mission dashboard, read-only: reuse its shell, cards and provenance, joined on `taskId` = board `id`. Whether that join is populated end to end is unmeasured.
 - **Continuity** across sessions, agents and providers is the Git-committed board plus the work ledger. No chat or provider memory is authoritative.
 
@@ -160,30 +159,27 @@ From an authorized workspace board and document references, the project adapter 
 
 | Component | Current owner / exact source | Responsibility in this proposal | State |
 |---|---|---|---|
-| Work records | workspace @ 5d76c5128d4e13071c6ba0ba0c66dce298b191eb, .todo/docs/kanban.md | Own project, cycle, task and handoff records in versioned Markdown. | Existing task owner; schema extension proposed. |
-| Command and skill contract | agentic-os, `bin/agentic-os-workspace-kanban.mjs` and command dictionary | Route task operations to one shared owner; validate actor, source and row revisions, idempotency and output. | Local create/update delivered (PR #896); project, cycle and triage operations and an independent evaluator are not. |
-| Project work view | agentic-graph @ fb8f5079, task snapshot view and Agent Mission dashboard | Bind owner rows to Kanban, Table and Calendar renderers; reuse Agent Mission layout, card, text and provenance primitives. | Status/priority edits delivered; create, triage and cycle controls are not. |
-| Documents | agentic-graph @ fb8f5079f8b79339af4441ca3aa7bfa44992099b (Import URL audited at fcf87ed3, not re-read), Import URL and local project workspace | Open existing Markdown or explicitly import a URL; attach a stable document reference and source provenance to a task. | Existing local import; shared retention and cross-device content sync unverified. |
+| Work records | workspace @ ed9a2df883924b8b95b5a082da5fa18c9bec70eb, .todo/docs/kanban.md | Own project, cycle, task and handoff records in versioned Markdown. | Existing task owner; title, triage and cycle delivered, project proposed. |
+| Command and skill contract | agentic-os, `bin/agentic-os-workspace-kanban.mjs` and command dictionary | Route task operations to one shared owner; validate actor, source and row revisions, idempotency and output. | Local create/update delivered, including title, triage and cycle; project operations and an independent evaluator are not. |
+| Project work view | agentic-graph @ 1bb4d125, task snapshot view and Agent Mission dashboard | Bind owner rows to Kanban, Table and Calendar renderers; reuse Agent Mission layout, card, text and provenance primitives. | Status/priority edits delivered, title and cycle shown; create, title, triage and cycle controls are not. |
+| Documents | agentic-graph @ 1bb4d12569584df385aae52e38308cd6d15824e2 (Import URL audited at fcf87ed3, not re-read), Import URL and local project workspace | Open existing Markdown or explicitly import a URL; attach a stable document reference and source provenance to a task. | Existing local import; shared retention and cross-device content sync unverified. |
 | Shared presentation | agentic-design-system @ df68a51b26772cbc4ec68b0aef8f22852b0016a7 | Supply panel, dashboard and accessible control primitives. | Reuse existing owner. |
 | Data-view components | agentic-base @ 7a54ded04623886965d23806dfbe004c78456b04 | Render supplied rows through existing Kanban and Calendar callbacks. | Reuse existing owner. |
 | Execution and handoff | agentic-canvas-os @ f6c10c7b0fc4ae047685273267742f341f4dc51a | Execute only a separately accepted task and return evidence through its owning command. | Optional integration; no board ownership. |
 | Intake adapter | agentic-gateway @ faab27a5bae87e72faaa2165e4804fb0a22e7e23 | Offer bounded read-only candidate items for explicit triage. | Optional; outside Must scope. |
 
-### Proposed Record Contracts
+### Record Contracts
 
-All schemas below are proposals, not current serialized fields.
+Task and Cycle are the owner's current fields; `project_id` and a project record are proposals.
 
 | Record | Minimum fields | Owner and rule |
 |---|---|---|
-| Project | project_id, title, objective, status, source_refs, document_refs | Shared workspace. Stable ID; source and document links are references, not copied codebase content. |
-| Cycle | cycle_id, start_date, end_date | Shared workspace. v3 declares id, start and end only, as board header lines; project_id, title, goal and status come later with a project record. Dates use ISO calendar dates. One active cycle in the MVP. |
-| Task | id, title, project_id, cycle_id or none, type, status, priority, owner_profile, worker_process, target_profile, context_refs, acceptance, evidence, next_action, row_revision | Shared workspace. Title is required on new rows; add title and triage through the v3 migration; do not infer titles for legacy rows. |
-| Document reference | document_id or bounded path, source_url when present, source_digest when available, owner and revision | The existing document owner. Tasks store a reference and provenance, not another document body. |
-| Handoff | existing task id, from/to profile, context refs, blocker, acceptance, resume state | Shared workspace; reuse current handoff contract. |
+| Task | id, title, cycle, type, status, priority, owner_profile, worker_process, target_profile, context_refs, acceptance, evidence, next_action, row_revision (computed); project_id proposed | Shared workspace. Title is required on new rows when the header has one; do not infer titles for legacy rows. |
+| Cycle | cycle id, start and end as board header lines; `cycle` column on rows | Shared workspace. ISO calendar dates, one active cycle in the MVP; project_id, title, goal and status come later with a project record. |
 
-Task states are the board statuses: triage (specified) → backlog → ready → doing → review → done. Blocked interrupts an active state and returns to its prior state only after the blocker is resolved. Triage is a status before backlog (specified, not yet delivered). The owner validates transitions, and no status changes automatically on cycle dates.
+Task states are the board statuses: triage → backlog → ready → doing → review → done. Blocked interrupts an active state and returns to its prior state only after the blocker is resolved. The owner accepts only these statuses; transition rules are specified, not enforced. No status changes automatically on cycle dates.
 
-Cycle (specified, v3, not yet delivered): cycle id, start and end as board header lines plus a `cycle` column on rows, or no cycle. Deleting a project or cycle with linked tasks is blocked until references are explicitly reassigned.
+A task has one cycle or none. Deleting a project or cycle with linked tasks is blocked until references are explicitly reassigned (specified).
 
 Compatibility: read the current schema without mutation. A migration creates a new schema version; it preserves unknown columns, legacy rows and immutable ledger records. Missing legacy titles are visibly flagged for triage and never guessed. The migration is reversible by retaining the previous commit and versioned records.
 
@@ -191,7 +187,7 @@ Compatibility: read the current schema without mutation. A migration creates a n
 
 | Route | Current state | Proposed behavior |
 |---|---|---|
-| /kanban.task | Delivered as `workspace kanban task --input <file>`: create and update of the fixed row set. | Extend the update allowlist to title, project_id, cycle and triage status under expected row revision. |
+| /kanban.task | Delivered as `workspace kanban task --input <file>`: create and update; the update allowlist includes title, cycle and triage status (:108). | Add project_id when a project record exists. |
 | /kanban.handoff | Declared. | Reuse for explicit task transfer; require acceptance, blocker and resume context. |
 | /kanban.sync | Declared. | Reuse only for conflict-aware row reconciliation; never last-write-wins. |
 | /project.record | Not found in the audited command catalog. | Proposed create/read/update/archive operation for project metadata in the same workspace owner. |
@@ -239,64 +235,9 @@ Quality targets: zero silent overwrite; no paid or network dependency in the Mus
 | Link or import a document | Explicit user link or import | Document reference; body not copied | Not applicable: deterministic bounded importer | D-01 |
 | Execute accepted task | Existing owner handoff; outside MVP dispatch | Task reference and returned evidence | Separate execution owner; this product does not dispatch autonomously | D-01 |
 
-### Diagrams
-
-The notation is declarative and replaceable. Mermaid is a reference notation for this draft only. These diagrams describe the proposed source boundary; they do not prove that an integration exists or is rendered.
-
-**Diagram APM-D01** · Class: Runtime topology · Notation: Mermaid flowchart TB (reference implementation) · Version: 1 — 2026-12-14
-**Caption**: The shared workspace owns work records. Graph consumes a validated projection; command writes return to that owner. Optional intake and execution remain separate.
-
-```mermaid
-flowchart TB
-  subgraph device["Local device or authorized browser"]
-    graph["Graph Work UI"]
-    views["Base Kanban, Table and Calendar views"]
-    design["Shared panel and dashboard primitives"]
-    docs["Graph Markdown documents and Import URL"]
-    graph -->|"renders task view"| views
-    design -.->|"provides shell"| graph
-    docs -->|"open linked document"| graph
-  end
-  subgraph command["Owner command boundary"]
-    port["Typed task port"]
-    os["agentic-os command and skill handlers"]
-  port -->|"validated command"| os
-  end
-  subgraph workspace["Shared workspace · Git-backed"]
-    owner["Project, cycle, task and handoff records"]
-  end
-  subgraph optional["Optional capability boundaries"]
-    gateway["Read-only intake adapter"]
-    canvas["Separately authorized execution"]
-  end
-  graph -->|"read or mutate"| port
-  os -->|"revision-checked write"| owner
-  gateway -.->|"candidate items only"| port
-  os -.->|"accepted task reference"| canvas
-  canvas -.->|"evidence through owner command"| os
-```
-
-| D-01 component | Role | Data residency | State |
-|---|---|---|---|
-| Graph Work UI | Project and task projection | Local browser/device | Existing Graph host; work view proposed |
-| Base views | Table, Kanban and Calendar rendering | In-process | Existing owner |
-| Design primitives | Panel and dashboard presentation | In-process | Existing owner |
-| Graph documents | Local Markdown and URL imports | Graph-owned local project workspace | Existing; not shared task truth |
-| Typed task port | Revision-bound read/write interface | Host-local; binding unresolved | Proposed |
-| agentic-os handlers | Command validation and task/cycle routing | Local invocation context | Task create/update handler delivered (PR #896); project and cycle routes declared only |
-| Shared workspace owner | Canonical project, cycle and task records | Shared Git workspace | Existing task owner; schema extension proposed |
-| Intake adapter | Optional candidate ingestion | Adapter boundary | Outside Must scope |
-| Execution coordinator | Runs an accepted task and returns evidence | Execution owner | Separate and authority-gated |
+### Write Flow
 
 Read and write requests pass through one task port; a stale write returns a typed conflict, preserves the newer row and keeps the draft. Documents keep their own identity and enter a task only by explicit reference; the body is never copied into the task row.
-
-**Diagram Register**
-
-| Diagram | Class | Notation | Surface | Projects | Nodes | Edges | Clusters | Version |
-|---|---|---|---|---|---:|---:|---:|---|
-| APM-D01 | Runtime topology | Mermaid flowchart TB (reference implementation) | Markdown authoring | Yes, parse-only | 9 | 9 | 4 | 1 |
-
-**Diagram Evidence Reference:** `node scripts/check-diagram-canvas-render.mjs guidelines/prd-tad-adr-mvp-gtm-agentic-project-management.md` exits 0: 1 diagram, 1 projecting flowchart, 9 nodes, 9 edges, 4 clusters, 0 prompt and completion tokens. Source projection only, not browser or delivered-surface proof.
 
 ### Orchestration and Deploy Boundaries
 
@@ -304,7 +245,7 @@ No model-powered pipeline is in the Must path, so an AI harness diagram and toke
 
 | Boundary | From → to | Evidence | Operator instruction | Rollback | State |
 |---|---|---|---|---|---|
-| Specification to source | Authoring → source lane | ADR-004; PR #896 delivered the AOS local owner | Implement further fields only in an exact lane reservation; keep remote writes and Gateway writes closed | Preserve owner state; runtime writes stay gated by the named checks | AOS local write delivered; fields and Graph controls open |
+| Specification to source | Authoring → source lane | ADR-004; the AOS local owner is delivered | Implement further fields only in an exact lane reservation; keep remote writes and Gateway writes closed | Preserve owner state; runtime writes stay gated by the named checks | Owner writes delivered; project field and Graph controls open |
 | Source to delivery | Source → delivery | No deploy request or receipt | None | Not applicable | Closed |
 
 ## ADR
@@ -370,7 +311,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 
 ### ADR-004: Task Write Port, Current State and Gates
 
-**Status**: Accepted, partly delivered · **Date**: 2026-12-19 · **Supersedes**: the 2026-12-14 ADR-004 to ADR-007 history · **Evidence**: agentic-os c8cfdfcf, agentic-graph fb8f5079
+**Status**: Accepted, partly delivered · **Date**: 2026-12-19 · **Supersedes**: the 2026-12-14 ADR-004 to ADR-007 history · **Evidence**: agentic-os 3ec814d2, agentic-graph 1bb4d125
 
 **Decision:** The shared workspace board stays the only task owner. Task writes go through the agentic-os owner transaction. Each write binds an owner-derived actor, the expected source revision and row revision, and an idempotency key, and it is verified by named checks. A stale, offline or unauthorized write changes no bytes. Do not add a hosted service, paid dependency, external task provider, duplicate store or background sync. Gates for any new write surface, which are rules and not suggestions:
 
@@ -378,7 +319,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 2. One revision-checked, idempotent owner transaction. The Graph status and priority route is delivered under the loopback session token, and whether that token is a sufficient principal binding is unmeasured. Every other browser-origin or Gateway write stays disabled until its principal binding is established. Browser create, title and cycle writes stay off.
 3. Named checks for actor binding, revision race, idempotency, denial with no byte change, and recovery pass before the surface is enabled. Protected promotion needs exact-head green proof and the current review. Deployment, paid effects, external writes and cleanup stay separately authorized effects.
 
-**Delivered:** owner create/update (PR #896) and Graph status/priority edits on a local v2 snapshot (see the owner-binding check). **Undelivered:** title, triage, project and cycle fields; Graph create and cycle controls; Gateway writes; deployment. Local readiness stays `spec-complete`; delivered readiness stays `undocumented`. Revisit when an owner schema migration adds the fields or a trusted browser principal exists.
+**Delivered:** owner create/update with triage, title and cycle, and Graph status/priority edits on a local v2 snapshot (see the owner-binding check). **Undelivered:** project field; Graph create, title, triage and cycle controls; Gateway writes; deployment. Local readiness stays `spec-complete`; delivered readiness stays `undocumented`. Revisit when an owner migration adds the project field or a trusted browser principal exists.
 
 ## MVP
 
@@ -389,8 +330,8 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 | Feature | VCC | Evidence Reference | Local rung | Delivered rung |
 |---|---|---|---|---|
 | PM-01 shared project/task view | VCC-PM-01 | None recorded; the 2026-12-14 record named the `workspace_project_canvas` check for snapshot validation (malformed, duplicate-ID or digest-mismatched snapshots fail visibly), not re-run here | spec-complete | undocumented |
-| PM-02 triage and owner-checked mutation | VCC-PM-02, VCC-PM-05 | None; owner handler delivered (PR #896), triage status and named checks undelivered | spec-complete | undocumented |
-| PM-03 sprint-cycle assignment | VCC-PM-03 | None; cycle schema and view check pending | spec-complete | undocumented |
+| PM-02 triage and owner-checked mutation | VCC-PM-02, VCC-PM-05 | None; owner handler with triage, title and cycle delivered, named checks undelivered | spec-complete | undocumented |
+| PM-03 sprint-cycle assignment | VCC-PM-03 | None; cycle writer delivered, view check pending | spec-complete | undocumented |
 | PM-04 linked documents | VCC-PM-04 | None; cross-owner document reference pending | spec-complete | undocumented |
 | PM-06 mobile and offline state | VCC-PM-06 | None; no runtime evidence | spec-complete | undocumented |
 
@@ -407,7 +348,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 
 | Phase / outcome | Pain evidence / rank | Reuse / delta / owner | Prerequisite / exit VCC | Bounds / wait | Stop, recovery / next check |
 |---|---|---|---|---|---|
-| 0. Prove owner binding (local write delivered, PR #896) | Highest stated pain: task ownership and triage; demand unvalidated | Reuse workspace board and existing command catalog; owner function verifies actual handler | Read and revision-checked write are available without a new store | One active day after source binding is proven; ≤3 modules, ≤10 paths, ≤200 KiB; $0 and 0 model tokens | If binding is absent, blocked with no ETA; recheck when the owner exposes a safe interface. Preserve the current board. |
+| 0. Prove owner binding (local write delivered) | Highest stated pain: task ownership and triage; demand unvalidated | Reuse workspace board and existing command catalog; owner function verifies actual handler | Read and revision-checked write are available without a new store | One active day after source binding is proven; ≤3 modules, ≤10 paths, ≤200 KiB; $0 and 0 model tokens | If binding is absent, blocked with no ETA; recheck when the owner exposes a safe interface. Preserve the current board. |
 | 1. Project/task view with triage | User request; no frequency baseline | Reuse Graph Kanban, Design System shell and Base renderer; minimal task port and versioned schema | PM-01, PM-02, PM-05 pass owner checks | Same lane cap; do not widen without a successor scope | Roll back the exact UI/adapter revision; retain owner records and evidence. |
 | 2. Cycles and documents | User request; no usage baseline | Reuse Calendar and Import URL; add project/cycle references under existing owner | PM-03, PM-04 pass fixtures; document revision behavior is explicit | One bounded increment after phase 1; bytes and changed modules re-sized at START | If documents cannot resolve across devices, label local-only state and defer shared-content claim. |
 | 3. Optional read-only intake | Hypothesis only | Reuse Gateway read-only boundary | Explicit user confirmation and source provenance | Separate scope; no write path or new paid service | Disable adapter without blocking native task use. |
@@ -461,13 +402,13 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 | C05 | covered | TAD@0.1.0; ADR-004@0.5.0; owner-binding check above | The actor source is a local OS-account principal and the owner transaction exists; named checks for it are not recorded here. | Architecture function | Register the actor, race and idempotency checks; keep remote writes closed. |
 | C06 | covered | TAD@0.1.0 | Privacy, stale writes, imports, offline behavior and recovery are specified; no runtime security/load evidence and license provenance is incomplete. | Assurance function | Resolve owner licenses and run safety, race and offline checks before runtime claim. |
 | C07 | covered | ADR-001–003@0.1.0; ADR-004@0.5.0 | One-owner guarded mutation is delivered locally in agentic-os. | Architecture function | Verify local actor derivation and transactional revision checks. |
-| C08 | covered | MVP@0.1.0; ADR-004@0.5.0 | The AOS task owner and Graph status/priority edits exist; triage, cycle and demo evidence are pending. | Product function | Add the triage status and cycle column through the owner; keep every other browser write gated. |
+| C08 | covered | MVP@0.1.0; ADR-004@0.5.0 | The AOS task owner (triage, title, cycle) and Graph status/priority edits exist; demo evidence is pending. | Product function | Register the named checks; keep every other browser write gated. |
 | C09 | deferred | GTM@0.1.0 | Acquisition, sales cycle, conversion and retention have no evidence. | Growth function | Record pilot activation and repeat use before selecting a channel or revenue claim. |
 | C10 | covered | TAD, GTM@0.1.0 | Owners and failure routes are named; support capacity and incident history are unmeasured. | Operations function | Record onboarding/support minutes and an escalation owner during pilot. |
 | C11 | deferred | TAD@0.1.0 | Jurisdiction, entity, contract, data obligations, owner licenses and reviewer are not established. | Legal/operations function | Review licenses and obligations before public distribution, personal-data collection or use outside local scope. |
 | C12 | deferred | PRD, ADR@0.1.0 | $0 incremental spend is a design target; maintenance labor, storage headroom and actual TCO are unknown. | Finance function | Reconcile actual cost and time receipts after the pilot. |
 | C13 | deferred | GTM@0.1.0 | No funding ask, capital plan or use of funds is selected. | Business owner | Revisit only if an operating decision requires capital. |
-| C14 | covered | MVP@0.1.0; ADR-004@0.5.0 | AOS source scope and budget were set under PR #896; no release or rollback receipt exists. | Delivery function | Reserve the exact scope before source edits; keep deployment separate. |
+| C14 | covered | MVP@0.1.0; ADR-004@0.5.0 | No release or rollback receipt exists for the AOS source scope. | Delivery function | Reserve the exact scope before source edits; keep deployment separate. |
 | C15 | not-applicable | GTM@0.1.0 | No deck, business plan or financial model is requested by this authoring task. | Product function | Product owner reviews applicability before an audience handoff. |
 | C16 | covered | GTM@0.1.0 | Learning hypothesis, proposed threshold and stop condition are stated; no experiment has run. | Product function | Register and run the pilot; create a successor record from observations. |
 
@@ -478,4 +419,4 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ADR-004 records the delivered local task owner and the gates for the rest. Local readiness remains `spec-complete`; delivered readiness remains `undocumented`.
 
-Next decision: add the triage status and cycle column through the owner schema and register named checks for them. Protected integration needs exact-head checks, review and its own authority; deployment, first dollar and repeat demand need separate evidence.
+Next decision: register the named checks for the delivered triage, title and cycle writes before enabling any browser control for them; add the project reference through the owner schema. Protected integration needs exact-head checks, review and its own authority; deployment, first dollar and repeat demand need separate evidence.

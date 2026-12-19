@@ -1,8 +1,8 @@
 ---
 title: "LLM Operations Guidelines"
 doc_type: "Guidelines"
-version: "1.0.0"
-date: "2026-09-09"
+version: "1.1.0"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 ---
@@ -14,6 +14,12 @@ frontmatter_contract: "required"
 **Configuration-Driven Prompting**: All prompts constructed from templates, schemas, examples via config | Zero hardcoded instructions | Model-agnostic interfaces | Token-aware batching
 
 **Neutrality Mandate**: No domain vocabularies in prompts | Schema-driven output structures | Metadata-parameterized behavior | Provenance for all LLM calls
+
+## Prompt Versioning
+
+- Version prompt templates with their schemas and examples in the owning repository. Keep published versions immutable.
+- Use semantic versions. Increment major for breaking output or interface changes, minor for backward-compatible behavior changes, and patch for corrections that preserve behavior.
+- Record the exact template version, source revision, schema version, and model configuration with each run. Evaluate representative cases before promotion and retain the last validated version for rollback.
 
 ## Long-Horizon Harness Operations
 

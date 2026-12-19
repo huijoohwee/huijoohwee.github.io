@@ -1,18 +1,18 @@
 ---
 title: "Worktree Collaboration"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "1.0.0"
-revision: "1.0.0"
+version: "1.1.0"
+revision: "1.1.0"
 date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product architecture function"
 continuity_id: "WORKTREE-COLLABORATION-001"
-prd_revision: "1.0.0"
-tad_revision: "1.0.0"
-adr_revision: "1.0.0"
-mvp_revision: "1.0.0"
-gtm_revision: "1.0.0"
+prd_revision: "1.1.0"
+tad_revision: "1.1.0"
+adr_revision: "1.1.0"
+mvp_revision: "1.1.0"
+gtm_revision: "1.1.0"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
@@ -26,7 +26,7 @@ surfaces: ["2D Renderer: graph"]
 
 # Worktree Collaboration
 
-**Join** `WORKTREE-COLLABORATION-001@1.0.0` · **Owner** Product architecture function
+**Join** `WORKTREE-COLLABORATION-001@1.1.0` · **Owner** Product architecture function
 **Decision** Reuse the existing isolated-lane lifecycle for one task at a time. Prove preservation and integration before retiring a projection.
 **Evidence** Source contracts inspected in the reference implementation below. The proposed acceptance checks have not been executed against a product runtime. No deployment, customer demand or payment is established.
 
@@ -52,6 +52,7 @@ Trigger a task, discover current ownership, open an isolated lane, edit and chec
 | Must | As a coordinator, I can reject overlapping ownership while disjoint work continues. | V2 |
 | Must | As an owner, I can inspect exact checks and preserve bytes before closing a lane. | V3 |
 | Must | As a returning contributor, I can locate an existing lane and its revision without overwriting it. | V4 |
+| Must | As a coordinator, I can require current shared context before material lane admission. | V5 |
 | Won't this increment | A hosted editor, automatic deployment, a new source-control server, paid infrastructure, or a shared live agent session. | Revisit after the pilot shows a specific unmet need |
 
 ### Acceptance and success measures
@@ -63,6 +64,7 @@ These are proposed VCCs. The independent evaluator records the named check, surf
 | V1 | In the isolated-lane fixture, opening one task yields one registered checkout at the recorded base and scope. Check the registration and revision inventory. | Existing checkouts and bytes remain unchanged. |
 | V2 | In the concurrent-claim fixture, an overlapping write set is rejected and a disjoint set is admitted only with current ownership evidence. Check the evaluator verdicts. | A local directory or branch label grants no shared ownership. |
 | V3 | In the closeout fixture, the reviewed head is proven integrated, the canonical checkout is synchronized, and an authorized exact-target cleanup returns a preservation receipt. Check each receipt. | Dirty, active or uncertain targets remain intact until the owning recovery path permits action. |
+| V5 | In the material-start fixture, missing enrollment, stale or unavailable shared context blocks creation. A current revision-bound observation permits admission. | Routine starts remain independent; offline inspection grants no admission authority. |
 | V4 | In the resume fixture, the selected lane resolves to its recorded owner and immutable revision. A changed identity is rejected. Check the resume verdict and byte inventory. | No implicit adoption, reset or overwrite. |
 
 | Metric | Baseline | Pilot target |
@@ -79,6 +81,7 @@ These are proposed VCCs. The independent evaluator records the named check, surf
 | V1 · Registration check | Compare registered targets and base revisions before and after one admission | Pending |
 | V2 · Claim overlap check | Submit one overlapping and one disjoint scope against the same current claim set | Pending |
 | V3 · Closeout receipt check | Compare reviewed head, integration, sync and cleanup receipts with the preserved inventory | Pending |
+| V5 · Material workspace check | Exercise missing enrollment, mismatched source, offline cache and current shared revision | Pending |
 | V4 · Resume identity check | Resolve the recorded lane, then alter the supplied revision and require refusal | Pending |
 
 For each check, retain the exact fixture revision and independent verdict. A missing check leaves the criterion open.
@@ -96,12 +99,13 @@ For each check, retain the exact fixture revision and independent verdict. A mis
 | Integration controller | Apply an authorized reviewed candidate and synchronize canonical state | Exact head, review, checks and grant to integration and sync receipts |
 | Cleanup controller | Inventory one stopped target and preserve eligible state | Fresh inventory and authority to cleanup receipt |
 
-A lane is one bounded task, writer, branch and review projection. Shared identity binds repository, work item, actor, device, session, scope, claim epoch and fence through the collaboration owner. Local paths and labels are replaceable projections. Use the shared workspace for curated context, task records and local evidence routing. Product source stays with its repository owner. Worktree projections live under the sibling worktree root when supported. A plural workspace root denotes a collection of independently owned workspaces only when such a collection is actually needed.
+A lane is one bounded task, writer, branch and review projection. Shared identity binds repository, work item, actor, device, session, scope, claim epoch and fence through the collaboration owner. Local paths and labels are replaceable projections. Use the shared workspace for curated context, task records and local evidence routing. Product source stays with its repository owner. Worktree projections live under the sibling worktree root when supported. Participating material starts require enrollment in the pinned shared workspace and a current, revision-bound observation of memory, TODO and artifacts. Routine starts remain available without shared context. A plural workspace root denotes a collection of independently owned workspaces only when such a collection is actually needed.
 
 ### Interfaces and data lifecycle
 
 | Operation | Required input | Output and failure behavior |
 |---|---|---|
+| Observe shared context | Enrolled clone, protected workspace contract, current shared revision | One coherent observation of memory, TODO and artifacts. Missing enrollment or stale evidence blocks material admission |
 | Observe | Repository identity, exact canonical revision, current claim inventory | Read-only snapshot. Stale or incomplete evidence blocks admission |
 | Admit | Declared normalized scope, candidate identity, current claim and local lease | One registration and receipt. Overlap blocks only the affected task |
 | Resume | Exact lane revision, owner, fence and working-byte inventory | Current projection or explicit recovery request |
@@ -261,7 +265,7 @@ Choose the existing lane controller and immutable revision identity. A single mu
 
 ### ADR-2 — Keep shared context and execution ownership separate
 
-Choose one curated shared workspace and the existing collaboration authority for claims. Copying vendor memory into each lane creates divergent context. Treating shared memory as a lease cannot exclude another writer. The chosen approach permits revision-pinned retrieval while keeping authority with the claim owner. Offline inspection remains useful, and new shared effects wait for current proof. Revisit only with evidence of a missing owner capability.
+Choose one curated shared workspace and the existing collaboration authority for claims. Copying vendor memory into each lane creates divergent context. Treating shared memory as a lease cannot exclude another writer. The chosen approach permits revision-pinned retrieval while keeping authority with the claim owner. Offline inspection remains useful, and new shared effects wait for current proof. Require this observation for material starts, identified by a plan, mission or explicit checkout allowance. Keep routine and navigation starts independent. The shared contract is owned by Agentic OS and distributed through its pinned runtime. Revisit only with evidence of a missing owner capability.
 
 ### ADR-3 — Close only the exact eligible projection
 
@@ -277,6 +281,7 @@ Use two tasks with disjoint scopes and one deliberate overlap in an isolated fix
 | V2 | Collaboration authority | ADR-2 | Proposed independent claim fixture |
 | V3 | Integration and cleanup controllers | ADR-3 | Proposed receipt and preservation fixture |
 | V4 | Lane controller | ADR-1 | Proposed resume and drift fixture |
+| V5 | Agentic OS workspace admission | ADR-2 | Proposed enrollment and freshness fixture |
 
 ### Demo and stop condition
 
@@ -309,11 +314,11 @@ Coverage describes the specification, with source joins to this revision. It doe
 | C01 | covered | PRD, product | Pain hypothesis, observe five teams |
 | C02 | deferred | GTM, product | Geography and two market estimates await segment interviews |
 | C03 | covered | GTM and ADR, product | Manual alternative and pilot offer, test acceptance |
-| C04 | covered | PRD, product | Journey and V1–V4, run clean fixture |
+| C04 | covered | PRD, product | Journey and V1–V5, run clean fixture |
 | C05 | covered | TAD, architecture | Component and data contracts, check joins |
 | C06 | covered | TAD, architecture | Drift and recovery scenarios, run preservation fixture |
 | C07 | covered | ADR, architecture | Alternatives and revisit triggers, measure cost |
-| C08 | covered | MVP, product | Bounded demo, execute V1–V4 independently |
+| C08 | covered | MVP, product | Bounded demo, execute V1–V5 independently |
 | C09 | covered | GTM, product | Pilot and repeat-use thresholds, collect observations |
 | C10 | covered | TAD and GTM, operations | Ownership and support flow, rehearse handoff |
 | C11 | deferred | ADR and GTM, owner | Jurisdiction and service obligations need review before a commercial pilot |
@@ -330,7 +335,7 @@ Dispositioned 16/16. Covered 11/16, deferred 5, not applicable 0. Recheck at bas
 | Phase | Exit and bounds | Stop or successor |
 |---|---|---|
 | Source review | Independent review of this record and named checks, 15 minutes active time, one document, under 64 KiB | Resolve blockers before baseline |
-| Local pilot | V1–V4 in a bounded fixture, one repository and two lanes | Stop on lost bytes or stale authority |
+| Local pilot | V1–V5 in a bounded fixture, one repository and two lanes | Stop on lost bytes or stale authority |
 | Buyer discovery | Five interviews, no paid tools or infrastructure | Revise segment if pain threshold fails |
 | Offer test | One voluntary first-dollar experiment after cost and obligations review | Record actual cash or stop |
 

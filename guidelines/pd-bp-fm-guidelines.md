@@ -127,7 +127,7 @@ it is scoped, ordered, written, reconciled, reviewed, delivered and operated.
 - For each channel, state source audience → qualified lead → offer → paid conversion → activation →
   retained cohort, with denominator, window, owner and cost. Include onboarding, distribution,
   partnerships, sales motion and support/refund handling as applicable.
-- Experiment fields, order and decision record live in the [Hypothesis Register](./lean-startup-guidelines.md#hypothesis-register). Small samples remain uncertain; paid conversion and repeat use remain separate observations.
+- Experiment fields, order and decision record live in the [Experiment Design](./lean-startup-guidelines.md#experiment-design). Small samples remain uncertain; paid conversion and repeat use remain separate observations.
 - Link delivery capacity, operator time and hiring triggers to model volumes. Cover data retention,
   export/deletion, access, incidents, backup/restore and supplier exit through the existing TAD owners.
 - Expand risks beyond open findings: demand, concentration, channel, capacity, cash, security, legal

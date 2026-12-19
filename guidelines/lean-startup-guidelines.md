@@ -58,8 +58,8 @@ labelled artifact-bearing or advisory per Rule Identity. Records live in the joi
 `continuity_id@revision`; this module adds no document of its own. It is the business-facing route to the
 [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map) rows *0 Discovery*, *Operate* and *Learn*.
 **Terms**: *validated-learning loop* names this module's loop; a *lean sprint* is the ADLC run time limit and proves no
-learning; planning periods are board cycles, and R-ids name those cycles ([PRD PAG-065](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap)).
-Experiment tasks live on the board (the `.workspace` kanban: triage status and cycles) and carry their H-id and E-id.
+learning; planning periods are board cycles ([PRD PAG-065](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap)); R-ids name Roadmap phases.
+Experiment tasks live on the board (the `.workspace` kanban: triage status and cycles) and should cite their H-id and E-id in `context_refs`.
 
 ---
 
@@ -151,7 +151,7 @@ pass/fail threshold, evidence location and decision. This section fixes how they
 - Register the metric, threshold and sample before the first observation; a threshold set or moved after seeing data turns the result into `unproven-claim`
 - Define every metric with its denominator, window and cohort; a ratio without a denominator or a window chosen after the fact is `pitch-claim-unsourced` wherever it is projected
 - State the minimum sample or the uncertainty a small sample leaves; a pass on a sample below its stated minimum stays inconclusive, never `demand-validated` — `monetization-demand-unvalidated`
-- Keep spend within declared bounds; where the provider cap is not enforced across shared-account consumers, reserve quota race-safely before the effect, verified, and block on unknown cost or headroom, per [PAG-090](./prd-tad-adr-mvp-gtm-guidelines.md#agent-harness--git-seam) — `constraint-gate-skipped`
+- Keep spend within declared bounds; verify the provider's hard cap, or reserve quota race-safely across all shared-account consumers before each spend; unknown cost or headroom blocks, per [PAG-090](./prd-tad-adr-mvp-gtm-guidelines.md#agent-harness--git-seam) and [free-core classification](./pd-bp-fm-guidelines.md#free-core-and-cost-classification) — `constraint-gate-skipped`
 - Record consent, data class and retention for any contact with real people; people's data stays with its existing owner, linked not copied — `unimplemented-guideline`
 - Publication, real-person contact, recruitment and charges need a recorded operator decision for the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius), never inside an execution task — `human-gate-unstated`, `deploy-boundary-breach`
 - Keep negative, inconclusive and stopped results with the same prominence as passes; dropping them is `roadmap-scope-silently-dropped`
@@ -191,8 +191,11 @@ can read it without special effort) and auditable (it traces to raw evidence).
 
 **Artifact-bearing directives**:
 - Measure per cohort, per user or per account with denominator and window; report cumulative totals, page views, downloads and follower counts only labelled as not evidence of value or demand — `pitch-claim-unsourced`
+- Join a decision metric to its existing PRD/GTM experiment target, and to a model driver or assumption ID when it drives a model; a discovery test does not require a full model — `financial-assumption-unsourced`
 - Keep problem observations, offer responses, activation, payment, delivered outcomes, repeat use and retention separate, with method, segment, denominator/window and uncertainty in the existing evidence fields; a blended "traction" figure is `blended-status`
 - Measure delivered outcomes, fulfillment/support effort, direct contribution and cash timing when they can change the next operating decision; distinguish observed actuals from forecasts — `unproven-claim`
+- Keep raw evidence retrievable at its privacy class and cite it by Evidence Reference; a summary with no retrievable source is `unresolvable-reference`
+- Measure TTV on the real user path against the [TTV row](./prd-tad-adr-mvp-gtm-guidelines.md#time-to-value); a TTV measured only in a prepared environment is labelled so — `missing-economics-metric`
 
 ---
 
@@ -265,7 +268,7 @@ This module introduces no new finding type. It raises the parent's existing type
 `unimplemented-guideline`, `pain-point-not-validated`, `unresolvable-reference`, `roadmap-order-unexplained`,
 `monetization-demand-unvalidated`, `unproven-claim`, `constraint-gate-skipped`, `human-gate-unstated`,
 `roadmap-scope-silently-dropped`, `cid-density-violation`, `ungated-promotion`, `deploy-boundary-breach`,
-`blended-status`, `duplicate-owner`, `stale-evidence`.
+`blended-status`, `missing-economics-metric`, `duplicate-owner`, `stale-evidence`.
 Severity follows the Finding Enumeration unless a rule states it inline.
 
 ---
@@ -278,7 +281,6 @@ runs interviews and an offer test before any code; the first built slice goes th
 a paid pilot is the first method allowed to support a first-dollar claim. One payment supports one
 transaction; repeat demand needs its own observations. An agent drafts designs and analyses, an independent
 check compares each result to its threshold, and the operator authorizes each contact with real people.
-
 
 ---
 

@@ -289,7 +289,7 @@ Shared cost allocations must sum to the original amount.
 Record named checks and results at the model revision, including:
 
 1. Every formula resolves to assumption/schedule IDs; no hidden constants, mixed currencies or stale periods. All three scenarios share formulas and periods; only declared driver values change.
-2. Assets − liabilities − equity = 0; closing cash agrees between cash flow and balance sheet; each opening balance equals the prior close.
+2. Assets − liabilities − equity = 0; closing cash agrees between cash flow and balance sheet; each opening balance equals the prior close; retained earnings reconcile to net result and distributions.
 3. Revenue, receivables, customer advances, collections and refunds reconcile under the declared policy; bookings, financing and taxes collected for others cannot inflate customer revenue.
 4. Cost allocations sum to each source receipt exactly once; model and deck headline values agree.
 5. Test zero customers, zero price, zero CAC, missing churn, prepaid sales, refunds and delayed receipts.
@@ -304,7 +304,7 @@ for instantiated models; this guideline's structural checker does not validate a
 
 ### Free-core and cost classification
 
-For a $0 scope the provider enforces a hard cap or denial at exhaustion, verified as in [PAG-090](./prd-tad-adr-mvp-gtm-guidelines.md). A cap cannot protect consumers that share one account, so reserve quota race-safely before the effect, and unknown cost or headroom blocks it. Record limits, reset conditions and an offline or local fallback. Usage snapshots, alerts, forecasts and funding requests grant no spending authority (`constraint-gate-skipped`).
+For a $0 scope verify the license and that the provider enforces a hard cap or denial at exhaustion, with the cap enabled and verified as in [PAG-090](./prd-tad-adr-mvp-gtm-guidelines.md). A cap cannot protect consumers that share one account, so reserve quota race-safely before the effect and stop before any paid fallback. Unknown cost or headroom blocks the effect. Record limits, reset conditions and an offline or local fallback. Usage snapshots, alerts, forecasts and funding requests grant no spending authority (`constraint-gate-skipped`).
 
 ## ADLC Seam
 
@@ -312,7 +312,7 @@ Link [execution receipts](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-sea
 
 Use the [handoff-chain form](./prompt-guidelines.md#handoff-chain-form) for transfers that need explicit limits or recipients, bound to the same `continuity_id@revision`. Route a failed check or missing source to the owning record and keep affected claims unknown. The chain grants no spending, audience, integration or deployment authority.
 
-Record actual effort for every task outcome, link check and integration results once, attribute each authorized deploy or rollback attempt and its readback separately, and include cleanup, retained workspace and incident costs. Flag missing attribution as `adlc-cost-unledgered`.
+Record actual effort for every task outcome, link check and integration results once, attribute each authorized deploy or rollback attempt and its readback separately, and include cleanup, retained workspace and incident costs. Reusing evidence adds no execution charge, and cleanup or a source revert proves no runtime recovery. Flag missing attribution as `adlc-cost-unledgered`.
 
 ---
 ## Conformance Findings
@@ -349,7 +349,7 @@ Apply relevant rows to the requested decision. State what an incomplete sketch l
 - [ ] Risk register includes business risks and open findings; every open `blocker` present
 - [ ] Legal/IP/regulatory applicability, owner and review evidence stated; unknowns remain open
 - [ ] Assumption register complete: value, unit, source, disposition, date, driver
-- [ ] Actuals, forecasts, recognized revenue and collected cash separated and reconciled
+- [ ] Actuals, forecasts, recognized revenue and collected cash separated and reconciled; unsupported ratios labelled
 - [ ] Three linked statements reconcile; reduced discovery sketches explicitly incomplete
 - [ ] Use of funds tied to board cycles; capitalization present for an equity ask
 - [ ] ADLC Cost Ledger filled from receipts for the stated period

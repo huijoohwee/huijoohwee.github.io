@@ -1,8 +1,8 @@
 ---
 title: "Agentic Project Management — PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.5.1"
-revision: "0.5.1"
+version: "0.5.2"
+revision: "0.5.2"
 date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -10,7 +10,7 @@ owner: "Product function"
 continuity_id: "AGENTIC-PROJECT-MANAGEMENT-001"
 prd_revision: "0.1.0"
 tad_revision: "0.1.0"
-adr_revision: "0.5.1"
+adr_revision: "0.5.2"
 mvp_revision: "0.1.0"
 gtm_revision: "0.1.0"
 local_rung: "spec-complete"
@@ -38,7 +38,7 @@ This is a proposed specification with a partly delivered write path (ADR-004). T
 
 ## Record State and Evidence Boundary
 
-- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.5.1.
+- Join: AGENTIC-PROJECT-MANAGEMENT-001@0.5.2.
 - Local readiness: spec-complete because VCCs are stated and none has a satisfying implementation Evidence Reference.
 - Delivered readiness: undocumented. No delivery or runtime claim is made.
 - Evidence basis: one operator request and a revision-pinned audit of the native owners below. No user interviews, usage baseline, price test, revenue or retention evidence was found.
@@ -48,9 +48,9 @@ This is a proposed specification with a partly delivered write path (ADR-004). T
 | Owner and revision | Source-grounded capability | Product boundary |
 |---|---|---|
 | agentic-os @ 6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915 | `workspace kanban` reads the board header once into v2 `cycle` (id, start, end). An absent cycle returns null. Invalid dates return null with `cycleError`. | `workspace kanban task --input <file>` commits locally to a per-actor ref. The board requires title, supports triage and checks cycle membership. No project field or push. |
-| workspace @ 644d861d3e7b7630ae75f20d06a571675ae7c76b | The workspace-kanban/v2 Markdown contract owns authored task rows; a ledger projection is generated from immutable records. Statuses are triage, backlog, ready, doing, blocked, review and done. Task Rows carry `title` and `cycle` columns; five rows use `sprint-1`, dated 2026-12-19 to 2027-01-01 in the header (`.todo/docs/kanban.md`). | No project field. |
+| workspace @ 644d861d3e7b7630ae75f20d06a571675ae7c76b | The workspace-kanban/v2 Markdown contract owns authored task rows; a ledger projection is generated from immutable records. Statuses are triage, backlog, ready, doing, blocked, review and done. Task rows carry `title` and `cycle` columns. The board header declares the cycle identifier and date range (`.todo/docs/kanban.md`). | No project field. |
 | agentic-gateway @ faab27a5bae87e72faaa2165e4804fb0a22e7e23 | Connector is read-only by default (`docs/github-mcp.md:33`), with a separate approval boundary for writes. | Optional source intake only; it is not a task database or product-management authority. |
-| agentic-graph @ 4cdeb1189388c391414766ad27e1828aa019ad37 | `WorkspaceTaskSnapshotView.tsx` shows title, cycle and a read-only board. With `snapshot.cycle`, Calendar lists matching tasks on the sprint band and the Mermaid Gantt spans the same dates for each. A header error replaces both with an alert. This Graph revision still pins the older reader, so live dates require a pin update. | Agent Mission reuses shared dashboard primitives for read-only evidence. Neither missions nor local projects own tasks. URL import (audit fcf87ed3) creates no task. |
+| agentic-graph @ 4cdeb1189388c391414766ad27e1828aa019ad37 | `WorkspaceTaskSnapshotView.tsx` shows title, cycle and a read-only board. With `snapshot.cycle`, Calendar lists matching tasks on the sprint band and the Mermaid Gantt spans the same dates for each. A header error replaces both with an alert. Live dates require a compatible snapshot reader. | Agent Mission reuses shared dashboard primitives for read-only evidence. Neither missions nor local projects own tasks. URL import (audit fcf87ed3) creates no task. |
 | agentic-design-system @ 610b94ffc665237f79a18f403ec98eaec4a4fbf5 | Shared panel shell and generic dashboard renderers. | Reusable layout and controls; it owns no task or sprint data. |
 | agentic-canvas-os @ 2e4063903e7dd05beb8a9254da69b1808dfa523f | Kanban documentation is an owner route; checks forbid a competing local board. | Execution composition and handoff may consume accepted work; Canvas does not own task state. |
 | agentic-base @ 3fbde9cd40ada9f6bca9b0b3c12136a3f3b0ced5 | Graph reuses `CalendarView` with `canMutate=false` and no create callback. Table, multi-dimensional table and Kanban stay portable. | Graph supplies dates and task details. Base has no sprint logic. |
@@ -327,7 +327,7 @@ The existing Markdown/Git source is the smallest ownership and cost fit. The ver
 
 ### MVP: Project Work Queue and Cycle Board
 
-**Projects**: PRD PM-01–PM-06 · TAD work records, task port, Graph Work view · ADR-001–003 at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0 and ADR-004 at @0.5.1.
+**Projects**: PRD PM-01–PM-06 · TAD work records, task port, Graph Work view · ADR-001–003 at AGENTIC-PROJECT-MANAGEMENT-001@0.1.0 and ADR-004 at @0.5.2.
 
 | Feature | VCC | Evidence Reference | Local rung | Delivered rung |
 |---|---|---|---|---|
@@ -391,7 +391,7 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 
 ## C01–C16 Coverage Record
 
-**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.5.1 · **As of:** 2026-12-19 · **Owner:** Product function
+**Join:** AGENTIC-PROJECT-MANAGEMENT-001@0.5.2 · **As of:** 2026-12-19 · **Owner:** Product function
 **0:** a source-grounded hypothesis that fragmented task ownership creates avoidable context reconstruction; frequency and impact are unknown.
 **1:** one operator can triage, assign a task to a cycle and open its linked document from the authorized project workspace; verify in a timed pilot.
 
@@ -401,16 +401,16 @@ Acquisition, onboarding, paid conversion, support load, retention and repeat use
 | C02 | deferred | GTM@0.1.0 | Segment and timing are hypotheses; TAM/SAM/SOM and two sizing methods are absent. | Strategy function | Establish geography/segment, then size independently by two methods before market claims. |
 | C03 | covered | PRD, ADR@0.1.0 | $0 offer and manual-board alternative are stated; FOSS distribution is unverified for Graph and Canvas OS; payer/WTP unknown. | Product function | Resolve license provenance and test the free offer; select a first-dollar path only through a separate decision. |
 | C04 | covered | PRD@0.1.0 | User journey, Must scope, VCCs, mobile/offline target and TTV target are stated; usability is unmeasured. | Product function | Timed clean-environment walkthrough and accessibility review. |
-| C05 | covered | TAD@0.1.0; ADR-004@0.5.1; owner-binding check above | The actor source is a local OS-account principal and the owner transaction exists; named checks for it are not recorded here. | Architecture function | Register the actor, race and idempotency checks; keep remote writes closed. |
+| C05 | covered | TAD@0.1.0; ADR-004@0.5.2; owner-binding check above | The actor source is a local OS-account principal and the owner transaction exists; named checks for it are not recorded here. | Architecture function | Register the actor, race and idempotency checks; keep remote writes closed. |
 | C06 | covered | TAD@0.1.0 | Privacy, stale writes, imports, offline behavior and recovery are specified; no runtime security/load evidence and license provenance is incomplete. | Assurance function | Resolve owner licenses and run safety, race and offline checks before runtime claim. |
-| C07 | covered | ADR-001–003@0.1.0; ADR-004@0.5.1 | One-owner guarded mutation is delivered locally in agentic-os. | Architecture function | Verify local actor derivation and transactional revision checks. |
-| C08 | covered | MVP@0.1.0; ADR-004@0.5.1 | The AOS task owner (triage, title, cycle) and Graph status/priority edits exist; demo evidence is pending. | Product function | Register the named checks; keep every other browser write gated. |
+| C07 | covered | ADR-001–003@0.1.0; ADR-004@0.5.2 | One-owner guarded mutation is delivered locally in agentic-os. | Architecture function | Verify local actor derivation and transactional revision checks. |
+| C08 | covered | MVP@0.1.0; ADR-004@0.5.2 | The AOS task owner (triage, title, cycle) and Graph status/priority edits exist; demo evidence is pending. | Product function | Register the named checks; keep every other browser write gated. |
 | C09 | deferred | GTM@0.1.0 | Acquisition, sales cycle, conversion and retention have no evidence. | Growth function | Record pilot activation and repeat use before selecting a channel or revenue claim. |
 | C10 | covered | TAD, GTM@0.1.0 | Owners and failure routes are named; support capacity and incident history are unmeasured. | Operations function | Record onboarding/support minutes and an escalation owner during pilot. |
 | C11 | deferred | TAD@0.1.0 | Jurisdiction, entity, contract, data obligations, owner licenses and reviewer are not established. | Legal/operations function | Review licenses and obligations before public distribution, personal-data collection or use outside local scope. |
 | C12 | deferred | PRD, ADR@0.1.0 | $0 incremental spend is a design target; maintenance labor, storage headroom and actual TCO are unknown. | Finance function | Reconcile actual cost and time receipts after the pilot. |
 | C13 | deferred | GTM@0.1.0 | No funding ask, capital plan or use of funds is selected. | Business owner | Revisit only if an operating decision requires capital. |
-| C14 | covered | MVP@0.1.0; ADR-004@0.5.1 | No release or rollback receipt exists for the AOS source scope. | Delivery function | Reserve the exact scope before source edits; keep deployment separate. |
+| C14 | covered | MVP@0.1.0; ADR-004@0.5.2 | No release or rollback receipt exists for the AOS source scope. | Delivery function | Reserve the exact scope before source edits; keep deployment separate. |
 | C15 | not-applicable | GTM@0.1.0 | No deck, business plan or financial model is requested by this authoring task. | Product function | Product owner reviews applicability before an audience handoff. |
 | C16 | covered | GTM@0.1.0 | Learning hypothesis, proposed threshold and stop condition are stated; no experiment has run. | Product function | Register and run the pilot; create a successor record from observations. |
 

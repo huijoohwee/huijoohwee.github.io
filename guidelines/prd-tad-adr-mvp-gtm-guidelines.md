@@ -350,14 +350,14 @@ Owned here.
 **Artifact-bearing directives**:
 - **PAG-060** — State per phase: buyer pain and evidence, target outcome, feature, named reuse, smallest new delta, accountable owner and prerequisite — `roadmap-reuse-unstated`
 - **PAG-061** — Rank validated buyer pain/WTP first, then proximity to built capability and reuse-adjusted cost, then distance to a collected first dollar; label hypotheses and explain deviations. Do not let an inexpensive speculative feature outrank evidenced pain without rationale — `roadmap-order-unexplained`
-- **PAG-062** — Gate later phases on named earlier prerequisites and an observable exit VCC; include a stop/pivot threshold (decisions recorded in the Lean Startup Pivot-or-Persevere Record), evidence owner, rollback and successor trigger — `unimplemented-guideline`
+- **PAG-062** — Gate later phases on named prerequisites and an observable exit VCC; include stop/pivot threshold (recorded in Lean Startup Pivot-or-Persevere Record), evidence owner, rollback and successor trigger — `unimplemented-guideline`
 - **PAG-063** — Mark a known deferred idea `Won't (this increment)` — `roadmap-scope-silently-dropped`
 - **PAG-064** — Declare each increment's active-time ETA, time/byte/module/token/spend caps and lazy-load delta; external waits name dependency, unblock condition and recheck event, not a completion ETA — `missing-economics-metric`
-- **PAG-065** — Keep one product-owned roadmap; shared portfolio views reference its continuity ID and revision. Separate documentation completion, local proof, source release, deployment, first collection and repeat demand — `duplicate-owner`, `blended-status`
+- **PAG-065** — Keep one product-owned roadmap (board cycles); portfolio views reference its continuity ID and revision. Reference implementation: agentic-os `catalog/feature-roadmap.json` (feature catalog, unreconciled); agentic-skills `build-prd-core`/`build-prd-product` (PRD authoring). Separate documentation completion, local proof, source release, deployment, first collection and repeat demand — `duplicate-owner`, `blended-status`
 
 | Phase / outcome | Pain evidence / rank | Reuse / new delta / owner | Prerequisite / exit VCC | Bounds / wait condition | Stop, recovery / next check |
 |---|---|---|---|---|---|
-| [phase / measurable value] | [validated or hypothesis / rationale] | [exact native owner / change] | [dependency / evidence] | [active estimate and caps / recheck] | [threshold / rollback / successor] |
+| [phase / value] | [validated or hypothesis] | [exact native owner / change] | [dependency / evidence] | [ETA, caps / recheck] | [threshold / rollback / successor] |
 
 ## Monetization
 

@@ -51,9 +51,9 @@ This is a proposed specification with a partly delivered write path (ADR-004). T
 | workspace @ ed9a2df883924b8b95b5a082da5fa18c9bec70eb | The workspace-kanban/v2 Markdown contract owns authored task rows; a ledger projection is generated from immutable records. Statuses are triage, backlog, ready, doing, blocked, review and done. Task Rows carry `title` and `cycle` columns; cycle id, start and end are header lines (`.todo/docs/kanban.md`). | No project field. |
 | agentic-gateway @ faab27a5bae87e72faaa2165e4804fb0a22e7e23 | Connector is read-only by default (`docs/github-mcp.md:33`), with a separate approval boundary for writes. | Optional source intake only; it is not a task database or product-management authority. |
 | agentic-graph @ 1bb4d12569584df385aae52e38308cd6d15824e2 | Markdown Kanban and Calendar views and URL import (audited at fcf87ed3, not re-read). The task view (`WorkspaceTaskSnapshotView.tsx:101-121`) writes status and priority on a live local v2 snapshot, shows title and cycle (:47-48) and renders the board read-only through the Markdown data views (:31-39). The Agent Mission view (`AgentMissionDashboardView.tsx:2-3`) uses the shared dashboard layout, card and text primitives for retained, read-only evidence. | Reuse presentation primitives; mission snapshots and the local project store never own task state. No create, title, triage or cycle control exists. URL import does not itself create a task. |
-| agentic-design-system @ df68a51b26772cbc4ec68b0aef8f22852b0016a7 | Shared panel shell and generic dashboard renderers. | Reusable layout and controls; it owns no task or sprint data. |
-| agentic-canvas-os @ f6c10c7b0fc4ae047685273267742f341f4dc51a | Kanban documentation is an owner route; checks forbid a competing local board. | Execution composition and handoff may consume accepted work; Canvas does not own task state. |
-| agentic-base @ 7a54ded04623886965d23806dfbe004c78456b04 | Portable Table, Multi-dimensional Table, Kanban and Calendar views. Hosts provide data and mutation callbacks. | Reusable renderers only; project and task semantics remain in their owner. |
+| agentic-design-system @ 610b94ffc665237f79a18f403ec98eaec4a4fbf5 | Shared panel shell and generic dashboard renderers. | Reusable layout and controls; it owns no task or sprint data. |
+| agentic-canvas-os @ 2e4063903e7dd05beb8a9254da69b1808dfa523f | Kanban documentation is an owner route; checks forbid a competing local board. | Execution composition and handoff may consume accepted work; Canvas does not own task state. |
+| agentic-base @ a4b034b91b4716edb0512ebbb1c974f70412fc7e | Portable Table, Multi-dimensional Table, Kanban and Calendar views. Hosts provide data and mutation callbacks. | Reusable renderers only; project and task semantics remain in their owner. |
 
 ### Current owner-binding check (2026-12-19)
 
@@ -163,9 +163,9 @@ From an authorized workspace board and document references, the project adapter 
 | Command and skill contract | agentic-os, `bin/agentic-os-workspace-kanban.mjs` and command dictionary | Route task operations to one shared owner; validate actor, source and row revisions, idempotency and output. | Local create/update delivered, including title, triage and cycle; project operations and an independent evaluator are not. |
 | Project work view | agentic-graph @ 1bb4d125, task snapshot view and Agent Mission dashboard | Bind owner rows to Kanban, Table and Calendar renderers; reuse Agent Mission layout, card, text and provenance primitives. | Status/priority edits delivered, title and cycle shown; create, title, triage and cycle controls are not. |
 | Documents | agentic-graph @ 1bb4d12569584df385aae52e38308cd6d15824e2 (Import URL audited at fcf87ed3, not re-read), Import URL and local project workspace | Open existing Markdown or explicitly import a URL; attach a stable document reference and source provenance to a task. | Existing local import; shared retention and cross-device content sync unverified. |
-| Shared presentation | agentic-design-system @ df68a51b26772cbc4ec68b0aef8f22852b0016a7 | Supply panel, dashboard and accessible control primitives. | Reuse existing owner. |
-| Data-view components | agentic-base @ 7a54ded04623886965d23806dfbe004c78456b04 | Render supplied rows through existing Kanban and Calendar callbacks. | Reuse existing owner. |
-| Execution and handoff | agentic-canvas-os @ f6c10c7b0fc4ae047685273267742f341f4dc51a | Execute only a separately accepted task and return evidence through its owning command. | Optional integration; no board ownership. |
+| Shared presentation | agentic-design-system @ 610b94ffc665237f79a18f403ec98eaec4a4fbf5 | Supply panel, dashboard and accessible control primitives. | Reuse existing owner. |
+| Data-view components | agentic-base @ a4b034b91b4716edb0512ebbb1c974f70412fc7e | Render supplied rows through existing Kanban and Calendar callbacks. | Reuse existing owner. |
+| Execution and handoff | agentic-canvas-os @ 2e4063903e7dd05beb8a9254da69b1808dfa523f | Execute only a separately accepted task and return evidence through its owning command. | Optional integration; no board ownership. |
 | Intake adapter | agentic-gateway @ faab27a5bae87e72faaa2165e4804fb0a22e7e23 | Offer bounded read-only candidate items for explicit triage. | Optional; outside Must scope. |
 
 ### Record Contracts
@@ -224,16 +224,18 @@ The command dictionary is a description, not proof of a handler. The task entryp
 | Optional adapter unavailable | Keep native task management usable; no fallback provider or silent retry. | Adapter-disabled check. |
 | Migration fails | Preserve original source revision and emit no partial schema migration. | Snapshot/rollback fixture. |
 
-Quality targets: zero silent overwrite; no paid or network dependency in the Must path; no model calls in the Must path; mobile keyboard and screen-reader access through shared controls; bounded records and import size inherited from existing owner contracts. Latency, scale, storage quota and actual operating cost remain unmeasured and must be baselined before increasing limits.
+Quality targets: zero silent overwrite; no paid or network dependency in the Must path; no model calls in the Must path; no broad workspace scanning and no credentials in browser state; mobile keyboard and screen-reader access through shared controls; bounded records and import size inherited from existing owner contracts. Latency, scale, storage quota and actual operating cost remain unmeasured and must be baselined before increasing limits.
 
 ### Journey-to-System Mapping
 
+No diagram is selected for this proposal-only record; components name the owning path.
+
 | Journey stage | Workflow | Data flow | Harness flow | Topology component |
 |---|---|---|---|---|
-| Open project and inspect tasks | Task port read or write | Owner rows to view model | Not applicable: no model call in Must path | D-01 |
-| Triage and assign work | Task port read or write | Owner rows to view model | Not applicable: explicit command, no model call | D-01 |
-| Link or import a document | Explicit user link or import | Document reference; body not copied | Not applicable: deterministic bounded importer | D-01 |
-| Execute accepted task | Existing owner handoff; outside MVP dispatch | Task reference and returned evidence | Separate execution owner; this product does not dispatch autonomously | D-01 |
+| Open project and inspect tasks | Task port read or write | Owner rows to view model | Not applicable: no model call in Must path | Task port, agentic-os owner |
+| Triage and assign work | Task port read or write | Owner rows to view model | Not applicable: explicit command, no model call | Task port, agentic-os owner |
+| Link or import a document | Explicit user link or import | Document reference; body not copied | Not applicable: deterministic bounded importer | Document reference, agentic-os owner |
+| Execute accepted task | Existing owner handoff; outside MVP dispatch | Task reference and returned evidence | Separate execution owner; this product does not dispatch autonomously | Execution owner, agentic-canvas-os |
 
 ### Write Flow
 

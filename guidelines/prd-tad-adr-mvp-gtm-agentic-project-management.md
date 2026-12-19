@@ -32,7 +32,7 @@ source_docs:
 
 One joined product record for managing projects, tasks, sprint cycles, documents and triage through the existing native workspace. It is a lean, Git-native, provider-agnostic harness: one work-state owner, reused native views and guarded commands, no hosted service or second task store. It enforces only invariants that Git, the forge and CI cannot guarantee; the admission test and keep list live once in [agentic-os LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
 
-PRD authoring input: agentic-skills `build-prd-core` and `build-prd-product`. Product-building scope: [product management guideline](prd-tad-adr-mvp-gtm-agentic-product-management.md).
+PRD authoring input: agentic-skills `build-prd-core` and `build-prd-product`.
 
 This is a proposed specification with a partly delivered write path (ADR-004). The audit establishes contracts and code locations, not user demand, end-to-end behavior, deployed service, paid conversion or runtime readiness.
 

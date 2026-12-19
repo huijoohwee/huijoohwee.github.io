@@ -19,6 +19,6 @@ This page owns no rules. Each product concern has one owner file; follow the lin
 | Tasks, triage, cycles, the board | [Agentic Project Management](./prd-tad-adr-mvp-gtm-agentic-project-management.md) |
 | Building an app from a brief | [Agentic App Building](./prd-tad-adr-mvp-gtm-agentic-app-building.md) |
 | User stories and acceptance format | [Verification](./prd-tad-adr-mvp-gtm-verification.md) |
-| Prompt versioning, evaluation, context | [LLM Ops Guidelines](./llm-ops-guidelines.md) |
+| Prompt construction, quality metrics | [LLM Ops Guidelines](./llm-ops-guidelines.md) |
 | Human approval gates, independent review | [ADLC Guidelines](./adlc-guidelines.md#human-in-the-loop-gates) |
 | Release and rollback | [Production Release Lifecycle](./adlc-production-release-lifecycle.md) |

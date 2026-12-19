@@ -28,7 +28,7 @@ source_docs:
 
 # Agentic Product Management
 
-How a product owner runs product building from idea to a reviewed release, using what already exists. This record owns only that chain. Every other rule has one owner and is linked, not copied. It is a proposed specification: it claims no delivery, user demand or runtime readiness.
+How a product owner runs product building from idea to a reviewed release, using what already exists. This record owns only that chain; every other rule is linked, not copied. It is a proposed specification and claims no delivery, user demand or runtime readiness.
 
 ## Record State and Evidence Boundary
 
@@ -41,7 +41,7 @@ How a product owner runs product building from idea to a reviewed release, using
 
 ### Problem Statement
 
-Product intent, backlog, roadmap and release evidence each have an owner, but no single place says in which order a product owner uses them. Without it, a PRD can be written, tasks created and an app built with no link from a story to its task and its evidence.
+Product intent, backlog, roadmap and release evidence each have an owner, but nothing says in which order a product owner uses them. A PRD can be written, tasks created and an app built with no link from a story to its task and evidence.
 
 ### Users and Jobs
 
@@ -56,24 +56,26 @@ The product owner turns a validated problem into a reviewed, released product. A
 | PM-P3 | Order the backlog and assign tasks to cycles. | PM record; [PAG-061](./prd-tad-adr-mvp-gtm-guidelines.md) order |
 | PM-P4 | Build through the app-building path, not a second builder. | [App building](./prd-tad-adr-mvp-gtm-agentic-app-building.md) |
 | PM-P5 | Release only on named checks and an independent review. | Index PAG-089, PAG-090, PAG-095 |
+| PM-P6 | Instrument metrics, collect feedback and review them after release. | Chain step 6 |
 
 ### Success Metrics
 
-Time to first reviewed release, the share of Must stories with a task and an Evidence Reference, and the count of releases without independent review (target 0). Baselines are unmeasured.
+Time to first reviewed release, the share of Must stories with a task and an Evidence Reference, and releases without independent review (target 0). Baselines are unmeasured.
 
 ### MoSCoW Scope
 
-Must: PM-P1 to PM-P5. Should: a story-id to task-id to evidence link that a check can read. Won't: a second task store, a second roadmap, a paid plan or add-on, a deploy button.
+Must: PM-P1 to PM-P6. Should: a story-id to task-id to evidence link that a check can read. Won't: a second task store, a second roadmap, a paid plan or add-on, a deploy button.
 
 ## TAD
 
 ### Product Chain
 
 1. **PRD.** Written with `build-prd-core` plus the matching `build-prd-*` profile in agentic-skills. Shape comes from the [PRD guideline](./prd-tad-adr-mvp-gtm-guidelines.md).
-2. **Backlog and triage.** One board, `.todo/docs/kanban.md` in the workspace repo (`workspace-kanban/v2`), written only through `agentic-os workspace kanban task` (`bin/agentic-os-workspace-kanban.mjs`). Statuses are triage, backlog, ready, doing, blocked, review, done (`STATUSES`, line 10). The writer accepts `title` and `cycle` (line 108). Task fields and gates stay with the PM record, ADR-004.
+2. **Backlog and triage.** One board, `.todo/docs/kanban.md` in the workspace repo (`workspace-kanban/v2`), written only through `agentic-os workspace kanban task` (`bin/agentic-os-workspace-kanban.mjs`). Statuses are triage, backlog, ready, doing, blocked, review, done (`STATUSES`, line 10). The writer requires `title` and the cycle cell on create (lines 103-104) and allows both on update (line 108). Task fields and gates stay with the PM record, ADR-004.
 3. **Roadmap.** The board's cycles are the product roadmap, per PAG-065 (one product-owned roadmap). `catalog/feature-roadmap.json` in agentic-os is the agentic-os feature catalog. The two are not yet reconciled; until the owner decides, do not present either as the other.
 4. **Build.** Through the [app-building](./prd-tad-adr-mvp-gtm-agentic-app-building.md) path and its owned lanes. Code-host and deploy rules stay in [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
 5. **Evidence and review.** Required checks pass on the reviewed head, then an evaluator that is a distinct mechanism from the implementer judges it (PAG-089, PAG-095). Protection and spend caps follow PAG-090: "enabled and verified" at the tool that owns them.
+6. **Release, monitoring and feedback.** After review, release through the [production release lifecycle](./adlc-production-release-lifecycle.md). Each MVP slice instruments its key metrics and provides a feedback collection path, and the product owner reviews both against the slice's hypothesis before the next cycle. Pivot-or-persevere stays with the Lean Startup Guidelines.
 
 ### Existing Views
 
@@ -81,7 +83,7 @@ Must: PM-P1 to PM-P5. Should: a story-id to task-id to evidence link that a chec
 |---|---|---|
 | Task list with status and priority | Graph task view | `agentic-graph/canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx` |
 | Kanban, table, multi-dimensional table | agentic-base views, grouped by any column such as `cycle` | `agentic-base/packages/views-react/src/` |
-| Run status | Agent Mission dashboard (run traces and receipts, read-only) | `agentic-graph/canvas/src/features/agent-ready/AgentMissionDashboardView.tsx` |
+| Run status | Agent Mission dashboard (status view of run traces and receipts) | `agentic-graph/canvas/src/features/agent-ready/AgentMissionDashboardView.tsx` |
 
 The Graph task view renders `title` and a non-empty `cycle`. Whether its Kanban lets the user pick `cycle` as the group column on a board table is unmeasured.
 
@@ -90,6 +92,7 @@ The Graph task view renders `title` and a non-empty `cycle`. Whether its Kanban 
 - A run-status card per task. The dashboard shows run traces, not tasks. `taskId` exists on its run context, and whether real runs fill it is unmeasured.
 - Title, triage and cycle write controls in the Graph task view. It patches status and priority only (`TaskPatch`).
 - Calendar dates for cycles. The board holds cycle dates in header lines, not per row.
+- Monitoring and feedback collection. This record states the rule; no tool in this chain collects metrics or feedback.
 - A PRD-to-task generator. Tasks are created one at a time through the writer.
 - Milestones. A roadmap here is cycle groups of tasks.
 
@@ -113,11 +116,11 @@ Status: proposed, guideline only. A task created from a PRD story records the st
 
 ### ADR-004: An MVP Keeps Its Material Failure Modes
 
-Status: proposed. An MVP defers polish and edge cases, but keeps each material failure mode with a prevention check and a recovery action: irreversible loss, duplicate effects, rejected authorization, broken recovery.
+Status: proposed. An MVP defers polish and edge cases but keeps each material failure mode with a prevention check and recovery action: irreversible loss, duplicate effects, rejected authorization, broken recovery.
 
 ## MVP
 
-Run the chain once on one product slice: PRD, tasks with story ids and a cycle, a build through app-building, and a reviewed release. Record in the PRD which step needed a manual workaround. Cap: one slice, one cycle, no new code. ETA and byte caps follow [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
+Run the chain once on one product slice: PRD, tasks with story ids and a cycle, a build through app-building, and a reviewed release. Cap: one slice, one cycle, no new code. ETA and byte caps follow [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
 
 ## GTM
 
@@ -125,7 +128,7 @@ No market claim. Product-owner demand for this chain is unvalidated. The first l
 
 ## C01–C16 Coverage Record
 
-C01–C16 coverage is held by the [PRD guideline](./prd-tad-adr-mvp-gtm-guidelines.md); this thin record has no separate table and claims none of them as delivered.
+The [PRD guideline](./prd-tad-adr-mvp-gtm-guidelines.md) holds C01–C16 coverage; this thin record has no table and claims none as delivered.
 
 ## Alignment and Next Decision
 

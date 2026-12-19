@@ -1,8 +1,8 @@
 ---
 title: "Lean Startup Guidelines"
 doc_type: "Guidelines Module"
-version: "1.2.2"
-date: "2026-12-06"
+version: "1.3.0"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Venture operating and validated-learning index"
@@ -42,8 +42,8 @@ labels that evidence earns stay with their owners in the
 | Current venture snapshot shape | [Core Templates — Venture Snapshot](./prd-tad-adr-mvp-gtm-templates.md#venture-snapshot) | supplies current business values and decision links; the template owns the shape |
 | Offer, delivery, service and operating outcome | [GTM, PRD and TAD roles](./prd-tad-adr-mvp-gtm-guidelines.md#overview) | routes the business question; the joined artifact keeps one current decision and source links |
 | Business-plan operations, cash and model values | [PD-BP-FM](./pd-bp-fm-guidelines.md) | consumes operating evidence; owns projection rows, formulas, actuals and variance |
-| Business obligations and recurring controls | Accountable business owner and applicable local authority | records an owner and review trigger; this module creates no universal legal, tax or accounting rules |
-| Experiment record fields | [Business Plan — market, acquisition and operating detail](./pd-bp-fm-guidelines.md#market-acquisition-and-operating-detail) | consumes the fields; owns their order, design and decision |
+| Business obligations and recurring controls | Accountable business owner and local authority | records an owner and review trigger; creates no legal, tax or accounting rules |
+| Experiment record fields | this module ([Experiment Design](#experiment-design)) | owns fields, order, design and decision; the Business Plan consumes them |
 | Assumption values and dispositions | [Assumption Register](./pd-bp-fm-guidelines.md#assumption-register) | proposes successor values from results; never edits the accepted row |
 | Readiness rungs | [Readiness Ladder](./prd-tad-adr-mvp-gtm-guidelines.md#readiness-ladder) | never raises a rung; learning is not delivery |
 | Build execution | [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) | routes a decision-relevant build through exact source integration and owner-controlled delivery; observed delivery, cost and repeat-use outcomes return to the next learning decision |
@@ -57,8 +57,9 @@ It inherits the parent's [Scope & Neutrality Contract](./prd-tad-adr-mvp-gtm-gui
 labelled artifact-bearing or advisory per Rule Identity. Records live in the joined artifact at one
 `continuity_id@revision`; this module adds no document of its own. It is the business-facing route to the
 [End-to-End Lifecycle Map](./prd-tad-adr-mvp-gtm-process-flows.md#end-to-end-lifecycle-map) rows *0 Discovery*, *Operate* and *Learn*.
-**Terms**: *validated-learning loop* names this module's loop; a *lean sprint* is an ADLC execution policy
-(time-bound, budget-driven delivery) and proves no learning; neither term implies the other.
+**Terms**: *validated-learning loop* names this module's loop; a *lean sprint* is the ADLC run time limit and proves no
+learning; planning periods are board cycles, and R-ids name those cycles ([PRD PAG-065](./prd-tad-adr-mvp-gtm-guidelines.md#roadmap)).
+Experiment tasks live on the board (the `.workspace` kanban: triage status and cycles) and carry their H-id and E-id.
 
 ---
 
@@ -78,12 +79,9 @@ keep detailed evidence, financial rows and delivery records with their owners.
 
 **Artifact-bearing directives**:
 - Keep one current venture snapshot per joined revision; link to detailed owner records instead of copying their ledgers — `duplicate-owner`
-- Treat first payment as evidence of a transaction, not proof of repeatable demand or viability; assess delivery, contribution, cash and repeat behaviour where relevant — `unproven-claim`
-- At each operating review, name an accountable owner and next trigger for receivables/payables, customer support/fulfillment, security/continuity, and applicable local registration, tax, contract or employment duties; link existing records and defer jurisdiction-specific conclusions to the local authority — `unimplemented-guideline`
-- Load only records needed for the current business decision; full plans and models are on demand, while a missing decision-critical cost, cash or delivery bound is `missing-economics-metric`
+- At each operating review, name an owner and next trigger for receivables/payables, support/fulfillment, security/continuity and local registration, tax, contract or employment duties; link existing records and leave jurisdiction-specific conclusions to the local authority — `unimplemented-guideline`
 
-This index does not require recurring purchases from a business whose model is one-time. Use retention,
-renewal, repeat purchase or referral measures only when they fit the offer and customer relationship.
+Use retention, renewal, repeat purchase or referral measures only when they fit the offer.
 
 ---
 
@@ -114,8 +112,8 @@ Hypothesis Register → riskiest first → Experiment Design → smallest artifa
 
 **Artifact-bearing directives**:
 - Run the steps in order per experiment; a decision recorded without a pre-registered threshold or a measured result is `gate-sequence-violation`
-- Keep one loop per hypothesis and bound it by time, spend and, for agent work, iterations and tokens with a circuit-breaker — `unbounded-loop` at `blocker`
-- Preserve run-level evidence in the experiment record and per-task detail in any execution receipt; join every completed, inconclusive, stopped, or abandoned experiment outcome when its threshold/decision is reached or a phase/handoff closes — `unimplemented-guideline`
+- Keep one loop per hypothesis and bound it by time and spend with a circuit-breaker — `unbounded-loop` at `blocker`
+- Join every completed, inconclusive, stopped or abandoned experiment outcome to the experiment record when its decision is reached or a phase closes — `unimplemented-guideline`
 
 **Advisory**: a loop measured in days beats one measured in months. When a hypothesis can be tested
 without building, do not build.
@@ -141,12 +139,11 @@ without building, do not build.
 
 ## Experiment Design
 
-The Venture Record fixes the minimum experiment fields: hypothesis, segment, offer or price, bounded
-sample, time and spend, pass/fail threshold, evidence location and continue/pivot/stop decision. This
-section fixes how they are designed.
+This module owns the experiment fields: hypothesis, segment, offer or price, bounded sample, time and spend,
+pass/fail threshold, evidence location and decision. This section fixes how they are designed.
 
 ```markdown
-| E-id | H-id | Method (type) | Metric: definition · denominator · window | Pass / fail threshold | Minimum sample or stated uncertainty | Bounds: time · spend · tokens | Consent / privacy class | Authorizing role | Evidence location | Result | Decision |
+| E-id | H-id | Method (type) | Metric: definition · denominator · window | Pass / fail threshold | Minimum sample or stated uncertainty | Bounds: time · spend | Consent / privacy class | Authorizing role | Evidence location | Result | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 ```
 
@@ -154,9 +151,9 @@ section fixes how they are designed.
 - Register the metric, threshold and sample before the first observation; a threshold set or moved after seeing data turns the result into `unproven-claim`
 - Define every metric with its denominator, window and cohort; a ratio without a denominator or a window chosen after the fact is `pitch-claim-unsourced` wherever it is projected
 - State the minimum sample or the uncertainty a small sample leaves; a pass on a sample below its stated minimum stays inconclusive, never `demand-validated` — `monetization-demand-unvalidated`
-- Keep spend within declared bounds and [free-core classification](./pd-bp-fm-guidelines.md#free-core-and-cost-classification): under a `$0` scope, require a provider-enforced hard `$0` cap or race-safe pre-effect quota reservation across all shared-account consumers (snapshots/alerts fail; unknown cost or headroom blocks; reduce the test or use a local/offline method) — `constraint-gate-skipped`
+- Keep spend within declared bounds; where the provider cap is not enforced across shared-account consumers, reserve quota race-safely before the effect, verified, and block on unknown cost or headroom, per [PAG-090](./prd-tad-adr-mvp-gtm-guidelines.md#agent-harness--git-seam) — `constraint-gate-skipped`
 - Record consent, data class and retention for any contact with real people; people's data stays with its existing owner, linked not copied — `unimplemented-guideline`
-- Classify external offer/artifact publication at the release seam as Boundary-crossing and real-person contact, recruitment, or charge as an Irreversible external commitment under a recorded operator decision bound to the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius); neither runs inside an execution task — `human-gate-unstated`, `deploy-boundary-breach`
+- Publication, real-person contact, recruitment and charges need a recorded operator decision for the exact audience and effect per [ADLC Tool Permission & Blast Radius](./adlc-guidelines.md#tool-permission--blast-radius), never inside an execution task — `human-gate-unstated`, `deploy-boundary-breach`
 - Keep negative, inconclusive and stopped results with the same prominence as passes; dropping them is `roadmap-scope-silently-dropped`
 
 ---
@@ -184,7 +181,6 @@ product.
 - Label prototypes, recorded demos and simulated automation as such in every projection; a simulated capability shown as built is `unproven-claim`
 - Build a product slice only through the [ADLC Execution Seam](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) with its own PRD VCC and [Demo Skeleton](./prd-tad-adr-mvp-gtm-guidelines.md#demo-skeleton); exposing it to real users crosses a named [Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary) — `ungated-promotion`
 - Keep the experiment threshold and the product VCC distinct; a VCC holding proves the build, not the hypothesis — `blended-status`
-- Give agent-performed experiment work execution-integrity VCCs in the GTM role — registered before the first observation, run within bounds, result recorded against the threshold — so tasks derive from them under the [Specification to Task Bridge](./adlc-guidelines.md#specification-to-task-bridge); the VCC holds whether the hypothesis passes or fails — `unimplemented-guideline`
 
 ---
 
@@ -195,11 +191,8 @@ can read it without special effort) and auditable (it traces to raw evidence).
 
 **Artifact-bearing directives**:
 - Measure per cohort, per user or per account with denominator and window; report cumulative totals, page views, downloads and follower counts only labelled as not evidence of value or demand — `pitch-claim-unsourced`
-- Join a decision metric to its existing PRD/GTM experiment target, and to a model driver or assumption ID when it drives a model; a discovery test does not require a full model — `financial-assumption-unsourced`
 - Keep problem observations, offer responses, activation, payment, delivered outcomes, repeat use and retention separate, with method, segment, denominator/window and uncertainty in the existing evidence fields; a blended "traction" figure is `blended-status`
 - Measure delivered outcomes, fulfillment/support effort, direct contribution and cash timing when they can change the next operating decision; distinguish observed actuals from forecasts — `unproven-claim`
-- Keep raw evidence retrievable at its privacy class and cite it by Evidence Reference; a summary with no retrievable source is `unresolvable-reference`
-- Measure TTV on the real user path against the [TTV row](./prd-tad-adr-mvp-gtm-guidelines.md#time-to-value); a TTV measured only in a prepared environment is labelled so — `missing-economics-metric`
 
 ---
 
@@ -219,8 +212,7 @@ of results informs a driver or operating decision; a single discovery test can u
 
 **Artifact-bearing directives**:
 - Start from a measured baseline, not the forecast; a driver with no baseline cannot show progress — `financial-assumption-unsourced`
-- Cite the owning PRD/GTM target when no model is needed; for a model-linked driver, reconcile to the Financial Model's Base scenario at the same revision. Do not create a competing target or require a full model for discovery — `duplicate-owner`
-- Propose assumption changes to the [Assumption Register](./pd-bp-fm-guidelines.md#assumption-register) as a successor revision with E-ids as source; editing the accepted value in place is `duplicate-owner`
+- Name a leading indicator and check date for each driver whose downside would trigger a pivot — `unproven-claim`
 - Report progress as driver movement across cohorts; effort, features shipped or experiments run are not progress — `unproven-claim`
 
 ---
@@ -230,7 +222,7 @@ of results informs a driver or operating decision; a single discovery test can u
 ```markdown
 | Date | Milestone | Hypotheses and E-ids | Evidence vs threshold | Decision | Pivot type | Records needing successors | Coverage domains to revisit | Owner | Next check |
 |---|---|---|---|---|---|---|---|---|---|
-| [YYYY-MM-DD] | [R-id / learning milestone] | [H-ids / E-ids] | [measured / threshold] | persevere \| pivot \| stop | [type or n/a] | [PRD / TAD / ADR / GTM / model] | [C-ids] | [role] | [date / trigger] |
+| [YYYY-MM-DD] | [R-id / learning milestone] | [H-ids / E-ids] | [measured / threshold] | persevere \| pivot \| stop \| defer | [type or n/a] | [PRD / TAD / ADR / GTM / model] | [C-ids] | [role] | [date / trigger] |
 ```
 
 | Pivot type (by function) | What changes | Records needing successors |
@@ -249,6 +241,7 @@ of results informs a driver or operating decision; a single discovery test can u
 - Carry a pivot into a successor Context: new PRD, TAD, ADR, GTM and model revisions as the type requires, re-dispositioned coverage domains, and regenerated projections — `stale-evidence` blocks audience actions on the old revision
 - Record an ADR for a pivot that changes a material choice, with the alternatives considered and the evidence — `constraint-gate-skipped`
 - Record `stop` with the evidence and the salvageable assets; a quiet abandonment is `roadmap-scope-silently-dropped`
+- A spend decision, including `defer`, states its expected metric, trigger and review date; at that date record actual against expected, judging the decision apart from luck — `unimplemented-guideline`
 
 **Advisory**: persevere is a decision too; record it with the same evidence.
 
@@ -261,48 +254,18 @@ An agent may draft hypotheses, design experiments, analyse results and propose d
 
 **Artifact-bearing directives**:
 - Treat model-generated personas, simulated interviews and synthetic usage as `concept` input for designing experiments; they never validate a pain, a price or demand — `unproven-claim`
-- Ground every analysed number in raw evidence at its location before use — `cid-grounding-unverified`
 - Keep the Evaluator that judges a result against its threshold distinct from the agent that designed or ran the experiment — `unproven-claim`
-- Ledger agent tokens, iterations and wall-clock per loop in the [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger) — `adlc-cost-unledgered`
-
----
-
-## Projection Seams
-
-| Projection | Reads from this loop | Owner of the display rules |
-|---|---|---|
-| Pitch Deck | stage, traction rows, evidence gaps, pass reasons | [Pitch Deck Guidelines — Stage-Honest Deck](./pitch-deck-guidelines.md#stage-honest-deck) |
-| Business Plan | experiment table, risks from open hypotheses, milestones | [Business Plan Guidelines](./business-plan-guidelines.md) |
-| Financial Model | baselines, measured drivers, proposed assumption values | [Financial Model Guidelines](./financial-model-guidelines.md) |
-
-**Artifact-bearing directives**:
-- Project results only at the revision the successor Context accepted; a projection showing a result the artifact has not accepted is `pitch-claim-unsourced`
-- Show open riskiest hypotheses as risks with owner and next experiment in every audience projection — `roadmap-scope-silently-dropped`
-
----
-
-## Role—Action—Outcome
-
-Each role may be one person, one agent, or several, mapped per the [Role-Action-Outcome Contract](./adlc-artifact-continuity.md#role-action-outcome-contract).
-
-- **Solo Founder / AI Orchestrator** → ranks hypotheses, chooses the cheapest sufficient method, decides pivot or persevere → the riskiest question answered first within bounds
-- **Product Manager** → writes falsifiable hypotheses from pain rows, defines metrics → experiments whose results change a PRD decision
-- **Financial Modeler** → supplies baselines and targets, receives proposed values → a model whose drivers move only on evidence
-- **Evaluator** *(mechanism)* → judges each result against its pre-registered threshold → verdicts the experimenter cannot self-grade
-- **Operator** → authorizes each contact, charge or publication to real people → one recorded instruction per audience action
 
 ---
 
 ## Conformance Findings
 
-This module introduces no new finding type. It raises the Venture Record family —
-`pitch-claim-unsourced`, `financial-assumption-unsourced`, `revenue-recognized-unpaid`,
-`adlc-cost-unledgered` — and the parent's existing types: `gate-sequence-violation`, `unbounded-loop`,
-`unimplemented-guideline`, `pain-point-not-validated`, `unresolvable-reference`,
-`roadmap-order-unexplained`, `monetization-demand-unvalidated`, `unproven-claim`,
-`constraint-gate-skipped`, `human-gate-unstated`, `roadmap-scope-silently-dropped`,
-`cid-density-violation`, `ungated-promotion`, `deploy-boundary-breach`, `blended-status`, `missing-economics-metric`,
-`duplicate-owner`, `stale-evidence`, `cid-grounding-unverified`.
+This module introduces no new finding type. It raises the parent's existing types: `pitch-claim-unsourced`,
+`financial-assumption-unsourced`, `revenue-recognized-unpaid`, `gate-sequence-violation`, `unbounded-loop`,
+`unimplemented-guideline`, `pain-point-not-validated`, `unresolvable-reference`, `roadmap-order-unexplained`,
+`monetization-demand-unvalidated`, `unproven-claim`, `constraint-gate-skipped`, `human-gate-unstated`,
+`roadmap-scope-silently-dropped`, `cid-density-violation`, `ungated-promotion`, `deploy-boundary-breach`,
+`blended-status`, `duplicate-owner`, `stale-evidence`.
 Severity follows the Finding Enumeration unless a rule states it inline.
 
 ---
@@ -312,37 +275,21 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 Non-binding per Scope & Neutrality. A solo operator keeps the Hypothesis Register, experiment table,
 innovation-accounting table and Pivot-or-Persevere Record as sections of the joined artifact. Discovery
 runs interviews and an offer test before any code; the first built slice goes through one ADLC lane;
-a paid pilot is the first method allowed to support a first-dollar claim. An agent drafts designs and
-analyses, an independent check compares each result to its threshold, and the operator authorizes each
-contact with real people. No vendor, tool or platform is named here.
+a paid pilot is the first method allowed to support a first-dollar claim. One payment supports one
+transaction; repeat demand needs its own observations. An agent drafts designs and analyses, an independent
+check compares each result to its threshold, and the operator authorizes each contact with real people.
 
-**Optional worked path** — record one segment's current workaround and a falsifiable hypothesis;
-pre-register an offer test's price, threshold, sample/uncertainty and time/spend bounds. Under exact
-contact and charge authority, offer a manually delivered outcome. Record response, payment and
-fulfillment evidence separately, including support effort, direct contribution and cash timing. Decide
-continue, improve, pivot or stop against the threshold. One payment supports one transaction; repeat
-demand needs its own observations. Use the existing snapshot, experiment and decision rows; load a
-build, financial view or audience projection only if that next decision needs it. This path reports no
-actual customer result and is not a required template.
 
 ---
 
 ## Validation Checklist
 
-- [ ] Every hypothesis falsifiable, joined to the pain, stream, assumption or phase it drives, and ranked
-- [ ] Riskiest open hypothesis tested first, or the other order explained
-- [ ] Metric, threshold and sample registered before the first observation
-- [ ] Method chosen is the cheapest whose strongest evidence reaches the needed label
-- [ ] Bounds declared for time, spend and agent work; free-core constraints respected
-- [ ] Consent, privacy class and operator authorization recorded for contact with real people
-- [ ] Negative, inconclusive and stopped results retained
-- [ ] Decision metrics scoped with denominators/windows and uncertainty; joined to their target and model driver when applicable
-- [ ] Delivery, support, cash and repeat-use measures included when relevant to the offer; unknown values remain unknown
-- [ ] Baselines measured; targets sourced from their owner, with model-linked drivers reconciled to Base; proposals routed as successors
-- [ ] Pivot-or-Persevere Record at every milestone against a pre-stated threshold
-- [ ] Pivots carried into successor Contexts with coverage revisited and projections regenerated
+- [ ] Hypotheses falsifiable, joined to what they drive, ranked; riskiest tested first or the order explained
+- [ ] Metric, threshold and sample registered before the first observation; cheapest sufficient method chosen
+- [ ] Time and spend bounds declared; consent, privacy class and operator authorization recorded for real-person contact
+- [ ] Negative, inconclusive and stopped results retained; unknown values remain unknown
+- [ ] Baselines measured; decisions recorded at every milestone against a pre-stated threshold; pivots carried into successor Contexts
 - [ ] Synthetic or simulated inputs labelled `concept`; results judged by an independent Evaluator
-- [ ] Material loop results and decisions are joined at the outcome or handoff; task receipts cover task-level detail
 
 ---
 

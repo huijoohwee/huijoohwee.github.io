@@ -1,8 +1,8 @@
 ---
 title: "Financial Model Guidelines"
 doc_type: "Guidelines Module"
-version: "1.2.1"
-date: "2026-12-06"
+version: "1.2.2"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Financial model construction and operation contract"
@@ -134,6 +134,7 @@ plan's financial section cite its IDs.
 **Artifact-bearing directives**:
 - Export every number a projection shows through a Headline Register row with value per scenario, unit, period, label and source rows — `pitch-claim-unsourced`
 - Keep display rounding and period in the register so deck and plan show the same value — `status-conflict`
+- Name on every runway row which definition it uses, either cash over net burn or the first forecast period below the cash floor, as defined in [Statements](./pd-bp-fm-guidelines.md#statements); a third form is `status-conflict`
 - Show undefined or `unverified` ratios as labelled text in the register, never as a number — `financial-assumption-unsourced`
 - List every consumer; a revision that changes a headline triggers regeneration of each consumer — `stale-evidence`
 
@@ -174,6 +175,8 @@ sensitivities. This section fixes how they are built.
 
 ## ADLC Cost Ingestion
 
+The [ADLC Cost Ledger](./pd-bp-fm-guidelines.md#adlc-cost-ledger) is specified but its receipts are not yet linked. Ledger figures stay `unknown` until a receipt supports them.
+
 **Artifact-bearing directives**:
 - Ingest ledger rows by receipt or event ID, deduplicated, with source revision and cost class — `adlc-cost-unledgered`
 - Include failed checks, retries, abandoned work and incidents in the period they occurred — `adlc-cost-unledgered`
@@ -191,7 +194,8 @@ A view selects outputs for an audience; it never changes an input or formula.
 | Operating budget | operator | monthly cash, burn, capacity, variance, cash-floor contingency |
 | Funder | investor | unit economics, scenarios, runway, use of funds, capitalization |
 | Lender | creditor | Downside cash coverage, repayment schedule, working capital |
-| Program | grant or program body | milestone costs by Roadmap phase, eligible cost classes |
+| Program | grant or program body | milestone costs by board cycle, eligible cost classes |
+| Board | board or investor update | runway, variance against plan, scenarios, decisions requested |
 | Buyer | enterprise customer | price and pilot economics for that buyer only |
 
 **Artifact-bearing directives**:
@@ -231,7 +235,7 @@ An agent may build, extend and check a model inside the
 - Ground every input against its owning record at the revision — `cid-grounding-unverified`
 - Emit check results and the Headline Register with every generated model and fail closed on any failed check — `scenario-set-incomplete`
 - Bound generation by iteration, token and wall-clock ceilings with a circuit-breaker — `unbounded-loop` at `blocker`
-- Ledger generation cost from the harness cost log — `adlc-cost-unledgered`
+- Record generation cost from the harness cost log; unmeasured stays `unknown` — `adlc-cost-unledgered`
 - Preserve task detail in its execution receipt; update joined GTM/planning records when a material assumption, formula, decision, or operating outcome changes, or at a decision/handoff that consumes the model — `unimplemented-guideline`
 
 ---
@@ -250,7 +254,7 @@ Roles map onto ADLC execution roles per the [Role-Action-Outcome Contract](./adl
 
 ## Conformance Findings
 
-This module introduces no new finding type. It raises the Venture Record family —
+Raises existing types only: the Venture Record family —
 `pitch-claim-unsourced`, `financial-assumption-unsourced`, `revenue-recognized-unpaid`,
 `scenario-set-incomplete`, `adlc-cost-unledgered` — and the parent's existing types:
 `gate-sequence-violation`, `artifact-naming-noncompliant`, `unresolvable-reference`, `status-conflict`,
@@ -262,37 +266,11 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 
 ---
 
-## Reference Implementation
-
-Non-binding per Scope & Neutrality. A solo operator keeps the model as a text-diffable source beside
-the joined artifact, with an Inputs layer that mirrors the Assumption Register, monthly periods for the
-first 12 months and a Headline Register the deck and plan cite. The ADLC Cost Ledger fills from task
-receipts and harness cost logs; experiment results arrive as proposed successor values. An agent builds
-and extends the model inside a bounded harness, an independent check recomputes every headline, and the
-operator authorizes each send. No vendor, tool or platform is named here.
-
----
-
 ## Validation Checklist
 
-- [ ] Model joined to `continuity_id@revision`; identity stamped on every output
-- [ ] Six layers present; every value enters through Inputs with an A-id; references flow one way
-- [ ] One unit, sign convention, cadence and formula per row; circular calculations bounded
-- [ ] Inputs sourced from owners; benchmarks labelled; missing inputs flagged, never zero
-- [ ] Low, base and high values for every headline-driving input
-- [ ] Headline Register exports every projected number with scenario values, unit, period, label and consumers
-- [ ] Scenarios switch inputs only; Downside evidence-based; sensitivities ranked; combined stress run
-- [ ] Break-even basis defined; cash-floor breaches tied to dated contingencies
-- [ ] Free-quota and zero-spend constraints binding in every scenario
-- [ ] Actuals imported from evidence at a cut-off; forecast frozen; variance explained; re-forecast as successor
-- [ ] ADLC ledger ingested by receipt ID, deduplicated, failures included, unknowns labelled
-- [ ] Views derived from one revision; confidentiality classified; sends authorized
-- [ ] Text-diffable and recomputable by a second party; exports accessible
-- [ ] Evaluator recomputation and domain-reviewer evidence recorded
-- [ ] Material model inputs and decisions are joined before dependent model use; task receipts retain task-level cost and check detail
-
----
-
-## Mantra Application
-
-**"Values enter once, through inputs · Formulas flow one way · Outputs are computed, never typed · One register feeds deck and plan · Scenarios change inputs, not formulas · Decide on the Downside · Freeze the forecast, explain the variance · Receipts, not estimates, for the lifecycle · A balanced model proves arithmetic, not demand"**
+- [ ] Joined to `continuity_id@revision` and stamped on every output; six layers present, every value entering through Inputs with an A-id; one unit, sign convention, cadence and formula per row
+- [ ] Inputs sourced from owners, missing inputs flagged and never zero; low, base and high values for every headline-driving input
+- [ ] Headline Register exports every projected number with scenario values, unit, period, label and consumers, recomputed by an independent check; runway rows name their definition
+- [ ] Scenarios switch inputs only; Downside evidence-based; sensitivities ranked; break-even basis defined; cash-floor breaches tied to dated contingencies; free-quota and zero-spend constraints binding
+- [ ] Actuals imported from evidence at a cut-off with the forecast frozen, variance explained and re-forecast as a successor; ledger ingested by receipt ID with unknowns labelled
+- [ ] Views derived from one revision, sends authorized; model text-diffable and recomputable by a second party; Evaluator recomputation and domain-reviewer evidence recorded

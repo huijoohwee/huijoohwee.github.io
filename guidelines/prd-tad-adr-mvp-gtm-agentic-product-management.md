@@ -1,29 +1,29 @@
 ---
 title: "Agentic Product Management — PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.2"
-revision: "0.1.2"
+version: "0.1.3"
+revision: "0.1.3"
 date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product function"
 continuity_id: "AGENTIC-PRODUCT-MANAGEMENT-001"
-prd_revision: "0.1.2"
-tad_revision: "0.1.2"
-adr_revision: "0.1.2"
-mvp_revision: "0.1.2"
-gtm_revision: "0.1.2"
+prd_revision: "0.1.3"
+tad_revision: "0.1.3"
+adr_revision: "0.1.3"
+mvp_revision: "0.1.3"
+gtm_revision: "0.1.3"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
-  - "agentic-os@3ec814d2ea23829e7af7e3714abc5807ed2d7672:bin/agentic-os-workspace-kanban.mjs"
-  - "agentic-os@3ec814d2ea23829e7af7e3714abc5807ed2d7672:catalog/feature-roadmap.json"
+  - "agentic-os@6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915:bin/agentic-os-workspace-kanban.mjs"
+  - "agentic-os@6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915:catalog/feature-roadmap.json"
   - "agentic-skills@7ba2bb0731fb45608e499373b63c23a8eadc2280:catalog/skills.json"
-  - "agentic-graph@1bb4d12569584df385aae52e38308cd6d15824e2:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
-  - "agentic-graph@1bb4d12569584df385aae52e38308cd6d15824e2:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@4cdeb1189388c391414766ad27e1828aa019ad37:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
+  - "agentic-graph@4cdeb1189388c391414766ad27e1828aa019ad37:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
 ---
 
 # Agentic Product Management
@@ -71,8 +71,8 @@ Must: PM-P1 to PM-P6. Should: a story-id to task-id to evidence link that a chec
 ### Product Chain
 
 1. **PRD.** Written with `build-prd-core` plus the matching `build-prd-*` profile in agentic-skills. Shape comes from the [PRD guideline](./prd-tad-adr-mvp-gtm-guidelines.md).
-2. **Backlog and triage.** One board, `.todo/docs/kanban.md` in the workspace repo (`workspace-kanban/v2`), written only through `agentic-os workspace kanban task` (`bin/agentic-os-workspace-kanban.mjs`). Statuses are triage, backlog, ready, doing, blocked, review, done (`STATUSES`, line 10). The writer requires `title` and the cycle cell on create (lines 103-104) and allows both on update (line 108). Task fields and gates stay with the PM record, ADR-004.
-3. **Roadmap.** Board cycles are the roadmap; [PAG-065](./prd-tad-adr-mvp-gtm-guidelines.md) owns the join. agentic-os `catalog/feature-roadmap.json` holds features; its `guides/FEATURES.md` table has one row per id. Intended, unmeasured, unused (0 of 4 ids on board): tasks group by `context_refs` given one ref per row. No cycle is declared: Calendar and Gantt lack dates.
+2. **Backlog and triage.** One board, `.todo/docs/kanban.md` in the workspace repo (`workspace-kanban/v2`), written only through `agentic-os workspace kanban task` (`bin/agentic-os-workspace-kanban.mjs`). Statuses are triage, backlog, ready, doing, blocked, review, done (`STATUSES`, line 10). The writer requires `title` and the cycle cell on create (lines 110–111) and allows both on update (lines 115–116). Task fields and gates stay with the PM record, ADR-004.
+3. **Roadmap.** Board cycles set dates. [PAG-065](./prd-tad-adr-mvp-gtm-guidelines.md) joins tasks to the agentic-os feature register (`catalog/feature-roadmap.json`) by `context_refs`. None of its four ids appear on the board. With a dated v2 snapshot, Graph shows `sprint-1` (2026-12-19 to 2027-01-01) on a read-only Calendar and Gantt.
 4. **Build.** Through the [app-building](./prd-tad-adr-mvp-gtm-agentic-app-building.md) path and its owned lanes. Code-host and deploy rules stay in [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
 5. **Evidence and review.** Required checks pass on the reviewed head, then an evaluator that is a distinct mechanism from the implementer judges it (PAG-089, PAG-095). Protection and spend caps follow PAG-090: "enabled and verified" at the tool that owns them.
 6. **Release, monitoring and feedback.** After review, release through the [production release lifecycle](./adlc-production-release-lifecycle.md). Each MVP slice instruments its key metrics and provides a feedback collection path, and the product owner reviews both against the slice's hypothesis before the next cycle. Pivot-or-persevere stays with the Lean Startup Guidelines.
@@ -85,13 +85,12 @@ Must: PM-P1 to PM-P6. Should: a story-id to task-id to evidence link that a chec
 | Kanban, table, multi-dimensional table | agentic-base views, grouped by any column such as `cycle` | `agentic-base/packages/views-react/src/` |
 | Run status | Agent Mission dashboard (status view of run traces and receipts) | `agentic-graph/canvas/src/features/agent-ready/AgentMissionDashboardView.tsx` |
 
-The Graph task view renders `title` and a non-empty `cycle`. Whether its Kanban lets the user pick `cycle` as the group column on a board table is unmeasured.
+Graph shows title and cycle. Calendar details list matching tasks. Gantt bars share the sprint dates. Kanban grouping by cycle is unverified.
 
 ### Not Built
 
 - A run-status card per task. The dashboard shows run traces, not tasks. `taskId` exists on its run context, and whether real runs fill it is unmeasured.
 - Title, triage and cycle write controls in the Graph task view. It patches status and priority only (`TaskPatch`).
-- Calendar dates for cycles. The board holds cycle dates in header lines, not per row.
 - Monitoring and feedback collection. This record states the rule; no tool in this chain collects metrics or feedback.
 - A PRD-to-task generator. Tasks are created one at a time through the writer.
 - Milestones. A roadmap here is cycle groups of tasks.

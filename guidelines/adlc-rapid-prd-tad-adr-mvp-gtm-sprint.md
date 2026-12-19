@@ -20,7 +20,7 @@ lifecycle_status: "proposed"
 This reference implementation is optional. Any repository or team may declare a different compressed profile, or none. It demonstrates how to minimize time and resources without adapting away an obligation.
 
 ```
-Sprint Clock = fixed wall-clock ceiling stated before task 1 dispatches
+Sprint Clock = fixed wall-clock ceiling stated before task 1 dispatches (planning cycles are board milestones or columns, not Sprints)
 Collapse = fewer named phases discharging the same obligations, never fewer obligations
 ```
 
@@ -89,7 +89,5 @@ budgets and comparisons instead of inventing per-phase performance claims.
 ### Reference implementation — commerce role-separation grounding
 
 The [commerce-agents reference](https://github.com/anthropics/commerce-agents)
-illustrates separate shopping and merchant roles over shared contracts. Its demo
-checkout renders a cart for the host, and merchant writes are staged; it does not
-establish a paid production loop. Use that separation as design grounding only;
-copy no source, prompts, schemas, fixtures or dependencies.
+separates shopping and merchant roles over shared contracts but establishes no paid
+production loop. Use it as design grounding only; copy nothing from it.

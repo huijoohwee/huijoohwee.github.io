@@ -199,7 +199,7 @@ not-started → queued → ready → in-progress → {verified | failed | blocke
 - Forbid any state named `done`, `complete`, or equivalent that an Implementer may set; `verified` is the only success state and only the Evaluator sets it. A board `done` counts as `verified` only when the Evaluator set it
 - Board statuses map as `backlog`→`not-started`/`queued`, `ready`→`ready`, `doing`→`in-progress`, `blocked`→`blocked`, `review`→`in-progress` (Evaluator pending), `done`→`verified`; `failed` and `abandoned` have no board status; record a reason in `evidence` or `next_action`
 - Triage is `backlog` plus a GitHub label, left to existing tools; the agentic-graph Agent Mission dashboard is the read-only run and mission view
-- "Sprint" is the wall-clock run ceiling; planning cycles are board milestones or columns
+- "Sprint" is the wall-clock run ceiling; planning cycles are board cycles
 - Record a reason on every transition to `failed`, `blocked`, or `abandoned`; an unexplained terminal state is a `state-without-reason` finding
 - Forbid transitioning out of a terminal state except by an explicit re-derivation that resets the task to `not-started` and records why
 - Never infer a state from an artifact's existence; a file appearing on disk is not a verdict

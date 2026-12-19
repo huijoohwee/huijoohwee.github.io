@@ -32,57 +32,21 @@ these guidelines do not establish production readiness or deployment authority.
 | Schema representation | [Schema guidelines](./schema-guidelines.md) | Changing serialized data contracts |
 | Human/agent interaction | [User rules](./user-rules.md) | Clarifying intent or reporting results |
 
-## Development Methodology Directives
+## Directives
 
-Prioritize evidenced buyer pain and willingness to pay, then the smallest complete user journey
-that can test the value hypothesis. Apply constraints, compare arguments and outrank feasible
-options by expected value and implementation cost. Record assumptions separately from observations.
-Reuse existing source and validators before introducing abstractions or dependencies.
-
+Prioritize evidenced buyer pain, then the smallest complete journey that tests the value hypothesis,
+and record assumptions apart from observations. The admission test for what to enforce is
+[LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/c7818f015e1a2f880743f7ac28804304fc8fb684/guides/LEAN-AUDIT.md).
 An MVP still handles failures that threaten its accepted journey, security, data integrity or
-payment correctness. Its scope may be small; its acceptance criteria must be explicit.
+payment correctness.
 
-## Performance & Quality Directives
-
-Select resources from the requested operation and its actual prerequisites. Containers, VMs,
-browsers, network tools, telemetry and model calls are conditional capabilities. Start them only
-when a selected check needs them; reuse suitable running resources and release only resources
-owned by the task. A missing required capability blocks that check; it does not turn it into a pass.
-
-Use caching, batching, memoization, sharding or virtualization when measured workload and freshness
-requirements justify them. Dependent operations remain ordered. Define thresholds with units,
-baselines and an acceptance check in the owning product contract; ML metrics and latency examples
-are not universal gates. Evidence of a local check is separate from production runtime proof.
-
-## Anti-Pattern Guards
-
-Keep shared semantics and reusable contracts central; keep domain behavior in the owning product.
-Configuration is useful where variability exists, and does not require making every behavior
-runtime-configurable. MCP, graph processing, distributed tracing and a particular UI framework
-apply only to surfaces that use them.
-
-Preserve authored work and exact revisions. Eliminate replaced duplicate sources after resolving
-references. Respect module/chunk budgets, bound retries and concurrency, and make invalid input
-or incomplete evidence visible at the relevant boundary.
-
-## Three-Beat Mantra Form
-
-[Mantra projection](./project-rules-mantras.md) describes a compact presentation of the shared
-contract. It introduces no additional directives.
-
-## Context—Intent—Directive Table
-
-[CID application](./project-rules-cid-table.md) shows how to apply the shared fields without
-maintaining another alphabetical policy catalog.
-
-## Role—Action—Outcome
-
-Use the [shared field contract](./cid-guidelines.md#shared-field-contract) for accountable function,
-transformation and observable result. One person or agent may perform several functions; a role
-list does not require a team, parallel agents or separate documents.
+Start containers, VMs, browsers, network tools and model calls only when a selected check needs them;
+a missing required capability blocks that check and never passes it. Resource and cost limits follow
+[ADLC runtime rules](https://github.com/huijoohwee/agentic-os/blob/c7818f015e1a2f880743f7ac28804304fc8fb684/docs/adlc-runtime-rules.md).
+A local check is not production runtime proof. Preserve authored work, bound retries and make invalid
+input or incomplete evidence visible at its boundary.
 
 ## Validation Checklist
 
-Run the owning repository's applicable checks. For this corpus, `npm test` includes the guideline
-and schema-link contract; `npm run check` additionally checks the source-owned document map.
-Report passed, failed and blocked boundaries separately with the exact candidate revision.
+Run the owning repository's checks (`npm test`, `npm run check`). Report passed, failed and blocked
+boundaries separately with the exact candidate revision.

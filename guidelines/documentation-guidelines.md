@@ -18,30 +18,7 @@ lifecycle_status: "proposed"
 
 ## Scope & Neutrality Contract
 
-- **Universal**: these guidelines apply to any product, domain, language, or runtime; nothing here assumes a specific company, repository, file path, framework, or vendor.
-- **Neutral**: name capabilities and roles by their function, never by a brand or project. Where a concrete tool is shown, it appears only as a non-binding *reference implementation* and may be swapped for any equivalent.
-- **Agnostic**: documentation standards are derived from document content and parsed frontmatter only — never from file names, directory layout, or downstream mirrors. Examples use placeholders (`[...]`) rather than real identifiers.
-- **Modular**: each `##` section is self-contained and addressable by its heading anchor (see Module Index). Sections may be lifted into another guideline set without rewriting their internals.
-
-## Module Index
-
-- `scope--neutrality-contract` — universality, neutrality, agnosticism, modularity rules
-- `document-routing-and-ownership` — one routing entry point, concern owners and local indexes
-- `markdown-yaml-frontmatter-enforcement` — authoring contract for frontmatter SSOT
-- `overview` — what documentation guidelines govern and the ruling standards
-- `directive-grammar-cid` — Context/Intent/Directive grammar and sorting
-- `required-document-sections` — mandatory sections and their authoring contracts
-- `component-documentation-template` — From/To transformation pattern and SVO directives
-- `flow-patterns-documentation` — documenting the five canonical flow types
-- `provenance-and-traceability` — bidirectional linking, confidence propagation, extraction tracking
-- `quality-metrics-documentation` — extraction, unification, query, and pipeline metrics
-- `schema-and-api-documentation` — contract documentation, query interfaces, export formats
-- `maintenance-documentation` — feedback loops, schema evolution, audit trails, automation contracts
-- `cid-directive-matrix` — alphabetical, project-agnostic documentation directives
-- `anti-pattern-guards` — prohibited patterns and their corrections
-- `documentation-validation-checklist` — pre-commit, review, and post-documentation gates
-- `roleactionoutcome` — role-to-deliverable mapping
-- `mantra-application` — the framing mantra
+The universal, neutral, agnostic and modular contract is owned by [codebase neutrality](./codebase-neutrality-guidelines.md). Documentation standards derive from document content and parsed frontmatter only; examples use placeholders (`[...]`).
 
 ---
 
@@ -109,67 +86,41 @@ Apply the [shared runtime frontmatter contract](runtime-frontmatter-guidelines.m
 for YAML syntax, metadata ownership, provenance and validation boundaries.
 Local documentation and schema profiles declare their additional fields below.
 
----
-
-## Overview
-
-**Documentation guidelines**: capture component responsibilities to preserve clarity; forbid hardcoded domains to sustain neutrality; drive schemas through configuration to enable adaptability; separate structure from semantics to maintain coherence; build cross-domain pipelines to guarantee interoperability; trace provenance with confidence to secure accountability.
-
-**Governing standards**: structure documents with transformation flows; align domain-agnostic schemas with CID annotations; trace provenance with confidence; apply metrics-based quality assurance; safeguard against anti-patterns; optimize feedback loops with schema versioning.
-
-**Solo-dev AI-native orientation**: documentation for AI-powered systems must additionally capture harness contracts, orchestration topology, token budgets, and verifiable completion conditions (VCCs) — aligned with the PRD/TAD guidelines. Documentation is not complete until every AI pipeline's dispatcher, executor, observer, and consumer roles are named and every agentic loop has a stated max-iteration bound and circuit-breaker.
-
----
-
 ## Directive Grammar (CID)
 
-Every directive in this guideline set is expressed with a uniform, project-agnostic grammar so it can be lifted into any context unchanged.
-
-### Definition
-- **Context**: focus domain of concern
-- **Intent**: desired principle or guiding goal
-- **Directive**: explicit prohibition or required safeguard
-
-### Sorting
-Each entry is organized alphabetically (A→Z) for clarity and neutrality.
-
----
+The Context/Intent/Directive grammar is owned by [shared contract](./cid-guidelines.md).
 
 ## Required Document Sections
 
-Owned by [Documentation Sections & Templates Module](./documentation-sections-templates.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Sections & Templates Module](./documentation-sections-templates.md).
 
 ## Component Documentation Template
 
-Owned by [Documentation Sections & Templates Module](./documentation-sections-templates.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Sections & Templates Module](./documentation-sections-templates.md).
 
 ## Flow Patterns Documentation
 
-Owned by [Documentation Sections & Templates Module](./documentation-sections-templates.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Sections & Templates Module](./documentation-sections-templates.md).
 
 ## Provenance and Traceability
 
-Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md).
 
 ## Quality Metrics Documentation
 
-Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md).
 
 ## Schema and API Documentation
 
-Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md).
 
 ## Maintenance Documentation
 
-Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
-
-## CID Directive Matrix
-
-Owned by [Documentation CID Matrix & Guards Module](./documentation-cid-matrix.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation Provenance & Quality Module](./documentation-provenance-quality.md).
 
 ## Anti-Pattern Guards
 
-Owned by [Documentation CID Matrix & Guards Module](./documentation-cid-matrix.md). Loaded on demand; this entry keeps the anchor stable for inbound references.
+Owned by [Documentation CID Matrix & Guards Module](./documentation-cid-matrix.md).
 
 ## Documentation Validation Checklist
 
@@ -200,37 +151,5 @@ Owned by [Documentation CID Matrix & Guards Module](./documentation-cid-matrix.m
 - [ ] Token budgets documented for every AI-powered pipeline
 - [ ] Schema versioned and migration scripts provided for breaking changes
 - [ ] Automation contracts documented; no manually maintained generated artifacts
-
----
-
-## Role—Action—Outcome
-
-- **Technical Writer** → architecture flows, SVO component specifications, configuration schemas, domain-neutral patterns → cross-domain documentation
-- **Component Documenter** → intent-directive patterns, atomic SVO operations, typed I/O schemas, configuration impacts → single-responsibility component specs
-- **Provenance Documenter** → bidirectional linking, confidence propagation, extraction labels, metadata preservation → traceable provenance records
-- **Metrics Definer** → extraction, unification, query, pipeline, and token-budget metrics with thresholds and triggers → measurable quality standards
-- **Anti-Pattern Guardian** → forbidden patterns with corrections, domain-blindness tests, hardcoding audits → configuration-driven adaptability
-- **Schema Documenter** → data contracts, required/optional fields, vocabulary mappings, validation rules → verifiable data contracts
-- **API Documenter** → query interfaces, intent classifications, traversal strategies, provenance-bearing responses → actionable API contracts
-- **Format Documenter** → export transformations, field mappings, metadata preservation, format selection → multi-format integration specs
-- **Maintenance Documenter** → feedback loops, monitoring, rollback strategies, tuning logs → reproducible operational runbooks
-- **Schema Steward** → semantic versioning, compatibility rules, migration scripts, version notes → non-breaking schema evolution
-- **Audit Engineer** → logging, retention, privacy controls, log reproducibility → auditable compliance trails
-
----
-
-## Mantra Application
-
-**"CID frames documentation standards, SRP isolates component concerns, RAO aligns documenter responsibilities, SVO clarifies specification semantics"**
-
-- **CID frames**: establishes scope (domain-agnostic documentation), purpose (clarity, neutrality, traceability), and rules (SVO directives, configuration schemas, VCC conditions)
-- **SRP isolates**: ensures each component documentation block handles a single transformation; each section addresses one focused concern
-- **RAO aligns**: maps Technical Writers, Component Documenters, Metrics Definers, Schema Stewards, and Audit Engineers to their specific documentation deliverables
-- **SVO clarifies**: expresses all operations (`[Component] verbs [artifact] via [mechanism]`) with grammatical precision enabling accountability and implementation clarity
-
-**Governing traceability chain** (extends PRD/TAD standard):
-```
-PRD-[Epic]-[Story] ↔ TAD-[Component]-[Interface] ↔ VCC [condition] ↔ Doc-[Section]-[Component]
-```
 
 Document locators and format follow the [shared naming profile](conventions-and-syntax-guidelines.md#document-locators-and-format); timestamps belong to immutable records, while living owners retain stable links.

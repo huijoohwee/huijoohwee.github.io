@@ -119,9 +119,7 @@ Order candidates as the authoring set ranks them. Size each task to one verifiab
 ```
 Task ID = [hierarchical ordinal within the task list, maximum two levels]
 ```
-- Assign each task exactly one Task ID, stable while the task's own text is unchanged
-- Limit hierarchy to two levels: a task and its sub-tasks; forbid a third level, which trades comprehensibility for the illusion of precision
-- Record the Task ID on every state transition, every Evidence Reference, and every finding raised during that task
+- Give each task one stable Task ID (maximum two levels: task and sub-task) and record it on every state transition, Evidence Reference and finding; a board or issue ID may serve as the Task ID
 ### Collaboration Identity & Scoped Lane Admission
 Every writer is identified by the tuple; [Cloud-Authoritative Collaboration](./adlc-cloud-collaboration.md) owns protected remote claims, while [Scoped Concurrent Lane Admission](./adlc-scoped-lane-admission.md) owns the decision to add one isolated lane without touching existing lanes:
 ```
@@ -156,10 +154,8 @@ Actor ID + Device ID + Session ID + Worktree ID + Branch ID + Scope ID + Lease E
 - Retain or remove temporary branches according to the declared profile and exact authorized cleanup receipt; verified integration, canonical parity, and value closure establish eligibility, never implicit deletion authority
 ### Granularity
 A well-sized task follows the universal minimum-time-and-resource / maximum-core-value chain: `highest-ranked baselined core VCC (or coherent group) → smallest dependency-closed mandatory obligation set → narrowest sufficient mechanism → independent verification → stop or select the next ranked core VCC`, within one per-task budget.
-**What "highest-ranked" resolves against**: consume the authoring set's pain point → solution → feature → monetization order: validated pain and evidenced willingness-to-pay (WTP), the nearest reusable solution, and the shortest credible path to a first paid outcome. A prospective payer or price signal is not collected revenue. For equally-ready candidates, reuse its bounded **Constraints ↔ Argumentation ↔ Outranking** pipeline:
-1. **Constraints** exclude violations of stated hard bounds before comparison; arguments or scores cannot waive a failed bound.
-2. **Outranking** preserves partial orders and eliminates a dominated candidate when another is no worse on every relevant criterion and strictly better on at least one; other methods consume the authoring contract's recorded relation.
-3. **Argumentation** challenges supporting evidence, assumptions, and unresolved comparisons. Changed evidence reopens only affected constraints and comparisons within the existing budget; independent evaluation closes a supported choice or records the unresolved decision.
+**What "highest-ranked" resolves against**: consume the authoring set's pain point → solution → feature → monetization order: validated pain and evidenced willingness-to-pay (WTP), the nearest reusable solution, and the shortest credible path to a first paid outcome. A prospective payer or price signal is not collected revenue. For equally-ready candidates, reuse its bounded **Constraints ↔ Argumentation ↔ Outranking** pipeline.
+Constraints exclude failed hard bounds first; outranking drops a dominated candidate; argumentation challenges the rest within the existing budget, and the independent Evaluator closes the choice or records it unresolved ([Selection](./prd-tad-adr-mvp-gtm-selection.md) owns the stages).
 | Signal | Too small | Right-sized | Too large |
 |---|---|---|---|
 | VCC coverage | Fraction of one VCC | One VCC, or a coherent group | Spans unrelated VCCs |
@@ -171,7 +167,7 @@ A well-sized task follows the universal minimum-time-and-resource / maximum-core
 - Split a task that exceeds its budget rather than raising the budget; a persistent overrun or Pareto-dominated path is a decomposition defect, and adaptation may collapse or reorder mechanisms but never elide a mandatory obligation
 - Forbid a task with no verifiable outcome and forbid over-investing in non-core periphery: defer work untraced to the selected core VCCs or a specification- or policy-required correctness, safety, security, privacy, accessibility, legal, operability, recovery, evidence, or gate obligation; unused budget never authorizes it, and it resumes only after the authoring loop baselines its marginal core value above projected time and resource cost. Documentation-only tasks state the artifact and conforming check
 - Record one compact tie-break trail: failed constraints, pairwise relations, contested evidence, and the independent verdict. Reuse unchanged evidence; avoid duplicate worksheets or agents for a decided comparison. Missing rationale is `ranking-rationale-absent`; inconclusive reasoning stops at its bound while disjoint work continues
-Repository profiles declare their own tie-breaker criteria; the non-binding zero-infra example lives in [Selection](./prd-tad-adr-mvp-gtm-selection.md).
+Repository profiles declare their own tie-breaker criteria.
 ### Dependency Graph
 - Express dependencies as a directed acyclic graph over Task IDs; a cycle is a `task-cycle` finding at `blocker` severity
 - Derive readiness from the graph: a task is ready when every dependency is in a terminal success state
@@ -200,7 +196,10 @@ not-started → queued → ready → in-progress → {verified | failed | blocke
 | `blocked` | Awaiting a genuinely unavailable Operator decision or external precondition, never a mechanically derivable token | Orchestrator |
 | `abandoned` | Withdrawn by Operator decision, with a recorded reason | Operator |
 **Directives**:
-- Forbid any state named `done`, `complete`, or equivalent that an Implementer may set; `verified` is the only success state and only the Evaluator sets it
+- Forbid any state named `done`, `complete`, or equivalent that an Implementer may set; `verified` is the only success state and only the Evaluator sets it. A board `done` counts as `verified` only when the Evaluator set it
+- Board statuses map as `backlog`→`not-started`/`queued`, `ready`→`ready`, `doing`→`in-progress`, `blocked`→`blocked`, `review`→`in-progress` (Evaluator pending), `done`→`verified`; `failed` and `abandoned` have no board status; record a reason in `evidence` or `next_action`
+- Triage is `backlog` plus a GitHub label, left to existing tools; the agentic-graph Agent Mission dashboard is the read-only run and mission view
+- "Sprint" is the wall-clock run ceiling; planning cycles are board milestones or columns
 - Record a reason on every transition to `failed`, `blocked`, or `abandoned`; an unexplained terminal state is a `state-without-reason` finding
 - Forbid transitioning out of a terminal state except by an explicit re-derivation that resets the task to `not-started` and records why
 - Never infer a state from an artifact's existence; a file appearing on disk is not a verdict

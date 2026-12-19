@@ -1,18 +1,18 @@
 ---
 title: "Agentic Product Management — PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.1.0"
-revision: "0.1.0"
+version: "0.1.1"
+revision: "0.1.1"
 date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product function"
 continuity_id: "AGENTIC-PRODUCT-MANAGEMENT-001"
-prd_revision: "0.1.0"
-tad_revision: "0.1.0"
-adr_revision: "0.1.0"
-mvp_revision: "0.1.0"
-gtm_revision: "0.1.0"
+prd_revision: "0.1.1"
+tad_revision: "0.1.1"
+adr_revision: "0.1.1"
+mvp_revision: "0.1.1"
+gtm_revision: "0.1.1"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
@@ -72,7 +72,7 @@ Must: PM-P1 to PM-P6. Should: a story-id to task-id to evidence link that a chec
 
 1. **PRD.** Written with `build-prd-core` plus the matching `build-prd-*` profile in agentic-skills. Shape comes from the [PRD guideline](./prd-tad-adr-mvp-gtm-guidelines.md).
 2. **Backlog and triage.** One board, `.todo/docs/kanban.md` in the workspace repo (`workspace-kanban/v2`), written only through `agentic-os workspace kanban task` (`bin/agentic-os-workspace-kanban.mjs`). Statuses are triage, backlog, ready, doing, blocked, review, done (`STATUSES`, line 10). The writer requires `title` and the cycle cell on create (lines 103-104) and allows both on update (line 108). Task fields and gates stay with the PM record, ADR-004.
-3. **Roadmap.** The board's cycles are the product roadmap, per PAG-065 (one product-owned roadmap). `catalog/feature-roadmap.json` in agentic-os is the agentic-os feature catalog. The two are not yet reconciled; until the owner decides, do not present either as the other.
+3. **Roadmap.** The board's cycles are the product roadmap, per PAG-065 (one product-owned roadmap). `catalog/feature-roadmap.json` in agentic-os holds what a feature is (identity, owner, lifecycle, next action); the board cycle holds when and is the only date range. A board row cites `feature-roadmap.json#<feature-id>` in `context_refs`.
 4. **Build.** Through the [app-building](./prd-tad-adr-mvp-gtm-agentic-app-building.md) path and its owned lanes. Code-host and deploy rules stay in [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
 5. **Evidence and review.** Required checks pass on the reviewed head, then an evaluator that is a distinct mechanism from the implementer judges it (PAG-089, PAG-095). Protection and spend caps follow PAG-090: "enabled and verified" at the tool that owns them.
 6. **Release, monitoring and feedback.** After review, release through the [production release lifecycle](./adlc-production-release-lifecycle.md). Each MVP slice instruments its key metrics and provides a feedback collection path, and the product owner reviews both against the slice's hypothesis before the next cycle. Pivot-or-persevere stays with the Lean Startup Guidelines.
@@ -108,7 +108,7 @@ Status: proposed. Each rule has one owner file or tool. This record links it. Co
 
 ### ADR-002: One Roadmap, One Board
 
-Status: proposed. The board is the work-state owner and its cycles are the roadmap. No new view, parser or token is needed to show it. Reconciling `catalog/feature-roadmap.json` with the board (derive it from cycle rows, or drop it) is an open owner decision.
+Status: accepted. The board is the work-state owner and its cycles are the roadmap and the only date range. No new view, parser or token is needed.
 
 ### ADR-003: Story Id Travels With the Task
 
@@ -132,4 +132,4 @@ The [PRD guideline](./prd-tad-adr-mvp-gtm-guidelines.md) holds C01–C16 coverag
 
 ## Alignment and Next Decision
 
-Open owner decisions: whether the feature catalog or the board owns the roadmap, and whether to build the run-status card and the Graph write controls listed under Not Built.
+Open owner decision: whether to build the run-status card and the Graph write controls listed under Not Built.

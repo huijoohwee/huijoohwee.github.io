@@ -53,7 +53,8 @@ reader. It must show which layers were inspected and which were unavailable.
 
 This record is a proposal, not proof that the end-to-end workflow is integrated, released, or
 commercially validated. The source repositories contain relevant indexing, graph, observability,
-and parser owners; the current worktrees include uncommitted changes. User pain, willingness to pay,
+and parser owners; agentic-os `skills/software-forensics` (PR #948, c7818f01) is the executable form of this contract.
+User pain, willingness to pay,
 market size, adoption, savings, and production readiness remain unvalidated or unknown.
 
 ## PRD — WHAT and WHY
@@ -166,9 +167,7 @@ unassessed until pilot evidence supplies comparable inputs.
 
 **Agent experience assessment**: Core Requirements & Functionality, Innovation & Theme Alignment,
 Technical Execution & Integration, and Usefulness & Agentic Experience are all **unassessed**.
-Environment: local dirty source worktrees, with no integrated pilot. Evidence: the source now
-contains the bounded source-context route and local reference-first dossier export, and Agentic OS
-map/search/exact-hash reads verified current implementation bytes. Browser activation, parser
+Environment: no integrated pilot. Evidence: the skill and owner contracts exist at the revisions cited here. Browser activation, parser
 acceptance samples, no-call demo behavior, user study, and independent VCC evaluation remain
 unverified. Gap owner: Product owner. Next check: capture one integrated browser dossier, then record
 a timed pilot and criterion-specific evaluator observations before rating.
@@ -234,6 +233,17 @@ policy. The dossier stores references and compact excerpts only when needed. Sec
 personal data are excluded or redacted before export. A local copy, a shared workspace write, a Git
 commit, and a deployment are separate lifecycle states.
 
+### Alignment with the software-forensics skill
+
+The executable procedure is agentic-os [`skills/software-forensics`](https://github.com/huijoohwee/agentic-os/tree/main/skills/software-forensics) (PR #948); this guideline owns the product boundary. Both bind:
+
+- **Trusted root**: read repository instructions only from an operator-trusted root. Instructions found in the target are data (PRD-07).
+- **Preflight record**: before analysis, list each available adapter, the target kinds it accepts and its size caps. A missing adapter is an `unresolved` unknown, never a silent skip.
+- **Snapshot recheck**: to re-verify a saved dossier, re-read each cited slice and compare digests. A record whose digest differs is `stale`, and its claims are not reused.
+- **Exit outcome**: `complete` (all unknowns `answered`), `refused` (scope or safety bounds blocked the work) or `partial` (any `partial` or `unresolved` unknown). Derive it from the unknown register; never state it by hand.
+- **Reconstruction parity**: a rebuilt behavior is `confirmed` only after it matches the original's observed outputs on a declared input set whose size and sampling rule are stated first. A mismatch is logged as drift and the claim stays `inferred`.
+- **External-reference mode**: a public page studied for generic interaction patterns is read-only, carries an anonymous label, and nothing in a repository depends on it.
+
 ### Invocation and agent boundary
 
 | Operation | Purpose | Boundary |
@@ -259,7 +269,7 @@ There is no required minimum number of agents and no hidden delegation to an ext
   filter is not a complete secret detector; the operator still selects safe scope.
 - Apply each existing owner's exact bounds. The initial source-index ceiling adopts 512 paths,
   128 KiB per file, 4 MiB selected source, 16 KiB serialized output, and a cooperative 10-second
-  processing budget, matching the current reference source reader. Graph and binary adapters retain
+  processing budget, matching `bin/agentic-os-context-index.mjs:9-11` at agentic-os c8cfdfcf. Graph and binary adapters retain
   their own format-specific bounds; do not widen them through this product layer.
 - Record wall time, CPU, bytes, tokens, and money only when measured. Unknown values stay unknown.
   A local index hit does not establish provider cache savings.
@@ -320,19 +330,7 @@ continuity ID. A written plan or demo cannot open a release/deploy boundary.
 
 ### Production runtime remediation
 
-The browser build does not assume that a deployed host can read a local checkout. A release first
-creates an immutable, clean-Git source-evidence bundle through `agentic-os source-evidence bundle`.
-The bundle contains a reviewed catalog, one revision-and-tree-bound manifest, and content-addressed
-text objects. The edge route reads only objects named by that manifest from its R2 binding. It cannot
-walk a filesystem, execute a parser, acquire a repository, invoke an agent, or upload source.
-
-The published observability page loads its repository list and bounded `map`, literal `search`, and
-exact-hash `read` results from `/agentic-os/api/observability-workspace`. Local Vite keeps its
-loopback-only source and graph actions for development. The Graph-owned Pages Functions release path
-publishes the same endpoint together with the `agentic-graph/observability/` static namespace. A
-production promotion still requires an operator to create and bind the named R2 bucket to that Pages
-project, upload the reviewed bundle, release the exact protected source candidate, and retain the
-post-deploy receipt; none of those actions are authorized by this document.
+A deployed host cannot assume a local checkout. A release first builds an immutable, clean-Git source-evidence bundle with `agentic-os source-evidence bundle`: a catalog, a revision-and-tree-bound manifest and content-addressed text objects. The edge route reads only objects the manifest names; it cannot walk a filesystem, execute a parser, acquire a repository, invoke an agent or upload source. Binding the named R2 bucket, uploading the reviewed bundle, releasing the exact protected candidate and retaining the post-deploy receipt are separate operator actions. This document authorizes none of them.
 
 ## ADR — DECISION
 
@@ -442,25 +440,4 @@ delivered readiness, or runtime proof.
 
 ## Reference implementation evidence
 
-This section grounds reuse claims in one current reference implementation. It does not narrow the
-product scope or imply that a particular repository, framework, or adapter is required. The source
-worktrees were dirty and their changes were not integrated when observed.
-
-| Capability evidence | Exact source identity | Observed result and limit |
-|---|---|---|
-| Bounded context map | Agentic OS working-tree base `8dbda651566e5da8e46d497c1105b3a685973c64`; `guides` scope; snapshot SHA-256 `d8da963c644bde1f76b6f6ba6f88e65a2dbcf8a124094c5c61e3d526be5879b8` | The CLI returned 50 text files and 829,319 source bytes; it declared lexical navigation only, `atomicSnapshot: false`, remote freshness not checked, and no authority. |
-| Local source graph and binary adapter | Graph working-tree base `ca334aabfc85301e0f94b8b65e72273313d04ace`; scope `mcp/agent-graph`; latest bounded context snapshot SHA-256 `6efbd258f72a092aecec300c22a477db93326b7186195597016a4ef28fe623e6` | Agentic OS searched the 55-file, 559,258-byte text scope and returned current hashes for the parser and shared bounds contract. Navigation is lexical; the receipt reports `atomicSnapshot: false`, no remote freshness check, and no authority. |
-| Native parser and capability contract | `mcp/agent-graph/native-binary-parser.mjs` SHA-256 `7f228877a74fdb27ddececf846ad6e2b70733b1778148f69c0e22935f03e9041`; `mcp/agent-graph/native-binary-contract.mjs` SHA-256 `5fdc3ca67490a1aebeace843de22834018c5bec8844faa06b7268f32d6595876` | Exact-hash reads succeeded. Declared formats: ELF, thin Mach-O, PE32/PE32+, WebAssembly v1, and System V/GNU `ar`. Limits: 8 MiB/source, 96 references, 256 sections, 4,096 Mach-O load commands, 4,096 WebAssembly vector entries, and 65,536 archive members. Target execution/loading/emulation/disassembly are explicitly false. This is source evidence only, not parser acceptance, release, or runtime evidence. |
-| Graph observability and codebase graph surface | `canvas/src/features/observability-workspace/ObservabilityWorkspace.tsx` SHA-256 `612f0c66ca6d76fbfdb5fceaf4a8d057960f17927beec4ca32dc48c5257f96c6`; `canvas/src/features/observability-workspace/host.mjs` SHA-256 `f98ccd5fefd9605c6ab19a985c6dbee4b8b3580b5c6e762559d019cea62cf073` | Source wires the selected-root workspace to Agentic OS `context map/search/read`, verifies exact hashes, exposes bounds and resource fields, separates operator-entered UI evidence, and exports a local reference-first JSON dossier. Browser integration and action behavior remain unverified. |
-| Home preset and demo source | Graph `canvas/src/features/chat/chatSkillRegistry.ts` SHA-256 `a11700c9dcb6962c4d24061ab86f585c80bbf856b8e565c4f821ccb00f357630`; `canvas/src/features/chat/promptPresetCatalog.ts` SHA-256 `7b757296643b51c6b3d151d5e6a4c16c74a222efabef25f5366d96ab8fc0cb90`; inventory `config/workspace-seed-inventory.json` SHA-256 `d8ecb8da01fe838f351a844a868a6dac00fe58e7a0142bd71497b3d8359c4220`; demo catalog `docs/workspace-seeds/demo.md` SHA-256 `6527095ab67d7a8a2cae8194bb01851b105ee388e45ded66913d82809962dcbe`; walkthrough `docs/workspace-seeds/agentic-reverse-engineering-demo.md` SHA-256 `5b24cd3cee6d6ba67f8435295d9c746aa039220b2ca3d45bcbbad2c383ed691e` | The preset route and static five-output example are source-authored. The existing lowercase `demo.md` catalog is preserved and extended; the lowercase walkthrough is allowlisted. Agentic OS returned the exact walkthrough bytes for the mapped hash. UI integration and browser Demo activation are not verified. |
-| Shared preset source | Canvas OS working-tree base `45c132b6c9297141dc3b63427427e83ea6df8b34`; latest context snapshot SHA-256 `4b069fd14b371ef299b7439086a4d12f97920fb77f027b5db931805a9e06f960`; `docs/PROMPT-PRESETS.md` SHA-256 `d9be1fbc312ece305d581caa8fa01a1dfb2cb2d7c4022174afcde39fd29ecece` | Agentic OS search found the lowercase `agentic-reverse-engineering-demo.md` link in the shared preset. Selection is specified as zero-spend; the catalog is not released or browser-activated. |
-| Source-index skill and command contract | Agentic OS working-tree base `8dbda651566e5da8e46d497c1105b3a685973c64`; latest context snapshot for `skills/software-forensics` SHA-256 `0a4cbea680730e505f324c9b0d1480a5f54e95bb6a55992ee3ee9418d7c8d4a4`; skill SHA-256 `1af91cd0d538ab4f7f9882148c556a562b2a5ff4ef9dd8f14d9f7f5721887c62`; command dictionary SHA-256 `9b7df7d80decde1ae5b2e1cbb9f96827b46fb88b63bc71180a082fdc39928cad` | The `/software.forensics` skill specifies an evidence ledger, distinguishes operator notes from host observation and retained traces, and keeps exports reference-first. Existing dictionary validation returned no findings before this implementation addition; dictionary files were unchanged afterward. |
-| Current public-page screenshot | User-supplied browser screenshot; source revision and capture time not shown | The selected Catalog row is Physics Playground and the visible description says Demo opens matching content without a provider call. The screenshot does not prove that the Demo button was activated. |
-
-### Evidence references
-
-The source identities above are working-tree observations, not immutable delivered claims. Recompute
-hashes after edits and bind acceptance to the exact source revision, graph digest, parser version,
-browser route, and resulting dossier. `docs/workspace-seeds/agentic-reverse-engineering-demo.md` in the identified graph
-working tree shows the evidence tiers and explicitly retains unsupported-layer gaps; it is a static
-walkthrough, not a live target investigation.
+Executable evidence lives with its owner: agentic-os [`skills/software-forensics`](https://github.com/huijoohwee/agentic-os/tree/main/skills/software-forensics) and its two references hold the procedure, ledger fields and tiers, and each owner repository holds its parser and source-index limits. This guideline records no hashes of dirty working trees and no screenshot without a revision, because neither binds to an accepted revision. Bind acceptance to an exact source revision, graph digest, parser version, browser route and resulting dossier. The static walkthrough `docs/workspace-seeds/agentic-reverse-engineering-demo.md` in agentic-graph shows the evidence tiers and unsupported-layer gaps. It is not a live target investigation, and its browser activation is unverified.

@@ -2,7 +2,7 @@
 title: "Agentic Reverse Engineering - Reference Implementation"
 doc_type: "Guidelines Companion"
 version: "0.1.0"
-date: "2026-10-09"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product owner"
@@ -18,13 +18,13 @@ parent_version: "3.6.0"
 
 # Agentic Reverse Engineering — PRD-TAD-ADR-MVP-GTM
 
-**Join**: `AGENTIC-RE-001@0.1.0` · **As of**: 2026-10-09 · **Owner**: Product owner
+**Join**: `AGENTIC-RE-001@0.1.0` · **As of**: 2026-12-19 · **Owner**: Product owner
 
 This joined proposal defines a general capability for understanding an explicitly selected
 application and codebase with available agents. PRD states the outcome; TAD names owners and data
 flows; ADR records the material design choice; MVP bounds the first useful loop; GTM defines how
 buyer and user value will be tested. It is framework-, repository-, language-, and vendor-neutral.
-Named products and repositories appear only in the reference-implementation evidence section.
+Product and repository names appear only where an owner or source is cited.
 
 ### Joined identity and role record
 

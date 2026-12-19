@@ -38,12 +38,14 @@ Prioritize evidenced buyer pain, then the smallest complete journey that tests t
 and record assumptions apart from observations. The admission test for what to enforce is
 [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/c7818f015e1a2f880743f7ac28804304fc8fb684/guides/LEAN-AUDIT.md).
 An MVP still handles failures that threaten its accepted journey, security, data integrity or
-payment correctness.
+payment correctness. Its scope may be small; its acceptance criteria must be explicit.
 
 Start containers, VMs, browsers, network tools and model calls only when a selected check needs them;
-a missing required capability blocks that check and never passes it. Resource and cost limits follow
+reuse suitable running resources and release only resources owned by the task.
+A missing required capability blocks that check; it does not turn it into a pass. Resource and cost limits follow
 [ADLC runtime rules](https://github.com/huijoohwee/agentic-os/blob/c7818f015e1a2f880743f7ac28804304fc8fb684/docs/adlc-runtime-rules.md).
-A local check is not production runtime proof. Preserve authored work, bound retries and make invalid
+A local check is not production runtime proof. ML metrics and latency examples are not universal gates.
+MCP, graph processing, distributed tracing and a particular UI framework apply only to surfaces that use them. Preserve authored work, bound retries and make invalid
 input or incomplete evidence visible at its boundary.
 
 ## Validation Checklist

@@ -18,7 +18,7 @@ lifecycle_status: "proposed"
 
 ## Scope & Neutrality Contract
 
-The universal, neutral, agnostic and modular contract is owned by [codebase neutrality](./codebase-neutrality-guidelines.md). Documentation standards derive from document content and parsed frontmatter only; examples use placeholders (`[...]`).
+The universal, neutral, agnostic and modular contract is owned by [codebase neutrality](./codebase-neutrality-guidelines.md). Documentation standards derive from document content and parsed frontmatter only, never from file names, directory layout or downstream mirrors; examples use placeholders (`[...]`).
 
 ---
 
@@ -89,6 +89,8 @@ Local documentation and schema profiles declare their additional fields below.
 ## Directive Grammar (CID)
 
 The Context/Intent/Directive grammar is owned by [shared contract](./cid-guidelines.md).
+
+The sections below are stubs that keep their anchors stable for inbound references.
 
 ## Required Document Sections
 

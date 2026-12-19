@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck, Business Plan & Financial Model Module"
 doc_type: "Guidelines Module"
-version: "2.2.3"
-date: "2026-12-18"
+version: "2.2.4"
+date: "2026-12-19"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Projection and ADLC cost ledger contract"
@@ -36,8 +36,7 @@ Use the existing [coverage record](./prd-tad-adr-mvp-gtm-guidelines.md#from-0-to
 1. Bind each view to `continuity_id@revision` in frontmatter. Cite each claim, input and formula. Label assumptions and forecasts. Correct missing inputs at their owner (`artifact-naming-noncompliant`, `pitch-claim-unsourced`).
 2. When the revision changes, reconcile inputs before use. Regenerate the requested view and recheck changed claims. Keep other views marked stale until reconciled. Only dependent decisions wait (`stale-evidence`).
 3. Keep views separately loadable within the parent's budget (`cid-density-violation`). For agent work use the [existing harness](./prd-tad-adr-mvp-gtm-economics.md#ai-native-harness-pattern), time, token and iteration limits, independent checks and cost receipts (`unbounded-loop`, `adlc-cost-unledgered`).
-4. Review changes in the authoring lane. Integrate the exact candidate. Publish only through a named [Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary). Keep published exports immutable (`deploy-boundary-breach`, `ungated-promotion`).
-5. Record approval for the exact audience and effect. Sending, presenting, uploading or publishing crosses a boundary. Contact, recruitment and charges are irreversible commitments under [ADLC permissions](./adlc-guidelines.md#tool-permission--blast-radius) (`human-gate-unstated`).
+4. Record approval for the exact audience and effect. Sending, presenting, uploading or publishing crosses a boundary and goes only through a named [Deploy Boundary](./prd-tad-adr-mvp-gtm-readiness.md#lane-topology--deploy-boundary) (`deploy-boundary-breach`, `ungated-promotion`). Contact, recruitment and charges are irreversible commitments under [ADLC permissions](./adlc-guidelines.md#tool-permission--blast-radius) (`human-gate-unstated`).
 
 ---
 ## Pitch Deck
@@ -61,7 +60,7 @@ it is ordered, timed, composed, rendered, delivered and learned from.
 | 8 | Competition | GTM buyer alternatives and differentiation | dated comparison evidence | [s] |
 | 9 | Traction | Collected cash, recognized revenue, cohort retention; mechanism / demand labels | dated evidence, period and denominator | [s] |
 | 10 | Economics | Model headlines: price, margin, LTV:CAC, payback, runway | assumption register | [s] |
-| 11 | Roadmap | Roadmap phases R1..Rn with prerequisites | recorded | [s] |
+| 11 | Roadmap | Board cycles ([PAG-065](./prd-tad-adr-mvp-gtm-guidelines.md)) with prerequisites | recorded | [s] |
 | 12 | Ask | Instrument, amount, use-of-funds, capitalization if equity | stated | [s] |
 ```
 
@@ -70,15 +69,10 @@ it is ordered, timed, composed, rendered, delivered and learned from.
 - Bound total speaking time; forbid a deck whose bounds sum past the stated budget
 - Anchor the Reveal slide to the MVP Demo Skeleton's Reveal beat and its VCC — `pitch-claim-unsourced`
 - Present traction with cohort, period, denominator and actual/forecast labels. Separate users, pilots, signed orders, recognized revenue and collected cash — `revenue-recognized-unpaid`
-- State one ask tied to named Roadmap phases, use-of-funds rows, and capitalization when the instrument is equity — `pitch-claim-unsourced`
+- State one ask tied to named board cycles, use-of-funds rows, and capitalization when the instrument is equity — `pitch-claim-unsourced`
 - Keep contextual competitor, platform or vendor observations under a "reference implementation" label with scope, date and source; universal requirements stay functional and imply no provider preference — `vendor-coupling`
-
-- Declare audience, decision sought, deck revision and presentation time; a customer ask can be a paid
-  pilot or next meeting, and a bootstrapped plan can state no external funding is sought.
-- The twelve roles are coverage obligations, not a fixed slide count: combine roles for a short deck,
-  keeping every role in the Slide Register; put supporting calculations and risks in a cited appendix.
-- Distinguish customer alternatives (including doing nothing) from technical implementation candidates;
-  commercial differentiation requires buyer evidence, not only an architecture selection score.
+- Declare audience, decision sought, deck revision and presentation time; a customer ask can be a paid pilot or next meeting, and a bootstrapped plan can state no external funding is sought.
+- The twelve roles are coverage obligations, not a fixed slide count: combine roles for a short deck, keeping every role in the Slide Register; put supporting calculations and risks in a cited appendix.
 
 ---
 
@@ -133,9 +127,7 @@ it is scoped, ordered, written, reconciled, reviewed, delivered and operated.
 - For each channel, state source audience → qualified lead → offer → paid conversion → activation →
   retained cohort, with denominator, window, owner and cost. Include onboarding, distribution,
   partnerships, sales motion and support/refund handling as applicable.
-- Give each experiment a hypothesis, segment, offer/price, bounded sample/time/spend, pass/fail threshold,
-  evidence location and continue/pivot/stop decision; the [Lean Startup Guidelines](./lean-startup-guidelines.md) own their design, order and decision record. Small samples remain uncertain; paid conversion
-  and repeat use remain separate observations.
+- Experiment fields, order and decision record live in the [Hypothesis Register](./lean-startup-guidelines.md#hypothesis-register). Small samples remain uncertain; paid conversion and repeat use remain separate observations.
 - Link delivery capacity, operator time and hiring triggers to model volumes. Cover data retention,
   export/deletion, access, incidents, backup/restore and supplier exit through the existing TAD owners.
 - Expand risks beyond open findings: demand, concentration, channel, capacity, cash, security, legal
@@ -167,10 +159,6 @@ payment evidence, excluding financing, internal transfers and test payments. Pre
 `revenue-recognized-unpaid` finding name for unsupported revenue/cash or traction claims; it does not
 prohibit a properly supported accrual receivable.
 
-**Reference implementation — accounting context:** [IFRS 15](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/)
-links revenue recognition to satisfaction of performance obligations, not simply the receipt of cash.
-Record the basis applicable to the venture; this example selects no accounting jurisdiction.
-
 ### Assumption Register
 
 ```markdown
@@ -183,18 +171,13 @@ Record the basis applicable to the venture; this example selects no accounting j
 ```
 
 For each input also record owner, applicable segment/cohort, actual vs forecast, low/base/high values,
-refresh trigger and dependent formula IDs. `confirmed` means supported for that scope and date; it does
+refresh trigger and dependent formula IDs. Tag each Source as `observed`, `quoted` or `estimated`. `confirmed` means supported for that scope and date; it does
 not convert a forecast into an observed outcome. Missing inputs stay unknown, never silently zero.
+Recompute any derived figure received from outside (a quote, grant budget or term sheet) from its base inputs; record `source says X, recomputed Y` and use Y.
 
 ### Driver schedule
 
-| Schedule | Required bridge / consistency |
-|---|---|
-| Customer cohorts | opening active + new + reactivated − churned = closing active; acquisition and retention by cohort |
-| Demand to delivery | reachable leads × conversion, sales-cycle lag and capacity ceiling; usage per active customer |
-| Revenue to cash | units × net price under stated recognition; invoicing/collection lag, receivables, prepayments, refunds |
-| Costs and capacity | variable serving costs; fixed people/tools/operations; hiring dates, support load and free-quota headroom |
-| Working capital and funding | collection/payment timing, inventory if relevant, taxes, capex/depreciation, debt/equity/grants |
+Carry cohort, demand-to-delivery, revenue-to-cash, cost-and-capacity and working-capital schedules. Each bridge reconciles (opening active + new + reactivated − churned = closing active; units × net price under the stated recognition, plus collection lag, receivables, prepayments and refunds, = cash).
 
 ### Unit Economics
 
@@ -233,7 +216,7 @@ not convert a forecast into an observed outcome. Missing inputs stay unknown, ne
 | Financing cash | | capitalization / ask |
 | Net change | | |
 | Ending cash | | opening cash + net change |
-| Runway (months) | first forecast period below the stated minimum cash floor | scenario cash schedule |
+| Runway (months) | name both: cash / net burn when burn is positive, and the first forecast period below the stated cash floor | scenario cash schedule |
 
 ## Balance sheet
 | Line | Value | Source |
@@ -247,19 +230,25 @@ A discovery sketch may defer statements with an owner and trigger, but cannot cl
 model. Pre-revenue status alone does not remove opening cash, founder capital or other balances.
 ```
 
+The first runway form is the one computed in agentic-commerce-os `public/local-first/planning-model.js`; the second is the stricter bound when a floor is set.
+
 ### Use of funds and capitalization
 
 ```markdown
-| Use | Amount | Roadmap phase | Check |
+| Use | Amount | Board cycle | Check |
 |---|---|---|---|
-| [named work] | [currency] | [R-id] | [named check] |
+| [named work] | [currency] | [cycle] | [named check] |
 
 | Claim | Instrument | Outstanding | Dilution of this ask |
 |---|---|---|---|
 | [holder function] | [equity / debt / grant / none] | [n] | [ratio or n/a] |
 ```
 
+Roadmap phases are board cycles (PRD PAG-065). Record each spend decision with its expected metric, a review date and, when postponed, `defer` with a trigger date and owner. At the review date compare expected with actual, judging the decision apart from the outcome.
+
 ### ADLC Cost Ledger
+
+**Status:** specified; receipts are not yet linked and development cost is unmetered for pilot rows (agentic-os `guides/COSTS.md:33-40`). Treat every ledger figure as `unknown` until a receipt supports it.
 
 Record each incurred event once, including discovery, failed attempts, abandoned work, maintenance and recovery. Use the receipt or event ID, repository, revision, task, attempt, period, cost class, unit, actual or estimate and allocation. A missing measurement stays unknown. A zero cash charge can still consume time and quota.
 
@@ -271,7 +260,7 @@ Record each incurred event once, including discovery, failed attempts, abandoned
 | Cash fees | Provider receipts and TCO inputs | Keep deployment models separate. Reconcile bills. |
 | Avoidable delay | Blocked verdict and recovery record | Label estimates. Exclude overlapping recovery from additive totals. |
 
-**Example.** Two consumers cite the same six-minute owner check. Record six execution minutes and link both consumers. A distinct two-minute retry brings execution to eight minutes. A five-minute approval wait adds five wait minutes and zero execution minutes. If cost is shared, allocations must sum to the original amount.
+Shared cost allocations must sum to the original amount.
 ### Scenario Set
 
 ```markdown
@@ -284,33 +273,30 @@ Record each incurred event once, including discovery, failed attempts, abandoned
 
 **Directives**:
 - Register every model input with value, unit, source, disposition, and date — `financial-assumption-unsourced`; an `unverified` input driving a headline row is labelled on that row
-- Apply the declared measurement basis; separate actuals, forecasts, recognized revenue and collected cash, with reconciliation and payment evidence for first-dollar claims — `revenue-recognized-unpaid`
+- Separate actuals, forecasts, recognized revenue and collected cash, with reconciliation and payment evidence for first-dollar claims — `revenue-recognized-unpaid`
 - Carry serving-token costs in COGS; classify development/research tokens by the stated accounting policy, without charging them again as serving costs — `missing-economics-metric`
 - Carry TCO per deployment model as separate rows — `blended-deployment-tco`
 - Produce linked income, cash-flow and balance-sheet statements with reconciled periods and opening balances; mark discovery deferrals incomplete — `scenario-set-incomplete`
 - Include LTV and LTV:CAC rows when CAC is stated; label insufficient retention data `unverified` and zero-denominator results undefined rather than inventing ratios — `financial-assumption-unsourced`
 - Ledger ADLC operating cost from execution receipts and observations; omitting the ledger, or filling it from estimates when receipts exist, is `adlc-cost-unledgered`
-- Provide Base, Downside, and Upside with identical row structure, each stating runway and break-even month — `scenario-set-incomplete`
+- Provide Base, Downside, and Upside with identical row structure, each stating runway and break-even month; name a leading indicator and check date for each Downside driver — `scenario-set-incomplete`
 - Run sensitivity on the three assumptions with the largest effect on runway and state them by ID
-- Tie use-of-funds rows to named Roadmap phases; an equity ask without capitalization rows is `financial-assumption-unsourced`
+- Tie use-of-funds rows to named board cycles; an equity ask without capitalization rows is `financial-assumption-unsourced`
 - Derive every headline row the Pitch Deck projects from this model at the same revision — `pitch-claim-unsourced`
 
 ### Reconciliation and edge-case checks
 
 Record named checks and results at the model revision, including:
 
-1. Every formula resolves to assumption/schedule IDs; no hidden constants, mixed currencies or stale
-   periods. All three scenarios share formulas and periods; only declared driver values change.
-2. Assets − liabilities − equity = 0; closing cash agrees between cash flow and balance sheet; each
-   opening balance equals the prior close; retained earnings reconcile to net result and distributions.
-3. Revenue, receivables, customer advances, collections and refunds reconcile under the declared policy;
-   bookings, financing and taxes collected for others cannot inflate customer revenue.
+1. Every formula resolves to assumption/schedule IDs; no hidden constants, mixed currencies or stale periods. All three scenarios share formulas and periods; only declared driver values change.
+2. Assets − liabilities − equity = 0; closing cash agrees between cash flow and balance sheet; each opening balance equals the prior close.
+3. Revenue, receivables, customer advances, collections and refunds reconcile under the declared policy; bookings, financing and taxes collected for others cannot inflate customer revenue.
 4. Cost allocations sum to each source receipt exactly once; model and deck headline values agree.
 5. Test zero customers, zero price, zero CAC, missing churn, prepaid sales, refunds and delayed receipts.
    Undefined margin/CAC/LTV/payback remains labelled; non-positive burn is `no depletion within horizon`
    only when the forecast supports it. A cash deficit in an earlier month cannot be hidden by later funds.
 6. Define break-even (operating, contribution or cash) and report `not reached within horizon` when
-   appropriate. Rank sensitivities by impact, include downside combined-driver stress, and tie cash-floor
+   appropriate. Report burn multiple (net burn / net new recurring revenue) and forecast against actual growth. Rank sensitivities by impact, include downside combined-driver stress, and tie cash-floor
    breach to a dated contingency, owner and next decision.
 
 These checks discharge the existing assumption, scenario and evidence findings. They are obligations
@@ -318,26 +304,15 @@ for instantiated models; this guideline's structural checker does not validate a
 
 ### Free-core and cost classification
 
-For a $0 scope verify the license and a provider-enforced hard cap or denial at exhaustion. Where allowed, reserve quota atomically across all consumers and stop before any paid fallback. Record limits, reset conditions and an offline or local fallback. Unknown cost or shared headroom blocks the effect. Usage snapshots, alerts, forecasts and funding requests grant no spending authority (`constraint-gate-skipped`).
+For a $0 scope the provider enforces a hard cap or denial at exhaustion, verified as in [PAG-090](./prd-tad-adr-mvp-gtm-guidelines.md). A cap cannot protect consumers that share one account, so reserve quota race-safely before the effect, and unknown cost or headroom blocks it. Record limits, reset conditions and an offline or local fallback. Usage snapshots, alerts, forecasts and funding requests grant no spending authority (`constraint-gate-skipped`).
 
 ## ADLC Seam
 
 Link [execution receipts](./prd-tad-adr-mvp-gtm-guidelines.md#adlc-execution-seam) by exact identity (`duplicate-owner`). Use the same period and allocations in the deck, plan and model (`status-conflict`).
 
-For projection, cost-ledger and owner transfers that need explicit limits, artifacts, recipients,
-checks or failure routing, use the canonical [handoff-chain form](./prompt-guidelines.md#handoff-chain-form).
-Bind its input and delivered view to the same `continuity_id@revision`; point `checked by` to the
-exact reconciliation result. Route a failed check or missing source through `on failure` to the
-owning record, and keep affected claims unknown until repaired. The chain describes flow; it grants
-no spending, audience, integration or deployment authority.
+Use the [handoff-chain form](./prompt-guidelines.md#handoff-chain-form) for transfers that need explicit limits or recipients, bound to the same `continuity_id@revision`. Route a failed check or missing source to the owning record and keep affected claims unknown. The chain grants no spending, audience, integration or deployment authority.
 
-| Observed event | Ledger treatment |
-|---|---|
-| START or task outcome | Record actual effort even if work stops before review. |
-| LAND or END | Link check and integration results. Reusing evidence adds no execution charge. |
-| DEPLOY or ROLLBACK | Attribute each authorized attempt and its readback separately. Cleanup or a source revert proves no runtime recovery. |
-
-Include cleanup, retained workspace and incident costs when incurred. Flag missing attribution as `adlc-cost-unledgered`.
+Record actual effort for every task outcome, link check and integration results once, attribute each authorized deploy or rollback attempt and its readback separately, and include cleanup, retained workspace and incident costs. Flag missing attribution as `adlc-cost-unledgered`.
 
 ---
 ## Conformance Findings
@@ -375,12 +350,10 @@ Apply relevant rows to the requested decision. State what an incomplete sketch l
 - [ ] Legal/IP/regulatory applicability, owner and review evidence stated; unknowns remain open
 - [ ] Assumption register complete: value, unit, source, disposition, date, driver
 - [ ] Actuals, forecasts, recognized revenue and collected cash separated and reconciled
-- [ ] Serving costs, development cost and cash/imputed cost separated; unsupported ratios labelled
 - [ ] Three linked statements reconcile; reduced discovery sketches explicitly incomplete
-- [ ] Use of funds tied to Roadmap phases; capitalization present for an equity ask
+- [ ] Use of funds tied to board cycles; capitalization present for an equity ask
 - [ ] ADLC Cost Ledger filled from receipts for the stated period
 - [ ] Base, Downside, Upside present with runway and break-even; top three drivers named by ID
-- [ ] All competitor, platform, and vendor names under a "reference implementation" label
 
 ---
 

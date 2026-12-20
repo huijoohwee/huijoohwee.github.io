@@ -1,8 +1,8 @@
 ---
 title: "Agentic Reverse Engineering - Reference Implementation"
 doc_type: "Guidelines Companion"
-version: "0.1.0"
-date: "2026-12-19"
+version: "0.2.0"
+date: "2026-12-20"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product owner"
@@ -18,7 +18,7 @@ parent_version: "3.6.0"
 
 # Agentic Reverse Engineering — PRD-TAD-ADR-MVP-GTM
 
-**Join**: `AGENTIC-RE-001@0.1.0` · **As of**: 2026-12-19 · **Owner**: Product owner
+**Join**: `AGENTIC-RE-001@0.2.0` · **As of**: 2026-12-20 · **Owner**: Product owner
 
 This joined proposal defines a general capability for understanding an explicitly selected
 application and codebase with available agents. PRD states the outcome; TAD names owners and data
@@ -30,12 +30,12 @@ Product and repository names appear only where an owner or source is cited.
 
 | Join | Value | Bound meaning |
 |---|---|---|
-| Continuity | `AGENTIC-RE-001@0.1.0` | Stable lineage for the one joined artifact; each of PRD, TAD, ADR, MVP, and GTM carries this same revision. |
+| Continuity | `AGENTIC-RE-001@0.2.0` | Stable lineage for the one joined artifact; each of PRD, TAD, ADR, MVP, and GTM carries this same revision. |
 | Context | `CTX-01` | One explicitly selected application, repository root, current revision, data policy, and available capabilities. |
 | Intent | `INT-01` | Produce a reviewable explanation whose claims remain traceable to observed or indexed evidence. |
 | Directives | `DIR-01`–`DIR-04` | Scope explicitly; preserve evidence provenance; expose unsupported layers; keep target effects closed absent authority. |
 | Criteria | `PRD-01`–`PRD-09` | Product requirements and VCCs below; TAD elements and any future RAO work must cite the exact criterion IDs. |
-| Five section roles | PRD `0.1.0`; TAD `0.1.0`; ADR `0.1.0`; MVP `0.1.0`; GTM `0.1.0` | Five addressable sections of one joined artifact, not five separate product identities. |
+| Five section roles | PRD `0.2.0`; TAD `0.2.0`; ADR `0.2.0`; MVP `0.2.0`; GTM `0.2.0` | Five addressable sections of one joined artifact, not five separate product identities. |
 
 The shared CID/RAO/SVO meanings remain owned by the authoring contract. This document records one
 joined action as `role=Source-indexing function`, `action=Map selected repository files and return
@@ -241,7 +241,9 @@ The executable procedure is agentic-os [`skills/software-forensics`](https://git
 - **Snapshot recheck**: to re-verify a saved dossier, re-read each cited slice and compare digests. A record whose digest differs is `stale`, and its claims are not reused.
 - **Exit outcome**: `complete` (all unknowns `answered`), `refused` (scope or safety bounds blocked the work) or `partial` (any `partial` or `unresolved` unknown). Derive it from the unknown register; never state it by hand.
 - **Reconstruction parity**: a rebuilt behavior is `confirmed` only after it matches the original's observed outputs on a declared input set whose size and sampling rule are stated first. A mismatch is logged as drift and the claim stays `inferred`.
-- **External-reference mode**: a public page studied for generic interaction patterns is read-only, carries an anonymous label, and nothing in a repository depends on it.
+- **External-reference mode**: a public page studied for generic interaction patterns is read-only, carries an anonymous label, and nothing in a repository depends on it. Observe how filters affect a list, map and detail view. Keep displayed rows, coordinates and assets out of fixtures.
+- **Independent data source**. A visible count is an observation of one state. For an import, identify a separately licensed source, publisher, access date, version or digest, attribution and permitted fields. Record missing facts as unknown. Keep review data separate from published records until the product owner verifies consent and curator approval.
+- **Reconciliation**. Record accepted and withheld totals against the source digest. Account for every input row, including exclusions by reason. Compare stable identifiers across unfiltered and filtered views, then clear the filters and repeat offline. Record clustering, pagination and unavailable locations separately from missing records.
 
 ### Invocation and agent boundary
 
@@ -370,7 +372,8 @@ unknowns. The static demo remains no-call and no-execution.
 2. One reviewer can trace each example claim to its observation or exact source/parser record.
 3. The output declares selected scope, local/delivered readiness separately, measured cost fields,
    and unsupported surfaces.
-4. No open `blocker` finding remains in the joined requirements and architecture.
+4. For data-backed reconstructions, retain a test showing that a changed source, missing rights or absent consent cannot silently publish new records. Use synthetic rows in shared tests.
+5. No open `blocker` finding remains in the joined requirements and architecture.
 
 Local readiness is `spec-complete` for this proposal. Delivered readiness remains `undocumented`
 until the integrated path and its criteria are observed at an exact accepted revision.

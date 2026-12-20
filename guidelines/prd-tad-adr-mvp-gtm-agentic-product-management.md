@@ -19,11 +19,11 @@ lane: "authoring"
 universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
-  - "agentic-os@6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915:bin/agentic-os-workspace-kanban.mjs"
-  - "agentic-os@6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915:catalog/feature-roadmap.json"
+  - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:bin/agentic-os-workspace-kanban.mjs"
+  - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:catalog/feature-roadmap.json"
   - "agentic-skills@7ba2bb0731fb45608e499373b63c23a8eadc2280:catalog/skills.json"
-  - "agentic-graph@4cdeb1189388c391414766ad27e1828aa019ad37:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
-  - "agentic-graph@4cdeb1189388c391414766ad27e1828aa019ad37:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@73eeb16207460f6419dd9bd3c002a60a8bd53530:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
+  - "agentic-graph@73eeb16207460f6419dd9bd3c002a60a8bd53530:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
 ---
 
 # Agentic Product Management

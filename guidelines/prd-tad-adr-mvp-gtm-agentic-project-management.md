@@ -20,11 +20,11 @@ universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
   - "huijoohwee.github.io@51cedc1230480c763d4915c02931e80fbd06b671:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
-  - "agentic-os@6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915:bin/agentic-os-workspace-kanban.mjs"
-  - "agentic-os@6f780f8e0d4252ad2cd9cfda2c4d8dc11a0bf915:guides/LEAN-AUDIT.md"
+  - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:bin/agentic-os-workspace-kanban.mjs"
+  - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:guides/LEAN-AUDIT.md"
   - "agentic-gateway@faab27a5bae87e72faaa2165e4804fb0a22e7e23:docs/github-mcp.md"
-  - "agentic-graph@4cdeb1189388c391414766ad27e1828aa019ad37:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
-  - "agentic-graph@4cdeb1189388c391414766ad27e1828aa019ad37:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
+  - "agentic-graph@73eeb16207460f6419dd9bd3c002a60a8bd53530:canvas/src/features/workspace-project/WorkspaceTaskSnapshotView.tsx"
+  - "agentic-graph@73eeb16207460f6419dd9bd3c002a60a8bd53530:canvas/src/features/agent-ready/AgentMissionDashboardView.tsx"
   - "workspace@644d861d3e7b7630ae75f20d06a571675ae7c76b:.todo/docs/kanban.md"
 ---
 

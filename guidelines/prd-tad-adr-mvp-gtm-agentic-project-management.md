@@ -19,6 +19,7 @@ lane: "authoring"
 universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
+  - "agentic-os@1dcf2feea46f654ed40210c4c002bcd2bd8e2e22:bin/agentic-os-project-tracking.mjs"
   - "huijoohwee.github.io@51cedc1230480c763d4915c02931e80fbd06b671:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
   - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:bin/agentic-os-workspace-kanban.mjs"
   - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:guides/LEAN-AUDIT.md"
@@ -167,6 +168,22 @@ From an authorized workspace board and document references, the project adapter 
 | Data-view components | agentic-base @ 3fbde9cd40ada9f6bca9b0b3c12136a3f3b0ced5 | Render supplied rows in Kanban and the sprint range in Calendar. | Reuse existing owner. |
 | Execution and handoff | agentic-canvas-os @ 2e4063903e7dd05beb8a9254da69b1808dfa523f | Execute only a separately accepted task and return evidence through its owning command. | Optional integration; no board ownership. |
 | Intake adapter | agentic-gateway @ faab27a5bae87e72faaa2165e4804fb0a22e7e23 | Offer bounded read-only candidate items for explicit triage. | Optional; outside Must scope. |
+
+### Project lifecycle receipts
+
+Use one stable project ID across contributing repositories. Pass that ID at
+Agentic OS START using `--project=<id>`. Routine repository maintenance can
+use repository scope. END inherits the lane's bound project identity.
+Consumers use the pinned Agentic OS lifecycle and its
+`agentic-os/adlc-project-event/v1` receipts.
+
+Keep project ID, repository, lane ref, revision when known, and the attempt
+outcome in `agentic-os-project-events/` under the Git common directory.
+Retain receipts through worktree cleanup and use project ID to correlate
+evidence across repositories. Waiting and
+interrupted attempts stay visible. Task status, priority, and cycles remain
+owned by the workspace board. A source closeout establishes delivery only when
+separate delivery evidence exists.
 
 ### Record Contracts
 

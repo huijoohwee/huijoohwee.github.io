@@ -19,6 +19,7 @@ lane: "authoring"
 universal_scope: false
 lifecycle_status: "proposed"
 source_docs:
+  - "agentic-os@1dcf2feea46f654ed40210c4c002bcd2bd8e2e22:bin/agentic-os-project-tracking.mjs"
   - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:bin/agentic-os-workspace-kanban.mjs"
   - "agentic-os@ff76f7762000adb7ec33297714441361e3137be6:catalog/feature-roadmap.json"
   - "agentic-skills@7ba2bb0731fb45608e499373b63c23a8eadc2280:catalog/skills.json"
@@ -76,6 +77,15 @@ Must: PM-P1 to PM-P6. Should: a story-id to task-id to evidence link that a chec
 4. **Build.** Through the [app-building](./prd-tad-adr-mvp-gtm-agentic-app-building.md) path and its owned lanes. Code-host and deploy rules stay in [LEAN-AUDIT](https://github.com/huijoohwee/agentic-os/blob/main/guides/LEAN-AUDIT.md).
 5. **Evidence and review.** Required checks pass on the reviewed head, then an evaluator that is a distinct mechanism from the implementer judges it (PAG-089, PAG-095). Protection and spend caps follow PAG-090: "enabled and verified" at the tool that owns them.
 6. **Release, monitoring and feedback.** After review, release through the [production release lifecycle](./adlc-production-release-lifecycle.md). Each MVP slice instruments its key metrics and provides a feedback collection path, and the product owner reviews both against the slice's hypothesis before the next cycle. Pivot-or-persevere stays with the Lean Startup Guidelines.
+
+### Project evidence across the product chain
+
+Choose one stable project ID for a product initiative and reuse it at START in
+each contributing repository. Use the [project lifecycle receipts](./prd-tad-adr-mvp-gtm-agentic-project-management.md#project-lifecycle-receipts)
+to connect the PRD and board task references to lane execution and source
+closeout. END keeps the START project identity. Record review and release
+evidence against the same project. Product metrics and feedback remain with
+their respective evidence owners.
 
 ### Existing Views
 

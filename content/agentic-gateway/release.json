@@ -2,11 +2,11 @@
   "schema": "agentic-gateway/static-pages-release/v1",
   "source": {
     "repository": "huijoohwee/agentic-gateway",
-    "revision": "fd55f24bd4205c4c4c34bb3d7a06b9465d6076bb"
+    "revision": "faab27a5bae87e72faaa2165e4804fb0a22e7e23"
   },
   "basePath": "/agentic-gateway/",
   "fileCount": 26,
-  "payloadBytes": 721641,
+  "payloadBytes": 734135,
   "files": [
     {
       "path": "connectors/web-app-capabilities.mjs",
@@ -35,8 +35,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8801,
-      "sha256": "fd5851252f0f1e793879b58ae1d6fa9eb6e40ecd4b4045bac168249f06b98fea"
+      "bytes": 14195,
+      "sha256": "eda729f79bfbea7ea2968a0523348b26682aea107252f4aa8da4b0cb88b8cf42"
     },
     {
       "path": "LICENSE",
@@ -80,23 +80,23 @@
     },
     {
       "path": "reference-view.mjs",
-      "bytes": 9568,
-      "sha256": "3f8e0ac4dfeebe4df592cd3bfaba78aa671d29c56edc48f7c63afe79ed204747"
+      "bytes": 10169,
+      "sha256": "328e45bf79fad4007332f8ad5e9768d0b72d443003e272d8c7de7d46663c9911"
     },
     {
       "path": "references/browse.json",
-      "bytes": 143377,
-      "sha256": "5cd3c7c929ed25fce2080b29af1af16d735b7e4213c8ec834a7dd6cc2ee24563"
+      "bytes": 144314,
+      "sha256": "ea575bb688cee67ad96ee2662214f80669b46ca23ba649b74c540ff84587c356"
     },
     {
       "path": "references/index.json",
-      "bytes": 19814,
-      "sha256": "f11c5d00c1bd4a4ea1275364feff9e9033f5a0357bae295ea0466dcfd6c9c4b5"
+      "bytes": 21690,
+      "sha256": "5bbaf558cb89351731d93206c272c287b7ed6278e8323373b112676f84e74858"
     },
     {
       "path": "references/pin.json",
       "bytes": 247,
-      "sha256": "f8553b75cd6f4a06fb4a7523bd3190a31ec00c2772b7f471866fc3616a67b356"
+      "sha256": "b0cb65c9c7d7f4c38060bb2c87dd606fc8b3c9e89960e73def558538dc21bc8b"
     },
     {
       "path": "resolver.mjs",
@@ -121,12 +121,12 @@
     {
       "path": "sw.js",
       "bytes": 2512,
-      "sha256": "6b18c08bbd0568e7577a6276ad780940e72c7b46bb3f5cc60b909214219ed604"
+      "sha256": "7eb0dd679d0fb3c307c00e147777fd1d3e0efb8981430b00ec94a1bcb954e7c6"
     },
     {
       "path": "transfer/browser-files.mjs",
-      "bytes": 2056,
-      "sha256": "5816be9e6336695bf53e5b4d4d3019e99c1ccb18a8665783ece9471dfa52f595"
+      "bytes": 5742,
+      "sha256": "7072c4c2b846a0cdf0e12f29b78b07c9307eb5bdba26108ca6cde7e16b44c77d"
     },
     {
       "path": "transfer/record-export.mjs",

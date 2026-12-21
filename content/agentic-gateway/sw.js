@@ -1,5 +1,5 @@
 // Generated deterministic offline Service Worker for Agentic Gateway references.
-const CACHE_NAME = 'gateway-references-pin-f11c5d00c1bd4a4e';
+const CACHE_NAME = 'gateway-references-pin-5bbaf558cb893517';
 const APP_ROOT = "/agentic-gateway/";
 const PRECACHE_URLS = ["/agentic-gateway/","/agentic-gateway/manifest.webmanifest","/agentic-gateway/icons/icon-any.svg","/agentic-gateway/icons/icon-maskable.svg","/agentic-gateway/reference-view.css","/agentic-gateway/reference-view.mjs","/agentic-gateway/resolver.mjs","/agentic-gateway/vendor/agentic-base/record-links.mjs","/agentic-gateway/transfer/browser-files.mjs","/agentic-gateway/transfer/record-export.mjs","/agentic-gateway/connectors/web-app-manifest.mjs","/agentic-gateway/connectors/web-app-capabilities.mjs","/agentic-gateway/shared/base.css","/agentic-gateway/shared/base.js","/agentic-gateway/references/index.json","/agentic-gateway/references/pin.json","/agentic-gateway/references/browse.json"];
 

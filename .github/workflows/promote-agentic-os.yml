@@ -1,0 +1,90 @@
+name: Promote Agentic OS pin
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-agentic-os-pin
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare protected Agentic OS pin
+    if: github.repository == 'huijoohwee/huijoohwee.github.io' && github.ref == 'refs/heads/main' && vars.AOS_PIN_AUTOMATION == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check public runner eligibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.visibility')" = public
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          path: consumer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: huijoohwee/agentic-os
+          ref: bbf5b5e5a20789b57bdadf0794a58e5ababf6b14
+          path: pin-owner
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Prepare the pin and verify the scope
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          result=$(node pin-owner/scripts/promote-consumer-pin.mjs consumer)
+          revision=$(jq -er '.target | select(test("^[a-f0-9]{40}$"))' <<< "$result")
+          changed=$(jq -er '.changed | tostring' <<< "$result")
+          printf 'revision=%s\nchanged=%s\n' "$revision" "$changed" >> "$GITHUB_OUTPUT"
+          if [[ "$changed" == false ]]; then exit 0; fi
+          cd consumer
+          git diff --check
+          git add -- package.json package-lock.json .github/workflows/guideline-contract.yml .agentic-os/owner-projections.json
+          test -z "$(git status --porcelain --untracked-files=all | cut -c 2 | tr -d ' ')"
+      - name: Publish one protected pin review
+        if: steps.candidate.outputs.changed == 'true'
+        working-directory: consumer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.AOS_PIN_PROMOTION_TOKEN }}
+          REVISION: ${{ steps.candidate.outputs.revision }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo 'The scoped AOS pin publisher credential is required' >&2; exit 1; }
+          base=$(git rev-parse HEAD)
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/branches/main" --jq 'select(.protected).commit.sha')" = "$base"
+          test "$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.allow_auto_merge')" = true
+          branch="agent/pin-${REVISION:0:12}-${base:0:12}/site-os-pin"
+          git config user.name 'agentic-os-pin[bot]'
+          git config user.email 'agentic-os-pin[bot]@users.noreply.github.com'
+          gh auth setup-git --hostname github.com
+          tree=$(git write-tree)
+          existing=$(gh pr list --state open --head "$branch" --base main --json number,headRefOid --jq '.[0]')
+          if [[ -n "$existing" ]]; then
+            head=$(jq -er '.headRefOid' <<< "$existing")
+            git fetch --no-tags origin "$head"
+            test "$(git rev-parse "$head^")" = "$base"
+            test "$(git rev-parse "$head^{tree}")" = "$tree"
+            pr=$(jq -er '.number' <<< "$existing")
+          else
+            git switch --create "$branch"
+            git commit -m "Promote Agentic OS pin ${REVISION:0:12}"
+            head=$(git rev-parse HEAD)
+            git push origin "HEAD:refs/heads/$branch"
+            body=$(mktemp)
+            printf 'Promote the protected Agentic OS runtime and owner-action pins to `%s`.\n' "$REVISION" > "$body"
+            pr=$(gh pr create --head "$branch" --base main --title "Promote Agentic OS pin ${REVISION:0:12}" --body-file "$body")
+          fi
+          gh pr merge "$pr" --auto --squash --match-head-commit "$head"

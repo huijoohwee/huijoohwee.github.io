@@ -2,11 +2,11 @@
   "schema": "agentic-gateway/static-pages-release/v1",
   "source": {
     "repository": "huijoohwee/agentic-gateway",
-    "revision": "faab27a5bae87e72faaa2165e4804fb0a22e7e23"
+    "revision": "e07ed9e00cc71e5d9cbe4a0fd43f2929e50bc294"
   },
   "basePath": "/agentic-gateway/",
   "fileCount": 26,
-  "payloadBytes": 734135,
+  "payloadBytes": 729508,
   "files": [
     {
       "path": "connectors/web-app-capabilities.mjs",
@@ -35,8 +35,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 14195,
-      "sha256": "eda729f79bfbea7ea2968a0523348b26682aea107252f4aa8da4b0cb88b8cf42"
+      "bytes": 9568,
+      "sha256": "70177dd526d0275b951ee1fd028d7af270169308cf35d8285fd4705a9fa80e0f"
     },
     {
       "path": "LICENSE",

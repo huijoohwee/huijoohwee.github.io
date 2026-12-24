@@ -1,7 +1,7 @@
 ---
 title: "Agentic Reverse Engineering - Reference Implementation"
 doc_type: "Guidelines Companion"
-version: "0.3.0"
+version: "0.4.0"
 date: "2026-12-24"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -18,7 +18,7 @@ parent_version: "3.6.0"
 
 # Agentic Reverse Engineering — PRD-TAD-ADR-MVP-GTM
 
-**Join**: `AGENTIC-RE-001@0.3.0` · **As of**: 2026-12-24 · **Owner**: Product owner
+**Join**: `AGENTIC-RE-001@0.4.0` · **As of**: 2026-12-24 · **Owner**: Product owner
 
 This joined proposal defines a general capability for understanding an explicitly selected
 application and codebase with available agents. PRD states the outcome; TAD names owners and data
@@ -30,12 +30,12 @@ Product and repository names appear only where an owner or source is cited.
 
 | Join | Value | Bound meaning |
 |---|---|---|
-| Continuity | `AGENTIC-RE-001@0.3.0` | Stable lineage for the one joined artifact; each of PRD, TAD, ADR, MVP, and GTM carries this same revision. |
+| Continuity | `AGENTIC-RE-001@0.4.0` | Stable lineage for the one joined artifact; each of PRD, TAD, ADR, MVP, and GTM carries this same revision. |
 | Context | `CTX-01` | One explicitly selected application, repository root, current revision, data policy, and available capabilities. |
 | Intent | `INT-01` | Produce a reviewable explanation whose claims remain traceable to observed or indexed evidence. |
 | Directives | `DIR-01`–`DIR-04` | Scope explicitly; preserve evidence provenance; expose unsupported layers; keep target effects closed absent authority. |
-| Criteria | `PRD-01`–`PRD-10` | Product requirements and VCCs below; TAD elements and any future RAO work must cite the exact criterion IDs. |
-| Five section roles | PRD `0.3.0`; TAD `0.3.0`; ADR `0.3.0`; MVP `0.3.0`; GTM `0.3.0` | Five addressable sections of one joined artifact, not five separate product identities. |
+| Criteria | `PRD-01`–`PRD-11` | Product requirements and VCCs below; TAD elements and any future RAO work must cite the exact criterion IDs. |
+| Five section roles | PRD `0.4.0`; TAD `0.4.0`; ADR `0.4.0`; MVP `0.4.0`; GTM `0.4.0` | Five addressable sections of one joined artifact, not five separate product identities. |
 
 The shared CID/RAO/SVO meanings remain owned by the authoring contract. This document records one
 joined action as `role=Source-indexing function`, `action=Map selected repository files and return
@@ -135,6 +135,7 @@ execution or release effect.
 | PRD-08 | Scope, processing time, output size, and cost telemetry are visible and bounded. | **VCC-08**: Every limit refusal identifies the exhausted bound; unmeasured tokens, money, or end-to-end savings remain `unknown`. |
 | PRD-09 | Selecting or opening the static Demo creates no model call, remote fetch, or target execution. | **VCC-09**: The demo trace records zero provider calls and zero remote acquisition; any future live run uses the normal explicit execution boundary. |
 | PRD-10 | A capability inspired by an external reference is rebuilt from generic requirements, independent sources and own tests. | **VCC-10**: The rebuild record in [Independent capability rebuild](#independent-capability-rebuild) is complete, the reference-name scan of the change returns no match, and the product works with the reference unreachable. |
+| PRD-11 | A capability that acts through a messaging provider is specified from observed local behavior and the provider's current published rules. | **VCC-11**: The [message channel](#worked-example-a-message-channel) questions each have a check, every provider rule has a source page and read date, and an offline rehearsal makes no provider call. |
 
 ### Success measures and economics
 
@@ -255,11 +256,11 @@ reference informs the requirement. It supplies no code, copy, data, asset, endpo
 |---|---|---|
 | 1. Observe | Anonymous label, date, public surface, action taken and visible result. Keep the name, link and captures outside the repository. | The view needs a sign-in, a bypass or a bulk export. |
 | 2. Generalise | The user's question, the capability that answers it and its failure states, in the product's own words. | The requirement only makes sense by describing the reference's layout or wording. |
-| 3. Assign | The existing owner for source data, algorithm, control, records and product policy. State the gap in each. | An owner already covers it. Reuse that owner and end here. |
-| 4. Source | A separately licensed input with publisher, date, digest, attribution and permitted use. | Rights are unknown. Continue on synthetic input only. |
+| 3. Assign | The existing owner for source data, algorithm, control, records and product policy. Run that owner on representative input and record what it accepts, refuses and drops. State the gap in each. | An owner already covers it. Reuse that owner and end here. |
+| 4. Source | A separately licensed input with publisher, date, digest, attribution and permitted use. | Rights are unknown, or a licence claim conflicts with the project's own files. Continue on synthetic input only. |
 | 5. Build | Original code from published methods. Record what reference material was read. | The only way forward is to translate the reference's source. |
 | 6. Verify | An oracle independent of the reference, such as a brute-force result, a conservation check or a field measurement. | The only check is that the output resembles the reference. |
-| 7. Release scan | Search the change, including fixtures, comments, commit text and lockfiles, for the reference's names and hosts. Keep the search list outside the repository. | Any match. Remove it before review. |
+| 7. Release scan | Search the change, including fixtures, comments, branch names, commit and review text, and lockfiles, for the reference's names and hosts. Confirm that no dependency, link or runtime call reaches it. Keep the search list outside the repository. | Any match. Remove it before review. |
 
 An open-source licence can permit reuse. When the operator forbids copying or dependency, that instruction is
 stricter and applies. Reading a project's public feature description is an observation. Reading its source while
@@ -278,6 +279,32 @@ nearby facilities by category, each with a travel time along streets and a way t
 
 A visible travel time in a reference proves only that a number was displayed. Its network, speed, entrance and
 freshness stay unknown, so it cannot serve as expected output.
+
+#### Worked example: a message channel
+
+The observed pattern was an assistant that lives inside a chat app: a person writes, the product answers, and
+anything with an effect waits for confirmation.
+
+| User question | Generic capability | Failure to show | Check |
+|---|---|---|---|
+| Did it get my message? | Verify the sender's provider, record the message once, then acknowledge | Bad signature; repeated or conflicting delivery; store unavailable | The same signed message sent twice produces one answer |
+| Did it understand me? | Typed request from text, a tapped choice or a shared location, with one clarifying question | Unsupported kind; unclear request | Each input kind reaches the handler with its content intact |
+| Is the answer true? | Facts from the product's own records. A language model may phrase or route, never supply facts | Record missing or changed | Chat, map, list and agent reads return the same IDs and values |
+| Will it act without asking? | Draft, show, confirm, then act once, with undo where possible | Not confirmed; already done; outcome unknown | No effect before confirmation; an unknown outcome is not repeated |
+| Can I stop it or reach a person? | Opt-out and handoff that pause automation | Opted out; waiting for a person | After one confirmation, no automatic reply follows either request |
+| What does it cost or keep? | Reply window, volume cap, spend stop and retention set before sending | Window closed; cap reached; price unknown | Each case withholds the reply and records the reason |
+
+**Provider rules.** A reference shows what one team did. It does not show what the provider permits or charges.
+Read price, reply window, consent, automation and data-use rules on the provider's own pages. Record the page and
+date, and read them again before live use. News coverage is a lead, not a source. Prefer a limit the provider
+enforces over one the product counts, and keep both.
+
+**Evidence levels.** Request built, accepted by the provider, delivered, read and task completed are five separate
+claims. An offline rehearsal supports only the first. A delivery receipt does not show that the person got the
+answer they needed.
+
+**Placement.** One owner holds the channel: signature, message record, reply limits and spend stop. Each product
+supplies its handler, wording and records. A second product reuses the channel and adds only a handler.
 
 ### Invocation and agent boundary
 
@@ -412,7 +439,7 @@ unknowns. The static demo remains no-call and no-execution.
 
 **MVP exit conditions**:
 
-1. VCC-01 through VCC-09, and VCC-10 when an external reference informed the work, have linked results or an explicit unresolved evidence gap.
+1. VCC-01 through VCC-09, VCC-10 when an external reference informed the work, and VCC-11 when a messaging provider is involved, have linked results or an explicit unresolved evidence gap.
 2. One reviewer can trace each example claim to its observation or exact source/parser record.
 3. The output declares selected scope, local/delivered readiness separately, measured cost fields,
    and unsupported surfaces.
@@ -466,7 +493,7 @@ receipts, and a validated buyer path exist.
 | C01 Purpose, customer, and pain | covered | P-01 is an unvalidated hypothesis; no interview evidence | Product owner; recruit investigation users |
 | C02 Market and timing | deferred | Target segment, geography, why-now evidence, TAM/SAM/SOM, and two sizing methods are unvalidated | GTM owner; record sourced discovery ranges and two sizing methods during Phase 0, then revise after interviews before audience handoff |
 | C03 Offer and alternatives | covered | Local evidence workflow is proposed; alternatives not compared with users | Product owner; run manual comparison interviews |
-| C04 Product and experience | covered | J-01/J-02 and VCC-01–10 define the workflow; keyboard, mobile, browser, and offline reach have no acceptance evidence yet | Design owner; include the chosen pilot device and access modes in first-use observation |
+| C04 Product and experience | covered | J-01/J-02 and VCC-01–11 define the workflow; keyboard, mobile, browser, and offline reach have no acceptance evidence yet | Design owner; include the chosen pilot device and access modes in first-use observation |
 | C05 Architecture and data | covered | TAD components, joins, and lifecycle are defined; integration is unproven | Technical owner; reconcile at accepted source revisions |
 | C06 Quality, security, and AI | covered | Read-only, untrusted-input, bounds, and unknown policies are specified; adapter licenses and paid-service quotas are unknown | Security owner; review threat, data-flow, license, and quota evidence |
 | C07 Decisions and tradeoffs | covered | ADR-01 selects local owner composition | Architecture owner; revisit at recovery trigger |

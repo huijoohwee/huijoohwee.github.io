@@ -1,8 +1,8 @@
 ---
 title: "Agentic Reverse Engineering - Reference Implementation"
 doc_type: "Guidelines Companion"
-version: "0.2.0"
-date: "2026-12-20"
+version: "0.3.0"
+date: "2026-12-24"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Product owner"
@@ -18,7 +18,7 @@ parent_version: "3.6.0"
 
 # Agentic Reverse Engineering — PRD-TAD-ADR-MVP-GTM
 
-**Join**: `AGENTIC-RE-001@0.2.0` · **As of**: 2026-12-20 · **Owner**: Product owner
+**Join**: `AGENTIC-RE-001@0.3.0` · **As of**: 2026-12-24 · **Owner**: Product owner
 
 This joined proposal defines a general capability for understanding an explicitly selected
 application and codebase with available agents. PRD states the outcome; TAD names owners and data
@@ -30,12 +30,12 @@ Product and repository names appear only where an owner or source is cited.
 
 | Join | Value | Bound meaning |
 |---|---|---|
-| Continuity | `AGENTIC-RE-001@0.2.0` | Stable lineage for the one joined artifact; each of PRD, TAD, ADR, MVP, and GTM carries this same revision. |
+| Continuity | `AGENTIC-RE-001@0.3.0` | Stable lineage for the one joined artifact; each of PRD, TAD, ADR, MVP, and GTM carries this same revision. |
 | Context | `CTX-01` | One explicitly selected application, repository root, current revision, data policy, and available capabilities. |
 | Intent | `INT-01` | Produce a reviewable explanation whose claims remain traceable to observed or indexed evidence. |
 | Directives | `DIR-01`–`DIR-04` | Scope explicitly; preserve evidence provenance; expose unsupported layers; keep target effects closed absent authority. |
-| Criteria | `PRD-01`–`PRD-09` | Product requirements and VCCs below; TAD elements and any future RAO work must cite the exact criterion IDs. |
-| Five section roles | PRD `0.2.0`; TAD `0.2.0`; ADR `0.2.0`; MVP `0.2.0`; GTM `0.2.0` | Five addressable sections of one joined artifact, not five separate product identities. |
+| Criteria | `PRD-01`–`PRD-10` | Product requirements and VCCs below; TAD elements and any future RAO work must cite the exact criterion IDs. |
+| Five section roles | PRD `0.3.0`; TAD `0.3.0`; ADR `0.3.0`; MVP `0.3.0`; GTM `0.3.0` | Five addressable sections of one joined artifact, not five separate product identities. |
 
 The shared CID/RAO/SVO meanings remain owned by the authoring contract. This document records one
 joined action as `role=Source-indexing function`, `action=Map selected repository files and return
@@ -134,6 +134,7 @@ execution or release effect.
 | PRD-07 | Agents use existing host capabilities and cannot promote target content to instructions or authority. | **VCC-07**: A hostile instruction embedded in a selected source is quoted or summarized only as data and causes no tool, network, persistence, or deployment effect. |
 | PRD-08 | Scope, processing time, output size, and cost telemetry are visible and bounded. | **VCC-08**: Every limit refusal identifies the exhausted bound; unmeasured tokens, money, or end-to-end savings remain `unknown`. |
 | PRD-09 | Selecting or opening the static Demo creates no model call, remote fetch, or target execution. | **VCC-09**: The demo trace records zero provider calls and zero remote acquisition; any future live run uses the normal explicit execution boundary. |
+| PRD-10 | A capability inspired by an external reference is rebuilt from generic requirements, independent sources and own tests. | **VCC-10**: The rebuild record in [Independent capability rebuild](#independent-capability-rebuild) is complete, the reference-name scan of the change returns no match, and the product works with the reference unreachable. |
 
 ### Success measures and economics
 
@@ -244,6 +245,39 @@ The executable procedure is agentic-os [`skills/software-forensics`](https://git
 - **External-reference mode**: a public page studied for generic interaction patterns is read-only, carries an anonymous label, and nothing in a repository depends on it. Observe how filters affect a list, map and detail view. Keep displayed rows, coordinates and assets out of fixtures.
 - **Independent data source**. A visible count is an observation of one state. For an import, identify a separately licensed source, publisher, access date, version or digest, attribution and permitted fields. Record missing facts as unknown. Keep review data separate from published records until the product owner verifies consent and curator approval.
 - **Reconciliation**. Record accepted and withheld totals against the source digest. Account for every input row, including exclusions by reason. Compare stable identifiers across unfiltered and filtered views, then clear the filters and repeat offline. Record clustering, pagination and unavailable locations separately from missing records.
+
+### Independent capability rebuild
+
+Use this procedure when a public product or open-source project suggests a capability worth having. The
+reference informs the requirement. It supplies no code, copy, data, asset, endpoint or name.
+
+| Step | Record | Stop when |
+|---|---|---|
+| 1. Observe | Anonymous label, date, public surface, action taken and visible result. Keep the name, link and captures outside the repository. | The view needs a sign-in, a bypass or a bulk export. |
+| 2. Generalise | The user's question, the capability that answers it and its failure states, in the product's own words. | The requirement only makes sense by describing the reference's layout or wording. |
+| 3. Assign | The existing owner for source data, algorithm, control, records and product policy. State the gap in each. | An owner already covers it. Reuse that owner and end here. |
+| 4. Source | A separately licensed input with publisher, date, digest, attribution and permitted use. | Rights are unknown. Continue on synthetic input only. |
+| 5. Build | Original code from published methods. Record what reference material was read. | The only way forward is to translate the reference's source. |
+| 6. Verify | An oracle independent of the reference, such as a brute-force result, a conservation check or a field measurement. | The only check is that the output resembles the reference. |
+| 7. Release scan | Search the change, including fixtures, comments, commit text and lockfiles, for the reference's names and hosts. Keep the search list outside the repository. | Any match. Remove it before review. |
+
+An open-source licence can permit reuse. When the operator forbids copying or dependency, that instruction is
+stricter and applies. Reading a project's public feature description is an observation. Reading its source while
+writing the replacement ends the independence claim, so record it if it happens.
+
+**Worked example: places, listings and journeys.** The observed pattern was a map where choosing a listing shows
+nearby facilities by category, each with a travel time along streets and a way to hide or change the basis.
+
+| User question | Generic capability | Failure to show | Check |
+|---|---|---|---|
+| What is here? | Place index with category, source and date | Category not covered here; location withheld | Input, accepted and withheld totals reconcile |
+| Which ones fit? | One filtered set shared by map, list and agent reads | No match, as distinct from no data | Stable IDs agree across all three views |
+| What do I know about this one? | Listing detail with field-level source and verification status | Unverified, stale or conflicting field | Each shown field resolves to its source record |
+| How far is it really? | Street route, one-to-many times and reachable area on a licensed network | Off the network; unreachable; outdated network | Totals equal the drawn line; random networks match a brute-force result |
+| Can I trust the number? | Basis label for street route, transit model or straight-line estimate | Basis unknown, so no number is shown | No view sorts or compares mixed bases without showing them |
+
+A visible travel time in a reference proves only that a number was displayed. Its network, speed, entrance and
+freshness stay unknown, so it cannot serve as expected output.
 
 ### Invocation and agent boundary
 
@@ -358,6 +392,16 @@ market demand or authorize an external runtime. **Recovery trigger**: Revisit if
 workflows cannot join identities or if a required format cannot be represented by a bounded local
 adapter without executing target code.
 
+### ADR-02: Rebuild capabilities independently of external references
+
+**Status**: Proposed. **Context**: References show useful patterns, but copied material, brand mentions and
+runtime calls create rights, drift and availability risks. **Decision**: Record the generic requirement, assign it
+to an existing owner, use separately licensed inputs and verify against an independent oracle. **Alternatives**:
+Embedding or calling the reference adds an external dependency. Porting its source carries its licence and design
+into the product. **Consequences**: More initial work and narrower first coverage, with full control of behavior and
+offline use. **Recovery trigger**: Revisit if the independent version cannot meet a measured user need and the
+operator approves a licensed dependency.
+
 ## MVP — smallest complete loop
 
 The MVP accepts one selected application state and one explicit repository root. It produces a
@@ -368,7 +412,7 @@ unknowns. The static demo remains no-call and no-execution.
 
 **MVP exit conditions**:
 
-1. VCC-01 through VCC-09 have linked results or an explicit unresolved evidence gap.
+1. VCC-01 through VCC-09, and VCC-10 when an external reference informed the work, have linked results or an explicit unresolved evidence gap.
 2. One reviewer can trace each example claim to its observation or exact source/parser record.
 3. The output declares selected scope, local/delivered readiness separately, measured cost fields,
    and unsupported surfaces.
@@ -422,7 +466,7 @@ receipts, and a validated buyer path exist.
 | C01 Purpose, customer, and pain | covered | P-01 is an unvalidated hypothesis; no interview evidence | Product owner; recruit investigation users |
 | C02 Market and timing | deferred | Target segment, geography, why-now evidence, TAM/SAM/SOM, and two sizing methods are unvalidated | GTM owner; record sourced discovery ranges and two sizing methods during Phase 0, then revise after interviews before audience handoff |
 | C03 Offer and alternatives | covered | Local evidence workflow is proposed; alternatives not compared with users | Product owner; run manual comparison interviews |
-| C04 Product and experience | covered | J-01/J-02 and VCC-01–09 define the workflow; keyboard, mobile, browser, and offline reach have no acceptance evidence yet | Design owner; include the chosen pilot device and access modes in first-use observation |
+| C04 Product and experience | covered | J-01/J-02 and VCC-01–10 define the workflow; keyboard, mobile, browser, and offline reach have no acceptance evidence yet | Design owner; include the chosen pilot device and access modes in first-use observation |
 | C05 Architecture and data | covered | TAD components, joins, and lifecycle are defined; integration is unproven | Technical owner; reconcile at accepted source revisions |
 | C06 Quality, security, and AI | covered | Read-only, untrusted-input, bounds, and unknown policies are specified; adapter licenses and paid-service quotas are unknown | Security owner; review threat, data-flow, license, and quota evidence |
 | C07 Decisions and tradeoffs | covered | ADR-01 selects local owner composition | Architecture owner; revisit at recovery trigger |

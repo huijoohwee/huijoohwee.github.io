@@ -31,7 +31,7 @@
   },
   "content/agentic-gateway/vendor/agentic-base/record-links.mjs": {
     "owner": "agentic-base",
-    "pin": "dadc550ea021417c21c99691139d801031f62251",
+    "pin": "7b8fd5d01c3dac603267785e650d07299c5ecf3a",
     "source": "src/record-links.mjs"
   }
 }

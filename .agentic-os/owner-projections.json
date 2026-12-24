@@ -16,7 +16,7 @@
   },
   "content/agentic-gateway/shared/annotation-targets.js": {
     "owner": "agentic-design-system",
-    "pin": "6af83a4e676c1ad492c2aeea5fa28381a014fd00",
+    "pin": "1b3125ccd786c15d9adbc9f17ea7be1461e326d9",
     "source": "site/annotation-targets.js"
   },
   "content/agentic-gateway/transfer/browser-files.mjs": {

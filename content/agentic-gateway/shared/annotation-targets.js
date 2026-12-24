@@ -52,10 +52,13 @@ export function assertAnnotationTargets(rootOrOptions = globalThis.document, opt
     if (tag === 'div' || tag === 'span') itemIssues.push('generic-target-element');
     const nativeInteractive = tag === 'button' || tag === 'a' && element.hasAttribute('href')
       || ['details', 'input', 'select', 'textarea', 'summary'].includes(tag) && element.getAttribute('type') !== 'hidden';
+    // SVG groups can expose keyboard-focusable buttons, such as map markers.
+    const svgButton = tag === 'g' && element.namespaceURI === 'http://www.w3.org/2000/svg'
+      && role === 'button' && element.getAttribute('tabindex') === '0';
     const landmark = ['article', 'aside', 'figure', 'footer', 'header', 'main', 'nav'].includes(tag)
       || tag === 'form' && role === 'search'
       || tag === 'section' && (role === 'region' || element.hasAttribute('aria-label') || element.hasAttribute('aria-labelledby'));
-    if (!nativeInteractive && !landmark) itemIssues.push('semantic-target-required');
+    if (!nativeInteractive && !svgButton && !landmark) itemIssues.push('semantic-target-required');
     if (['generic', 'none', 'presentation'].includes(role)) itemIssues.push('presentation-role');
 
     const doc = element.ownerDocument ?? globalThis.document;

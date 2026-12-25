@@ -38,7 +38,9 @@
     "alignment-audit:verify": "cd scripts/alignment-audit && node bin/alignment-audit.mjs bin/alignment-audit/alignment-audit.config.json --mode verify",
     "alignment-audit:test": "cd scripts/alignment-audit && node --test --test-concurrency=2 __tests__/*.test.mjs",
     "venture:joins:check": "node scripts/check-venture-record-joins.mjs",
-    "guideline:pin-drift:report": "node scripts/report-guideline-pin-drift.mjs"
+    "guideline:pin-drift:report": "node scripts/report-guideline-pin-drift.mjs",
+    "precheck": "node node_modules/agentic-os/bin/installed-dependencies.mjs",
+    "pretest": "node node_modules/agentic-os/bin/installed-dependencies.mjs"
   },
   "repository": {
     "type": "git",
@@ -53,7 +55,7 @@
   },
   "homepage": "https://github.com/huijoohwee/huijoohwee.github.io#readme",
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/e0b11902bd463a7b70598e78d3d49cce15d8e3a6",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/02ba4c85d07ff95b30596e78322a7fef5851f216",
     "fast-check": "3.23.2",
     "js-yaml": "4.3.1"
   }

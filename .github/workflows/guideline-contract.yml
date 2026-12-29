@@ -43,7 +43,7 @@ jobs:
       # Agentic OS owns lane and release authority outside candidate-run CI.
       # This job validates only the site's deterministic content contracts.
       - name: Enforce shared owner reuse
-        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@5fcc687ad3845e615f4c403d8bb87a0e69554885
+        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@cd13cce4ea8f0bc6d15b4a3f5a3311a0ced39c68
         with:
           baseline: f924c1f9a6cfb371f9a34fa89bafdd25e8f1bde7
       - name: Materialize deterministic workspace references

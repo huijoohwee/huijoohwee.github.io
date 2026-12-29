@@ -14,6 +14,7 @@
     "guidelines",
     "git-contracts",
     "guideline-map",
+    "alignment-audit",
     "naming",
     "evaluators"
   ],
@@ -82,6 +83,20 @@
         "guidelines/",
         "schema/",
         "scripts/"
+      ],
+      "requires": [],
+      "reuse": "never",
+      "timeoutMs": 240000
+    },
+    {
+      "id": "alignment-audit",
+      "command": [
+        "npm",
+        "run",
+        "alignment-audit:test"
+      ],
+      "inputs": [
+        "scripts/alignment-audit/"
       ],
       "requires": [],
       "reuse": "never",

@@ -76,9 +76,40 @@ test("duplicate ID definitions within or across records have no silent winner", 
   }
 });
 
+test("sheet-qualified workbook addresses are not record identifiers", () => {
+  for (const address of ["Outputs!E12", "Outputs!$E$12", "'Use of funds'!A1:B12", "[model.xlsx]Outputs!H3:H9", "HL_1_runway"]) {
+    const ids = collectRecordIds(`${header()}| 1 | Runway | ${address} |\n`);
+    assert.deepEqual([...ids.cited], [], address);
+  }
+});
+
+test("a workbook address hides no citation beside it", () => {
+  const { failures } = validateRecordJoins(set({ deck: `${header()}| It's under A7 | 'Outputs'!E12, HL9 | E4 |\n` }));
+  assert.deepEqual(failures.map(f => f.detail.split(" ")[1]), ["A7", "E4", "HL9"]);
+});
+
+test("a half-year label is reported even when that hypothesis exists", () => {
+  for (const label of ["H1 2026", "H1 FY26", "H1 FY2026"]) {
+    const { failures } = validateRecordJoins(set({ deck: `${header()}Cash rose in ${label}.\n` }));
+    assert.deepEqual(failures.map(f => [f.type, f.document]), [["unresolvable-reference", "deck"]], label);
+    assert.match(failures[0].detail, /1H/, label);
+  }
+});
+
+test("a half-year written 1H and a dated hypothesis are left alone", () => {
+  for (const text of ["Cash rose in 1H 2026.", "H1 2026-01-05 confirmed.", "Payer | H1 | 2026 |", "H1 20 interviews."]) {
+    const { failures } = validateRecordJoins(set({ deck: `${header()}${text}\n` }));
+    assert.deepEqual(failures.filter(f => f.document === "deck"), [], text);
+  }
+});
+
 test("published record schemas stay aligned across the guideline modules", () => {
   const read = name => readFileSync(new URL(`../../guidelines/${name}`, import.meta.url), "utf8");
   assert.deepEqual(validateRecordSchemas(read), []);
   const drifted = name => name === "business-plan-guidelines.md" ? read(name).replace("| Retrieved / fresh until |", "| Retrieved |") : read(name);
   assert.equal(validateRecordSchemas(drifted)[0].type, "status-conflict");
+  for (const [module, column] of [["financial-model-guidelines.md", "| Display |"], ["pitch-deck-guidelines.md", "| Display text |"]]) {
+    const dropped = name => name === module ? read(name).replace(column, "|") : read(name);
+    assert.deepEqual(validateRecordSchemas(dropped).map(f => [f.type, f.document]), [["unresolvable-reference", module]]);
+  }
 });

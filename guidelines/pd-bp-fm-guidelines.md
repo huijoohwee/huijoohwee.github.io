@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck, Business Plan & Financial Model Module"
 doc_type: "Guidelines Module"
-version: "2.2.4"
-date: "2026-12-19"
+version: "2.2.5"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Projection and ADLC cost ledger contract"
@@ -110,7 +110,7 @@ it is scoped, ordered, written, reconciled, reviewed, delivered and operated.
 ```
 
 **Directives**:
-- Size the market by at least two independent methods, each with a cited population source and its date, and reconcile the gap — `market-size-single-method`
+- Size the market by at least two independent methods, each with a cited population source and its date, and reconcile the gap. A range, average or consensus across published estimates is one method; name any estimate it leaves out and why — `market-size-single-method`
 - Include the open finding set in the broader business risk register; cite evidence and owner for each risk, and its finding type when applicable. A known open `blocker` omitted from risks is `roadmap-scope-silently-dropped`
 - State every milestone's rung from Evidence References — `unproven-claim`
 - Bind delivery/support operations to TAD capacity, the recorded lane topology and ADLC budgets — `gate-order-drift`

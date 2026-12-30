@@ -17,7 +17,7 @@ const HALF_YEAR_PATTERN = /\bH([12]) ((?:[FC]Y ?)?20\d{2}|[FC]Y ?\d{2})(?![\w-])
 const PREFIX_NAMES = Object.freeze({ HL: "headline", H: "hypothesis", E: "experiment", A: "assumption" });
 
 // Fenced examples and placeholder IDs are not records. Inline-code IDs are real citations.
-function recordText(text) {
+export function recordText(text) {
   let fence = null;
   return text.split("\n").filter(line => {
     const marker = /^\s{0,3}(`{3,}|~{3,})(.*)$/.exec(line);

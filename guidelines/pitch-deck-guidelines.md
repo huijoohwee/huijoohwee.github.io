@@ -1,7 +1,7 @@
 ---
 title: "Pitch Deck Guidelines"
 doc_type: "Guidelines Module"
-version: "1.4.0"
+version: "1.5.0"
 date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -395,7 +395,7 @@ adds one row for each.
 ```markdown
 | Slide | Placeholder | Register row | Source | Display text | On-slide label |
 |---|---|---|---|---|---|
-| [n] | [placeholder, table row or chart series] | [1–12] | [HL-id / manifest source] | [exact text shown] | [owner label] |
+| [n, or `all` for text repeated on every slide] | [placeholder, table row or chart series] | [1–12] | [HL-id / manifest source] | [exact text shown] | [owner label] |
 ```
 
 **Artifact-bearing directives**:
@@ -406,6 +406,8 @@ adds one row for each.
 - Show a missing value as a labelled gap with its owner and next check; leftover template instructions, bracketed text or an invented value is `pitch-claim-unsourced`
 - Enlarge footnote and label text that the template sets below the accessibility minimum — `incomplete-delivery-reach`
 - Use the supplied template's colours, type and logo for that variant only, citing the template digest as their source; carrying them into another variant is `duplicate-owner`
+- Have an Evaluator that did not fill the template read the finished file and compare it with the Population Map and Headline Register (reference implementation: `npm run venture:slides:check`). The filler's own checklist, or figures that merely agree from slide to slide, is `unproven-claim`
+- Look at every rendered slide for overlap, clipping and legibility, and inspect whatever the comparison cannot read, such as pictures and notes; record the result. A label present in the file but hidden on the slide leaves the claim unlabelled — `pitch-claim-unsourced`; an uninspected item is `unproven-claim`
 
 ---
 
@@ -492,5 +494,5 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 - [ ] Claim Manifest resolves every headline, number, name, quote and screen, judged by an independent Evaluator; displayed numbers match the model at the same revision
 - [ ] Stage declared from owners' labels; gaps shown; capabilities marked implemented, proposed or deferred; ask sourced with Base and Downside runway
 - [ ] Reveal mode, fallback and runbook recorded; timed rehearsal before the first external delivery
-- [ ] Exports from source with native design tokens; a filled template has a complete Population Map and no content edits of its own; external delivery authorized by a recorded operator instruction across a named Deploy Boundary; private evidence linked, not copied
+- [ ] Exports from source with native design tokens; a filled template has a complete Population Map, no content edits of its own and an independent check of the finished file; external delivery authorized by a recorded operator instruction across a named Deploy Boundary; private evidence linked, not copied
 - [ ] Delivery & Outcome Log row per delivery and change row per revision after a delivered one; outcomes routed to a successor Context; material changes joined before dependent audience use

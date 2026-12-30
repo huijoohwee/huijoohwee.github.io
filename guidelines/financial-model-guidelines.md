@@ -1,7 +1,7 @@
 ---
 title: "Financial Model Guidelines"
 doc_type: "Guidelines Module"
-version: "1.3.0"
+version: "1.3.1"
 date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -133,7 +133,7 @@ plan's financial section cite its IDs.
 
 **Artifact-bearing directives**:
 - Export every number a projection shows through a Headline Register row with value per scenario, unit, period, label and source rows — `pitch-claim-unsourced`
-- Keep the unrounded value in Base, Downside and Upside, and the exact text to show in Display, including rounding and unit. Deck and plan copy Display and never round again — `status-conflict`
+- Keep the unrounded value in Base, Downside and Upside, and the exact text to show in Display, including rounding and unit, with the three scenarios in that order separated by ` / `. Deck and plan copy Display and never round again — `status-conflict`
 - In a workbook, name each exported cell after its row, such as `HL_1_runway`, and cite that name as the source. A bare `HL1` is itself a cell address, so it cannot be a range name, and an address such as `Outputs!E12` identifies no record — `unresolvable-reference`
 - Write half-year periods as `1H 2026`; `H1 2026` reads as hypothesis H1 — `unresolvable-reference`
 - Name on every runway row which definition it uses, either cash over net burn or the first forecast period below the cash floor, as defined in [Statements](./pd-bp-fm-guidelines.md#statements); a third form is `status-conflict`

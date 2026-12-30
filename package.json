@@ -38,6 +38,7 @@
     "alignment-audit:verify": "cd scripts/alignment-audit && node bin/alignment-audit.mjs bin/alignment-audit/alignment-audit.config.json --mode verify",
     "alignment-audit:test": "cd scripts/alignment-audit && node --test --test-concurrency=2 __tests__/*.test.mjs",
     "venture:joins:check": "node scripts/check-venture-record-joins.mjs",
+    "venture:slides:check": "node scripts/check-venture-slides.mjs",
     "guideline:pin-drift:report": "node scripts/report-guideline-pin-drift.mjs",
     "precheck": "node node_modules/agentic-os/bin/installed-dependencies.mjs",
     "pretest": "node node_modules/agentic-os/bin/installed-dependencies.mjs"

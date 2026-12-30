@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Theming & Extensibility Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "2.0.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,225 +11,71 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.0.0"
 ---
 
 # Markdown Slide Theming & Extensibility Module
 
 ## Scope & Ownership
 
-Owns appearance and extension surfaces: diagrams, custom CSS, scoped styling, embedded components, fonts, export, localisation, themes, plugins, and configuration inheritance.
+Owns the look of the deck as a whole, export, template filling and limits. Load it on demand from
+[Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which owns the support table and best practices.
 
-This module is loaded on demand from [Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which keeps the binding rules and the index. It carries one responsibility and stays under the 600-line file budget.
+## Themes
 
----
+| Setting | Effect on screen |
+|---|---|
+| `theme: academic` | Taller header and footer, always shown. `neversink` is an old name for it. Any other name is the default. |
+| `class: text-center` | Adds a class that the application's stylesheet already holds |
+| `frame: default`, `borderless`, `minimal` or `dark`; `framePadding: 24` | Border, shadow and padding around the slide |
 
-## Diagrams: Mermaid (fully supported)
+The exported file always uses the shared design tokens for its colours and one font that every slide editor has. Colours or
+fonts for one deck belong in a branded template, not in the Markdown.
 
-````markdown
-```mermaid
-graph LR
-  A[Start] --> B{Decision}
-  B -->|Yes| C[Action]
-  B -->|No| D[End]
-```
-````
+## Export
 
-**Diagram types:** `graph`, `flowchart`, `sequenceDiagram`, `classDiagram`, `stateDiagram`, `gantt`, `pie`
+In the application, choose **Export → PowerPoint (.pptx)** or **PDF — Landscape**. In a checkout of the slide owner,
+`agentic-graph`, this command works offline and needs no account:
 
----
-
----
-
-## Diagrams: PlantUML (structural only today)
-
-````markdown
-```plantuml
-@startuml
-Alice -> Bob: Request
-Bob --> Alice: Response
-@enduml
-```
-````
-
-**Purpose**: Generates UML diagrams from text syntax
-
----
-
----
-
-## Custom CSS Classes (fully supported where expressed via HTML and CSS classes)
-
-**Framework utilities:**
-```html
-<div class="text-center opacity-50">Centered, semi-transparent</div>
-<div class="grid grid-cols-3 gap-4">Three columns</div>
-<div class="absolute top-10 right-10">Positioned</div>
-```
-
-**Common utilities:** `text-center`, `flex`, `grid`, `absolute`, `relative`, `opacity-*`, `scale-*`
-
----
-
----
-
-## Scoped Styling (structural only today)
-
-```markdown
-<style scoped>
-h1 { color: #667eea; }
-section { background: #1a1a2e; }
-code { font-size: 1.2em; }
-</style>
-
-# Styled Slide
-Content affected by scoped styles
-```
-
-**Scope:** Applies only to current slide, not globally
-
----
-
----
-
-## Embedded Components (structural only today)
-
-**QR Code:**
-```html
-<QRCode value="https://example.com" :size="200" />
-```
-
-**Chart:**
-```html
-<ChartJS type="bar" :data="{
-  labels: ['A', 'B', 'C'],
-  datasets: [{ data: [10, 20, 30] }]
-}" />
-```
-
-**Icons:**
-```html
-<carbon-logo-github />
-<mdi-check-circle class="text-3xl" />
-```
-
----
-
----
-
-## Font Configuration (structural only today)
-
-```yaml
----
-fonts:
-  sans: 'Inter'
-  serif: 'Merriweather'
-  mono: 'Fira Code'
-  provider: 'google'
----
-```
-
-**Providers:** `google`, `local`, `none`
-
----
-
----
-
-## Export Configuration (framework-dependent, structural only)
-
-```yaml
----
-download: true
-exportFilename: presentation
----
-```
-
-**Export commands (framework-dependent):**
 ```bash
-export --format pdf
-export --format png
-export --format pptx
-export --with-clicks
+npm run export:deck -- --source deck.md --out deck.pptx --preview preview
 ```
 
----
+`--comments` includes open review comments. `--preview` writes one picture per slide. Publishing to a cloud account is a
+separate, credentialed command; its runbook lives with that owner.
 
----
+## Fill a branded template
 
-## Multi-language Support (structural only today)
+Keep a finished PowerPoint file as designed and change only what is named:
 
-```yaml
----
-lang: en-US
-# lang: zh-CN
----
-```
-
-**RTL support:**
-```yaml
----
-dir: rtl
-lang: ar
----
-```
-
----
-
----
-
-## Theme Customization (structural only today)
-
-```css
-:root {
-  --primary-color: #667eea;
-  --secondary-color: #764ba2;
-  --text-color: #333333;
-  --background-color: #ffffff;
-  --code-background: #1a1a2e;
-}
-
-.slidev-layout {
-  font-family: 'Inter', sans-serif;
-}
-
-h1 {
-  color: var(--primary-color);
+```json
+{
+  "values": { "Company": "Northwind Robotics" },
+  "shapes": [{ "slide": 2, "shape": "Title 1", "text": "Revenue grew every quarter" }],
+  "pictures": [{ "slide": 3, "shape": "Picture 4", "file": "./team.png", "alt": "The team in March" }]
 }
 ```
 
----
-
----
-
-## Plugin System (framework-dependent, structural only)
-
-```javascript
-// config.js
-export default {
-  plugins: [
-    'plugin-qrcode',
-    'plugin-charts',
-    'plugin-diagrams'
-  ]
-}
+```bash
+npm run export:deck -- --template brand.pptx --fill values.json --out deck.pptx
 ```
 
-**Purpose**: Extends framework capabilities via modular plugins
+- `values` fill `{{Company}}` marks anywhere in slide or notes text, even when the editor has split a mark.
+- `shapes` and `pictures` use the names in PowerPoint's Selection Pane. A new picture is cropped to the old frame.
+- The command lists each mark left empty and each value that matched nothing. Macro-enabled files are refused.
 
----
+## Limits
 
----
+| Item | Limit |
+|---|---|
+| Document | 256,000 characters; 4,096 on one line |
+| Slides | 100, with 200 lines each and 240 characters in a title |
+| Media | 64 files; 50 MB each, 100 MB together; 5 MB for a deck sent to Google |
 
-## Configuration Inheritance (framework-dependent, structural only)
+An export that passes a limit stops and names the line or slide.
 
-```yaml
----
-extends: ./base.md
----
-```
+## Not supported
 
-**Purpose**: Reuses common configuration across multiple presentations
-
-**Effect**: Current file inherits settings from base file, overriding as needed
-
----
+These have no effect in any output: aspect ratio other than 16:9, custom fonts, scoped styles, plug-ins, chart or icon
+tags, QR codes, drawing mode, right-to-left layout, custom heading IDs, class or colour comments, and sizes inside picture
+brackets.

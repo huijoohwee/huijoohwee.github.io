@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Animation & Navigation Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "2.0.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,106 +11,62 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.0.0"
 ---
 
 # Markdown Slide Animation & Navigation Module
 
 ## Scope & Ownership
 
-Owns time-based and interaction-based behaviour: progressive disclosure, inline markers, slide directives, transitions, fragments, speaker notes, keyboard navigation, and drawing mode.
+Owns time and interaction: speaker notes, click steps, transitions, review comments and keys. Load it on demand from
+[Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which owns the support table and best practices.
 
-This module is loaded on demand from [Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which keeps the binding rules and the index. It carries one responsibility and stays under the 600-line file budget.
+## Speaker Notes (partially supported)
 
----
+Write a note as an HTML comment on its own line or lines:
 
-## Click-Based Progressive Disclosure (fully supported in Agentic Graph viewer)
+```markdown
+# Revenue grew every quarter
 
-**Group animation:**
-```html
+<!--
+Open with the fourth quarter. Do not name the customer.
+-->
+```
+
+- The note goes to the notes page of the exported file and never onto the slide or into a PDF.
+- On screen, press `N` in full screen. Support is partial because notes open on the same display the audience sees; there
+  is no separate presenter window.
+- `<!-- notes: … -->` works the same way. A visible line that starts with `Notes:` or `Speaker notes:` is kept private
+  as well, but the export asks for the comment form.
+- `Note:` is ordinary slide text. A comment inside a sentence is hidden and is not a note.
+- `<!-- // … -->` is an author reminder. It appears nowhere.
+
+## Click steps
+
+```markdown
+<v-click>This line appears on the first click.</v-click>
+
 <v-clicks>
 
-- Appears on click 1
-- Appears on click 2
-- Appears on click 3
+- Then this
+- Then this
 
 </v-clicks>
 ```
 
-**Individual control (step-based reveal):**
-```html
-<v-click>Block appears on click</v-click>
+- Steps are numbered through the slide. Set a number with `<v-click at="2">`, for example to reveal two lines together.
+- `<p class="fragment">…</p>` is a step too.
+- Wrap whole lines. A step around part of a line works on screen; the exported file shows that text from the start and
+  reports it.
+- `fragments: false` in the slide or document settings shows everything at once.
+- Steps only reveal. There are no exit, move or emphasis effects.
 
-<v-click at="2">Appears at step 2</v-click>
-```
+## Inline markers
 
-**Agentic Graph semantics:**
-- `<v-click>` blocks are treated as slide fragments.
-- `at="N"` sets the explicit fragment index for ordering.
-- When presentation mode is enabled and fragments are configured, fragments appear as the presenter advances steps.
+`<v-mark type="underline" color="red">text</v-mark>` marks text on screen. Types are `circle`, `underline` and
+`strike-through`; colours are `red` and `yellow`. A marker is a step only when it has `at`. Exported text is plain.
 
----
-
----
-
-## Inline Text Markers (partially supported in Agentic Graph viewer)
-
-```html
-<v-mark color="red">red highlight</v-mark>
-<v-mark color="yellow">yellow highlight</v-mark>
-<v-mark type="circle">circled</v-mark>
-<v-mark type="underline">underlined</v-mark>
-<v-mark type="strike-through">strikethrough</v-mark>
-```
-
-**Colors:** `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `gray`
-
-**Types:** `highlight`, `circle`, `underline`, `strike-through`
-
-**Agentic Graph semantics:**
-- `<v-mark>` blocks participate in fragment stepping like `<v-click>`.
-- Color and type attributes are treated as plain content (no special styling today).
-
----
-
----
-
-## Slide-Specific Directives (partially supported)
-
-**Per-slide YAML:**
-```markdown
----
-layout: center
-class: text-center
-background: #1a1a2e
-transition: fade
-fragments:
-  enabled: true
-  steps: 3
----
-
-Slide content
-
-Additional fragment configuration keys understood by the Agentic Graph viewer:
-- `fragmentTags`: overrides the default fragment tag list (`['v-click', 'v-mark']`).
-- `fragmentClassNames`: overrides the default fragment class list (`['fragment']`).
-- `fragmentSteps` / `fragmentStepCount`: alternative way to specify total steps.
-```
-
-**HTML comments:**
-```markdown
-<!-- _class: lead -->
-<!-- _backgroundColor: #ffffff -->
-<!-- _color: #333333 -->
-
-Slide content
-```
-
----
-
----
-
-## Transition Effects (structural only today)
+## Transitions
 
 ```yaml
 ---
@@ -118,129 +74,41 @@ transition: slide-left
 ---
 ```
 
-**Options:**
-- `none` - No transition
-- `fade` - Crossfade
-- `slide-left` - Slide from right
-- `slide-right` - Slide from left
-- `slide-up` - Slide from bottom
-- `slide-down` - Slide from top
-- `zoom` - Zoom effect
+| Name | Movement |
+|---|---|
+| `none` | No movement |
+| `fade` | Fades in |
+| `slide-left`, `slide-right`, `slide-up`, `slide-down` | Enters moving in that direction |
+| `zoom` | Grows into place |
 
----
+The transition plays when the slide opens, in full screen and in the exported file. An unknown name plays as `fade`.
+Screens set to reduced motion show no transition.
 
----
+## Review comments
 
-## Fragment Animations (fully supported in Agentic Graph viewer)
-
-```html
-<p class="fragment">Default fade-in</p>
-<p class="fragment fade-out">Fade out</p>
-<p class="fragment fade-up">Fade up</p>
-<p class="fragment highlight-red">Highlight red</p>
-<p class="fragment grow">Grow</p>
-<p class="fragment shrink">Shrink</p>
-```
-
-**Ordering:**
-```html
-<p class="fragment" data-fragment-index="1">First</p>
-<p class="fragment" data-fragment-index="2">Second</p>
-```
-
-**Agentic Graph semantics:**
-- Elements with `class="fragment"` are treated as slide fragments.
-- `data-fragment-index="N"` controls the ordering; when omitted, order follows document flow.
-- Fragment visibility is driven by the current presentation “step” within the active slide.
-
-**Agentic Graph-only minimal fragment deck (copy-paste template):**
+Use the document's own comment form: a marked range in the text and an entry in the appendix.
 
 ```markdown
----
-layout: center
-aspectRatio: '16/9'
-fragments:
-  enabled: true
-  steps: 3
----
+Growth is `@comment:c-001`strong`@comment:c-001` this year.
 
-# Demo: Fragments
-
-Intro text (always visible)
-
-<p class="fragment">First fragment (step 1)</p>
-<p class="fragment">Second fragment (step 2)</p>
-
----
-
-# Demo: v-click
-
-<v-click>Appears at step 1</v-click>
-<v-click at="2">Appears at step 2</v-click>
-<v-click at="3">Appears at step 3</v-click>
+<!-- appendix -->
+<!-- comment | id: c-001 | author: A. Hui | text: Check against the ledger. -->
+<!-- /comment -->
+<!-- /appendix -->
 ```
 
----
+An export leaves open comments out and says how many. [Include them](./markdown-slide-theming-extensibility.md#export) for
+a colleague's review. Comments with `resolved: true` are never exported.
 
----
+## Keyboard
 
-## Speaker Notes (partially supported)
+| Key | Action |
+|---|---|
+| Right, Page Down, Space | Next step or slide |
+| Left, Page Up, Shift+Space | Previous step or slide |
+| Home, End | First or last slide |
+| F | Full screen |
+| N | Speaker notes, in full screen |
+| O | Slide list |
 
-**Method 1: HTML comments**
-```markdown
-## Slide Content
-
-<!--
-Speaker notes here
-- Not visible to audience
-- Accessible via presenter mode
--->
-```
-
-**Method 2: Note delimiter**
-```markdown
-## Slide Content
-
-Note:
-- Speaker note line 1
-- Speaker note line 2
-```
-
----
-
----
-
-## Keyboard Navigation (partially supported)
-
-| Action | Keys |
-|--------|------|
-| Next slide | `Space`, `→`, `Page Down` |
-| Previous slide | `←`, `Page Up` |
-| First slide | `Home` |
-| Last slide | `End` |
-| Overview mode | `O`, `Esc` |
-| Speaker view | `S` |
-| Fullscreen | `F`, `F11` |
-| Drawing mode | `D` |
-| Go to slide | `G` |
-
----
-
----
-
-## Drawing Mode (structural only today)
-
-```yaml
----
-drawings:
-  enabled: true
-  persist: false
-  presenterOnly: false
----
-```
-
-**Purpose**: Enables on-slide annotations during presentation
-
-**Activation:** Press `D` key during presentation
-
----
+Keys typed into a text field do not move the deck.

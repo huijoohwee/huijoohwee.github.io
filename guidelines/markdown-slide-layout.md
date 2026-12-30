@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Layout Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "2.0.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,204 +11,104 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.0.0"
 ---
 
 # Markdown Slide Layout Module
 
 ## Scope & Ownership
 
-Owns spatial arrangement: slide separation, column layouts, layout types, backgrounds, aspect ratio, absolute positioning, and grids.
+Owns where things sit on a slide: settings, layouts, columns, metric cards, evidence labels, backgrounds, header and footer. Load it on demand from
+[Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which owns the support table and best practices.
 
-This module is loaded on demand from [Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which keeps the binding rules and the index. It carries one responsibility and stays under the 600-line file budget.
+## Slide settings
 
+Put YAML directly after a slide break and close it with a second break:
+
+````markdown
+---
+layout: center
+transition: zoom
 ---
 
-## Slide Separation and Reordering in Agentic Graph
+# The ask
+````
 
-```markdown
-# Slide 1
+The block belongs to the slide that follows and never shows. Between two breaks it must hold only known settings, so
+ordinary text such as `Price: 12` stays a slide. `---` twice in a row opens a block that may hold any key.
 
----
+| Setting | Values |
+|---|---|
+| `layout` | `default`, `cover`, `intro`, `center`, `two-cols` |
+| `transition` | [Transition names](./markdown-slide-animation.md#transitions) |
+| `background`, `backgroundSize`, `backgroundPosition` | [Backgrounds](#backgrounds) |
+| `fragments` | [Click steps](./markdown-slide-animation.md#click-steps) |
+| `class`, `theme`, `frame`, `framePadding` | [On-screen look](./markdown-slide-theming-extensibility.md#themes) |
+| `authors`, `institution`, `meeting`, `date`, `venue`, `url` | [Header and footer](#header-and-footer) |
 
-# Slide 2
-```
+A slide's own value wins over the document header. A document-level `cover` or `intro` layout applies to the first slide
+only.
 
-**Semantics in Agentic Graph:**
-- Top-of-document YAML frontmatter (`---` … `---` at the very start) is treated as metadata and does not create a slide break.
-- `---` lines that appear outside YAML frontmatter and outside fenced code blocks are treated as slide separators by the Agentic Graph markdown viewer and fullscreen slide gallery.
-- `---` that appear inside fenced code blocks or inside YAML frontmatter are treated as literal content, not slide breaks.
+## Layouts
 
-**Reordering behavior:**
-- The fullscreen Markdown slide gallery sidebar lets you drag thumbnails to change slide order; Agentic Graph rewrites the underlying markdown to match that order so the editor, viewer, and on-disk file stay aligned.
-- Reordering operates on slide-sized chunks, preserving per-slide YAML blocks, notes, and fenced code blocks (including those that contain `---`) as intact units.
-- When Agentic Graph rewrites a deck after reordering, it normalizes slide separators to the form:
+| Layout | Use |
+|---|---|
+| `default` | Title above content. Text sits beside a chart or picture, and below a table, in the exported file. |
+| `cover`, `intro` | Opening slide: large title and subtitle, no header or footer on screen |
+| `center` | Centred title and text for a section or a single statement |
+| `two-cols` | Two equal columns |
 
-  ```markdown
-  <last non-empty line of previous slide>
-  
-  ---
-  
-  <first non-empty line of next slide>
-  ```
+Without a setting, the first slide exports as a cover when it holds a title and at most two short lines. Any other name
+falls back to `default` with a finding.
 
-  enforcing a single blank line before and after each `---` separator.
+## Columns
 
-**Fullscreen frame, zoom, and scroll semantics in Agentic Graph:**
-- The fullscreen slide gallery renders each slide inside a static frame; the frame border, corner radius, and drop shadow do not zoom.
-- The slide content inside the frame can be zoomed and panned for detail inspection, while the frame stays fixed.
-- Mouse wheel or trackpad scroll **inside the frame** scrolls the slide content; it does not trigger zoom.
-- Zoom gestures are modifier-based: holding `Ctrl` (or `Cmd` on macOS) while scrolling zooms; plain scroll without modifiers only scrolls.
+````markdown
+## Before and after
 
----
-
----
-
-## Two-Column Layout: HTML (structural only)
-
-```html
-<div class="two-column">
-<div>
-
-**Left column:**
-- Content A
-- Content B
-
-</div>
-<div>
-
-**Right column:**
-- Content C
-- Content D
-
-</div>
-</div>
-```
-
-**Requires CSS:** `.two-column { display: grid; grid-template-columns: 1fr 1fr; }`
-
----
-
----
-
-## Two-Column Layout: Native (fully supported)
-
-```markdown
----
-layout: two-cols
----
-
-Left column content
+- Manual sorting
 
 ::right::
 
-Right column content
+- Automatic sorting
+````
+
+`::right::` on its own line starts the second column and implies `two-cols`. Each column may hold text, a chart, a table or a picture.
+
+## Metric cards
+
+```markdown
+## Key figures
+
+- **Revenue**: USD 1.2M
+- **Runway**: 9 months
 ```
 
-**Purpose**: Framework-specific delimiter for column splitting
+Two to eight lines of this form, with nothing else on the slide, export as cards. The label may hold 36 characters and
+the value 48.
 
----
+## Evidence label
 
----
-
-## Layout Types (partially supported)
-
-**Common layouts:**
-- `default` - Standard content
-- `cover` - Title slide
-- `intro` - Introduction
-- `center` - Centered content
-- `two-cols` - Two columns
-- `image-right` - Image on right
-- `image-left` - Image on left
-- `quote` - Large quote
-- `fact` - Large number/fact
-- `section` - Section divider
-
----
-
----
-
-## Background Control (fully supported)
-
-**Image:**
-```yaml
----
-background: /path/to/image.jpg
-backgroundSize: cover
-backgroundPosition: center
----
+```markdown
+> Forecast. Source: model 0.2.0, base case.
 ```
 
-**Gradient:**
-```yaml
----
-background: linear-gradient(135deg, #667eea, #764ba2)
----
-```
+In the exported file every `>` line on a slide joins the label at its bottom. Use it for the source and for
+actual, forecast or assumption.
 
-**Color:**
-```yaml
----
-background: '#1a1a2e'
----
-```
-
----
-
----
-
-## Aspect Ratio Configuration (fully supported)
+## Backgrounds
 
 ```yaml
 ---
-aspectRatio: '16/9'   # Widescreen (default)
-# aspectRatio: '4/3'  # Standard
-# aspectRatio: '16/10' # Wide
+background: '#14213d'
 ---
 ```
 
-**Purpose**: Controls slide dimensions for target display
+Use a hex, `rgb()` or `hsl()` colour, a `linear-gradient(…)`, or a picture path. Quote any value that contains `#`;
+unquoted, YAML drops it as a comment. A dark colour or gradient turns exported text light. On screen, set light text with
+`class`. Other gradient types show on screen but not in the exported file.
 
----
+## Header and footer
 
----
-
-## Absolute Positioning (fully supported where expressed via HTML classes)
-
-```html
-<div class="absolute top-0 left-0">
-  Top-left corner
-</div>
-
-<div class="absolute bottom-0 right-0">
-  Bottom-right corner
-</div>
-
-<div class="absolute top-50% left-50% transform -translate-x-50% -translate-y-50%">
-  Center
-</div>
-```
-
----
-
----
-
-## Grid Layouts (fully supported where expressed via HTML classes)
-
-```html
-<div class="grid grid-cols-3 gap-4">
-  <div>Column 1</div>
-  <div>Column 2</div>
-  <div>Column 3</div>
-</div>
-
-<div class="grid grid-cols-2 grid-rows-2 gap-2">
-  <div>Cell 1</div>
-  <div>Cell 2</div>
-  <div>Cell 3</div>
-  <div>Cell 4</div>
-</div>
-```
-
----
+`authors`, `institution`, `meeting`, `date`, `venue` and `url` fill the on-screen header and footer. All but `url` join
+the exported footer after the revision stamp. Page numbers appear in both.

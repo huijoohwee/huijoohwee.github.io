@@ -1,221 +1,141 @@
 ---
 title: "Markdown Slide Text & Structure Module"
 doc_type: "Guidelines Module"
-version: "1.0.1"
-date: "2026-12-06"
+version: "2.0.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
 local_rung: "spec-complete"
 delivered_rung: "undocumented"
 lane: "authoring"
-universal_scope: true
-provider_neutral: true
-runtime_readiness_policy: "fail-closed"
-lifecycle_status: "proposed"
+universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.0.0"
 ---
 
 # Markdown Slide Text & Structure Module
 
 ## Scope & Ownership
 
-Owns the prose-level features: frontmatter configuration, text styling, lists, footnotes, headings, tables, blockquotes, rules, links, and images.
+Owns what a slide contains: breaks, the document header, headings, text, lists, tables, pictures, video and footnotes. Load it on demand from
+[Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which owns the support table and best practices.
 
-This module is loaded on demand from [Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which keeps the binding rules and the index. It carries one responsibility and stays under the 600-line file budget.
+## Slide breaks
+
+A line that is exactly `---` starts a slide:
+
+````markdown
+# First slide
+
+Text
 
 ---
 
-## Frontmatter Configuration (reference implementation — slide viewer)
+# Second slide
+````
+
+- Leave a blank line above the break. Text directly above it reads as a heading in other Markdown tools.
+- A document without any break starts a slide at each `#` and `##` heading. Once it has one break, headings no longer
+  start slides.
+- Breaks inside code fences and comments do not count. `***`, `___` and longer dash lines draw a rule instead.
+- A slide with no text, notes or settings is dropped, so a trailing break does no harm.
+
+## Document header
+
+A YAML block at the top of the file sets values for the whole deck:
 
 ```yaml
 ---
-theme: default
-background: /cover.jpg
-class: text-center
-transition: slide-left
-layout: cover
-aspectRatio: '16/9'
-lang: en-US
-mermaid: |
-  graph LR
-    A[Start] --> B[End]
+title: "Board update"
+continuity_id: "SAMPLE-VENTURE"
+version: "0.2.0"
+transition: fade
+authors: ["A. Hui", "B. Tan"]
+meeting: "Board"
 ---
 ```
 
-**Purpose**: Configures presentation-wide settings via YAML metadata block
+`continuity_id` and `version` together stamp `SAMPLE-VENTURE@0.2.0` in the footer of every exported slide. Without
+both, no stamp appears. The [layout module](./markdown-slide-layout.md#slide-settings) lists the settings a slide can change.
 
-**Common keys**: `theme`, `background`, `class`, `transition`, `layout`, `aspectRatio`, `lang`
+## Headings
 
-**Academic / Metadata keys (fully supported):**
-- `authors`: List of authors (string or array)
-- `meeting`: Conference or meeting name
-- `date`: Presentation date
-- `venue`: Presentation venue
-- `institution`: Institution or organization name (displays in footer)
-- `url`: Link to paper or project
-- `theme`: Theme style (e.g., `default`, `academic`)
-- `mermaid`: Global mermaid diagram definition (string)
+The first heading is the slide title. Later headings on the same slide are bold lines. A slide without a heading uses
+its first short paragraph as the title.
 
-**Effect**: When these keys are present, a persistent footer is rendered on slides (except `cover` and `intro` layouts).
-- **Default Theme**: Meeting/Venue/Institution/Date (Left), Authors/URL (Right), Page Numbers (Right).
-- **Academic Theme** (`theme: academic`): Meeting + Authors (Left), Institution/Venue + Page X / Y (Right).
+Heading links use the heading text. A custom ID such as `{#my-id}` is not read by the viewer and shows as text.
 
----
+## Text styling
 
-## Text Styling (fully supported)
+`**bold**`, `*italic*`, `~~struck~~`, `==marked==`, `` `code` ``, `H~2~O`, `x^2^` and `[link](https://example.com)` work.
+Exported links open only `http`, `https` and `mailto` addresses. Lines without a blank line between them join into one
+paragraph; end a line with two spaces to keep the break.
 
-**Bold:** `**text**` → **text**  
-**Italic:** `*text*` → *text*  
-**Bold+Italic:** `***text***` → ***text***  
-**Underline:** `<u>text</u>` → <u>text</u>  
-**Highlight:** `==text==` or `<mark>text</mark>` → <mark>text</mark>  
-**Strikethrough:** `~~text~~` → ~~text~~  
-**Subscript:** `~text~` → <sub>text</sub>  
-**Superscript:** `^text^` → <sup>text</sup>  
-**Code:** `` `text` `` → `text`
-
-**Custom span:**
-```html
-<span class="custom-class">styled text</span>
-```
-
----
-
-## Lists (fully supported)
-
-**Unordered:**
-```markdown
-- Item one
-- Item two
-  - Nested item
-```
-
-**Ordered:**
-```markdown
-1. Step one
-2. Step two
-```
-
-**Task:**
-```markdown
-- [x] Completed
-- [ ] Pending
-```
-
----
-
-## Footnotes (fully supported)
+## Lists
 
 ```markdown
-Here is a footnote reference[^1].
-
-[^1]: This is the footnote content.
+- Point
+  - Detail, indented by two spaces
+1. First step
+2. Second step
+- [x] Done
+- [ ] Open
 ```
 
-**Purpose**: Add citations or additional context at the bottom of the slide/document.
-
----
-
-## Headings and IDs (fully supported)
+## Tables
 
 ```markdown
-# Heading Level 1 {#custom-id}
-## Heading Level 2
-[Link Text](#headings-and-ids-fully-supported)
+| Measure | Base | Downside |
+| :--- | ---: | ---: |
+| Runway | 9 months | 6 months |
 ```
 
-**Auto-generated IDs**: Headings automatically get IDs derived from their text (kebab-case).
-**Custom IDs**: Specify an explicit heading anchor with `{#[id]}` syntax where the renderer supports it.
-**Linking**: Reference a heading anchor with standard `#anchor` link syntax as shown above.
+`---:` aligns right and `:---:` centres in the exported file. Write `\|` for a bar inside a cell.
 
----
-
-## Tables (fully supported)
+## Pictures
 
 ```markdown
-| Column A | Column B | Column C |
-|----------|----------|----------|
-| Data 1   | Data 2   | Data 3   |
-| Data 4   | Data 5   | Data 6   |
+![Robot arm sorting parcels](./arm.png)
+
+<img src="./arm.png" alt="Robot arm sorting parcels" width="320" height="180">
+
+<figure>
+<img src="./arm.png" alt="Robot arm sorting parcels">
+<figcaption>Source: site test, March 2026</figcaption>
+</figure>
 ```
 
-**Alignment:** `:---` (left), `:---:` (center), `---:` (right)
+- The text in brackets is the description for people who cannot see the picture. Always write it.
+- Paths are relative to the document. An export reads local PNG, JPEG and GIF files below the project folder. It never
+  downloads a picture; a missing one shows its description and a finding.
+- Set a size with `width` and `height` on `<img>`. Sizes or positions inside the brackets of `![…](…)` are not read.
 
-**Example:**
-```markdown
-| Metric | Before | After |
-|:-------|-------:|:-----:|
-| Speed  | 3.2s   | 0.8s  |
-```
-
----
-
-## Blockquotes (fully supported)
+## Video
 
 ```markdown
-> Single-line quote
-
-> **Multi-line quote:**
->
-> - Point one
-> - Point two
-> - Point three
+<video src="./demo.mp4" poster="./frame.png" title="Two-minute demo" controls></video>
 ```
 
-**Purpose**: Highlights citations, callouts, or emphasized content blocks
+Add `autoplay`, `loop` or `muted` when needed. `![video Two-minute demo](./demo.mp4)` also works, without a poster. An
+online video address on its own line embeds on screen and becomes a link in the exported file.
 
----
-
-## Horizontal Rules (fully supported)
+## Callouts
 
 ```markdown
----
+> [!warning] Forecast
+> Not yet reviewed.
 ```
 
-**Purpose**: Separates slides or sections depending on framework configuration
+`> [!note+]` opens unfolded on screen and `> [!note-]` opens folded. In an exported file a callout joins the
+[evidence label](./markdown-slide-layout.md#evidence-label).
 
-**Alternative syntax:**
-```markdown
-***
-___
-```
-
----
-
-## Links (fully supported)
+## Footnotes
 
 ```markdown
-[Link text](https://example.com)
-[Link with title](https://example.com "Tooltip text")
+Growth reached 63%[^1].
+
+[^1]: Model, tab "Scenarios", row 14.
 ```
 
-**Auto-linking:**
-```markdown
-<https://example.com>
-```
-
----
-
-## Images (fully supported)
-
-**Basic:**
-```markdown
-![Alt text](path/to/image.jpg)
-```
-
-**With size attributes:**
-```markdown
-![width:200px](image.jpg)
-![w:50%](image.jpg)
-```
-
-**Background image:**
-```markdown
-![bg](background.jpg)
-![bg right](split.jpg)
-![bg left:40%](split.jpg)
-```
-
----
+The note appears on the slide that cites it, wherever the document defines it.

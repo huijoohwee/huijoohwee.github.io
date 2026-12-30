@@ -1,32 +1,32 @@
 {
   "content/agentic-gateway/connectors/web-app-capabilities.mjs": {
     "owner": "agentic-gateway",
-    "pin": "c297023cffe5e0ae7514c6d556711816397b843c",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204",
     "source": "connectors/web-app-capabilities.mjs"
   },
   "content/agentic-gateway/connectors/web-app-manifest.mjs": {
     "owner": "agentic-gateway",
-    "pin": "c297023cffe5e0ae7514c6d556711816397b843c",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204",
     "source": "connectors/web-app-manifest.mjs"
   },
   "content/agentic-gateway/resolver.mjs": {
     "owner": "agentic-gateway",
-    "pin": "c297023cffe5e0ae7514c6d556711816397b843c",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204",
     "source": "resolver.mjs"
   },
   "content/agentic-gateway/shared/annotation-targets.js": {
     "owner": "agentic-design-system",
-    "pin": "0602ffaa0acb4b1d44baaa2d4c9b738db8c6a315",
+    "pin": "35940653277c12386dc2fc6cd2e78891c62bc216",
     "source": "site/annotation-targets.js"
   },
   "content/agentic-gateway/transfer/browser-files.mjs": {
     "owner": "agentic-gateway",
-    "pin": "c297023cffe5e0ae7514c6d556711816397b843c",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204",
     "source": "transfer/browser-files.mjs"
   },
   "content/agentic-gateway/transfer/record-export.mjs": {
     "owner": "agentic-gateway",
-    "pin": "c297023cffe5e0ae7514c6d556711816397b843c",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204",
     "source": "transfer/record-export.mjs"
   },
   "content/agentic-gateway/vendor/agentic-base/record-links.mjs": {

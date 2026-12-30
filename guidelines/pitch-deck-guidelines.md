@@ -1,8 +1,8 @@
 ---
 title: "Pitch Deck Guidelines"
 doc_type: "Guidelines Module"
-version: "1.3.2"
-date: "2026-12-19"
+version: "1.4.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Pitch deck authoring and delivery contract"
@@ -373,10 +373,39 @@ the audience.
 
 **Artifact-bearing directives**:
 - Author the deck as diffable source in the selected render profile and treat PDF, image or video exports as projections of it; an export with no source is `unguided-artifact`
-- Resolve colour, type and identity from the native design contract; a deck-local palette or font set is `duplicate-owner`
+- Resolve colour, type and identity from the native design contract, or from a supplied template under the [template population profile](#template-population-profile); a deck-local palette or font set is `duplicate-owner`
 - Meet the [accessibility and reach](./design-theme-contract.md#accessibility-and-reach) obligations on every export — contrast, minimum text size, alt text for images and charts, reading order, captions for captured Reveals — and name the target surfaces (room display, laptop, phone for sent variants); a gap is `incomplete-delivery-reach`
 - Keep diagrams as source under the [diagram companions](./prd-tad-adr-mvp-gtm-diagram-guidelines.companion.md); their findings apply unchanged
 - Stamp the cover and footer with `continuity_id@revision`, variant, date and confidentiality class — `artifact-naming-noncompliant`
+
+### Template population profile
+
+Use this profile when an audience or brand owner requires its own office slide template. It fills that
+template from the deck source. The filled file is an export, so every obligation above still applies.
+
+| Needed before filling | Owner | If missing |
+|---|---|---|
+| Template file and its digest | audience or brand owner | render with the default profile; never imitate the template |
+| Claim Manifest resolved for the variant | [Claim Manifest](#claim-manifest) | do not start |
+| Headline Register at the same revision | [Headline Register](./financial-model-guidelines.md#headline-register) | show each affected number as a gap |
+
+The manifest holds one row per slide. A template has many placeholders per slide, so the Population Map
+adds one row for each.
+
+```markdown
+| Slide | Placeholder | Register row | Source | Display text | On-slide label |
+|---|---|---|---|---|---|
+| [n] | [placeholder, table row or chart series] | [1–12] | [HL-id / manifest source] | [exact text shown] | [owner label] |
+```
+
+**Artifact-bearing directives**:
+- Change a claim in the manifest or a number in the model, then fill the template again; wording or a value edited only in the filled file is `duplicate-owner`. Position, size and line-break fixes may be made in the file when they are recorded for the next fill
+- Give every filled placeholder, table row and chart series a Population Map row; content with no row is `pitch-claim-unsourced`
+- Copy Display text exactly from the Headline Register or manifest; a value re-rounded, rescaled or merged into a range by the template's or tool's own conventions is `status-conflict`
+- Map each template section to a register role. Remove a section no role covers, such as comparable deals or an implied valuation, unless the plan or model already owns its numbers and an appendix hosts it — `pitch-claim-unsourced`
+- Show a missing value as a labelled gap with its owner and next check; leftover template instructions, bracketed text or an invented value is `pitch-claim-unsourced`
+- Enlarge footnote and label text that the template sets below the accessibility minimum — `incomplete-delivery-reach`
+- Use the supplied template's colours, type and logo for that variant only, citing the template digest as their source; carrying them into another variant is `duplicate-owner`
 
 ---
 
@@ -463,5 +492,5 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 - [ ] Claim Manifest resolves every headline, number, name, quote and screen, judged by an independent Evaluator; displayed numbers match the model at the same revision
 - [ ] Stage declared from owners' labels; gaps shown; capabilities marked implemented, proposed or deferred; ask sourced with Base and Downside runway
 - [ ] Reveal mode, fallback and runbook recorded; timed rehearsal before the first external delivery
-- [ ] Exports from source with native design tokens; external delivery authorized by a recorded operator instruction across a named Deploy Boundary; private evidence linked, not copied
+- [ ] Exports from source with native design tokens; a filled template has a complete Population Map and no content edits of its own; external delivery authorized by a recorded operator instruction across a named Deploy Boundary; private evidence linked, not copied
 - [ ] Delivery & Outcome Log row per delivery and change row per revision after a delivered one; outcomes routed to a successor Context; material changes joined before dependent audience use

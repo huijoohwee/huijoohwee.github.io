@@ -1,8 +1,8 @@
 ---
 title: "Financial Model Guidelines"
 doc_type: "Guidelines Module"
-version: "1.2.2"
-date: "2026-12-19"
+version: "1.3.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Financial model construction and operation contract"
@@ -126,14 +126,16 @@ The Headline Register is the only export surface. The deck's economics and tract
 plan's financial section cite its IDs.
 
 ```markdown
-| HL-id | Row | Base | Downside | Upside | Unit | Period / window | Actual or forecast | Label | Source rows | Consumers |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HL1 | [runway months to cash floor] | [n] | [n] | [n] | months | [from YYYY-MM] | forecast | [label] | [statement / schedule rows] | [deck slide / plan section] |
+| HL-id | Row | Base | Downside | Upside | Display | Unit | Period / window | Actual or forecast | Label | Source rows | Consumers |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HL1 | [runway months to cash floor] | [n] | [n] | [n] | [exact text per scenario] | months | [from YYYY-MM] | forecast | [label] | [statement / schedule rows] | [deck slide / plan section] |
 ```
 
 **Artifact-bearing directives**:
 - Export every number a projection shows through a Headline Register row with value per scenario, unit, period, label and source rows — `pitch-claim-unsourced`
-- Keep display rounding and period in the register so deck and plan show the same value — `status-conflict`
+- Keep the unrounded value in Base, Downside and Upside, and the exact text to show in Display, including rounding and unit. Deck and plan copy Display and never round again — `status-conflict`
+- In a workbook, name each exported cell after its row, such as `HL_1_runway`, and cite that name as the source. A bare `HL1` is itself a cell address, so it cannot be a range name, and an address such as `Outputs!E12` identifies no record — `unresolvable-reference`
+- Write half-year periods as `1H 2026`; `H1 2026` reads as hypothesis H1 — `unresolvable-reference`
 - Name on every runway row which definition it uses, either cash over net burn or the first forecast period below the cash floor, as defined in [Statements](./pd-bp-fm-guidelines.md#statements); a third form is `status-conflict`
 - Show undefined or `unverified` ratios as labelled text in the register, never as a number — `financial-assumption-unsourced`
 - List every consumer; a revision that changes a headline triggers regeneration of each consumer — `stale-evidence`
@@ -272,7 +274,7 @@ Severity follows the Finding Enumeration unless a rule states it inline.
 
 - [ ] Joined to `continuity_id@revision` and stamped on every output; six layers present, every value entering through Inputs with an A-id; one unit, sign convention, cadence and formula per row
 - [ ] Inputs sourced from owners, missing inputs flagged and never zero; low, base and high values for every headline-driving input
-- [ ] Headline Register exports every projected number with scenario values, unit, period, label and consumers, recomputed by an independent check; runway rows name their definition
+- [ ] Headline Register exports every projected number with scenario values, display text, unit, period, label and consumers, recomputed by an independent check; runway rows name their definition
 - [ ] Scenarios switch inputs only; Downside evidence-based; sensitivities ranked; break-even basis defined; cash-floor breaches tied to dated contingencies; free-quota and zero-spend constraints binding
 - [ ] Actuals imported from evidence at a cut-off with the forecast frozen, variance explained and re-forecast as a successor; ledger ingested by receipt ID with unknowns labelled
 - [ ] Views derived from one revision, sends authorized; model text-diffable and recomputable by a second party; Evaluator recomputation and domain-reviewer evidence recorded

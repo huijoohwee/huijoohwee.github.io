@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Code & Math Module"
 doc_type: "Guidelines Module"
-version: "1.0.0"
-date: "2026-08-20"
+version: "2.0.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,118 +11,65 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "1.0.0"
+parent_version: "2.0.0"
 ---
 
 # Markdown Slide Code & Math Module
 
 ## Scope & Ownership
 
-Owns code presentation and mathematical notation on slides.
+Owns fenced content: code, charts, diagrams, maps and formulas. Load it on demand from
+[Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which owns the support table and best practices.
 
-This module is loaded on demand from [Markdown Slide Styling Guidelines](./markdown-slide-styling-guidelines.md), which keeps the binding rules and the index. It carries one responsibility and stays under the 600-line file budget.
-
----
-
-## Code Blocks (fully supported as static code)
-
-**Basic:**
-````markdown
-```javascript
-function example() {
-  return 42;
-}
-```
-````
-
-**With language hint:**
-````markdown
-```python
-def calculate(x):
-    return x * 2
-```
-````
-
-**Supported languages:** `javascript`, `python`, `java`, `cpp`, `go`, `rust`, `sql`, `bash`, `css`, `html`, `json`, `yaml`, `markdown`
-
----
-
----
-
-## Code: Line Highlighting (structural only today)
+## Code
 
 ````markdown
 ```js {1,3-5}
-const a = 1;     // Highlighted
-const b = 2;
-const c = 3;     // Highlighted
-const d = 4;     // Highlighted
-const e = 5;     // Highlighted
+const a = 1
 ```
 ````
 
-**Progressive steps:**
+Name the language after the fence. `{1,3-5}` marks lines on screen. Stepped marks such as `{1|3-5}` and line-number
+options have no effect. The exported file shows plain fixed-width text.
+
+On screen, one **Beside / Inline / Render** switch sets how every block shows its notes or its drawn result.
+
+## Charts
+
+Bar and line charts use one fence. `bar` and `line` rows can be mixed:
+
 ````markdown
-```js {1|3-5|all}
-// Step 1: line 1
-// Step 2: lines 3-5
-// Step 3: all lines
+```mermaid
+xychart-beta
+title "Revenue, 2026"
+x-axis "Quarter" [Q1, Q2, Q3, Q4]
+y-axis "USD k" 0 --> 120
+bar "Actual" [42, 58, 71, 104]
+line "Plan" [40, 60, 70, 90]
 ```
 ````
 
----
+Add `horizontal` after `xychart-beta` for sideways bars. A pie chart lists its parts:
 
----
-
-## Code: Advanced Features (structural only today)
-
-**Line numbers:**
 ````markdown
-```python {lines:true}
-def example():
-    pass
+```mermaid
+pie showData title Use of funds
+"Engineering" : 55
+"Sales" : 45
 ```
 ````
 
-**Diff syntax:**
-````markdown
-```diff
-- removed_line()
-+ added_line()
-  unchanged_line()
-```
-````
+- The exported chart is native: its numbers sit in a workbook that opens with **Edit data**.
+- Name every series and put the unit in the axis title. The title and series names form the text description.
+- Bars start at zero unless `y-axis` states a range. Say on the slide when a range does not start at zero.
+- A chart takes at most 100 categories and 12 series. A chart the export cannot read keeps its source text and is reported.
 
-**Editable code:**
-````markdown
-```js {monaco}
-const editable = true;
-```
-````
+## Diagrams and maps
 
----
+Other `mermaid` diagrams and `geojson` fences are drawn on screen and in the PDF. The exported file shows their source
+text with a finding. For an exported deck, use a picture of the diagram with a description.
 
----
+## Formulas
 
-## Math: LaTeX (structural only today)
-
-**Inline:** `$E = mc^2$` renders inline equation
-
-**Block:**
-```markdown
-$$
-\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
-$$
-```
-
-**Matrix:**
-```markdown
-$$
-\begin{bmatrix}
-a & b \\
-c & d
-\end{bmatrix}
-$$
-```
-
----
+`$E = mc^2$` in a line and `$$x^2 + y^2$$` on one line are drawn on screen. Keep a formula on one line. The exported file
+shows its source text. Write an amount as `USD 5`, since two `$` signs on a line can read as a formula.

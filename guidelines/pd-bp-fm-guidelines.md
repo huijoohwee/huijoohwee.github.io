@@ -1,7 +1,7 @@
 ---
 title: "Pitch Deck, Business Plan & Financial Model Module"
 doc_type: "Guidelines Module"
-version: "2.2.5"
+version: "2.3.0"
 date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -146,10 +146,16 @@ published and operated against actuals.
 
 ### Measurement basis and horizon
 
-Declare currency, FX date if used, period cadence, opening balances, model horizon, accounting basis,
-actuals cut-off and source revision. Show monthly cash for at least the first 12 months; extend through
+Declare country, currency, FX date if used, financial-year end, business time zone, period cadence, opening
+balances, model horizon, accounting basis, actuals cut-off and source revision. Resolve quarters and
+year-to-date from the declared financial-year end, and assign each transaction to a date in the business
+time zone. Show monthly cash for at least the first 12 months; extend through
 the next funding/viability milestone and justify the later cadence. This is a planning model, not a
 jurisdiction-independent accounting policy.
+
+When a dated payment such as payroll is at risk, add a 90-day view beside the monthly plan: the opening
+balance and its date, receipts and payments by due date, and the lowest balance reached. Keep its low
+figure at or below the expected one, also when net cash is negative. It does not replace the Downside scenario.
 
 Keep **bookings**, **billings**, **recognized revenue**, **collected cash**, **refunds** and **taxes
 collected for others** on distinct rows. Forecasts never become actuals because a scenario was accepted.
@@ -158,6 +164,29 @@ and earned invoiced revenue may be receivable. First-dollar validation requires 
 payment evidence, excluding financing, internal transfers and test payments. Preserve the existing
 `revenue-recognized-unpaid` finding name for unsupported revenue/cash or traction claims; it does not
 prohibit a properly supported accrual receivable.
+
+### Operating Evidence Intake
+
+Quotes, payments, ledgers, sales pipelines, ad accounts and periodic business reports supply evidence for
+this record. Enter each item once, in the row it supports.
+
+| Item received | Record as | Never as |
+|---|---|---|
+| Accepted quote or signed order | Signed order (booking) | Recognized revenue or collected cash |
+| Deposit or prepayment received | Collected cash and a customer advance until delivery | Revenue without delivery evidence |
+| Quote won or lost, with its price and reason | Willingness-to-pay evidence in GTM, with count and period | Proven demand from one result |
+| Payout or settlement total | Collected cash, with fees, refunds and taxes collected for others on their own rows | Recognized revenue |
+| Unpaid invoices by age | Receivables, and an observed input for collection lag | Collected cash |
+| Open pipeline value | Forecast input, `unverified` | Signed orders |
+| Revenue claimed by an ad account | The account's claim, `unverified` | Collected cash, or proof that the spend paid back |
+| Status colour or default threshold | A prompt to review | Evidence of viability |
+
+**Directives**:
+- Record the source, period, cut-off and currency of every figure. Take each total from one named source, so a sale seen in a shop, a processor and a ledger counts once — `financial-assumption-unsourced`
+- Label partial periods, shortened lists and figures a source could not supply. They stay unknown under [Input Provenance](./financial-model-guidelines.md#input-provenance) — `financial-assumption-unsourced`
+- Divide only by a base the numerator can affect. Compare ad spend with sales from the channel it reached, and judge the result on contribution, not revenue: three of revenue per one of spend loses money at a 25% margin — `financial-assumption-unsourced`
+- Treat a periodic owner report as an internal view. A version for a board or investor follows the [Board Pack Guidelines](./board-pack-guidelines.md) and step 4 of the [Projection Contract](#projection-contract) — `ungated-promotion`
+- Keep customer names, quotes and ledgers in private storage outside any published repository, and cite them by Evidence Reference under [Metrics That Decide](./lean-startup-guidelines.md#metrics-that-decide) — `deploy-boundary-breach`
 
 ### Assumption Register
 
@@ -230,7 +259,7 @@ A discovery sketch may defer statements with an owner and trigger, but cannot cl
 model. Pre-revenue status alone does not remove opening cash, founder capital or other balances.
 ```
 
-The first runway form is the one computed in agentic-commerce-os `public/local-first/planning-model.js`; the second is the stricter bound when a floor is set.
+Net burn is operating burn plus capital spend, before financing. The first runway form is the one computed in agentic-commerce-os `public/local-first/planning-model.js`; the second is the stricter bound when a floor is set. A runway figure from any other source names its formula before use.
 
 ### Use of funds and capitalization
 
@@ -245,6 +274,15 @@ The first runway form is the one computed in agentic-commerce-os `public/local-f
 ```
 
 Roadmap phases are board cycles (PRD PAG-065). Record each spend decision with its expected metric, a review date and, when postponed, `defer` with a trigger date and owner. At the review date compare expected with actual, judging the decision apart from the outcome.
+
+### Valuation
+
+Add a valuation only when a named decision needs one, such as an equity ask, a purchase or a sale. Treat it as a scenario calculation from registered assumptions.
+
+- Register the discount rate, the growth after the horizon and the end value with A-ids, sources and low, base and high values — `financial-assumption-unsourced`
+- State the discount rate and its period beside every present value, and the share of the total that comes from the end value — `financial-assumption-unsourced`
+- Show the range across the Scenario Set, never one figure alone — `scenario-set-incomplete`
+- Name the reviewer before it reaches an audience. It is a calculation, not a price, an offer or advice — `human-gate-unstated`
 
 ### ADLC Cost Ledger
 
@@ -298,6 +336,9 @@ Record named checks and results at the model revision, including:
 6. Define break-even (operating, contribution or cash) and report `not reached within horizon` when
    appropriate. Report burn multiple (net burn / net new recurring revenue) and forecast against actual growth. Rank sensitivities by impact, include downside combined-driver stress, and tie cash-floor
    breach to a dated contingency, owner and next decision.
+7. In a workbook, name the currency and state how percentages are stored, such as 0.25 for 25%. Every
+   calculated cell is a formula, and overwriting a figure must make a check fail. After an edit, reopen the
+   file and compare its headline values with the model.
 
 These checks discharge the existing assumption, scenario and evidence findings. They are obligations
 for instantiated models; this guideline's structural checker does not validate a venture's spreadsheet.
@@ -348,10 +389,12 @@ Apply relevant rows to the requested decision. State what an incomplete sketch l
 - [ ] Market sized by two cited methods and reconciled
 - [ ] Risk register includes business risks and open findings; every open `blocker` present
 - [ ] Legal/IP/regulatory applicability, owner and review evidence stated; unknowns remain open
+- [ ] Operating evidence entered once, in its own row, with source, period, cut-off and currency
 - [ ] Assumption register complete: value, unit, source, disposition, date, driver
 - [ ] Actuals, forecasts, recognized revenue and collected cash separated and reconciled; unsupported ratios labelled
 - [ ] Three linked statements reconcile; reduced discovery sketches explicitly incomplete
 - [ ] Use of funds tied to board cycles; capitalization present for an equity ask
+- [ ] Any valuation shown as a range, with its discount rate, end-value share and reviewer
 - [ ] ADLC Cost Ledger filled from receipts for the stated period
 - [ ] Base, Downside, Upside present with runway and break-even; top three drivers named by ID
 

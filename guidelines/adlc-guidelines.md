@@ -1,8 +1,8 @@
 ---
 title: "ADLC Guidelines"
 doc_type: "Guidelines"
-version: "3.0.0"
-date: "2026-12-18"
+version: "3.1.0"
+date: "2026-12-31"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Orchestrator function"
@@ -244,6 +244,7 @@ and routing; scope, grants, claims and receipts continue to govern authority.
 - `tool-permission--blast-radius#2` Write only inside the declared scope; a write outside it is an `out-of-scope-write` finding — `out-of-scope-write`
 - `tool-permission--blast-radius#3` Require the Operator decision before any irreversible effect, including charges or contact with real people — `ungated-irreversible-operation`
 - `tool-permission--blast-radius#4` Withhold deploy credentials from execution — `deploy-boundary-breach`
+- `tool-permission--blast-radius#5` Forbid transmitting project content, credentials, or user data to an external endpoint during execution unless the Operator requested that specific transmission; classify an audience send or publication as Boundary-crossing and a contact, recruitment or charge to real people as Irreversible, so each runs at the release seam under its own recorded decision — `deploy-boundary-breach`
 ## Per-Task Budgets
 
 Set four bounds and a circuit-breaker before dispatch. A missing bound raises `unbounded-task` at `blocker` severity.

@@ -153,6 +153,10 @@ time zone. Show monthly cash for at least the first 12 months; extend through
 the next funding/viability milestone and justify the later cadence. This is a planning model, not a
 jurisdiction-independent accounting policy.
 
+When a dated payment such as payroll is at risk, add a 90-day view beside the monthly plan: the opening
+balance and its date, receipts and payments by due date, and the lowest balance reached. Keep its low
+figure at or below the expected one, also when net cash is negative. It does not replace the Downside scenario.
+
 Keep **bookings**, **billings**, **recognized revenue**, **collected cash**, **refunds** and **taxes
 collected for others** on distinct rows. Forecasts never become actuals because a scenario was accepted.
 State the recognition policy and delivery/performance evidence; prepaid cash may remain a liability,
@@ -271,6 +275,15 @@ Net burn is operating burn plus capital spend, before financing. The first runwa
 
 Roadmap phases are board cycles (PRD PAG-065). Record each spend decision with its expected metric, a review date and, when postponed, `defer` with a trigger date and owner. At the review date compare expected with actual, judging the decision apart from the outcome.
 
+### Valuation
+
+Add a valuation only when a named decision needs one, such as an equity ask, a purchase or a sale. Treat it as a scenario calculation from registered assumptions.
+
+- Register the discount rate, the growth after the horizon and the end value with A-ids, sources and low, base and high values — `financial-assumption-unsourced`
+- State the discount rate and its period beside every present value, and the share of the total that comes from the end value — `financial-assumption-unsourced`
+- Show the range across the Scenario Set, never one figure alone — `scenario-set-incomplete`
+- Name the reviewer before it reaches an audience. It is a calculation, not a price, an offer or advice — `human-gate-unstated`
+
 ### ADLC Cost Ledger
 
 **Status:** specified; receipts are not yet linked and development cost is unmetered for pilot rows (agentic-os `guides/COSTS.md:33-40`). Treat every ledger figure as `unknown` until a receipt supports it.
@@ -323,6 +336,9 @@ Record named checks and results at the model revision, including:
 6. Define break-even (operating, contribution or cash) and report `not reached within horizon` when
    appropriate. Report burn multiple (net burn / net new recurring revenue) and forecast against actual growth. Rank sensitivities by impact, include downside combined-driver stress, and tie cash-floor
    breach to a dated contingency, owner and next decision.
+7. In a workbook, name the currency and state how percentages are stored, such as 0.25 for 25%. Every
+   calculated cell is a formula, and overwriting a figure must make a check fail. After an edit, reopen the
+   file and compare its headline values with the model.
 
 These checks discharge the existing assumption, scenario and evidence findings. They are obligations
 for instantiated models; this guideline's structural checker does not validate a venture's spreadsheet.
@@ -378,6 +394,7 @@ Apply relevant rows to the requested decision. State what an incomplete sketch l
 - [ ] Actuals, forecasts, recognized revenue and collected cash separated and reconciled; unsupported ratios labelled
 - [ ] Three linked statements reconcile; reduced discovery sketches explicitly incomplete
 - [ ] Use of funds tied to board cycles; capitalization present for an equity ask
+- [ ] Any valuation shown as a range, with its discount rate, end-value share and reviewer
 - [ ] ADLC Cost Ledger filled from receipts for the stated period
 - [ ] Base, Downside, Upside present with runway and break-even; top three drivers named by ID
 

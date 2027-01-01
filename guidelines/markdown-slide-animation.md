@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Animation & Navigation Module"
 doc_type: "Guidelines Module"
-version: "2.0.0"
-date: "2026-12-31"
+version: "2.1.0"
+date: "2027-01-01"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "2.0.0"
+parent_version: "2.1.0"
 ---
 
 # Markdown Slide Animation & Navigation Module
@@ -59,7 +59,9 @@ Open with the fourth quarter. Do not name the customer.
 - Wrap whole lines. A step around part of a line works on screen; the exported file shows that text from the start and
   reports it.
 - `fragments: false` in the slide or document settings shows everything at once.
-- Steps only reveal. There are no exit, move or emphasis effects.
+- `effect="zoom"` on `<v-click>` or `<v-clicks>` chooses how a step enters: `appear` (the default), `fade`, `fly-in`,
+  `wipe` or `zoom`. An unknown name appears at once.
+- Steps only reveal. There are no exit, path or emphasis effects.
 
 ## Inline markers
 
@@ -80,9 +82,18 @@ transition: slide-left
 | `fade` | Fades in |
 | `slide-left`, `slide-right`, `slide-up`, `slide-down` | Enters moving in that direction |
 | `zoom` | Grows into place |
+| `wipe` | Uncovers the slide from right to left |
+| `cover` | Slides in over the last one |
+| `split` | Opens from the middle |
 
 The transition plays when the slide opens, in full screen and in the exported file. An unknown name plays as `fade`.
-Screens set to reduced motion show no transition.
+Screens set to reduced motion show no transition or step effect.
+
+`advance: 8` moves on by itself after eight seconds, once every step is shown. Without it the slide waits for a click.
+
+## Hidden slides
+
+`hidden: true` in a slide's settings keeps the slide in the document and the exported file and skips it when presenting.
 
 ## Review comments
 

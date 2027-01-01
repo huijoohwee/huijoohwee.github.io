@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "2.0.0"
+parent_version: "2.1.0"
 ---
 
 # Markdown Slide Layout Module

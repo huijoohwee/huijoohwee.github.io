@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Code & Math Module"
 doc_type: "Guidelines Module"
-version: "2.0.0"
-date: "2026-12-31"
+version: "2.1.0"
+date: "2027-01-01"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "2.0.0"
+parent_version: "2.1.0"
 ---
 
 # Markdown Slide Code & Math Module
@@ -58,6 +58,18 @@ pie showData title Use of funds
 "Sales" : 45
 ```
 ````
+
+One comment inside the fence changes how the same figures are drawn, on screen and in the exported file:
+
+| Line | Drawing |
+|---|---|
+| `%% chart: stacked` | Bars or areas on top of each other |
+| `%% chart: percent` | The same, filling the whole height |
+| `%% chart: area` | Filled lines; add `stacked` or `percent` to pile them up |
+| `%% chart: doughnut` | A ring instead of a pie |
+| `%% chart: scatter` | Points on two number axes; the `x-axis` list holds numbers |
+
+Other Markdown viewers ignore the comment and draw plain bars, lines or pies.
 
 - The exported chart is native: its numbers sit in a workbook that opens with **Edit data**.
 - Name every series and put the unit in the axis title. The title and series names form the text description.

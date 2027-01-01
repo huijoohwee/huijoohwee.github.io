@@ -1,8 +1,8 @@
 ---
 title: "Markdown Slide Theming & Extensibility Module"
 doc_type: "Guidelines Module"
-version: "2.0.0"
-date: "2026-12-31"
+version: "2.1.0"
+date: "2027-01-01"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -11,7 +11,7 @@ delivered_rung: "undocumented"
 lane: "authoring"
 universal_scope: "true"
 parent: "Markdown Slide Styling Guidelines"
-parent_version: "2.0.0"
+parent_version: "2.1.0"
 ---
 
 # Markdown Slide Theming & Extensibility Module
@@ -43,6 +43,23 @@ npm run export:deck -- --source deck.md --out deck.pptx --preview preview
 
 `--comments` includes open review comments. `--preview` writes one picture per slide. Publishing to a cloud account is a
 separate, credentialed command; its runbook lives with that owner.
+
+## Open and edit a PowerPoint file
+
+In the application, import a `.pptx` or `.potx` file like any document. It opens as slide Markdown with its pictures inside.
+The slide bar above the Presentation view adds, copies, moves, hides and deletes slides, and changes layout, transition,
+timing and notes in the source. In a checkout:
+
+```bash
+npm run export:deck -- --source deck.pptx --out deck.md --preview preview
+npm run export:deck -- --source deck.pptx --out short.pptx --slides 1,4-6
+npm run export:deck -- --source deck.pptx --check
+```
+
+- `--slides` keeps those slides in that order and leaves everything in them as it was.
+- `--check` names what PowerPoint would repair.
+- Markdown has no place for exact positions, sound, 3D, path or exit effects. The command names what it left out; the
+  original file still has it. To keep a design as it is, cut it down with `--slides` or fill it as a template.
 
 ## Fill a branded template
 

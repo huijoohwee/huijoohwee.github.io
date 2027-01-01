@@ -2,8 +2,8 @@
 title: "Markdown Slide Styling Guidelines"
 graphId: "md:markdown-slide-styling-guidelines"
 doc_type: "Guidelines"
-version: "2.0.0"
-date: "2026-12-31"
+version: "2.1.0"
+date: "2027-01-01"
 lang: "en-US"
 frontmatter_contract: "required"
 owner: "Technical Writer function"
@@ -34,10 +34,10 @@ The [worked example](./scaffolding-implementation-guidelines-md-slide-demo.md) u
 |---|---|---|---|
 | Slide breaks, slide settings, layouts, columns | yes | yes | yes |
 | Text styling, links, lists | yes | yes | yes |
-| Tables | yes, always left-aligned | same as screen | native table with column alignment |
+| Tables | yes, always left-aligned | same as screen | native table with column alignment and styled cells |
 | Metric cards | shown as a list | same as screen | native cards |
 | Evidence label (`>` line) | quote in place | same as screen | label at the bottom of the slide |
-| Bar, line and pie charts | drawn | drawn | native chart that can be edited |
+| Bar, line, pie, stacked, area, ring and scatter charts | drawn | drawn | native chart that can be edited |
 | Other diagrams, maps | drawn | drawn | source text, with a finding |
 | Pictures | yes | yes | PNG, JPEG and GIF files |
 | Local video | player or still, by media setting | still | MP4 in the file; Google may drop it |
@@ -46,8 +46,9 @@ The [worked example](./scaffolding-implementation-guidelines-md-slide-demo.md) u
 | Formulas | drawn | drawn | source text |
 | Backgrounds | colour, gradient, picture | same as screen | colour, linear gradient, picture file |
 | Speaker notes | full screen, key `N`, same display | never | notes page |
-| Click steps | yes | everything shown | whole lines, list items and cards |
-| Transitions | full screen only | none | yes |
+| Click steps and their effects | yes | everything shown | whole lines, list items and cards |
+| Transitions, timed advance | full screen only | none | yes |
+| Hidden slides | skipped when presenting | shown | kept and skipped when presenting |
 | Review comments | marked text | marked text | left out unless asked for |
 | Header fields | header and footer | same as screen | footer |
 | Revision stamp | no | no | footer of every slide |
